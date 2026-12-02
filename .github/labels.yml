@@ -1,0 +1,73 @@
+# Declarative label catalog for repository maintainers.
+# Apply/update these labels through GitHub repository settings or GitHub CLI.
+# This file is not an automatic synchronizer. Do not delete unrelated labels.
+labels:
+  - name: bug
+    color: d73a4a
+    description: A reproducible defect in existing behavior or a contract.
+  - name: feature
+    color: a2eeef
+    description: A new capability or substantial new user-visible behavior.
+  - name: enhancement
+    color: 84b6eb
+    description: An improvement to an existing capability.
+  - name: documentation
+    color: 0075ca
+    description: Documentation correction or addition.
+  - name: refactor
+    color: fbca04
+    description: Internal restructuring without intended behavior change.
+  - name: testing
+    color: 5319e7
+    description: Validators, fixtures, regression coverage, or evaluation work.
+  - name: epic
+    color: 3e4b9e
+    description: A parent issue coordinating a larger workstream.
+  - name: priority:p0
+    color: b60205
+    description: Release-blocking, integrity, security, or core-contract failure.
+  - name: priority:p1
+    color: d93f0b
+    description: High-value capability or major workflow gap.
+  - name: priority:p2
+    color: fbca04
+    description: Important improvement that is not currently blocking.
+  - name: priority:p3
+    color: cfd3d7
+    description: Low urgency, polish, or deferred work.
+  - name: area:core
+    color: 1d76db
+    description: Intent, lifecycle, planning, state, and orchestration.
+  - name: area:creative-intelligence
+    color: 1d76db
+    description: References, research, synthesis, direction, and creative search.
+  - name: area:system-intelligence
+    color: 1d76db
+    description: Design-system intake, compilation, proof, and governance.
+  - name: area:experience-architecture
+    color: 1d76db
+    description: Information architecture, navigation, journeys, and content models.
+  - name: area:interaction
+    color: 1d76db
+    description: Interaction states, events, transitions, accessibility, and recovery.
+  - name: area:qa
+    color: 1d76db
+    description: Design, UX, production review, evidence, and package integrity.
+  - name: area:providers
+    color: 1d76db
+    description: Provider adapters, ports, and integrations.
+  - name: area:release
+    color: 1d76db
+    description: Release records, package integrity, CI, and publication readiness.
+  - name: needs discussion
+    color: d4c5f9
+    description: The problem or decision needs maintainer/community discussion.
+  - name: good first issue
+    color: 7057ff
+    description: Suitable for a new contributor with a bounded scope.
+  - name: help wanted
+    color: 008672
+    description: Maintainer help is wanted for this issue.
+  - name: blocked
+    color: b60205
+    description: Work cannot proceed until a dependency or decision is resolved.

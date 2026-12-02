@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "creative-search-invalid-secondary-only",
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "requestedDirectionCount": 2,
+  "conceptRefs": [
+    {
+      "id": "vc-cp16-a",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-a.json"
+    },
+    {
+      "id": "vc-cp16-a-secondary",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-secondary.json"
+    }
+  ],
+  "searchMode": "EXPLORE",
+  "diversityRule": {
+    "minDistinctAxes": 3,
+    "minDistinctPrimaryAxes": 1,
+    "primaryAxes": [
+      "composition",
+      "visual-metaphor",
+      "hierarchy",
+      "imagery",
+      "spatial"
+    ],
+    "secondaryAxes": [
+      "density",
+      "typography",
+      "interaction",
+      "motion",
+      "signature",
+      "medium"
+    ]
+  },
+  "pairwiseComparisons": [
+    {
+      "a": "vc-cp16-a",
+      "b": "vc-cp16-secondary",
+      "differingAxes": [
+        "density",
+        "typography"
+      ],
+      "primaryDifferingAxes": [],
+      "status": "DISTINCT",
+      "evidenceRefs": [
+        "vc-cp16-a",
+        "vc-cp16-secondary"
+      ]
+    }
+  ],
+  "rejectionPolicy": {
+    "insufficientDiversity": "REJECT_ALL_AND_PIVOT",
+    "rejectAllAllowed": true
+  },
+  "pivotPolicy": {
+    "enabled": true,
+    "maxPivots": 2,
+    "trigger": "INSUFFICIENT_DIVERSITY"
+  },
+  "pivotCount": 0,
+  "selectedConceptId": null,
+  "stopReason": null,
+  "status": "ACTIVE"
+}

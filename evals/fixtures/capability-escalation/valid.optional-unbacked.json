@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-valid-optional-unbacked",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "procedural_visual_generation",
+  "importance": "OPTIONAL",
+  "reason": "A generative background texture would add depth to one section, but the direction remains fully deliverable with authored CSS-equivalent specification guidance.",
+  "outputDependency": {
+    "outputClass": "DIAGRAM",
+    "phaseStep": "background texture exploration"
+  },
+  "currentAvailability": "UNSUPPORTED",
+  "availabilityProvenance": {
+    "source": "HOST_CATALOG",
+    "note": "The canonical capability registry records this capability as recognized but unbacked: no execution provider is currently enabled.",
+    "evidenceRefs": ["ev:registry-unbacked-status"]
+  },
+  "fallbackClass": "DEGRADED_WITH_DECLARED_LOSS",
+  "qualityImpact": {
+    "level": "MINOR",
+    "note": "The section loses the generative texture depth; specification-only degradation states the loss and the deliverable remains in class."
+  },
+  "escalation": {
+    "eligibility": "NOT_REQUIRED",
+    "note": "Optional capability: no escalation; specification-only degradation with the declared loss."
+  },
+  "evidenceRefs": ["ev:registry-unbacked-status", "ev:direction-section-texture-plan"]
+}

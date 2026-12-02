@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "name",
+    "concept",
+    "emotionalTarget",
+    "productCharacter",
+    "visualLanguage",
+    "composition",
+    "hierarchy",
+    "density",
+    "typography",
+    "color",
+    "signatureElement",
+    "interactionCharacter",
+    "antiPatterns",
+    "shape",
+    "surfaceMaterial",
+    "imagery",
+    "motion",
+    "implementationImplications"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "concept": {
+      "type": "string"
+    },
+    "emotionalTarget": {
+      "type": "string"
+    },
+    "productCharacter": {
+      "type": "string"
+    },
+    "visualLanguage": {
+      "type": "string"
+    },
+    "composition": {
+      "type": "string"
+    },
+    "hierarchy": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string"
+    },
+    "typography": {
+      "type": "object"
+    },
+    "color": {
+      "type": "object"
+    },
+    "shape": {
+      "type": "string"
+    },
+    "surfaceMaterial": {
+      "type": "string"
+    },
+    "imagery": {
+      "type": "string"
+    },
+    "motion": {
+      "type": "string"
+    },
+    "signatureElement": {
+      "type": "string",
+      "minLength": 5
+    },
+    "interactionCharacter": {
+      "type": "string"
+    },
+    "antiPatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "implementationImplications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

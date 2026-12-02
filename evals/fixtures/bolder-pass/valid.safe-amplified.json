@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-valid-safe-amplified",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "VISUAL_COMP", "artifactId": "comp-north-star-007" },
+  "classification": "SAFE",
+  "classificationNote": "Every section is grounded in the specimen-cataloguing subject, hierarchy varies by content, and no registry pattern remains unjustified in the inspected composition.",
+  "slopFindings": [],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "signatureMechanism",
+        "mechanism": "Extend the recurring crop-and-annotate specimen moment so every section opens with one enlarged evidence fragment drawn from the subject itself, making the cataloguing act the recognizable signature of the whole page.",
+        "evidenceRefs": ["evidence:visual-world-v2:signatureMechanism", "evidence:inspection-session-29:sections"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup", "anchor:brand-green"],
+    "uxAccessibilityCheck": {
+      "note": "The enlarged fragment remains below the fold-line target and keeps text contrast above the accessibility floor over the specimen surface.",
+      "evidenceRefs": ["evidence:contrast-check:fragment-overlay", "evidence:ux-walkthrough:scan-path-1"]
+    },
+    "productionConstraintsCheck": {
+      "note": "The fragment crop reuses the existing image pipeline and adds no new asset resolution beyond the approved budget.",
+      "evidenceRefs": ["evidence:asset-plan-003:resolution", "evidence:design-system:imagery-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-29", "evidence:visual-world-v2"]
+}

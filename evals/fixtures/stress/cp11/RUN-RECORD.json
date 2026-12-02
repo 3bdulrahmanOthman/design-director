@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "cp11-offline-run",
+  "suiteId": "design-director-cp11",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "cases": [
+    {
+      "caseId": "stress-provider-transient",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-provider-auth",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-provider-quota",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-stale-evidence",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-conflicting-evidence",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-malformed-input",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-missing-assets",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-rtl-localization",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-long-session",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-branch-race",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-budget-exhaustion",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    },
+    {
+      "caseId": "stress-approved-artifact",
+      "status": "NOT_RUN",
+      "evidence": [
+        "Offline contract fixture only; target-runtime stress execution not observed."
+      ]
+    }
+  ],
+  "limitations": [
+    "Target-runtime stress execution was not run in this offline package.",
+    "Provider outages, auth state, quotas, and real long-session resource behavior remain host-specific.",
+    "Visual RTL and artifact quality stress outcomes require actual target-runtime artifacts."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "world-fixture-no-evidence",
+  "designProgramId": "program-fixture-fieldjournal",
+  "worldThesis": "The app reads like a naturalist's field journal digitized: ruled paper, hand-labeled specimen plates, and stamped observation dates turn every species page into a logged encounter rather than a database row.",
+  "subjectMatter": "A regional wildflower identification and observation-logging app for amateur botanists and trail walkers.",
+  "physicalOrCulturalMetaphor": "The naturalist's field journal and herbarium plate: observation first, catalog second.",
+  "materialLanguage": "Ruled cream paper, gummed corner mounts, letterpress labels, and pressed-specimen plates.",
+  "spatialGrammar": "A journal spread: observation entry on the left page, specimen plate and catalog data on the right.",
+  "typographicVoice": "A bookish serif for observation prose with stamped mono dates; species names always italicized as in printed floras.",
+  "paletteRoles": "Cream paper ground, ink green for structure, one muted blossom hue sampled per species entry, graphite for annotations.",
+  "surfaceBehavior": "Fibrous matte paper with visible rule lines; labels sit flat like glued tags; nothing glossy or embossed.",
+  "depthModel": "Layered paper like a scrapbook: plates mounted above the page, corners held by gummed mounts, no perspective illusions.",
+  "imageryLanguage": "Botanical plate illustrations plus the walker's own photographs framed inside oval plate windows.",
+  "diagramLanguage": "Leaf-venation and petal-count diagrams drawn as fine ink engravings with handwritten measure callouts.",
+  "motionLanguage": "Pages turn like journal leaves with paper-weight easing; stamps land with a press-and-settle; reduced-motion uses cross-fades.",
+  "signatureMechanism": "Each logged observation receives an ink date-stamp whose position on the spread marks the season; the stamp rhythm becomes the app's recognizable pulse.",
+  "noveltyIntent": "Refuse the database-grid plant-encyclopedia default: observation-led structure where the log, not the catalog, is the primary object.",
+  "identityAnchors": [
+    "date-stamp mark",
+    "ruled paper ground",
+    "herbarium plate framing"
+  ],
+  "antiGoals": [
+    "encyclopedia card grids",
+    "stock-nature photography clichés"
+  ],
+  "evidenceRefs": [],
+  "status": "DRAFT"
+}

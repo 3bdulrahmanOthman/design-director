@@ -1,0 +1,10 @@
+{
+  "valid": {
+    "mode": "separate-context",
+    "generatorRationaleExcluded": true
+  },
+  "invalid": {
+    "mode": "separate-context",
+    "generatorRationaleExcluded": false
+  }
+}

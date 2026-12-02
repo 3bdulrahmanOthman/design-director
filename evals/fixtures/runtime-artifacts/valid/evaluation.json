@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "judge-design-002",
+  "reviewId": "review-example-002",
+  "lens": "DESIGN",
+  "status": "PASS",
+  "decision": "PASS",
+  "scope": [
+    "whole-page"
+  ],
+  "dimensions": [
+    {
+      "dimension": "composition",
+      "status": "PASS",
+      "observation": "Primary content remains dominant.",
+      "evidenceRefs": [
+        "capture://artifact-002/v1/desktop"
+      ]
+    }
+  ],
+  "findings": [],
+  "independence": {
+    "mode": "separate-context",
+    "generatorRationaleExcluded": true,
+    "notes": "Judged without generator rationale."
+  },
+  "evidenceRefs": [
+    "capture://artifact-002/v1/desktop"
+  ],
+  "calibrationRefs": [
+    "beautiful-wrong-001",
+    "faithful-derivative-001"
+  ]
+}

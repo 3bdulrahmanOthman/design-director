@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "validation-reference-fidelity",
+  "artifactId": "reference-fidelity-001",
+  "artifactType": "reference-fidelity",
+  "artifactRef": "../reference-fidelity.json",
+  "artifactSha256": "c24899cde93179a5fe7ff0503c048f16f914b5a1ce461ce7a2a11ea52785f1e3",
+  "validator": "scripts/validate-runtime-artifact.mjs",
+  "validatorVersion": "1.1.1",
+  "result": "PASS",
+  "validatedAt": "2026-10-05T19:31:27.818Z",
+  "notes": null
+}

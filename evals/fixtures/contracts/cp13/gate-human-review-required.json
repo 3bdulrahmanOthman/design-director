@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-001",
+  "purpose": "Choose the identity-defining direction",
+  "type": "DESIGN_DECISION",
+  "status": "HUMAN_REVIEW_REQUIRED",
+  "options": [
+    "DIRECTION_A",
+    "DIRECTION_B"
+  ],
+  "selected": null,
+  "rationale": "The direction changes the product identity.",
+  "evidence": [
+    "artifact-001"
+  ],
+  "humanRequired": true,
+  "approvalSource": null,
+  "actorRef": null,
+  "approvedAt": null,
+  "timestamp": "2026-10-05T10:00:00Z",
+  "reopened": false,
+  "nextState": "WAIT_FOR_HUMAN_APPROVAL",
+  "authorityContextHash": null
+}

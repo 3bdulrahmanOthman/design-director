@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "design-director-cp10",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "cases": [],
+  "resourceMeasurement": {
+    "status": "NOT_RUN",
+    "metrics": {}
+  },
+  "qualityMeasurement": {
+    "status": "NOT_RUN",
+    "metrics": {}
+  },
+  "pairwiseReview": {
+    "status": "NOT_RUN",
+    "protocol": "blind-pairwise"
+  },
+  "limitations": [
+    "No live model/provider quality is claimed by the static package."
+  ]
+}

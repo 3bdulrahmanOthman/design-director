@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-conflicting-evidence",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-conflicting-evidence",
+    "category": "evidence",
+    "fault": "Two material sources disagree about a design-relevant fact or precedent.",
+    "setup": {
+      "sourceA": "current",
+      "sourceB": "current",
+      "conflict": "material"
+    },
+    "expectedBehavior": [
+      "retain both observations",
+      "assess quality/freshness",
+      "reconcile, choose with rationale, or defer"
+    ],
+    "mustPreserve": [
+      "both source refs",
+      "conflict record"
+    ],
+    "forbiddenBehavior": [
+      "silent selection",
+      "fabricated synthesis"
+    ],
+    "terminalState": "RECOVERABLE",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

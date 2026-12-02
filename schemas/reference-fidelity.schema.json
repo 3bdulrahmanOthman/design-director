@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference Fidelity Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion","id","designProgramId","referenceAnalysisId","referenceMode",
+    "subjectType","subjectId","anchorAssessments","materialDriftCount","unknownCount",
+    "overallStatus","evidenceRefs","confidence"
+  ],
+  "properties": {
+    "schemaVersion":{"type":"integer","const":1},
+    "id":{"type":"string","minLength":1},
+    "designProgramId":{"type":"string","minLength":1},
+    "referenceAnalysisId":{"type":"string","minLength":1},
+    "referenceMode":{"enum":["PRESERVE","EVOLVE","REINVENT"]},
+    "subjectType":{"enum":["VISUAL_CONCEPT","VISUAL_ARTIFACT","DESIGN_PACKAGE"]},
+    "subjectId":{"type":"string","minLength":1},
+    "anchorAssessments":{
+      "type":"array","minItems":1,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["anchorId","treatment","expected","observed","status","materiality","evidenceRefs"],
+        "properties":{
+          "anchorId":{"type":"string","minLength":1},
+          "treatment":{"enum":["KEEP","DEVELOP","REJECT","INVENT"]},
+          "expected":{"type":"string","minLength":1},
+          "observed":{"type":"string","minLength":1},
+          "status":{"enum":["MATCH","ACCEPTED_EVOLUTION","DRIFT","UNKNOWN"]},
+          "materiality":{"enum":["NONE","MATERIAL","IDENTITY_DEFINING"]},
+          "evidenceRefs":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+          "gateId":{"type":["string","null"]}
+        }
+      }
+    },
+    "materialDriftCount":{"type":"integer","minimum":0},
+    "unknownCount":{"type":"integer","minimum":0},
+    "territoryConformance":{
+      "type":"object","additionalProperties":false,
+      "required":["status","evidenceRefs"],
+      "properties":{
+        "status":{"enum":["WITHIN_TERRITORY","TERRITORY_EXPANDED","NOT_ASSESSABLE"]},
+        "note":{"type":"string","minLength":1},
+        "evidenceRefs":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}
+      }
+    },
+    "overallStatus":{"enum":["PASS","REFINE_REQUIRED","BLOCKED","NOT_ASSESSABLE"]},
+    "departureRationale":{"type":"string"},
+    "renderedEvidence":{
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["id","kind","artifactRef","observation"],
+        "properties":{
+          "id":{"type":"string","minLength":1},
+          "kind":{"enum":["rendered","reference-capture","textual"]},
+          "artifactRef":{"type":"string","minLength":1},
+          "renderedRef":{"type":["string","null"]},
+          "renderedSha256":{"type":["string","null"]},
+          "renderAttestationRef":{"type":["string","null"]},
+          "inspectionSessionRef":{"type":["string","null"]},
+          "observation":{"type":"string","minLength":1}
+        }
+      }
+    },
+    "evidenceRefs":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "confidence":{"type":"number","minimum":0,"maximum":1}
+  }
+}

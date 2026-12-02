@@ -1,0 +1,59 @@
+{
+  "description": "Positive cases: the guard must not overblock legitimate reinspection after a version change, after new evidence, bounded expansions, or a transient-failure retry within existing recovery semantics.",
+  "session": {
+    "schemaVersion": 1,
+    "id": "visins-regression-002",
+    "artifactIdentity": "generation://hero-canvas",
+    "artifactVersion": "v1",
+    "purpose": "verify generated artifact against the generation brief",
+    "units": [],
+    "maxAttemptsPerUnit": 2,
+    "maxExpansions": 1,
+    "maxStalledActions": 3,
+    "status": "ACTIVE",
+    "nextUnit": null,
+    "terminalReason": null,
+    "evidence": [],
+    "actionLog": []
+  },
+  "steps": [
+    {
+      "action": { "type": "inspect", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v1", "evidenceHash": "sha256:h1" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v2", "evidenceHash": "sha256:h2" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v2", "evidenceHash": "sha256:h3" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "expand", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v2", "evidenceHash": "sha256:h4" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "expand", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v2" },
+      "expect": "BLOCK:STOPPED"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitB", "purpose": "check responsive state", "artifactVersion": "v2", "failureClass": "transient" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitB", "purpose": "check responsive state", "artifactVersion": "v2", "failureClass": "transient" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitB", "purpose": "check responsive state", "artifactVersion": "v2", "failureClass": "transient" },
+      "expect": "BLOCK:STOPPED"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "unitA", "purpose": "check hero composition", "artifactVersion": "v2" },
+      "expect": "BLOCK:REUSED"
+    }
+  ],
+  "finalStreak": 2,
+  "finalStatus": "ACTIVE"
+}

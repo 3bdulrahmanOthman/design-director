@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bolder Pass and Anti-Slop Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "subject",
+    "classification",
+    "classificationNote",
+    "slopFindings",
+    "bolderPass",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactType",
+        "artifactId"
+      ],
+      "properties": {
+        "artifactType": {
+          "type": "string",
+          "enum": [
+            "VISUAL_COMP",
+            "RENDERED_ARTIFACT",
+            "DESIGN_ARTIFACT"
+          ]
+        },
+          "artifactId": {
+            "type": "string",
+            "minLength": 1
+          }
+      }
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "SAFE",
+        "GENERIC",
+        "FORGETTABLE"
+      ]
+    },
+    "classificationNote": {
+      "type": "string",
+      "minLength": 20
+    },
+    "slopFindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "patternId",
+          "observation",
+          "disposition",
+          "justification",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "patternId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 10
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "JUSTIFIED",
+              "UNJUSTIFIED"
+            ]
+          },
+          "justification": {
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "bolderPass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axes",
+        "identityAnchorRefs",
+        "uxAccessibilityCheck",
+        "productionConstraintsCheck"
+      ],
+      "properties": {
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axis",
+              "mechanism",
+              "evidenceRefs"
+            ],
+            "properties": {
+              "axis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism": {
+                "type": "string",
+                "minLength": 20
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "identityAnchorRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uxAccessibilityCheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "note",
+            "evidenceRefs"
+          ],
+          "properties": {
+            "note": {
+              "type": "string",
+              "minLength": 10
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "productionConstraintsCheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "note",
+            "evidenceRefs"
+          ],
+          "properties": {
+            "note": {
+              "type": "string",
+              "minLength": 10
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

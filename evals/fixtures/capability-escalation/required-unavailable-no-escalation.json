@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-required-unavailable-no-escalation",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "visual_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "Native imagery is generation-required for the hero system; the record below treats the loss as acceptable without any escalation attempt.",
+  "outputDependency": {
+    "outputClass": "MARKETING_SITE",
+    "phaseStep": "asset execution"
+  },
+  "currentAvailability": "TEMPORARILY_FAILED",
+  "availabilityProvenance": {
+    "source": "PROVIDER_PROBE",
+    "note": "Exact-operation probe failed with a transient service error.",
+    "evidenceRefs": ["ev:probe-generation-op-transient-failure"]
+  },
+  "fallbackClass": "NO_FALLBACK",
+  "qualityImpact": {
+    "level": "BLOCKING",
+    "note": "Without native imagery the hero system no longer meets the declared visual identity bar."
+  },
+  "escalation": {
+    "eligibility": "NOT_REQUIRED",
+    "note": "Continuing without the capability as if the loss were acceptable."
+  },
+  "evidenceRefs": ["ev:probe-generation-op-transient-failure", "ev:asset-plan-native-imagery-required"]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-unjustified-na",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "PASS",
+      "note": "Type roles and scale resolve as specified in the rendered inspection.",
+      "evidenceRefs": ["crc-004"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Grid rhythm and alignment hold at the rendered viewport.",
+      "evidenceRefs": ["crc-004"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order and density steps read cleanly in the render.",
+      "evidenceRefs": ["crc-004"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Surface layers follow the declared depth model in the render.",
+      "evidenceRefs": ["crc-004"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Final imagery renders consistently with no treatment defects.",
+      "evidenceRefs": ["crc-004"]
+    },
+    "motionAndInteraction": {
+      "status": "NOT_APPLICABLE",
+      "note": "Skipped.",
+      "evidenceRefs": []
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Micro-craft details are consistent across the rendered components.",
+      "evidenceRefs": ["crc-004"]
+    }
+  },
+  "craftDisposition": "FINISH_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "crc-004",
+      "renderedRef": "renders/craft-review-na-desktop.png",
+      "renderedSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "inspectionSessionRef": "visual-inspection-204",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-valid-north-star",
+        "sourcePath": "artifacts/visual-comp-valid-north-star.html",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "renderedPath": "renders/craft-review-na-desktop.png",
+        "renderedSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["crc-004", "inspection-session-204"]
+}

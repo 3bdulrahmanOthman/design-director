@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "audit-coverage-001",
+  "subject": "Example design system",
+  "scope": [
+    { "id": "visual-hierarchy", "requirement": "Verify the primary and secondary hierarchy.", "required": true },
+    { "id": "responsive", "requirement": "Verify the declared target viewports.", "required": true },
+    { "id": "accessibility", "requirement": "Verify applicable accessibility requirements.", "required": true },
+    { "id": "optional-motion", "requirement": "Review motion behavior when motion is in scope.", "required": false }
+  ],
+  "checks": [
+    { "scopeId": "visual-hierarchy", "status": "PASS", "evidenceRefs": ["artifact:screen-01"], "note": "Hierarchy is clear in the inspected artifact." },
+    { "scopeId": "responsive", "status": "NOT_CHECKED", "evidenceRefs": [], "note": "" },
+    { "scopeId": "accessibility", "status": "NOT_CHECKED", "evidenceRefs": [], "note": "" },
+    { "scopeId": "optional-motion", "status": "NOT_APPLICABLE", "evidenceRefs": [], "note": "No motion behavior is part of this subject." }
+  ],
+  "coverage": { "requiredChecks": 3, "completedRequiredChecks": 1, "percent": 33.33 },
+  "completion": "INCOMPLETE",
+  "decision": "BLOCKED"
+}

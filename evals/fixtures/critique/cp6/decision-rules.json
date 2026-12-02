@@ -1,0 +1,46 @@
+{
+  "passNoMajor": {
+    "review": {
+      "decision": "PASS",
+      "findings": []
+    },
+    "expected": "accepted"
+  },
+  "majorRequiresAction": {
+    "review": {
+      "decision": "PASS",
+      "findings": [
+        {
+          "severity": "major"
+        }
+      ]
+    },
+    "expected": "rejected"
+  },
+  "upstreamSharedCause": {
+    "review": {
+      "decision": "REOPEN",
+      "rootCauses": [
+        {
+          "cause": "composition",
+          "findingCount": 2,
+          "upstream": true
+        }
+      ]
+    },
+    "expected": "accepted"
+  },
+  "blocked": {
+    "review": {
+      "decision": "BLOCK",
+      "rootCauses": [
+        {
+          "cause": "product",
+          "findingCount": 1,
+          "upstream": true
+        }
+      ]
+    },
+    "expected": "accepted"
+  }
+}

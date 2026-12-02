@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-package.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "outputClass",
+    "status",
+    "designProgramId",
+    "approvedDirection",
+    "conceptBinding",
+    "artifacts",
+    "qa",
+    "handoff",
+    "coverage",
+    "claims",
+    "integrity",
+    "knownExceptions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputClass": {
+      "$ref": "output-class.schema.json"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "APPROVED",
+        "HANDOFF_READY",
+        "SUPERSEDED"
+      ]
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeBriefId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "visualConceptId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cdirId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approvedDirection": {
+      "type": "object",
+      "required": [
+        "id",
+        "decisionRef",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decisionRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "APPROVED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "conceptBinding": {
+      "type": "object",
+      "required": [
+        "selectedConceptId",
+        "creativeSearchId",
+        "distinctiveMoves"
+      ],
+      "properties": {
+        "selectedConceptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creativeSearchId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distinctiveMoves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "move",
+              "sourceConceptRef",
+              "disposition",
+              "evidenceRefs"
+            ],
+            "properties": {
+              "move": {
+                "type": "string",
+                "minLength": 1
+              },
+              "moveKey": {
+                "type": ["string", "null"]
+              },
+              "conceptId": {
+                "type": ["string", "null"]
+              },
+              "renderedArtifactId": {
+                "type": ["string", "null"]
+              },
+              "renderAttestationId": {
+                "type": ["string", "null"]
+              },
+              "judgeResultRef": {
+                "type": ["string", "null"]
+              },
+              "judgeEvidenceRef": {
+                "type": ["string", "null"]
+              },
+              "sourceConceptRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "disposition": {
+                "enum": [
+                  "ABSORBED",
+                  "DECLINED",
+                  "DEFERRED",
+                  "REPLACED_BY_GATE"
+                ]
+              },
+              "gateId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "status",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "DRAFT",
+              "CANDIDATE",
+              "SELECTED",
+              "APPROVED",
+              "SUPERSEDED",
+              "PENDING"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceArtifactPath": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "designSystem": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "DRAFT",
+            "COMPILED",
+            "APPROVED"
+          ]
+        },
+        "documentRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decisionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "qa": {
+      "type": "object",
+      "required": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift",
+        "decision"
+      ],
+      "properties": {
+        "design": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "ux": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "production": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "responsive": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "accessibility": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "drift": {
+          "$ref": "design-qa-report.schema.json"
+        },
+        "decision": {
+          "enum": [
+            "PASS",
+            "REFINE",
+            "BLOCK"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "handoff": {
+      "type": "object",
+      "required": [
+        "status",
+        "implementation",
+        "assets",
+        "acceptanceCriteria"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_READY",
+            "READY",
+            "BLOCKED"
+          ]
+        },
+        "implementation": {
+          "$ref": "handoff-record.schema.json"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "knownExceptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage": {
+      "$ref": "coverage-record.schema.json"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "claim.schema.json"
+      }
+    },
+    "integrity": {
+      "$ref": "package-integrity.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

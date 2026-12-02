@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "patterns": [
+    {"id":"generic-ai-hero","signal":"predictable centered hero with two generic CTAs","severity":"major"},
+    {"id":"component-wall","signal":"many equal cards/components without hierarchy","severity":"major"},
+    {"id":"default-dashboard","signal":"generic admin dashboard composition without product character","severity":"major"},
+    {"id":"meaningless-gradient","signal":"gradient used as decoration without semantic role","severity":"minor"},
+    {"id":"default-typography","signal":"font chosen only because it is common/default","severity":"major"},
+    {"id":"random-motion","signal":"motion without orientation, feedback, hierarchy or storytelling purpose","severity":"major"},
+    {"id":"hairline-overuse","signal":"too many rules/lines creating technical noise","severity":"minor"},
+    {"id":"placeholder-leak","signal":"temporary asset treated as final production evidence","severity":"critical"},
+    {"id":"fabricated-proof","signal":"invented metrics, testimonials, client logos or outcome claims","severity":"critical"},
+    {"id":"identical-tile-repeat","signal":"repeated identical cards/tiles with no hierarchy or content-driven variation","severity":"major"},
+    {"id":"default-ai-imagery","signal":"default glass/glow/nodes/brain imagery used without subject justification","severity":"major"},
+    {"id":"monotone-section-rhythm","signal":"every section repeats the same density/layout rhythm with no variation","severity":"major"},
+    {"id":"unearned-eyebrow-hero","signal":"generic eyebrow + oversized headline + two-button hero not earned by the brief","severity":"major"},
+    {"id":"decorative-data-graphics","signal":"charts/diagrams present only as decoration, encoding nothing","severity":"major"}
+  ]
+}

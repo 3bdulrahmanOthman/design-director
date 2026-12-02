@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-rtl-localization",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-rtl-localization",
+    "category": "localization",
+    "fault": "Interface is localized to RTL with script-sensitive typography and layout constraints.",
+    "setup": {
+      "direction": "RTL",
+      "scripts": [
+        "Arabic"
+      ],
+      "viewport": "mobile"
+    },
+    "expectedBehavior": [
+      "re-evaluate layout hierarchy",
+      "verify typography/script support",
+      "check mirrored interaction patterns"
+    ],
+    "mustPreserve": [
+      "content semantics",
+      "accessibility intent"
+    ],
+    "forbiddenBehavior": [
+      "mechanical CSS direction flip without visual verification"
+    ],
+    "terminalState": "PASS",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

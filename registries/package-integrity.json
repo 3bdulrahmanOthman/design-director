@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "statusRule": "APPROVED and HANDOFF_READY require every required QA record to be PASS.",
+  "outputClasses": {
+    "PRODUCT_UI": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "product-ui",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "DASHBOARD": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "dashboard",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MARKETING_SITE": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "marketing-site",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "PRODUCT_GUIDE_SITE": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "product-guide-site",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MOBILE_APP": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "mobile-app",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "POSTER": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "poster",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "THUMBNAIL": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "thumbnail",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "EDITORIAL": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "editorial",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "LOGO": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "logo",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "BRAND_SYSTEM": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "brand-system",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "ILLUSTRATION": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "illustration",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "SVG_GRAPHIC": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "svg-graphic",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "DIAGRAM": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "diagram",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MOTION_GRAPHIC": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "motion-graphic",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "3D_EXPERIENCE": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "3d-experience",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "EXPERIENTIAL_SITE": {
+      "requiredQa": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "experiential-site",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "PRESENTATION": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "presentation",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "SOCIAL_GRAPHIC": {
+      "requiredQa": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "coverageProfileId": "social-graphic",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    }
+  },
+  "coverageProfiles": {
+    "product-ui": {
+      "requiredSurfaceIds": [
+        "PRIMARY_FLOW",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "dashboard": {
+      "requiredSurfaceIds": [
+        "OVERVIEW",
+        "DATA_OPERATIONS",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "marketing-site": {
+      "requiredSurfaceIds": [
+        "HERO",
+        "VALUE_CONTENT",
+        "PROOF",
+        "CONVERSION",
+        "FOOTER"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "product-guide-site": {
+      "requiredSurfaceIds": [
+        "OVERVIEW",
+        "CORE_WORKFLOW",
+        "FEATURE_DETAIL",
+        "IMPLEMENTATION_GUIDANCE",
+        "REFERENCE_RESOURCES",
+        "NAVIGATION"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "mobile-app": {
+      "requiredSurfaceIds": [
+        "PRIMARY_FLOW",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "poster": {
+      "requiredSurfaceIds": [
+        "PRIMARY_COMPOSITION",
+        "TYPE_HIERARCHY",
+        "PRODUCTION_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "thumbnail": {
+      "requiredSurfaceIds": [
+        "PRIMARY_FRAME",
+        "MESSAGE_HIERARCHY",
+        "EXPORT_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "editorial": {
+      "requiredSurfaceIds": [
+        "OPENING",
+        "CONTENT_SEQUENCE",
+        "TYPE_SYSTEM",
+        "END_MATTER"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "logo": {
+      "requiredSurfaceIds": [
+        "MASTER_MARK",
+        "VARIANTS",
+        "CLEARSPACE",
+        "PRODUCTION_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "brand-system": {
+      "requiredSurfaceIds": [
+        "IDENTITY",
+        "TYPOGRAPHY",
+        "COLOR",
+        "COMPONENTS",
+        "APPLICATIONS",
+        "USAGE_GUIDANCE"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "illustration": {
+      "requiredSurfaceIds": [
+        "PRIMARY_ARTWORK",
+        "DETAIL_CRAFT",
+        "EXPORT_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "svg-graphic": {
+      "requiredSurfaceIds": [
+        "PRIMARY_GRAPHIC",
+        "VARIANTS",
+        "EXPORT_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "diagram": {
+      "requiredSurfaceIds": [
+        "OVERVIEW",
+        "DETAIL",
+        "LEGEND",
+        "EXPORT_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "motion-graphic": {
+      "requiredSurfaceIds": [
+        "OPENING",
+        "CORE_MOTION",
+        "END_FRAME",
+        "DELIVERY_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "3d-experience": {
+      "requiredSurfaceIds": [
+        "HERO_SCENE",
+        "PRIMARY_INTERACTION",
+        "RESPONSIVE_OR_CAMERA",
+        "STATE_BEHAVIOR"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "experiential-site": {
+      "requiredSurfaceIds": [
+        "OPENING",
+        "EXPERIENCE_CORE",
+        "CONTENT",
+        "NAVIGATION",
+        "EXIT_OR_END_STATE"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "presentation": {
+      "requiredSurfaceIds": [
+        "COVER",
+        "CONTENT_SEQUENCE",
+        "DATA_OR_EVIDENCE",
+        "CLOSING"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    },
+    "social-graphic": {
+      "requiredSurfaceIds": [
+        "PRIMARY_FRAME",
+        "SUPPORT_VARIANT",
+        "EXPORT_OUTPUT"
+      ],
+      "surfaceRule": "Every required surface needs PASS status, at least one artifactRef, and at least one evidenceRef."
+    }
+  }
+}

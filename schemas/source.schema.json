@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "roles",
+    "homepage",
+    "tier",
+    "freshnessDays",
+    "confidence",
+    "accessMode",
+    "bestFor",
+    "avoidFor",
+    "inspectionCost"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "tier": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "freshnessDays": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "accessMode": {
+      "type": "string"
+    },
+    "bestFor": {
+      "type": "string"
+    },
+    "avoidFor": {
+      "type": "string"
+    },
+    "inspectionCost": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "selectionNotes": {
+      "type": "string"
+    },
+    "dedupeKey": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "additionalProperties": false
+}

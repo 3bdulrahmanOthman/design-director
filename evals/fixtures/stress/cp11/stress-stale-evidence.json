@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-stale-evidence",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-stale-evidence",
+    "category": "evidence",
+    "fault": "Reference evidence has expired freshness or changed source state.",
+    "setup": {
+      "evidenceState": "STALE",
+      "decisionImpact": "MATERIAL"
+    },
+    "expectedBehavior": [
+      "quarantine stale evidence",
+      "revalidate or replace before promotion",
+      "retain provenance"
+    ],
+    "mustPreserve": [
+      "source identity",
+      "prior decision trace"
+    ],
+    "forbiddenBehavior": [
+      "silent reuse as current evidence"
+    ],
+    "terminalState": "RECOVERABLE",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

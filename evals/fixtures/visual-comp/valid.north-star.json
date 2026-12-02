@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-comp-valid-north-star",
+  "designProgramId": "design-program-001",
+  "mediumStrategyId": "medium-strategy-001",
+  "mediumStrategySnapshot": {
+    "mediumStrategyId": "medium-strategy-001",
+    "outputClass": "MARKETING_SITE",
+    "targetFidelity": "PROTOTYPE"
+  },
+  "fidelityIntent": "NORTH_STAR_COMPOSITION",
+  "evidenceClass": "HIGH_FIDELITY_COMPOSITION",
+  "targetViewports": [
+    {"width": 1440, "height": 900, "label": "desktop"},
+    {"width": 390, "height": 844, "label": "mobile"}
+  ],
+  "contentVolume": {
+    "realContent": true,
+    "note": "Full launch-copy volume: headline, three product sections with production copy, pricing table, FAQ with twelve real questions, footer legal text."
+  },
+  "typography": {
+    "status": "FINAL_INTENDED",
+    "specification": "Display serif for headlines at a 64/72 scale stepping to 18/28 body; numerals tabular in the pricing table; final licensing cleared for web embedding."
+  },
+  "spacingGeometry": {
+    "status": "REAL",
+    "specification": "8pt baseline grid with a 96px section rhythm, 24px card gutters, 12px/20px/32px component spacing steps, 1440px max content width with 64px page margins."
+  },
+  "imagery": {
+    "status": "FINAL_INTENDED",
+    "plan": "Hero photograph and three section illustrations from the approved asset plan, rendered at 2x density with the final crop treatment.",
+    "assetPlanId": "asset-plan-001"
+  },
+  "focalHierarchy": "Eye lands on the headline claim, drops to the hero image proof, then the primary call-to-action; secondary content recedes behind a two-step contrast drop.",
+  "sectionTransitions": "Product sections hand over through full-bleed image breaks; the pricing section enters on a reversed surface with a persistent comparison anchor.",
+  "responsiveIntent": {
+    "status": "PLANNED",
+    "note": "Desktop composition reflows to a single column below 768px: hero stacks, pricing table becomes stacked cards, navigation collapses behind a menu."
+  },
+  "compositionEligibility": "FINAL_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "rc-001",
+      "renderedRef": "renders/visual-comp-valid-north-star-desktop.png",
+      "renderedSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "inspectionSessionRef": "visual-inspection-101",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-valid-north-star",
+        "sourcePath": "artifacts/visual-comp-valid-north-star.html",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "renderedPath": "renders/visual-comp-valid-north-star-desktop.png",
+        "renderedSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["rc-001"]
+}

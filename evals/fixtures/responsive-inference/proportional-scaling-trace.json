@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "resp-inf-proportional-trace",
+  "designProgramId": "program-saas-analytics",
+  "taskMode": "DESIGN_INFERENCE",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 900,
+    "label": "desktop reference capture"
+  },
+  "viewportEvidencePoints": [
+    {
+      "id": "vp-1440",
+      "width": 1440,
+      "height": 900,
+      "label": "desktop",
+      "note": "Observed desktop capture used as the single source geometry.",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "vp-720",
+      "width": 720,
+      "height": 900,
+      "label": "half-width",
+      "note": "Computed half-width frame derived from the reference, not an observed capture.",
+      "evidenceRefs": [
+        "evidence:computed-frame-720"
+      ]
+    },
+    {
+      "id": "vp-360",
+      "width": 360,
+      "height": 900,
+      "label": "quarter-width",
+      "note": "Computed quarter-width frame derived from the reference, not an observed capture.",
+      "evidenceRefs": [
+        "evidence:computed-frame-360"
+      ]
+    }
+  ],
+  "inferredRules": [
+    {
+      "id": "rule-container",
+      "category": "container-behavior",
+      "statement": "The 1200px container keeps its width and all values scale by the width ratio at every viewport.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-grid",
+      "category": "grid-layout",
+      "statement": "All grid coordinates scale proportionally from the reference width.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-type",
+      "category": "type-scale",
+      "statement": "Type sizes scale proportionally by the width ratio.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-spacing",
+      "category": "spacing-scale",
+      "statement": "Spacing values scale proportionally with a fixed scale factor.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-breakpoints",
+      "category": "breakpoint-hypotheses",
+      "statement": "The reference layout carries over unchanged; every value scales by the width ratio.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-image",
+      "category": "image-behavior",
+      "statement": "Images keep their reference coordinates and scale proportionally.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-nav",
+      "category": "navigation-transformation",
+      "statement": "Navigation keeps desktop geometry and scales proportionally by the width ratio.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-cards",
+      "category": "card-list-transformation",
+      "statement": "Cards keep their positions and scale proportionally.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-hierarchy",
+      "category": "mobile-hierarchy",
+      "statement": "The hierarchy scales proportionally; every coordinate keeps its reference position.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    }
+  ],
+  "evidenceRefs": [
+    "evidence:ref-capture-1440",
+    "evidence:computed-frame-720",
+    "evidence:computed-frame-360"
+  ],
+  "deliveryScope": "REFERENCE_GEOMETRY_ONLY"
+}

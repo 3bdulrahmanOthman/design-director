@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg-cp19-valid",
+  "outputClass": "PRODUCT_UI",
+  "status": "HANDOFF_READY",
+  "designProgramId": "program-cp19",
+  "creativeBriefId": "brief-cp19",
+  "visualConceptId": "concept-cp19",
+  "cdirId": "cdir-cp19",
+  "approvedDirection": {
+    "id": "concept-cp19",
+    "decisionRef": "decision-cp19",
+    "status": "APPROVED"
+  },
+  "artifacts": [
+    {
+      "id": "artifact-cp19",
+      "type": "structured-ui",
+      "status": "APPROVED",
+      "evidenceRefs": [
+        "artifact-evidence-cp19"
+      ],
+      "provider": "example-provider",
+      "version": "7",
+      "path": "../../../../evals/fixtures/concept-binding/board-c.png",
+      "sourceArtifactPath": "../../../../evals/fixtures/concept-binding/board-c.svg"
+    }
+  ],
+  "designSystem": {
+    "status": "APPROVED",
+    "documentRef": "DESIGN.md",
+    "decisionRefs": [
+      "decision-cp19"
+    ]
+  },
+  "qa": {
+    "design": {
+      "status": "PASS",
+      "scope": [
+        "design"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-design-cp19"
+      ],
+      "limitations": []
+    },
+    "ux": {
+      "status": "PASS",
+      "scope": [
+        "ux"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-ux-cp19"
+      ],
+      "limitations": []
+    },
+    "production": {
+      "status": "PASS",
+      "scope": [
+        "production"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-production-cp19"
+      ],
+      "limitations": []
+    },
+    "responsive": {
+      "status": "PASS",
+      "scope": [
+        "responsive"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-responsive-cp19"
+      ],
+      "limitations": []
+    },
+    "accessibility": {
+      "status": "PASS",
+      "scope": [
+        "accessibility"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-accessibility-cp19"
+      ],
+      "limitations": []
+    },
+    "drift": {
+      "status": "PASS",
+      "scope": [
+        "drift"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-drift-cp19"
+      ],
+      "limitations": []
+    },
+    "decision": "PASS"
+  },
+  "handoff": {
+    "status": "READY",
+    "implementation": {
+      "status": "READY",
+      "sourceDesignRef": "pkg-cp19-valid",
+      "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+      "decisionRefs": [
+        "decision-cp19"
+      ],
+      "acceptanceCriteria": [
+        "Preserve approved direction"
+      ],
+      "openIssues": [],
+      "implementationNotes": [],
+      "doNotRedesign": [
+        "Visual thesis"
+      ]
+    },
+    "assets": [
+      "asset-manifest-cp19"
+    ],
+    "acceptanceCriteria": [
+      "All final QA passed"
+    ]
+  },
+  "knownExceptions": [],
+  "coverage": {
+    "schemaVersion": 1,
+    "id": "coverage-cp19-valid",
+    "outputClass": "PRODUCT_UI",
+    "profileId": "product-ui",
+    "status": "PASS",
+    "surfaces": [
+      {
+        "surfaceId": "PRIMARY_FLOW",
+        "kind": "PRIMARY_FLOW",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-cp19"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-cp19"
+        ],
+        "claimRefs": [
+          "claim-cp19-fact"
+        ],
+        "notes": "Covered."
+      },
+      {
+        "surfaceId": "KEY_STATES",
+        "kind": "KEY_STATES",
+        "required": true,
+        "status": "PARTIAL",
+        "artifactRefs": [],
+        "evidenceRefs": [
+          "artifact-evidence-cp19"
+        ],
+        "claimRefs": [],
+        "notes": "Covered."
+      },
+      {
+        "surfaceId": "RESPONSIVE_SURFACES",
+        "kind": "RESPONSIVE_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-cp19"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-cp19"
+        ],
+        "claimRefs": [],
+        "notes": "Covered."
+      },
+      {
+        "surfaceId": "SYSTEM_SURFACES",
+        "kind": "SYSTEM_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-cp19"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-cp19"
+        ],
+        "claimRefs": [],
+        "notes": "Covered."
+      }
+    ],
+    "evidenceRefs": [
+      "artifact-evidence-cp19"
+    ]
+  },
+  "claims": [
+    {
+      "schemaVersion": 1,
+      "id": "claim-cp19-fact",
+      "kind": "FACTUAL",
+      "statement": "The primary flow supports the documented checkout sequence.",
+      "scope": "ARTIFACT",
+      "artifactRefs": [
+        "artifact-cp19"
+      ],
+      "evidenceRefs": [
+        "qa-ux-cp19"
+      ],
+      "provenance": {
+        "mode": "EVIDENCE",
+        "refs": [
+          "qa-ux-cp19"
+        ]
+      },
+      "presentation": {
+        "presentedAsFact": true,
+        "label": null,
+        "locator": "primary-flow"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "claim-cp19-placeholder",
+      "kind": "PLACEHOLDER",
+      "statement": "Example customer name shown in the mockup.",
+      "scope": "SURFACE",
+      "artifactRefs": [
+        "artifact-cp19"
+      ],
+      "evidenceRefs": [],
+      "provenance": {
+        "mode": "EXPLICIT_NONE",
+        "refs": []
+      },
+      "presentation": {
+        "presentedAsFact": false,
+        "label": "Placeholder",
+        "locator": "customer-name"
+      }
+    }
+  ],
+  "integrity": {
+    "schemaVersion": 1,
+    "id": "integrity-cp19-valid",
+    "packageId": "pkg-cp19-valid",
+    "outputClass": "PRODUCT_UI",
+    "status": "PASS",
+    "requiredQa": {
+      "status": "PASS",
+      "required": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "passed": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "evidenceRefs": [
+        "qa-design-cp19",
+        "qa-ux-cp19",
+        "qa-production-cp19",
+        "qa-responsive-cp19",
+        "qa-accessibility-cp19",
+        "qa-drift-cp19"
+      ]
+    },
+    "coverage": {
+      "recordId": "coverage-cp19-valid",
+      "status": "PASS",
+      "requiredSurfaceIds": [
+        "PRIMARY_FLOW",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ]
+    },
+    "claims": {
+      "status": "PASS",
+      "claimIds": [
+        "claim-cp19-fact",
+        "claim-cp19-placeholder"
+      ],
+      "invalidClaimIds": []
+    },
+    "artifacts": {
+      "status": "PASS",
+      "checkedArtifactIds": [
+        "artifact-cp19"
+      ],
+      "invalidArtifactIds": []
+    },
+    "gates": {
+      "status": "PASS",
+      "requiredGateIds": [
+        "gate-cp19-approval"
+      ],
+      "checks": [
+        {
+          "gateId": "gate-cp19-approval",
+          "status": "APPROVED",
+          "humanRequired": true,
+          "approvalSource": "USER",
+          "authorityContextHash": "authority-cp19",
+          "evidenceRefs": [
+            "decision-cp19"
+          ]
+        }
+      ]
+    },
+    "evaluation": {
+      "status": "PASS",
+      "reviewId": "review-cp19",
+      "requiredJudgeLenses": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ],
+      "judgeResultIds": [
+        "judge-d-cp19",
+        "judge-u-cp19",
+        "judge-p-cp19"
+      ],
+      "decision": "PASS",
+      "calibrationRefs": [
+        "calibration-cp18-1",
+        "calibration-cp18-2",
+        "calibration-cp18-3",
+        "calibration-cp18-4"
+      ]
+    },
+    "delivery": {
+      "mediumStrategyId": "medium-cp19",
+      "finalDeliverableEligible": true,
+      "degraded": false
+    }
+  },
+  "conceptBinding": {
+    "selectedConceptId": "concept-cp19",
+    "creativeSearchId": "creative-search-pkg-cp19-valid",
+    "distinctiveMoves": [
+      {
+        "move": "Primary distinctive material move of the selected direction carried into the final design",
+        "sourceConceptRef": "concept-cp19",
+        "disposition": "ABSORBED",
+        "gateId": null,
+        "evidenceRefs": [
+          "artifact-cp19"
+        ],
+        "moveKey": "primary-distinctive-material-move-of-the",
+        "conceptId": "concept-cp19",
+        "renderedArtifactId": "artifact-cp19",
+        "renderAttestationId": "../../../../evals/fixtures/concept-binding/board-c.png.attestation.json",
+        "judgeResultRef": "../../../../evals/fixtures/concept-binding/judge-c.json",
+        "judgeEvidenceRef": "f-move-1"
+      }
+    ]
+  }
+}

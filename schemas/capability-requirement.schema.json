@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capability Requirement (PHASE-10 Capability Escalation)",
+  "description": "Canonical semantic capability requirement: what capability the workflow needs, how important it is, where its availability evidence comes from (host catalog/provider probe — never fabricated), what a fallback would cost in quality class, and whether escalation is eligible. Provider-neutral: provider/model names belong to the host catalog, not to this record.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "capability",
+    "importance",
+    "reason",
+    "outputDependency",
+    "currentAvailability",
+    "availabilityProvenance",
+    "fallbackClass",
+    "qualityImpact",
+    "escalation",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "designProgramId": { "type": "string", "minLength": 1 },
+    "capability": {
+      "description": "Semantic capability id from the canonical capability registry (registries/capabilities.json). Never a provider or tool name.",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "importance": {
+      "description": "REQUIRED = the output depends on this capability's quality class; PREFERRED = materially better with it, deliverable without; OPTIONAL = nice to have, never escalates.",
+      "enum": ["REQUIRED", "PREFERRED", "OPTIONAL"]
+    },
+    "reason": { "type": "string", "minLength": 10 },
+    "outputDependency": {
+      "description": "What output/phase step depends on this capability (at least outputClass or phaseStep).",
+      "type": "object",
+      "properties": {
+        "outputClass": { "type": "string", "minLength": 1 },
+        "phaseStep": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "currentAvailability": {
+      "description": "Availability vocabulary is borrowed from the canonical provider-state states plus UNKNOWN (Rule: unknown is a valid state — recorded as UNKNOWN, never assumed).",
+      "enum": [
+        "AVAILABLE",
+        "READ_ONLY",
+        "UNAVAILABLE",
+        "MISCONFIGURED",
+        "AUTH_REQUIRED",
+        "PERMISSION_REQUIRED",
+        "QUOTA_LIMITED",
+        "INSTALLABLE",
+        "STARTABLE",
+        "PAID_REQUIRED",
+        "UNSUPPORTED",
+        "TEMPORARILY_FAILED",
+        "UNKNOWN"
+      ]
+    },
+    "availabilityProvenance": {
+      "description": "Where the availability claim comes from. HOST_CATALOG/PROVIDER_PROBE require evidenceRefs; UNKNOWN pairs only with currentAvailability UNKNOWN.",
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "enum": ["HOST_CATALOG", "PROVIDER_PROBE", "UNKNOWN"] },
+        "note": { "type": "string", "minLength": 10 },
+        "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "fallbackClass": {
+      "description": "PRESERVES_QUALITY_CLASS is only honest when the replacement still meets the phase's quality bar; a fallback that loses quality must declare the loss (DEGRADED_WITH_DECLARED_LOSS) or be refused (NO_FALLBACK).",
+      "enum": ["PRESERVES_QUALITY_CLASS", "DEGRADED_WITH_DECLARED_LOSS", "NO_FALLBACK"]
+    },
+    "qualityImpact": {
+      "type": "object",
+      "required": ["level", "note"],
+      "properties": {
+        "level": {
+          "description": "Impact on the requested output's quality class if the capability is not satisfied at its declared importance. UNKNOWN when availability itself is unknown.",
+          "enum": ["NONE", "MINOR", "MATERIAL", "BLOCKING", "UNKNOWN"]
+        },
+        "note": { "type": "string", "minLength": 10 }
+      },
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "required": ["eligibility"],
+      "properties": {
+        "eligibility": {
+          "description": "ELIGIBLE = the resolver asks the host catalog for a better capability (the host's answer re-enters as hostCatalog evidence); NOT_ELIGIBLE = no host path, degrade with declared loss or stop; NOT_REQUIRED = no escalation (satisfied, optional, or still unknown).",
+          "enum": ["ELIGIBLE", "NOT_ELIGIBLE", "NOT_REQUIRED"]
+        },
+        "hostCatalog": {
+          "description": "Evidence that the host catalog/runtime was actually consulted and answered for real availability data. Only meaningful on an ELIGIBLE escalation; never fabricated by the agent.",
+          "type": "object",
+          "properties": {
+            "note": { "type": "string", "minLength": 10 },
+            "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "userDecision": {
+          "description": "Explicit user control over the escalation outcome: SWITCH to a host-offered capability, CONTINUE as-is, FALLBACK with declared loss, PAUSE for the user to act, or STOP.",
+          "enum": ["SWITCH", "CONTINUE", "FALLBACK", "PAUSE", "STOP"]
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

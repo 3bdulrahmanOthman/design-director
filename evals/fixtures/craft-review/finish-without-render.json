@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-finish-without-render",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "PASS",
+      "note": "Type roles and scale resolve as specified at the declared viewport.",
+      "evidenceRefs": ["desk-notes-typography"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Grid rhythm and alignment structure verified against the spacing specification.",
+      "evidenceRefs": ["desk-notes-layout"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order and density steps verified against the hierarchy specification.",
+      "evidenceRefs": ["desk-notes-hierarchy"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Surface behavior verified against the declared depth model.",
+      "evidenceRefs": ["desk-notes-surfaces"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Imagery treatment verified against the asset plan specification.",
+      "evidenceRefs": ["desk-notes-imagery"]
+    },
+    "motionAndInteraction": {
+      "status": "PASS",
+      "note": "Motion cues verified against the interaction specification.",
+      "evidenceRefs": ["desk-notes-motion"]
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Micro-craft details verified against the component specification.",
+      "evidenceRefs": ["desk-notes-microcraft"]
+    }
+  },
+  "craftDisposition": "FINISH_ELIGIBLE",
+  "evidenceRefs": ["desk-review-session-301"]
+}

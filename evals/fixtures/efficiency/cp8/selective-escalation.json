@@ -1,0 +1,7 @@
+{
+  "case": "selective-escalation",
+  "before": {"toolActions": 12, "contextPackets": 6, "majorIterations": 2},
+  "reason": "visual quality root-cause remains unresolved",
+  "escalated": "majorIterations",
+  "unchanged": ["toolActions", "contextPackets"]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "cdir-001",
+  "designProgramId": "design-program-001",
+  "outputClass": "PRODUCT_UI",
+  "visualThesis": "A coherent visual expression derived from product purpose and approved direction.",
+  "composition": {
+    "focalAnchor": "",
+    "readingOrder": "",
+    "primaryAxis": "",
+    "balance": "",
+    "depth": "",
+    "density": "",
+    "negativeSpace": "",
+    "majorZones": []
+  },
+  "hierarchy": [
+    "primary message",
+    "primary action",
+    "supporting information"
+  ],
+  "elements": [],
+  "visualGrammar": {
+    "typography": "",
+    "color": "",
+    "shape": "",
+    "surface": "",
+    "imagery": "",
+    "signature": ""
+  },
+  "assets": [],
+  "interaction": {
+    "strategy": "",
+    "behaviors": []
+  },
+  "motion": {
+    "level": "L0",
+    "purpose": [],
+    "fallback": "static",
+    "choreography": null
+  },
+  "spatial": {
+    "level": "L0",
+    "purpose": [],
+    "fallback": "static"
+  },
+  "responsive": {
+    "strategy": "",
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  },
+  "accessibility": {
+    "contrast": "",
+    "motionAlternative": "",
+    "notes": []
+  },
+  "performance": {
+    "budget": "",
+    "risk": "",
+    "constraints": []
+  },
+  "references": [],
+  "constraints": [],
+  "fallback": {
+    "mode": "specification-only",
+    "description": ""
+  },
+  "creativeBriefId": "cb-example",
+  "visualConceptId": "vc-example-a",
+  "mediumStrategyId": "medium-strategy-001"
+}

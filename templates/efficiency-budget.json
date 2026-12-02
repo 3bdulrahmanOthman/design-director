@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "STANDARD",
+  "contextPackets": 0,
+  "toolActions": 0,
+  "screenshotCaptures": 0,
+  "visualReads": 0,
+  "visualRetries": 0,
+  "visualExpansions": 0,
+  "parallelBranches": 0,
+  "majorIterations": 0,
+  "escalations": []
+}

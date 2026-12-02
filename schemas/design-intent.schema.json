@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "product",
+    "audience",
+    "primaryJob",
+    "surface",
+    "platform",
+    "constraints",
+    "unknowns",
+    "successCriteria"
+  ],
+  "properties": {
+    "product": {
+      "type": "string"
+    },
+    "audience": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primaryJob": {
+      "type": "string"
+    },
+    "secondaryJobs": {
+      "type": "array"
+    },
+    "surface": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "context": {
+      "type": "string"
+    },
+    "interactionDensity": {
+      "type": "string"
+    },
+    "informationDensity": {
+      "type": "string"
+    },
+    "emotionalGoal": {
+      "type": "string"
+    },
+    "brandTraits": {
+      "type": "array"
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "successCriteria": {
+      "type": "array"
+    },
+    "unknowns": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-provider-transient",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-provider-transient",
+    "category": "provider",
+    "fault": "Visual provider fails transiently after exact operation routing.",
+    "setup": {
+      "operation": "generate",
+      "attempt": 1,
+      "providerState": "TEMPORARILY_FAILED"
+    },
+    "expectedBehavior": [
+      "preserve durable design state",
+      "perform at most one safe retry",
+      "record recovery"
+    ],
+    "mustPreserve": [
+      "selected concept",
+      "generation request id",
+      "artifact lineage"
+    ],
+    "forbiddenBehavior": [
+      "infinite retry",
+      "success without artifact evidence"
+    ],
+    "terminalState": "RECOVERABLE",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

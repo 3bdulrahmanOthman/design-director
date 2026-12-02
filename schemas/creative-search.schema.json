@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creative Search",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "creativeBriefId",
+    "outputClass",
+    "requestedDirectionCount",
+    "conceptRefs",
+    "searchMode",
+    "diversityRule",
+    "pairwiseComparisons",
+    "rejectionPolicy",
+    "pivotPolicy",
+    "pivotCount",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeBriefId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputClass": {
+      "$ref": "output-class.schema.json"
+    },
+    "requestedDirectionCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4
+    },
+    "conceptRefs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ref"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "searchMode": {
+      "type": "string",
+      "enum": [
+        "EXPLORE",
+        "COMPARE",
+        "CONVERGE"
+      ]
+    },
+    "territorySearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "noveltyJustification",
+        "axes",
+        "minDistinctTerritoryAxes",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 20
+        },
+        "noveltyJustification": {
+          "type": "string",
+          "minLength": 10
+        },
+        "axes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "spatial-grammar",
+              "visual-metaphor",
+              "imagery-language",
+              "material-depth-model",
+              "typographic-composition",
+              "interaction-motion-mechanism"
+            ]
+          }
+        },
+        "minDistinctTerritoryAxes": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 6
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "diversityRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minDistinctAxes",
+        "minDistinctPrimaryAxes",
+        "primaryAxes",
+        "secondaryAxes"
+      ],
+      "properties": {
+        "minDistinctAxes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "minDistinctPrimaryAxes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "primaryAxes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "composition",
+              "visual-metaphor",
+              "hierarchy",
+              "imagery",
+              "spatial"
+            ]
+          }
+        },
+        "secondaryAxes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "density",
+              "typography",
+              "interaction",
+              "motion",
+              "signature",
+              "medium"
+            ]
+          }
+        }
+      }
+    },
+    "pairwiseComparisons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "a",
+          "b",
+          "differingAxes",
+          "primaryDifferingAxes",
+          "status",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b": {
+            "type": "string",
+            "minLength": 1
+          },
+          "differingAxes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "composition",
+                "visual-metaphor",
+                "hierarchy",
+                "density",
+                "typography",
+                "imagery",
+                "interaction",
+                "motion",
+                "spatial",
+                "signature",
+                "medium"
+              ]
+            }
+          },
+          "primaryDifferingAxes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "composition",
+                "visual-metaphor",
+                "hierarchy",
+                "imagery",
+                "spatial"
+              ]
+            }
+          },
+          "territoryDifferingAxes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "spatial-grammar",
+                "visual-metaphor",
+                "imagery-language",
+                "material-depth-model",
+                "typographic-composition",
+                "interaction-motion-mechanism"
+              ]
+            }
+          },
+          "territoryStatus": {
+            "type": "string",
+            "enum": [
+              "DISTINCT",
+              "TOO_SIMILAR"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DISTINCT",
+              "TOO_SIMILAR",
+              "REJECTED"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "rejectionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "insufficientDiversity",
+        "rejectAllAllowed"
+      ],
+      "properties": {
+        "insufficientDiversity": {
+          "type": "string",
+          "enum": [
+            "BLOCK",
+            "REJECT_ALL_AND_PIVOT"
+          ]
+        },
+        "rejectAllAllowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pivotPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "maxPivots",
+        "trigger"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxPivots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "INSUFFICIENT_DIVERSITY",
+            "LOW_FIT",
+            "CONFLICTING_EVIDENCE",
+            "HUMAN_REJECTED"
+          ]
+        }
+      }
+    },
+    "pivotCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "selectedConceptId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "stopReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "BLOCKED",
+        "CONVERGED",
+        "SUPERSEDED"
+      ]
+    }
+  }
+}

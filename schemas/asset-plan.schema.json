@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-plan.schema.json",
+  "title": "Canonical Asset Plan (PHASE-04 Asset Ambition)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "imageNative",
+    "assets",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "mediumStrategyId": {"type": "string", "minLength": 1},
+    "imageNative": {"type": "boolean"},
+    "requiredImageCapabilities": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "note", "evidenceRefs"],
+      "properties": {
+        "mode": {"enum": ["ESCALATE", "PIVOT", "STOP_NOT_FINAL_ELIGIBLE"]},
+        "note": {"type": "string", "minLength": 10},
+        "evidenceRefs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "type",
+          "importance",
+          "assetKind",
+          "provenance",
+          "generationRequired",
+          "generationAvailable",
+          "fallback",
+          "qualityImpact",
+          "finalEligibility",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "minLength": 1},
+          "importance": {"enum": ["MATERIAL", "SUPPORTING", "COSMETIC"]},
+          "assetKind": {
+            "enum": ["REAL", "GENERATED", "EXTRACTED", "REFERENCE", "PLACEHOLDER", "PROCEDURAL"]
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["kind", "source"],
+            "properties": {
+              "kind": {"type": "string"},
+              "source": {"type": "string"}
+            },
+            "additionalProperties": true
+          },
+          "generationRequired": {"type": "boolean"},
+          "generationAvailable": {"type": "boolean"},
+          "fallback": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "note"],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "EXISTING_ASSET",
+                  "LICENSED_SOURCE",
+                  "GENERATED_ALTERNATIVE",
+                  "PROCEDURAL_SUBSTITUTE",
+                  "GENERIC_SUBSTITUTE",
+                  "NONE"
+                ]
+              },
+              "note": {"type": "string", "minLength": 1},
+              "humanApprovalRef": {"type": ["string", "null"]}
+            }
+          },
+          "qualityImpact": {"enum": ["NONE", "LOW", "MEDIUM", "HIGH", "UNKNOWN"]},
+          "finalEligibility": {"enum": ["FINAL_ELIGIBLE", "NOT_FINAL_ELIGIBLE"]},
+          "evidenceRefs": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

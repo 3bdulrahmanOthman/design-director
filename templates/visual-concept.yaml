@@ -1,0 +1,43 @@
+schemaVersion: 1
+id: vc-example-a
+creativeBriefId: cb-example
+outputClass: DASHBOARD
+name: Command Center
+concept: A single operational workspace acts as the visual command surface.
+visualThesis: Make the product feel like a confident command center rather than a generic enterprise dashboard.
+visualMetaphor: service command center
+focalAnchor: primary operational workspace
+composition:
+  balance: asymmetric
+  readingPath: headline → primary workspace → high-signal status → secondary context
+  dominantScale: workspace is the dominant visual mass
+  negativeSpace: breathing zone around the primary workspace
+  zones:
+    - primary workspace
+    - status rail
+    - supporting context
+hierarchy:
+  - primary task
+  - critical status
+  - supporting context
+visualLanguage: quiet operational editorial
+typography: compact contemporary sans
+color: neutral field with one operational accent family
+shapeSurface: matte surfaces with restrained depth
+imagery: real contextual imagery used sparingly
+interactionCharacter: fast, direct, feedback-rich
+motionIntent: micro feedback and state transitions
+spatialIntent: flat-first with subtle depth
+signatureMoment: the primary workspace visibly dominates supporting content
+antiPatterns:
+  - five equal cards
+  - generic glassmorphism
+distinctiveMoves:
+  - axis: composition
+    move: One dominant workspace replaces the equal-weight card grid.
+  - axis: hierarchy
+    move: Critical status becomes a deliberate visual rail.
+rationale: The composition makes the operational job itself the visual anchor.
+evidenceRefs:
+  - visual-evidence-example
+status: CANDIDATE

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-escalation-without-mechanism",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-hero-019" },
+  "classification": "SAFE",
+  "classificationNote": "The composition already satisfies the anti-slop check, and the pass intends a palette intensification; but the recorded move is intensity vocabulary with no concrete mechanism.",
+  "slopFindings": [],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "paletteRoles",
+        "mechanism": "Make the palette bolder and more dramatic so it really pops",
+        "evidenceRefs": ["evidence:inspection-session-39:overview"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup"],
+    "uxAccessibilityCheck": {
+      "note": "Palette change is checked against the contrast floor for text and non-text elements.",
+      "evidenceRefs": ["evidence:contrast-check:palette"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Palette change maps to existing color tokens with no new asset dependency.",
+      "evidenceRefs": ["evidence:design-system:color-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-39"]
+}

@@ -1,0 +1,36 @@
+{
+  "validFinding": {
+    "principle": "hierarchy",
+    "severity": "major",
+    "scale": "macro",
+    "evidence": {
+      "artifactId": "a1",
+      "version": "v2",
+      "locator": "capture://a1/v2/desktop",
+      "observation": "Primary CTA is not visually dominant."
+    },
+    "rootCause": "hierarchy",
+    "recommendedFix": "Increase hierarchy contrast.",
+    "verification": {
+      "status": "PENDING",
+      "method": "Re-render and inspect hero."
+    }
+  },
+  "invalidFinding": {
+    "principle": "hierarchy",
+    "severity": "major",
+    "scale": "macro",
+    "evidence": {
+      "artifactId": "",
+      "version": "",
+      "locator": "",
+      "observation": ""
+    },
+    "rootCause": "hierarchy",
+    "recommendedFix": "Fix",
+    "verification": {
+      "status": "PENDING",
+      "method": "Inspect."
+    }
+  }
+}

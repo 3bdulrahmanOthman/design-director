@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "id": "review-012-e",
+  "requestId": "critique-request-012",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "scope": [
+    "visual",
+    "ux",
+    "production"
+  ],
+  "judges": [
+    "design",
+    "ux",
+    "production"
+  ],
+  "requiredJudgeLenses": [
+    "DESIGN",
+    "UX",
+    "PRODUCTION"
+  ],
+  "judgeResults": [
+    {
+      "schemaVersion": 1,
+      "id": "judge-design-012",
+      "reviewId": "review-012",
+      "lens": "DESIGN",
+      "status": "PASS",
+      "decision": "PASS",
+      "scope": [
+        "whole-page"
+      ],
+      "dimensions": [
+        {
+          "dimension": "composition",
+          "status": "PASS",
+          "observation": "Primary content remains dominant on the inspected artifact.",
+          "evidenceRefs": [
+            "capture://artifact-012/v3/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true
+      },
+      "evidenceRefs": [
+        "capture://artifact-012/v3/desktop"
+      ],
+      "calibrationRefs": [
+        "beautiful-wrong-001"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "judge-ux-012",
+      "reviewId": "review-012",
+      "lens": "UX",
+      "status": "REFINE",
+      "decision": "REFINE",
+      "scope": [
+        "whole-page"
+      ],
+      "dimensions": [
+        {
+          "dimension": "navigation",
+          "status": "REFINE",
+          "observation": "Navigation supports the primary job.",
+          "evidenceRefs": [
+            "capture://artifact-012/v3/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true
+      },
+      "evidenceRefs": [
+        "capture://artifact-012/v3/desktop"
+      ],
+      "calibrationRefs": [
+        "beautiful-wrong-001"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "judge-production-012",
+      "reviewId": "review-012",
+      "lens": "PRODUCTION",
+      "status": "PASS",
+      "decision": "PASS",
+      "scope": [
+        "whole-page"
+      ],
+      "dimensions": [
+        {
+          "dimension": "responsiveFeasibility",
+          "status": "PASS",
+          "observation": "The construction is credible to implement.",
+          "evidenceRefs": [
+            "capture://artifact-012/v3/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true
+      },
+      "evidenceRefs": [
+        "capture://artifact-012/v3/desktop"
+      ],
+      "calibrationRefs": [
+        "beautiful-wrong-001"
+      ]
+    }
+  ],
+  "artifactRefs": [
+    {
+      "artifactId": "artifact-012",
+      "version": "v3",
+      "locator": "capture://artifact-012/v3/desktop"
+    }
+  ],
+  "independence": {
+    "mode": "same-runtime-separated-role",
+    "generatorRationaleExcluded": true,
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independenceRequired": true,
+    "confidence": "REDUCED",
+    "handling": {
+      "class": "GATE",
+      "note": "The result is routed behind the material-decision human gate; only an explicit USER or HOST_POLICY approval may advance on this evidence."
+    },
+    "notes": "Same-model review held behind the human gate."
+  },
+  "findings": [
+    {
+      "principle": "hierarchy",
+      "severity": "major",
+      "scale": "meso",
+      "evidence": {
+        "artifactId": "artifact-012",
+        "version": "v3",
+        "locator": "capture://artifact-012/v3/desktop",
+        "observation": "Empty states are unspecified at the inspected version."
+      },
+      "rootCause": "hierarchy",
+      "recommendedFix": "Rebalance the section rhythm on the inspected artifact.",
+      "verification": {
+        "status": "PENDING",
+        "method": "re-inspect the rendered artifact at the same version"
+      }
+    }
+  ],
+  "rootCauses": [],
+  "decision": "REFINE",
+  "nextAction": "REFINE",
+  "convergence": {
+    "iteration": 1,
+    "materialFindingsResolved": 0,
+    "remainingMaterialFindings": 1,
+    "qualityTrend": "IMPROVING"
+  },
+  "calibrationRefs": [
+    "beautiful-wrong-001"
+  ]
+}

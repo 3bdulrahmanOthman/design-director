@@ -1,0 +1,6 @@
+{
+  "case": "parallel-bound",
+  "mode": "DEEP",
+  "parallelBranches": 4,
+  "independent": true
+}

@@ -1,0 +1,9 @@
+{
+  "scenario": "auth_required",
+  "failureClass": "AUTH_REQUIRED",
+  "action": "HUMAN",
+  "maxTransientRetries": 0,
+  "statePreserved": true,
+  "humanApproval": true,
+  "nextAction": "HUMAN"
+}

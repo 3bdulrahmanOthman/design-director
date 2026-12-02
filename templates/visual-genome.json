@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "genome-001",
+  "referenceIds": [
+    "reference-001"
+  ],
+  "roles": [
+    "COMPOSITION"
+  ],
+  "composition": "Single dominant focal object with supporting secondary rail.",
+  "focalStructure": "One primary anchor, secondary information kept visually subordinate.",
+  "hierarchy": "Strong first read followed by supporting metadata.",
+  "typographyVoice": "Editorial, confident, restrained display hierarchy.",
+  "colorRelationships": "Neutral field with one controlled accent relationship.",
+  "shapeLanguage": "Crisp geometry with limited container repetition.",
+  "surfaceMaterial": "Mostly flat surface with restrained depth cues.",
+  "imageryTreatment": "Image or object functions as the primary visual anchor.",
+  "interactionCharacter": "Supportive rather than attention-seeking.",
+  "motionCharacter": "Subtle reveal or drift where motion is useful.",
+  "spatialCharacter": "Layered 2D depth rather than full spatial navigation.",
+  "densityRhythm": "Sparse hero followed by denser supporting content.",
+  "responsiveBehavior": "Preserve the focal anchor while reflowing supporting content on narrow screens.",
+  "signature": "Dominant focal anchor carrying the first-read identity.",
+  "transferablePrinciples": [
+    "Use a dominant anchor to establish hierarchy before supporting detail."
+  ],
+  "nonTransferableCharacteristics": [
+    "Exact composition, proprietary imagery, and distinctive brand marks."
+  ],
+  "evidenceRefs": [
+    "evidence-001"
+  ],
+  "confidence": 0.8
+}

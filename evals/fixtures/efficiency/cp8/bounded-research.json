@@ -1,0 +1,7 @@
+{
+  "case": "bounded-research",
+  "mode": "STANDARD",
+  "researchQueries": 3,
+  "focusedInspections": 4,
+  "stopReason": "evidence converged"
+}

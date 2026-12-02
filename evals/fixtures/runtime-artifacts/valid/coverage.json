@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "coverage-template",
+  "outputClass": "PRODUCT_UI",
+  "profileId": "product-ui",
+  "status": "PASS",
+  "surfaces": [
+    {
+      "surfaceId": "PRIMARY_FLOW",
+      "kind": "PRIMARY_FLOW",
+      "required": true,
+      "status": "PASS",
+      "artifactRefs": [
+        "artifact-template"
+      ],
+      "evidenceRefs": [
+        "artifact-evidence-template"
+      ],
+      "claimRefs": [],
+      "notes": "Template coverage record."
+    },
+    {
+      "surfaceId": "KEY_STATES",
+      "kind": "KEY_STATES",
+      "required": true,
+      "status": "PASS",
+      "artifactRefs": [
+        "artifact-template"
+      ],
+      "evidenceRefs": [
+        "artifact-evidence-template"
+      ],
+      "claimRefs": [],
+      "notes": "Template coverage record."
+    },
+    {
+      "surfaceId": "RESPONSIVE_SURFACES",
+      "kind": "RESPONSIVE_SURFACES",
+      "required": true,
+      "status": "PASS",
+      "artifactRefs": [
+        "artifact-template"
+      ],
+      "evidenceRefs": [
+        "artifact-evidence-template"
+      ],
+      "claimRefs": [],
+      "notes": "Template coverage record."
+    },
+    {
+      "surfaceId": "SYSTEM_SURFACES",
+      "kind": "SYSTEM_SURFACES",
+      "required": true,
+      "status": "PASS",
+      "artifactRefs": [
+        "artifact-template"
+      ],
+      "evidenceRefs": [
+        "artifact-evidence-template"
+      ],
+      "claimRefs": [],
+      "notes": "Template coverage record."
+    }
+  ],
+  "evidenceRefs": [
+    "artifact-evidence-template"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "medium-strategy.schema.json",
+  "title": "Canonical Medium Strategy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "outputClass",
+    "medium",
+    "status",
+    "rationale",
+    "targetFidelity",
+    "minimumFidelity",
+    "requiredCapabilities",
+    "optionalCapabilities",
+    "fallback",
+    "deliverableEligibility"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "outputClass": {"$ref": "output-class.schema.json"},
+    "medium": {
+      "type": "string",
+      "enum": [
+        "WEB_EXPERIENCE",
+        "EDITORIAL_WEB_EXPERIENCE",
+        "CANVAS_UI",
+        "EDITORIAL_COMPOSITION",
+        "RASTER_ARTIFACT",
+        "VECTOR_ARTIFACT",
+        "DIAGRAM_CANVAS",
+        "MOTION_TIMELINE",
+        "THREE_D_SCENE",
+        "PROCEDURAL_SYSTEM",
+        "PRESENTATION_LAYOUT",
+        "SPECIFICATION_ONLY",
+        "DEGRADED_RENDER"
+      ]
+    },
+    "status": {"enum": ["DRAFT", "READY", "BLOCKED", "DEGRADED", "SUPERSEDED"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "selectionBasis": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "targetFidelity": {"enum": ["SPECIFICATION", "CONCEPT", "PROTOTYPE", "NATIVE_EDITABLE", "PRODUCTION_READY"]},
+    "minimumFidelity": {"enum": ["SPECIFICATION", "CONCEPT", "PROTOTYPE", "NATIVE_EDITABLE", "PRODUCTION_READY"]},
+    "requiredCapabilities": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "optionalCapabilities": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "preservedIntent", "lostCapabilities", "qualityImpact", "finalDeliverableEligible"],
+      "properties": {
+        "mode": {"enum": ["EXACT_ALTERNATE_PROVIDER", "EXACT_ALTERNATE_INTERFACE", "DEGRADED_RENDER", "SPECIFICATION_ONLY", "HUMAN_ACTION", "NONE"]},
+        "preservedIntent": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "lostCapabilities": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "qualityImpact": {"enum": ["NONE", "LOW", "MEDIUM", "HIGH", "UNKNOWN"]},
+        "finalDeliverableEligible": {"type": "boolean"},
+        "authorizationRef": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"mode": {"enum": ["DEGRADED_RENDER", "SPECIFICATION_ONLY"]}}},
+          "then": {"properties": {"finalDeliverableEligible": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"mode": {"const": "NONE"}}},
+          "then": {"properties": {"finalDeliverableEligible": {"const": true}}}
+        }
+      ]
+    },
+    "deliverableEligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finalDeliverableEligible", "reason", "blockingReasons"],
+      "properties": {
+        "finalDeliverableEligible": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1},
+        "blockingReasons": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

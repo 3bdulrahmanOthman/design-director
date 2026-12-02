@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "referenceIds",
+    "referenceMode",
+    "identitySensitivity",
+    "sourceOfTruth",
+    "identityAnchors",
+    "creativeTerritory",
+    "keep",
+    "develop",
+    "reject",
+    "invent",
+    "evidenceRefs",
+    "confidence",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {"type":"integer","const":1},
+    "id": {"type":"string","minLength":1},
+    "designProgramId": {"type":"string","minLength":1},
+    "referenceIds": {"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "referenceMode": {"enum":["PRESERVE","EVOLVE","REINVENT"]},
+    "identitySensitivity": {"enum":["LOW","MATERIAL","IDENTITY_DEFINING"]},
+    "sourceOfTruth": {"enum":["USER_PROVIDED","PROJECT_ASSET","EXTERNAL_REFERENCE","MIXED"]},
+    "identityAnchors": {
+      "type":"array","minItems":1,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["id","dimension","importance","treatment","rationale","evidenceRefs"],
+        "properties":{
+          "id":{"type":"string","minLength":1},
+          "dimension":{"enum":["brand-mark","logo","typography","palette","imagery","composition","layout","tone","content","interaction","motion","spatial","material","signature","navigation"]},
+          "importance":{"enum":["CORE","MATERIAL","SUPPORTING"]},
+          "treatment":{"enum":["KEEP","DEVELOP","REJECT","INVENT"]},
+          "rationale":{"type":"string","minLength":10},
+          "evidenceRefs":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+          "gateId":{"type":["string","null"]}
+        }
+      }
+    },
+    "creativeTerritory": {
+      "type":"object","additionalProperties":false,
+      "required":["permittedExplorationSpace","novelMetaphors","alternateSpatialGrammars","imageryMaterialDirections","signatureOpportunities","evidenceRefs"],
+      "properties":{
+        "permittedExplorationSpace":{"type":"string","minLength":10},
+        "novelMetaphors":{"type":"array","minItems":1,"items":{"type":"string","minLength":10}},
+        "alternateSpatialGrammars":{"type":"array","minItems":1,"items":{"type":"string","minLength":10}},
+        "imageryMaterialDirections":{"type":"array","minItems":1,"items":{"type":"string","minLength":10}},
+        "signatureOpportunities":{"type":"array","minItems":1,"items":{"type":"string","minLength":10}},
+        "evidenceRefs":{"type":"array","items":{"type":"string","minLength":1}}
+      }
+    },
+    "keep":{"type":"array","items":{"type":"string","minLength":1}},
+    "develop":{"type":"array","items":{"type":"string","minLength":1}},
+    "reject":{"type":"array","items":{"type":"string","minLength":1}},
+    "invent":{"type":"array","items":{"type":"string","minLength":1}},
+    "evidenceRefs":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "confidence":{"type":"number","minimum":0,"maximum":1},
+    "status":{"enum":["DRAFT","READY","BLOCKED","SUPERSEDED"]}
+  }
+}

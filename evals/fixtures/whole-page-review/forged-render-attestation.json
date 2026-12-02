@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "wpr-neg-forged-render-attestation",
+  "designProgramId": "dp-specimen-archive",
+  "subject": {
+    "artifactType": "RENDERED_ARTIFACT",
+    "artifactId": "render-archive-home-014"
+  },
+  "scales": [
+    {
+      "scale": "COMPONENT",
+      "status": "PASS",
+      "note": "Every card, control, and label variant holds its own craft bar: consistent icon strokes, aligned baselines, and correct states across the specimen tiles.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:tiles",
+        "evidence:inspection-session-31:controls"
+      ]
+    },
+    {
+      "scale": "SECTION",
+      "status": "PASS",
+      "note": "Each section reads well alone: the hero, index band, and case-study spread each carry a clear internal hierarchy and land on the declared grid.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:sections"
+      ]
+    },
+    {
+      "scale": "WHOLE_PAGE",
+      "status": "PASS",
+      "note": "Viewed top to bottom the page keeps one authored voice: the archive's depth order is legible across sections and the specimen numerals carry the eye through the whole scroll.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:overview",
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    }
+  ],
+  "wholePageChecks": [
+    {
+      "question": "authored-visual-identity",
+      "assessment": "MET",
+      "note": "The lab-glassware world is visible in every band: surface behavior, specimen numerals, and the brand green read as authored decisions, not defaults.",
+      "evidenceRefs": [
+        "evidence:visual-world-v2",
+        "evidence:inspection-session-31:overview"
+      ]
+    },
+    {
+      "question": "focal-sequence",
+      "assessment": "MET",
+      "note": "The eye travels hero specimen, then the oversized index numerals, then the case-study spread; one primary focal point per viewport of scroll.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    },
+    {
+      "question": "intentional-rhythm-variation",
+      "assessment": "MET",
+      "note": "Dense index band, then breathing room at the case study, then a compact footer: the rhythm changes where the content changes purpose.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:sections"
+      ]
+    },
+    {
+      "question": "imagery-sufficiency",
+      "assessment": "MET",
+      "note": "Photography and specimen renders carry the chosen world at every section; no band relies on decoration where subject matter was expected.",
+      "evidenceRefs": [
+        "evidence:asset-plan-v2",
+        "evidence:inspection-session-31:overview"
+      ]
+    },
+    {
+      "question": "systematic-repetition",
+      "assessment": "MET",
+      "note": "The tile grid repeats by system: same anatomy, size driven by catalog weight, so repetition reads as the archive's cataloguing rule.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:tiles",
+        "evidence:design-system:grid-tokens"
+      ]
+    },
+    {
+      "question": "signature-mechanism",
+      "assessment": "MET",
+      "note": "The oversized specimen index numerals are the memorable mechanism; they anchor the hero and recur as section markers.",
+      "evidenceRefs": [
+        "evidence:visual-world-v2:signatureMechanism",
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    },
+    {
+      "question": "world-consistency",
+      "assessment": "MET",
+      "note": "Palette roles, type voice, and surface treatment are the same world from the hero to the footer; no section drops into a generic register.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:overview",
+        "evidence:brand-system:material-language"
+      ]
+    },
+    {
+      "question": "composed-genericity",
+      "assessment": "MET",
+      "note": "Sections viewed together still assert the archive world: the composed page keeps its depth-order idea and never settles into a neutral template.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    }
+  ],
+  "finishDisposition": "FINAL_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "wpr-rc-001",
+      "renderedRef": "renders/whole-page-archive-full.png",
+      "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "inspectionSessionRef": "visual-inspection-301",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "render-archive-home-014",
+        "sourcePath": "artifacts/archive-home-014.html",
+        "sourceSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "renderedPath": "renders/whole-page-archive-full.png",
+        "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": [
+    "wpr-rc-001",
+    "inspection-session-301"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-selection-minimal",
+  "designProgramId": "program-minimal",
+  "outputClass": "DASHBOARD",
+  "status": "READY",
+  "maxActiveDomains": 3,
+  "taskSignals": [
+    "product-flow"
+  ],
+  "activeDomains": [
+    "product-ui"
+  ],
+  "activationEvidence": [
+    {
+      "domainId": "product-ui",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "TASK_SIGNAL"
+      ]
+    }
+  ]
+}

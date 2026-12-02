@@ -1,0 +1,6 @@
+{
+  "case": "screenshot-dedup",
+  "sameStateCaptures": 1,
+  "deltaCaptureAllowed": true,
+  "recaptureReason": "state changed"
+}

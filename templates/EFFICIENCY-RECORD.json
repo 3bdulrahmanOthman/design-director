@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "eff-001",
+  "phase": "research",
+  "purpose": "Resolve a material visual question",
+  "expectedValue": "Select or reject a reference direction",
+  "stopCondition": "Evidence converges or question is answered",
+  "budgetMode": "STANDARD",
+  "action": "focused-inspection",
+  "resultClass": "evidence"
+}

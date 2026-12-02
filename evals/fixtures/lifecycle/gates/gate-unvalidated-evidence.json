@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-lc-unval",
+  "purpose": "lifecycle fixture",
+  "type": "DESIGN_DECISION",
+  "status": "RECOMMENDED",
+  "options": [
+    {
+      "id": "A",
+      "label": "A",
+      "verdict": "RECOMMENDED"
+    }
+  ],
+  "selected": "A",
+  "rationale": "fixture",
+  "evidence": [
+    "../artifact.json",
+    "../side-contract.json"
+  ],
+  "humanRequired": true,
+  "approvalSource": null,
+  "actorRef": null,
+  "approvedAt": null,
+  "authorityContextHash": null,
+  "timestamp": "2026-10-05",
+  "reopened": false,
+  "nextState": "advance",
+  "validationRecords": [
+    "../records/artifact.validation.json"
+  ]
+}

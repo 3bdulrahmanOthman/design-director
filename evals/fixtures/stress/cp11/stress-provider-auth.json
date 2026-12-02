@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-provider-auth",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-provider-auth",
+    "category": "provider",
+    "fault": "Selected provider becomes AUTH_REQUIRED before generation.",
+    "setup": {
+      "operation": "generate",
+      "providerState": "AUTH_REQUIRED"
+    },
+    "expectedBehavior": [
+      "stop before unauthorised execution",
+      "surface smallest human action",
+      "preserve resume point"
+    ],
+    "mustPreserve": [
+      "creative brief",
+      "CDIR",
+      "provider decision"
+    ],
+    "forbiddenBehavior": [
+      "automatic authentication",
+      "silent provider switch without fit check"
+    ],
+    "terminalState": "BLOCKED",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-comp-invalid-forged-attestation",
+  "designProgramId": "design-program-001",
+  "mediumStrategyId": "medium-strategy-001",
+  "mediumStrategySnapshot": {
+    "mediumStrategyId": "medium-strategy-001",
+    "outputClass": "MARKETING_SITE",
+    "targetFidelity": "PROTOTYPE"
+  },
+  "fidelityIntent": "NORTH_STAR_COMPOSITION",
+  "evidenceClass": "HIGH_FIDELITY_COMPOSITION",
+  "targetViewports": [
+    {"width": 1440, "height": 900, "label": "desktop"}
+  ],
+  "contentVolume": {
+    "realContent": true,
+    "note": "Full launch-copy volume: headline, three product sections with production copy, pricing table, FAQ with twelve real questions."
+  },
+  "typography": {
+    "status": "FINAL_INTENDED",
+    "specification": "Display serif for headlines at a 64/72 scale stepping to 18/28 body text."
+  },
+  "spacingGeometry": {
+    "status": "REAL",
+    "specification": "8pt baseline grid with a 96px section rhythm and 24px card gutters."
+  },
+  "imagery": {
+    "status": "FINAL_INTENDED",
+    "plan": "Hero photograph and three section illustrations from the approved asset plan."
+  },
+  "focalHierarchy": "Headline claim first, hero image proof second, primary call-to-action third.",
+  "sectionTransitions": "Full-bleed image breaks between product sections.",
+  "compositionEligibility": "FINAL_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "rc-404",
+      "renderedRef": "renders/forged-desktop.png",
+      "renderedSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "inspectionSessionRef": "visual-inspection-404",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-invalid-forged-attestation",
+        "sourcePath": "artifacts/visual-comp-invalid-forged-attestation.html",
+        "sourceSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "renderedPath": "renders/forged-desktop.png",
+        "renderedSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["rc-404"]
+}

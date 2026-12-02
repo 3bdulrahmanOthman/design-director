@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "poster-package-001",
+  "outputClass": "POSTER",
+  "status": "HANDOFF_READY",
+  "designProgramId": "poster-program-001",
+  "creativeBriefId": "poster-brief-001",
+  "visualConceptId": "poster-concept-001",
+  "cdirId": "poster-cdir-001",
+  "approvedDirection": {
+    "id": "poster-concept-001",
+    "decisionRef": "decision-poster-001",
+    "status": "APPROVED"
+  },
+  "artifacts": [
+    {
+      "id": "poster-art-001",
+      "type": "poster-artwork",
+      "status": "APPROVED",
+      "evidenceRefs": [
+        "poster-proof-001"
+      ],
+      "provider": "example-art-engine",
+      "version": "2",
+      "path": "../../../../evals/fixtures/concept-binding/board-c.png",
+      "sourceArtifactPath": "../../../../evals/fixtures/concept-binding/board-c.svg"
+    }
+  ],
+  "designSystem": {
+    "status": "NOT_APPLICABLE",
+    "documentRef": null,
+    "decisionRefs": []
+  },
+  "qa": {
+    "design": {
+      "status": "PASS",
+      "scope": [
+        "whole-composition",
+        "type-hierarchy"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "poster-proof-001"
+      ],
+      "limitations": []
+    },
+    "ux": {
+      "status": "NOT_APPLICABLE",
+      "scope": [],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": []
+    },
+    "production": {
+      "status": "PASS",
+      "scope": [
+        "dimensions",
+        "print-export"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "poster-production-001"
+      ],
+      "limitations": []
+    },
+    "responsive": {
+      "status": "NOT_APPLICABLE",
+      "scope": [],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": []
+    },
+    "accessibility": {
+      "status": "PARTIAL",
+      "scope": [
+        "legibility"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "poster-a11y-001"
+      ],
+      "limitations": [
+        "No interactive runtime semantics apply."
+      ]
+    },
+    "drift": {
+      "status": "PASS",
+      "scope": [
+        "approved-direction"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "poster-drift-001"
+      ],
+      "limitations": []
+    },
+    "decision": "PASS"
+  },
+  "handoff": {
+    "status": "READY",
+    "implementation": {
+      "status": "READY",
+      "sourceDesignRef": "poster-package-001",
+      "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+      "decisionRefs": [
+        "decision-poster-001"
+      ],
+      "acceptanceCriteria": [
+        "Preserve final composition and typography"
+      ],
+      "openIssues": [],
+      "implementationNotes": [],
+      "doNotRedesign": [
+        "Final composition",
+        "Approved type hierarchy"
+      ]
+    },
+    "assets": [
+      "poster-asset-manifest-001"
+    ],
+    "acceptanceCriteria": [
+      "Artwork and provenance are present"
+    ]
+  },
+  "knownExceptions": [
+    "Responsive UI behavior is not applicable to fixed-format poster output."
+  ],
+  "coverage": {
+    "schemaVersion": 1,
+    "id": "coverage-poster-package-001",
+    "outputClass": "POSTER",
+    "profileId": "poster",
+    "status": "PASS",
+    "surfaces": [
+      {
+        "surfaceId": "PRIMARY_COMPOSITION",
+        "kind": "PRIMARY_COMPOSITION",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "poster-art-001"
+        ],
+        "evidenceRefs": [
+          "poster-proof-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "TYPE_HIERARCHY",
+        "kind": "TYPE_HIERARCHY",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "poster-art-001"
+        ],
+        "evidenceRefs": [
+          "poster-proof-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "PRODUCTION_OUTPUT",
+        "kind": "PRODUCTION_OUTPUT",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "poster-art-001"
+        ],
+        "evidenceRefs": [
+          "poster-proof-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      }
+    ],
+    "evidenceRefs": [
+      "poster-proof-001"
+    ]
+  },
+  "claims": [
+    {
+      "schemaVersion": 1,
+      "id": "claim-poster-package-001-1",
+      "kind": "ILLUSTRATIVE",
+      "statement": "Fixture content is illustrative.",
+      "scope": "PACKAGE",
+      "artifactRefs": [
+        "poster-art-001"
+      ],
+      "evidenceRefs": [],
+      "provenance": {
+        "mode": "EXPLICIT_NONE",
+        "refs": []
+      },
+      "presentation": {
+        "presentedAsFact": false,
+        "label": "Illustrative fixture",
+        "locator": null
+      }
+    }
+  ],
+  "integrity": {
+    "schemaVersion": 1,
+    "id": "integrity-poster-package-001",
+    "packageId": "poster-package-001",
+    "outputClass": "POSTER",
+    "status": "BLOCK",
+    "requiredQa": {
+      "status": "BLOCK",
+      "required": [
+        "design",
+        "production",
+        "accessibility",
+        "drift"
+      ],
+      "passed": [
+        "design",
+        "production",
+        "drift"
+      ],
+      "evidenceRefs": [
+        "poster-proof-001",
+        "poster-production-001",
+        "poster-a11y-001",
+        "poster-drift-001"
+      ]
+    },
+    "coverage": {
+      "recordId": "coverage-poster-package-001",
+      "status": "PASS",
+      "requiredSurfaceIds": [
+        "PRIMARY_COMPOSITION",
+        "TYPE_HIERARCHY",
+        "PRODUCTION_OUTPUT"
+      ]
+    },
+    "claims": {
+      "status": "PASS",
+      "claimIds": [
+        "claim-poster-package-001-1"
+      ],
+      "invalidClaimIds": []
+    },
+    "artifacts": {
+      "status": "PASS",
+      "checkedArtifactIds": [
+        "poster-art-001"
+      ],
+      "invalidArtifactIds": []
+    },
+    "gates": {
+      "status": "PASS",
+      "requiredGateIds": [
+        "gate-poster-package-001"
+      ],
+      "checks": [
+        {
+          "gateId": "gate-poster-package-001",
+          "status": "APPROVED",
+          "humanRequired": true,
+          "approvalSource": "USER",
+          "authorityContextHash": "authority-hash-fixture",
+          "evidenceRefs": [
+            "poster-proof-001"
+          ]
+        }
+      ]
+    },
+    "evaluation": {
+      "status": "PASS",
+      "reviewId": "review-fixture-poster-package-001",
+      "requiredJudgeLenses": [
+        "DESIGN",
+        "PRODUCTION"
+      ],
+      "judgeResultIds": [
+        "judge-fixture-poster-package-001",
+        "judge-fixture-poster-package-001"
+      ],
+      "decision": "PASS",
+      "calibrationRefs": [
+        "calibration-fixture"
+      ]
+    },
+    "delivery": {
+      "mediumStrategyId": null,
+      "finalDeliverableEligible": true,
+      "degraded": false
+    }
+  },
+  "conceptBinding": {
+    "selectedConceptId": "poster-concept-001",
+    "creativeSearchId": "creative-search-poster-package-001",
+    "distinctiveMoves": [
+      {
+        "move": "Primary distinctive material move of the selected direction carried into the final design",
+        "sourceConceptRef": "poster-concept-001",
+        "disposition": "ABSORBED",
+        "gateId": null,
+        "evidenceRefs": [
+          "poster-art-001"
+        ],
+        "moveKey": "primary-distinctive-material-move-of-the",
+        "conceptId": "poster-concept-001",
+        "renderedArtifactId": "poster-art-001",
+        "renderAttestationId": "../../../../evals/fixtures/concept-binding/board-c.png.attestation.json",
+        "judgeResultRef": "../../../../evals/fixtures/concept-binding/judge-c.json",
+        "judgeEvidenceRef": "f-move-1"
+      }
+    ]
+  }
+}

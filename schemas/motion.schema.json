@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "purpose",
+    "trigger",
+    "initial",
+    "transition",
+    "settle",
+    "duration",
+    "easing",
+    "stagger",
+    "interruptibility",
+    "reducedMotion"
+  ],
+  "properties": {
+    "purpose": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "initial": {
+      "type": "string"
+    },
+    "transition": {
+      "type": "string"
+    },
+    "settle": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "easing": {
+      "type": "string"
+    },
+    "stagger": {
+      "type": "string"
+    },
+    "interruptibility": {
+      "type": "string"
+    },
+    "reducedMotion": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

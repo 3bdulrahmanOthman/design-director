@@ -1,0 +1,10 @@
+{
+  "scenario": "transient_retry",
+  "failureClass": "TRANSIENT",
+  "attempt": 1,
+  "action": "RETRY",
+  "maxTransientRetries": 1,
+  "statePreserved": true,
+  "nextAction": "RETRY",
+  "humanApproval": false
+}

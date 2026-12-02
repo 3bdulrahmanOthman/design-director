@@ -1,0 +1,723 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "goal",
+    "constraints",
+    "knowns",
+    "openQuestions",
+    "evidence",
+    "decisions",
+    "approvedDecisions",
+    "rejectedDirections",
+    "selectedDirection",
+    "activeCapabilities",
+    "activeProviders",
+    "gates",
+    "currentPhase",
+    "budget",
+    "blockers",
+    "nextAction",
+    "designPackageId",
+    "designPackageStatus",
+    "handoffStatus",
+    "transitionHistory",
+    "evaluationStatus",
+    "evaluationReviewId",
+    "evaluationJudgeResultIds",
+    "evaluationCalibrationRefs",
+    "evaluationRequiredJudgeLenses",
+    "evaluationDecision",
+    "evaluationStatus",
+    "evaluationReviewId",
+    "evaluationJudgeResultIds",
+    "evaluationCalibrationRefs",
+    "evaluationRequiredJudgeLenses",
+    "evaluationDecision"
+  ],
+  "properties": {
+    "operationIntentId": { "type": ["string", "null"], "minLength": 1 },
+    "requestedOperation": { "type": ["string", "null"], "enum": ["CREATE", "REDESIGN", "CRITIQUE", "AUDIT", "POLISH", "HARDEN", "ADAPT", "OPTIMIZE", "SPECIFY", null] },
+    "operationIntentSource": { "type": ["string", "null"], "enum": ["USER_EXPLICIT", "INFERRED", null] },
+    "operationIntentStatus": { "type": ["string", "null"], "enum": ["RESOLVED", "NEEDS_CLARIFICATION", null] },
+    "auditCoverageId": { "type": ["string", "null"], "minLength": 1 },
+    "auditCoverageStatus": { "type": ["string", "null"], "enum": ["INCOMPLETE", "COMPLETE_WITH_FINDINGS", "COMPLETE", null] },
+    "goal": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "knowns": {
+      "type": "array"
+    },
+    "openQuestions": {
+      "type": "array"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "decisions": {
+      "type": "array"
+    },
+    "approvedDecisions": {
+      "type": "array",
+      "items": {
+        "$ref": "decision.schema.json"
+      }
+    },
+    "rejectedDirections": {
+      "type": "array"
+    },
+    "selectedDirection": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activeCapabilities": {
+      "type": "array"
+    },
+    "activeProviders": {
+      "type": "array"
+    },
+    "currentPhase": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "object"
+    },
+    "blockers": {
+      "type": "array"
+    },
+    "nextAction": {
+      "type": "string"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "$ref": "gate.schema.json"
+      }
+    },
+    "designProgramId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "designProgramStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "READY",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "outputClass": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cdirId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cdirStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "READY",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "creativeBriefId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "creativeBriefStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "APPROVED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "visualConceptIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visualConceptStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "EXPLORING",
+        "SELECTED",
+        "APPROVED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "visualThesis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "creativeBranches": {
+      "type": "array"
+    },
+    "artifactRefs": {
+      "type": "array"
+    },
+    "researchStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "SATURATED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "researchQuestionIds": {
+      "type": "array"
+    },
+    "visualKnowledgeId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "referenceBoardId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generationRequestId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "generationStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "ROUTED",
+        "GENERATING",
+        "RETRIEVING",
+        "INSPECTION_REQUIRED",
+        "DEGRADED",
+        "FAILED",
+        "COMPLETE",
+        null
+      ]
+    },
+    "generationResultIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generationProvider": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "generationArtifactIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generationLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "critiqueRequestId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "critiqueStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "READY",
+        "EVALUATING",
+        "REVIEWED",
+        "REFINE_REQUIRED",
+        "REOPEN_REQUIRED",
+        "BLOCKED",
+        "APPROVED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "reviewResultIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "critiqueDecision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PASS",
+        "REFINE",
+        "REOPEN",
+        "BLOCK",
+        null
+      ]
+    },
+    "critiqueNextAction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "STOP",
+        "REFINE",
+        "REOPEN_DIRECTION",
+        "BLOCK_PROGRESS",
+        null
+      ]
+    },
+    "critiqueRootCauses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "critiqueLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recoveryId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recoveryStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "IDLE",
+        "DETECTED",
+        "RETRYING",
+        "RECONNECTING",
+        "ALTERNATE_INTERFACE",
+        "ALTERNATE_PROVIDER",
+        "REPAIRING",
+        "AWAITING_HUMAN",
+        "DEGRADED",
+        "BLOCKED",
+        "RESUMABLE",
+        "RECOVERED",
+        null
+      ]
+    },
+    "recoveryAttemptCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "recoveryProvider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recoveryNextAction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recoveryPreservedArtifactRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recoveryLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resumePoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resumeAllowed": {
+      "type": "boolean"
+    },
+    "designPackageId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "designPackageStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "APPROVED",
+        "HANDOFF_READY",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "handoffStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NOT_READY",
+        "READY",
+        "BLOCKED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "transitionHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "at",
+          "actorType",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actorType": {
+            "enum": [
+              "SYSTEM",
+              "USER",
+              "HOST_POLICY",
+              "PROVIDER"
+            ]
+          },
+          "gateRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mediumStrategyId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mediumStrategyStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "READY",
+        "BLOCKED",
+        "DEGRADED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "medium": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "minimumFidelity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SPECIFICATION",
+        "CONCEPT",
+        "PROTOTYPE",
+        "NATIVE_EDITABLE",
+        "PRODUCTION_READY",
+        null
+      ]
+    },
+    "targetFidelity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SPECIFICATION",
+        "CONCEPT",
+        "PROTOTYPE",
+        "NATIVE_EDITABLE",
+        "PRODUCTION_READY",
+        null
+      ]
+    },
+    "finalDeliverableEligible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "mediumStrategyFallback": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "referenceMode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PRESERVE",
+        "EVOLVE",
+        "REINVENT",
+        null
+      ]
+    },
+    "referenceAnalysisId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "referenceFidelityId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "creativeSearchId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "creativeSearchStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "BLOCKED",
+        "CONVERGED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "creativeSearchConceptIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "creativeSearchPivotCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "domainSelectionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "domainSelectionStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DRAFT",
+        "READY",
+        "BLOCKED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "activeDomains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "maxItems": 3
+    },
+    "researchPlanId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "researchPlanStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NOT_NEEDED",
+        "DRAFT",
+        "ACTIVE",
+        "SATURATED",
+        "BLOCKED",
+        "SUPERSEDED",
+        null
+      ]
+    },
+    "evaluationStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NOT_STARTED",
+        "CALIBRATED",
+        "EVALUATING",
+        "REVIEWED",
+        "REFINE_REQUIRED",
+        "BLOCKED",
+        "PASS",
+        null
+      ]
+    },
+    "evaluationReviewId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "evaluationJudgeResultIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluationCalibrationRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluationRequiredJudgeLenses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "DESIGN",
+          "UX",
+          "PRODUCTION"
+        ]
+      }
+    },
+    "evaluationDecision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PASS",
+        "REFINE",
+        "REOPEN",
+        "BLOCK",
+        null
+      ]
+    }
+  },
+  "additionalProperties": false
+}

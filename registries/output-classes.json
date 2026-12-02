@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "classes": {
+    "PRODUCT_UI": {
+      "family": "product",
+      "allowedMedia": ["WEB_EXPERIENCE", "CANVAS_UI", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "DASHBOARD": {
+      "family": "product",
+      "allowedMedia": ["WEB_EXPERIENCE", "CANVAS_UI", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MARKETING_SITE": {
+      "family": "web",
+      "allowedMedia": ["WEB_EXPERIENCE", "EDITORIAL_WEB_EXPERIENCE", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "PRODUCT_GUIDE_SITE": {
+      "family": "web-guide",
+      "allowedMedia": ["WEB_EXPERIENCE", "EDITORIAL_WEB_EXPERIENCE", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MOBILE_APP": {
+      "family": "product",
+      "allowedMedia": ["CANVAS_UI", "WEB_EXPERIENCE", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "POSTER": {
+      "family": "graphic",
+      "allowedMedia": ["RASTER_ARTIFACT", "EDITORIAL_COMPOSITION", "VECTOR_ARTIFACT", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "THUMBNAIL": {
+      "family": "graphic",
+      "allowedMedia": ["RASTER_ARTIFACT", "EDITORIAL_COMPOSITION", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "EDITORIAL": {
+      "family": "editorial",
+      "allowedMedia": ["EDITORIAL_COMPOSITION", "EDITORIAL_WEB_EXPERIENCE", "RASTER_ARTIFACT", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "LOGO": {
+      "family": "identity",
+      "allowedMedia": ["VECTOR_ARTIFACT", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "BRAND_SYSTEM": {
+      "family": "identity",
+      "allowedMedia": ["VECTOR_ARTIFACT", "EDITORIAL_COMPOSITION", "WEB_EXPERIENCE", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "ILLUSTRATION": {
+      "family": "art",
+      "allowedMedia": ["RASTER_ARTIFACT", "VECTOR_ARTIFACT", "EDITORIAL_COMPOSITION", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "SVG_GRAPHIC": {
+      "family": "vector",
+      "allowedMedia": ["VECTOR_ARTIFACT", "PROCEDURAL_SYSTEM", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "DIAGRAM": {
+      "family": "information",
+      "allowedMedia": ["DIAGRAM_CANVAS", "VECTOR_ARTIFACT", "EDITORIAL_COMPOSITION", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "MOTION_GRAPHIC": {
+      "family": "motion",
+      "allowedMedia": ["MOTION_TIMELINE", "PROCEDURAL_SYSTEM", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "3D_EXPERIENCE": {
+      "family": "spatial",
+      "allowedMedia": ["THREE_D_SCENE", "PROCEDURAL_SYSTEM", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "EXPERIENTIAL_SITE": {
+      "family": "web-experiential",
+      "allowedMedia": ["WEB_EXPERIENCE", "THREE_D_SCENE", "MOTION_TIMELINE", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "UX", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "PRESENTATION": {
+      "family": "presentation",
+      "allowedMedia": ["PRESENTATION_LAYOUT", "EDITORIAL_COMPOSITION", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "TASK_APPROPRIATE",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    },
+    "SOCIAL_GRAPHIC": {
+      "family": "social",
+      "allowedMedia": ["RASTER_ARTIFACT", "VECTOR_ARTIFACT", "EDITORIAL_COMPOSITION", "SPECIFICATION_ONLY"],
+      "requiredJudgeLenses": ["DESIGN", "PRODUCTION"],
+      "systemization": "NOT_REQUIRED",
+      "degradedFinalPolicy": "BLOCK_BY_DEFAULT"
+    }
+  }
+}

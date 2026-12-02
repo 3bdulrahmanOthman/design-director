@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "asset-plan-invalid-no-evidence",
+  "designProgramId": "program-asset-ambition",
+  "imageNative": true,
+  "requiredImageCapabilities": ["asset_generation"],
+  "resolution": {
+    "mode": "STOP_NOT_FINAL_ELIGIBLE",
+    "note": "direction stops as not-final-eligible until image generation is available",
+    "evidenceRefs": ["evidence:capability:availability-probe"]
+  },
+  "evidenceRefs": ["evidence:visual-world:asset-ambition"],
+  "assets": [
+    {
+      "id": "hero-brand-illustration",
+      "role": "hero brand illustration carrying the visual-world signature mechanism",
+      "type": "editorial-illustration",
+      "importance": "MATERIAL",
+      "assetKind": "GENERATED",
+      "provenance": { "kind": "generation", "source": "asset_generation capability (currently unavailable on this host)" },
+      "generationRequired": true,
+      "generationAvailable": false,
+      "fallback": { "kind": "EXISTING_ASSET", "note": "reuse a muted stock image already in the library" },
+      "qualityImpact": "MEDIUM",
+      "finalEligibility": "NOT_FINAL_ELIGIBLE",
+      "evidenceRefs": []
+    }
+  ]
+}

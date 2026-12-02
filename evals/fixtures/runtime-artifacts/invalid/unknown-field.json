@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "creative-search-cp16",
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "requestedDirectionCount": 3,
+  "conceptRefs": [
+    {
+      "id": "vc-cp16-a",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-a.json"
+    },
+    {
+      "id": "vc-cp16-b",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-b.json"
+    },
+    {
+      "id": "vc-cp16-c",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-c.json"
+    }
+  ],
+  "searchMode": "EXPLORE",
+  "diversityRule": {
+    "minDistinctAxes": 3,
+    "minDistinctPrimaryAxes": 1,
+    "primaryAxes": [
+      "composition",
+      "visual-metaphor",
+      "hierarchy",
+      "imagery",
+      "spatial"
+    ],
+    "secondaryAxes": [
+      "density",
+      "typography",
+      "interaction",
+      "motion",
+      "signature",
+      "medium"
+    ]
+  },
+  "pairwiseComparisons": [
+    {
+      "a": "vc-cp16-a",
+      "b": "vc-cp16-b",
+      "differingAxes": [
+        "composition",
+        "density",
+        "hierarchy",
+        "imagery",
+        "spatial",
+        "visual-metaphor"
+      ],
+      "primaryDifferingAxes": [
+        "composition",
+        "hierarchy",
+        "imagery",
+        "spatial",
+        "visual-metaphor"
+      ],
+      "status": "DISTINCT",
+      "evidenceRefs": [
+        "vc-cp16-a",
+        "vc-cp16-b"
+      ]
+    },
+    {
+      "a": "vc-cp16-a",
+      "b": "vc-cp16-c",
+      "differingAxes": [
+        "composition",
+        "density",
+        "hierarchy",
+        "imagery",
+        "signature",
+        "visual-metaphor"
+      ],
+      "primaryDifferingAxes": [
+        "composition",
+        "hierarchy",
+        "imagery",
+        "visual-metaphor"
+      ],
+      "status": "DISTINCT",
+      "evidenceRefs": [
+        "vc-cp16-a",
+        "vc-cp16-c"
+      ]
+    },
+    {
+      "a": "vc-cp16-b",
+      "b": "vc-cp16-c",
+      "differingAxes": [
+        "composition",
+        "imagery",
+        "signature",
+        "spatial",
+        "visual-metaphor"
+      ],
+      "primaryDifferingAxes": [
+        "composition",
+        "imagery",
+        "spatial",
+        "visual-metaphor"
+      ],
+      "status": "DISTINCT",
+      "evidenceRefs": [
+        "vc-cp16-b",
+        "vc-cp16-c"
+      ]
+    }
+  ],
+  "rejectionPolicy": {
+    "insufficientDiversity": "REJECT_ALL_AND_PIVOT",
+    "rejectAllAllowed": true
+  },
+  "pivotPolicy": {
+    "enabled": true,
+    "maxPivots": 2,
+    "trigger": "INSUFFICIENT_DIVERSITY"
+  },
+  "pivotCount": 0,
+  "selectedConceptId": null,
+  "stopReason": null,
+  "status": "ACTIVE",
+  "notes": "extra field not in schema"
+}

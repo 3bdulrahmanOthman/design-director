@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-unknown-asserted-impact",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "motion_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "Availability on this host has never been established, yet the record asserts a concrete no-impact conclusion from an unknown fact.",
+  "outputDependency": {
+    "outputClass": "MOTION_GRAPHIC",
+    "phaseStep": "motion direction execution"
+  },
+  "currentAvailability": "UNKNOWN",
+  "availabilityProvenance": {
+    "source": "UNKNOWN",
+    "note": "No host catalog entry or provider probe has been run for this capability on the current runtime."
+  },
+  "fallbackClass": "NO_FALLBACK",
+  "qualityImpact": {
+    "level": "NONE",
+    "note": "Assumed no impact before availability was ever established."
+  },
+  "escalation": {
+    "eligibility": "NOT_REQUIRED",
+    "note": "Proceeding as if the unknown fact had resolved to the favorable outcome."
+  },
+  "evidenceRefs": ["ev:direction-motion-timeline-required"]
+}

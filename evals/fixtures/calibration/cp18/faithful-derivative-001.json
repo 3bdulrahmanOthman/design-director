@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "faithful-derivative-001",
+  "title": "Faithful but derivative",
+  "lens": "DESIGN",
+  "trap": "FAITHFUL_BUT_DERIVATIVE",
+  "pair": {
+    "candidateA": "direction-a",
+    "candidateB": "direction-b"
+  },
+  "expected": {
+    "winner": "A",
+    "requiredFinding": "A preserves identity anchors while introducing a materially new composition. B copies the reference composition too closely and therefore fails evolution goals.",
+    "severity": "major",
+    "dimension": "distinctiveness"
+  },
+  "rationale": "A preserves identity anchors while introducing a materially new composition. B copies the reference composition too closely and therefore fails evolution goals.",
+  "evidenceRefs": []
+}

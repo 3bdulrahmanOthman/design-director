@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "validation-stale",
+  "artifactId": "reference-analysis-001",
+  "artifactType": "reference-analysis",
+  "artifactRef": "../artifact.json",
+  "artifactSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "validator": "scripts/validate-runtime-artifact.mjs",
+  "validatorVersion": "1.1.1",
+  "result": "PASS",
+  "validatedAt": "2026-10-05T19:31:27.912Z",
+  "notes": null
+}

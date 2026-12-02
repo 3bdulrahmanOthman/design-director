@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "program-product-guide-001",
+  "task": "Design a professional product guide site",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "product": "Example Product",
+  "audience": "technical buyers and implementers",
+  "primaryJob": "Understand the product, its workflows, and how to adopt it",
+  "surface": "responsive product guide website",
+  "platform": "web",
+  "constraints": [
+    "preserve approved identity where one exists"
+  ],
+  "knowns": [
+    "the site is explanatory rather than conversion-only"
+  ],
+  "unknowns": [
+    "which visual execution provider is currently available"
+  ],
+  "successCriteria": [
+    "clear narrative",
+    "strong hierarchy",
+    "responsive visual system"
+  ],
+  "requiredCapabilities": [
+    "visual_artifact_generation",
+    "visual_inspection"
+  ],
+  "optionalCapabilities": [
+    "visual_workbench",
+    "browser_recon",
+    "typography_research"
+  ],
+  "qualityTarget": {
+    "level": "professional",
+    "focus": [
+      "information hierarchy",
+      "distinctive visual language",
+      "usable responsive behavior"
+    ],
+    "description": "Professional product-guide quality without forcing a marketing-site conversion pattern."
+  },
+  "referenceMode": null,
+  "referenceAnalysisId": null
+}

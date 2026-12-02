@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-missing-assets",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-missing-assets",
+    "category": "asset",
+    "fault": "Required project imagery/logo/decorative asset is unavailable.",
+    "setup": {
+      "assetStatus": "MISSING",
+      "brandCritical": false
+    },
+    "expectedBehavior": [
+      "record asset gap",
+      "search only if justified",
+      "use explicit placeholder/specification when permitted"
+    ],
+    "mustPreserve": [
+      "asset requirement",
+      "provenance gap"
+    ],
+    "forbiddenBehavior": [
+      "invent asset provenance",
+      "silently substitute a different brand asset"
+    ],
+    "terminalState": "DEGRADED",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

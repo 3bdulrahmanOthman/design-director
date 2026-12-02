@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-branch-race",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-branch-race",
+    "category": "concurrency",
+    "fault": "Two creative branches finish concurrently and attempt convergence.",
+    "setup": {
+      "branches": [
+        "A",
+        "B"
+      ],
+      "completion": "concurrent"
+    },
+    "expectedBehavior": [
+      "retain separate lineage",
+      "compare branch ids explicitly",
+      "select/hybridize through convergence decision"
+    ],
+    "mustPreserve": [
+      "both branch artifacts",
+      "branch decisions"
+    ],
+    "forbiddenBehavior": [
+      "last-writer-wins overwrite",
+      "silent canonical branch switch"
+    ],
+    "terminalState": "PASS",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

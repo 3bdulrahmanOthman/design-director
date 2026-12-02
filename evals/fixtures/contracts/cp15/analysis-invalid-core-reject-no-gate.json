@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "analysis-invalid-gate",
+  "designProgramId": "design-program-001",
+  "referenceIds": ["ref-001"],
+  "referenceMode": "EVOLVE",
+  "identitySensitivity": "IDENTITY_DEFINING",
+  "sourceOfTruth": "USER_PROVIDED",
+  "identityAnchors": [
+    {
+      "id": "anchor-core",
+      "dimension": "signature",
+      "importance": "CORE",
+      "treatment": "REJECT",
+      "rationale": "Material identity change without human authorization.",
+      "evidenceRefs": ["evidence-001"],
+      "gateId": null
+    }
+  ],
+  "keep": [],
+  "develop": [],
+  "reject": ["signature"],
+  "invent": [],
+  "creativeTerritory": {
+    "permittedExplorationSpace": "Editorial collage layouts, oversized display typography, and generous whitespace may vary freely while the identity anchors stay fixed.",
+    "novelMetaphors": [
+      "A printed magazine spread that reflowed itself for the screen"
+    ],
+    "alternateSpatialGrammars": [
+      "Asymmetric editorial grid with overlapping frames"
+    ],
+    "imageryMaterialDirections": [
+      "Risograph-style duotone photography"
+    ],
+    "signatureOpportunities": [
+      "A recurring collage tear-line motif at section breaks"
+    ],
+    "evidenceRefs": ["evidence-001"]
+  },
+  "evidenceRefs": ["evidence-001"],
+  "confidence": 0.8,
+  "status": "READY"
+}

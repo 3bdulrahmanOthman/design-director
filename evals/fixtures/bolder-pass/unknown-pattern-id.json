@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-unknown-pattern-id",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-dashboard-017" },
+  "classification": "GENERIC",
+  "classificationNote": "The finding references a pattern id that exists only in this record's private vocabulary, which forks the canonical anti-pattern registry and escapes its review.",
+  "slopFindings": [
+    {
+      "patternId": "glassmorphism-overload",
+      "observation": "Frosted panels stack across every surface with no hierarchy between working and reference areas.",
+      "disposition": "UNJUSTIFIED",
+      "justification": "",
+      "evidenceRefs": ["evidence:inspection-session-37:overview"]
+    }
+  ],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "depthModel",
+        "mechanism": "Restrict elevation to the two working planes the metaphor defines, so reference material sits flat and only the active task layer floats.",
+        "evidenceRefs": ["evidence:visual-world-v2:depthModel", "evidence:inspection-session-37:overview"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup"],
+    "uxAccessibilityCheck": {
+      "note": "Flattened reference planes improve text contrast; verified against the accessibility floor over both surface classes.",
+      "evidenceRefs": ["evidence:contrast-check:planes"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Two-plane elevation maps onto existing shadow tokens; no new backdrop pipeline is required.",
+      "evidenceRefs": ["evidence:design-system:elevation-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-37"]
+}

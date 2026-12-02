@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "claim-template",
+  "kind": "ILLUSTRATIVE",
+  "statement": "Example metric shown only to demonstrate layout.",
+  "scope": "PACKAGE",
+  "artifactRefs": [
+    "artifact-template"
+  ],
+  "evidenceRefs": [],
+  "provenance": {
+    "mode": "EXPLICIT_NONE",
+    "refs": []
+  },
+  "presentation": {
+    "presentedAsFact": false,
+    "label": "Illustrative example",
+    "locator": null
+  }
+}

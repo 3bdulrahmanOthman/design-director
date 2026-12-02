@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Host-Supplied Approval Authority Context",
+  "type": "object",
+  "required": ["schemaVersion", "contextId", "actors"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "contextId": { "type": "string", "minLength": 1 },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actorRef", "actorType", "approvalSource", "allowedGateTypes"],
+        "properties": {
+          "actorRef": { "type": "string", "minLength": 1 },
+          "actorType": { "enum": ["USER", "HOST_POLICY", "SYSTEM"] },
+          "approvalSource": { "enum": ["USER", "HOST_POLICY", "SYSTEM"] },
+          "allowedGateTypes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "reference-fidelity-001",
+  "designProgramId": "design-program-001",
+  "referenceAnalysisId": "reference-analysis-001",
+  "referenceMode": "EVOLVE",
+  "subjectType": "VISUAL_CONCEPT",
+  "subjectId": "concept-001",
+  "anchorAssessments": [
+    {
+      "anchorId": "anchor-001",
+      "treatment": "DEVELOP",
+      "expected": "Keep the recognizable palette relationship while modernizing its expression.",
+      "observed": "The same relationship is retained with a more restrained contemporary treatment.",
+      "status": "ACCEPTED_EVOLUTION",
+      "materiality": "MATERIAL",
+      "evidenceRefs": [
+        "artifact-evidence-001"
+      ],
+      "gateId": null
+    },
+    {
+      "anchorId": "anchor-002",
+      "treatment": "KEEP",
+      "expected": "Retain the signature visual cue.",
+      "observed": "Signature cue remains present and legible.",
+      "status": "MATCH",
+      "materiality": "IDENTITY_DEFINING",
+      "evidenceRefs": [
+        "artifact-evidence-001"
+      ],
+      "gateId": null
+    }
+  ],
+  "materialDriftCount": 0,
+  "unknownCount": 0,
+  "overallStatus": "PASS",
+  "evidenceRefs": [
+    "artifact-evidence-001"
+  ],
+  "confidence": 0.88
+}

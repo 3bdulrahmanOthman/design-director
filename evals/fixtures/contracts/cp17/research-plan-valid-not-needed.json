@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "research-plan-not-needed",
+  "designProgramId": "program-trivial",
+  "domainSelectionId": "domain-selection-minimal",
+  "status": "NOT_NEEDED",
+  "depth": "FAST",
+  "maxSearches": 0,
+  "maxInspections": 0,
+  "questions": [],
+  "stopCondition": {
+    "type": "DECISION_ANSWERED",
+    "maxMaterialQuestions": 1
+  },
+  "selectionRationale": "Directly specified edit; external evidence cannot change the decision."
+}

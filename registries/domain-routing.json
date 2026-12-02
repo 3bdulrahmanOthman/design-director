@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "maxActiveDomains": 3,
+  "outputClassRoutes": {
+    "PRODUCT_UI": {
+      "requiredDomains": [
+        "product-ui"
+      ],
+      "defaultQuestionClasses": [
+        "PRODUCT_UX",
+        "NAVIGATION",
+        "INTERACTION"
+      ]
+    },
+    "DASHBOARD": {
+      "requiredDomains": [
+        "product-ui"
+      ],
+      "defaultQuestionClasses": [
+        "PRODUCT_UX",
+        "NAVIGATION",
+        "DATA"
+      ]
+    },
+    "MARKETING_SITE": {
+      "requiredDomains": [
+        "web-marketing"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "CONVERSION",
+        "NAVIGATION",
+        "BRAND"
+      ]
+    },
+    "PRODUCT_GUIDE_SITE": {
+      "requiredDomains": [
+        "web-marketing",
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "NAVIGATION",
+        "TYPOGRAPHY"
+      ]
+    },
+    "MOBILE_APP": {
+      "requiredDomains": [
+        "product-ui"
+      ],
+      "defaultQuestionClasses": [
+        "PRODUCT_UX",
+        "MOBILE",
+        "INTERACTION"
+      ]
+    },
+    "POSTER": {
+      "requiredDomains": [
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "TYPOGRAPHY",
+        "IMAGERY"
+      ]
+    },
+    "THUMBNAIL": {
+      "requiredDomains": [
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "IMAGERY"
+      ]
+    },
+    "EDITORIAL": {
+      "requiredDomains": [
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "TYPOGRAPHY",
+        "IMAGERY"
+      ]
+    },
+    "LOGO": {
+      "requiredDomains": [
+        "brand-identity"
+      ],
+      "defaultQuestionClasses": [
+        "BRAND",
+        "TYPOGRAPHY",
+        "IMAGERY"
+      ]
+    },
+    "BRAND_SYSTEM": {
+      "requiredDomains": [
+        "brand-identity"
+      ],
+      "defaultQuestionClasses": [
+        "BRAND",
+        "TYPOGRAPHY",
+        "IMAGERY"
+      ]
+    },
+    "ILLUSTRATION": {
+      "requiredDomains": [
+        "illustration"
+      ],
+      "defaultQuestionClasses": [
+        "IMAGERY",
+        "COMPOSITION"
+      ]
+    },
+    "SVG_GRAPHIC": {
+      "requiredDomains": [
+        "creative-coding"
+      ],
+      "defaultQuestionClasses": [
+        "CREATIVE_CODING",
+        "COMPOSITION"
+      ]
+    },
+    "DIAGRAM": {
+      "requiredDomains": [
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "NAVIGATION",
+        "DATA"
+      ]
+    },
+    "MOTION_GRAPHIC": {
+      "requiredDomains": [
+        "motion-graphics"
+      ],
+      "defaultQuestionClasses": [
+        "MOTION",
+        "COMPOSITION"
+      ]
+    },
+    "3D_EXPERIENCE": {
+      "requiredDomains": [
+        "3d-experiential"
+      ],
+      "defaultQuestionClasses": [
+        "3D_SPATIAL",
+        "PERFORMANCE",
+        "COMPOSITION"
+      ]
+    },
+    "EXPERIENTIAL_SITE": {
+      "requiredDomains": [
+        "web-marketing",
+        "3d-experiential"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "INTERACTION",
+        "MOTION"
+      ]
+    },
+    "PRESENTATION": {
+      "requiredDomains": [
+        "editorial-content"
+      ],
+      "defaultQuestionClasses": [
+        "COMPOSITION",
+        "TYPOGRAPHY"
+      ]
+    },
+    "SOCIAL_GRAPHIC": {
+      "requiredDomains": [
+        "social-campaign"
+      ],
+      "defaultQuestionClasses": [
+        "SOCIAL",
+        "IMAGERY"
+      ]
+    }
+  },
+  "activationSignals": {
+    "identity-sensitive": {
+      "domains": [
+        "brand-identity"
+      ],
+      "questionClasses": [
+        "BRAND",
+        "TYPOGRAPHY",
+        "IMAGERY"
+      ]
+    },
+    "explanatory": {
+      "domains": [
+        "editorial-content"
+      ],
+      "questionClasses": [
+        "COMPOSITION",
+        "NAVIGATION",
+        "TYPOGRAPHY"
+      ]
+    },
+    "conversion-oriented": {
+      "domains": [
+        "web-marketing"
+      ],
+      "questionClasses": [
+        "CONVERSION",
+        "COMPOSITION",
+        "NAVIGATION"
+      ]
+    },
+    "product-flow": {
+      "domains": [
+        "product-ui"
+      ],
+      "questionClasses": [
+        "PRODUCT_UX",
+        "NAVIGATION",
+        "INTERACTION"
+      ]
+    },
+    "mobile": {
+      "domains": [
+        "product-ui"
+      ],
+      "questionClasses": [
+        "MOBILE",
+        "INTERACTION"
+      ]
+    },
+    "motion-material": {
+      "domains": [
+        "motion-graphics"
+      ],
+      "questionClasses": [
+        "MOTION"
+      ]
+    },
+    "3d-material": {
+      "domains": [
+        "3d-experiential"
+      ],
+      "questionClasses": [
+        "3D_SPATIAL",
+        "PERFORMANCE"
+      ]
+    },
+    "data-dense": {
+      "domains": [
+        "data-visualization"
+      ],
+      "questionClasses": [
+        "DATA",
+        "INTERACTION"
+      ]
+    },
+    "generative-visuals": {
+      "domains": [
+        "creative-coding"
+      ],
+      "questionClasses": [
+        "CREATIVE_CODING",
+        "INTERACTION"
+      ]
+    },
+    "campaign": {
+      "domains": [
+        "social-campaign"
+      ],
+      "questionClasses": [
+        "SOCIAL",
+        "IMAGERY"
+      ]
+    }
+  },
+  "rules": {
+    "selection": "select only domains required by output class or explicitly activated by material task signals",
+    "maxActiveDomains": 3,
+    "overflow": "BLOCK_AND_COMPACT",
+    "inactiveDomains": "do not load domain pack or provider solely because it exists"
+  }
+}

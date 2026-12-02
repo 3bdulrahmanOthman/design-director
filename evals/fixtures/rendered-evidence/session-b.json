@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "vis-fixture-b",
+  "artifactIdentity": "cand-b.svg",
+  "artifactVersion": "v1",
+  "purpose": "harness fixture inspection",
+  "units": [
+    {
+      "id": "u1",
+      "locator": "full board",
+      "purpose": "layout",
+      "status": "INSPECTED",
+      "attempts": 1,
+      "evidenceRefs": [
+        "ev-1"
+      ],
+      "lastEvidenceHash": "efe85ec2026a7fa4965d38f9cf336533539a68e86c7f866e4bd87844d62c1f44",
+      "expansions": 0,
+      "lastFailureClass": null
+    }
+  ],
+  "maxAttemptsPerUnit": 2,
+  "maxExpansions": 1,
+  "maxStalledActions": 3,
+  "status": "CONVERGED",
+  "nextUnit": null,
+  "terminalReason": null,
+  "evidence": [
+    "ev-1"
+  ],
+  "renders": [
+    {
+      "artifactRef": "cand-b.svg",
+      "renderedRef": "cand-b.png",
+      "renderedSha256": "efe85ec2026a7fa4965d38f9cf336533539a68e86c7f866e4bd87844d62c1f44",
+      "renderer": "edge-headless",
+      "width": 64,
+      "height": 64,
+      "attestationRef": "cand-b.png.attestation.json"
+    }
+  ]
+}

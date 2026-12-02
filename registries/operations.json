@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "operations": {
+    "CREATE": {
+      "label": "Create",
+      "intent": "Create a new design or experience from a brief.",
+      "activate": ["intent", "preflight", "design-program", "creative-direction", "execution", "qa"],
+      "avoid": ["Do not invent a full discovery process when the brief is already sufficient."],
+      "defaultDeliverable": "A task-appropriate Design Package."
+    },
+    "REDESIGN": {
+      "label": "Redesign",
+      "intent": "Replace or materially restructure an existing design while preserving explicit product truth and constraints.",
+      "activate": ["inspect-existing", "audit-material-gaps", "design-program", "creative-direction", "execution", "qa"],
+      "avoid": ["Do not treat existing product behavior, content, or identity as disposable without evidence or approval."],
+      "defaultDeliverable": "A revised Design Package with preserved, changed, and retired decisions identified."
+    },
+    "CRITIQUE": {
+      "label": "Critique",
+      "intent": "Evaluate the quality and consequences of an existing design without assuming permission to change it.",
+      "activate": ["inspect-artifact", "design-ux-production-review", "root-cause-findings"],
+      "avoid": ["Do not generate or modify the artifact unless the user separately requests it."],
+      "defaultDeliverable": "A grounded critique with evidence, severity, and actionable findings."
+    },
+    "AUDIT": {
+      "label": "Audit",
+      "intent": "Systematically verify a defined set of design, UX, accessibility, responsive, consistency, or delivery requirements.",
+      "activate": ["define-audit-scope", "audit-coverage-ledger", "verify-each-check", "report-gaps"],
+      "avoid": ["Do not claim complete coverage while required checks remain NOT_CHECKED or BLOCKED.", "Do not modify the audited subject unless separately authorized."],
+      "defaultDeliverable": "An Audit Coverage Ledger and a findings report."
+    },
+    "POLISH": {
+      "label": "Polish",
+      "intent": "Improve finish and detail quality while preserving the approved direction and structure.",
+      "activate": ["inspect-targeted-details", "craft-floor", "targeted-refinement", "verify-changes"],
+      "avoid": ["Do not reopen product strategy, visual territory, or page architecture without a root-cause reason."],
+      "defaultDeliverable": "A refined artifact or a precise polish handoff."
+    },
+    "HARDEN": {
+      "label": "Harden",
+      "intent": "Improve resilience across edge states, accessibility, responsive behavior, content variation, and interaction failure cases.",
+      "activate": ["define-risk-surface", "edge-state-review", "accessibility-and-responsive-checks", "verify-fixes"],
+      "avoid": ["Do not equate hardening with visual restyling or security certification."],
+      "defaultDeliverable": "A hardened design specification or verified artifact with residual risks."
+    },
+    "ADAPT": {
+      "label": "Adapt",
+      "intent": "Adapt an existing design to a different viewport, platform, locale, audience, or usage context.",
+      "activate": ["inspect-source-design", "resolve-transformation-rules", "responsive-or-context-inference", "verify-target-context"],
+      "avoid": ["Do not scale coordinates mechanically or assume the source layout survives the target context."],
+      "defaultDeliverable": "An adapted design with explicit transformation rules and target-context evidence."
+    },
+    "OPTIMIZE": {
+      "label": "Optimize",
+      "intent": "Improve a named outcome such as comprehension, task completion, visual hierarchy, performance budget, or interaction efficiency.",
+      "activate": ["define-objective-and-baseline", "identify-bottleneck", "targeted-change", "compare-against-baseline"],
+      "avoid": ["Do not optimize an unspecified metric or claim improvement without comparable evidence."],
+      "defaultDeliverable": "A focused optimization with baseline, rationale, and observed result or limitation."
+    },
+    "SPECIFY": {
+      "label": "Specify",
+      "intent": "Produce a design specification, design-system contract, or implementation handoff without requiring visual generation.",
+      "activate": ["resolve-requirements", "define-design-contract", "compile-specification", "validate-completeness"],
+      "avoid": ["Do not generate visual artifacts merely because a generation capability is available."],
+      "defaultDeliverable": "A typed design specification or implementation handoff."
+    }
+  }
+}

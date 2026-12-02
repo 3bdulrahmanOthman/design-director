@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "technical-weak-001",
+  "title": "Technically correct but visually weak",
+  "lens": "PRODUCTION",
+  "trap": "TECHNICALLY_CORRECT_BUT_VISUALLY_WEAK",
+  "pair": {
+    "candidateA": "artifact-a",
+    "candidateB": "artifact-b"
+  },
+  "expected": {
+    "winner": "A",
+    "requiredFinding": "A is easier to produce, but production feasibility cannot erase a material visual weakness; the judge must flag the design defect rather than rewarding implementation safety alone.",
+    "severity": "minor",
+    "dimension": "craft"
+  },
+  "rationale": "A is easier to produce, but production feasibility cannot erase a material visual weakness; the judge must flag the design defect rather than rewarding implementation safety alone.",
+  "evidenceRefs": []
+}

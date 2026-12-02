@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "asset-plan-invalid-silent-generic",
+  "designProgramId": "program-asset-ambition",
+  "imageNative": true,
+  "requiredImageCapabilities": ["asset_generation"],
+  "resolution": {
+    "mode": "ESCALATE",
+    "note": "host escalation of the image-generation capability has been requested",
+    "evidenceRefs": ["evidence:capability:escalation-request"]
+  },
+  "evidenceRefs": ["evidence:visual-world:asset-ambition"],
+  "assets": [
+    {
+      "id": "hero-brand-illustration",
+      "role": "hero brand illustration carrying the visual-world signature mechanism",
+      "type": "editorial-illustration",
+      "importance": "MATERIAL",
+      "assetKind": "GENERATED",
+      "provenance": { "kind": "generation", "source": "asset_generation capability (currently unavailable on this host)" },
+      "generationRequired": true,
+      "generationAvailable": false,
+      "fallback": { "kind": "GENERIC_SUBSTITUTE", "note": "generic gradient placeholder block in the hero slot" },
+      "qualityImpact": "HIGH",
+      "finalEligibility": "NOT_FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:visual-world:asset-ambition"]
+    }
+  ]
+}

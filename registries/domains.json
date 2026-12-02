@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "product-ui",
+      "focus": [
+        "UX",
+        "UI",
+        "flows",
+        "states",
+        "responsive"
+      ]
+    },
+    {
+      "id": "web-marketing",
+      "focus": [
+        "landing",
+        "conversion",
+        "brand",
+        "content",
+        "motion"
+      ]
+    },
+    {
+      "id": "brand-identity",
+      "focus": [
+        "identity",
+        "logo",
+        "visual-language",
+        "brand-motion"
+      ]
+    },
+    {
+      "id": "editorial-content",
+      "focus": [
+        "editorial",
+        "storytelling",
+        "information-hierarchy",
+        "content-design"
+      ]
+    },
+    {
+      "id": "illustration",
+      "focus": [
+        "illustration-system",
+        "iconography",
+        "visual-grammar"
+      ]
+    },
+    {
+      "id": "3d-experiential",
+      "focus": [
+        "3d",
+        "webgl",
+        "spatial",
+        "materials",
+        "performance"
+      ]
+    },
+    {
+      "id": "motion-graphics",
+      "focus": [
+        "motion-graphics",
+        "choreography",
+        "video",
+        "scroll-storytelling"
+      ]
+    },
+    {
+      "id": "data-visualization",
+      "focus": [
+        "charts",
+        "tables",
+        "data-density",
+        "interaction"
+      ]
+    },
+    {
+      "id": "creative-coding",
+      "focus": [
+        "canvas",
+        "webgl",
+        "shaders",
+        "generative-visuals"
+      ]
+    },
+    {
+      "id": "social-campaign",
+      "focus": [
+        "social",
+        "campaign",
+        "creative-assets"
+      ]
+    }
+  ],
+  "policy": "load domain pack only when task classification or explicit user intent activates it"
+}

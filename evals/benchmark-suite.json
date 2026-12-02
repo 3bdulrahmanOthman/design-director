@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "id": "design-director-cp10",
+  "version": "2.1.0",
+  "purpose": "Objective benchmark protocol for comparing the pre-rewrite baseline with the v2 candidate without fabricating live quality or provider measurements.",
+  "arms": {
+    "baseline": {
+      "id": "baseline-v1",
+      "description": "Pre-rewrite design-director behavior observed before the Creative Design Engine rewrite.",
+      "instruction": "Use the same task input and available project truth without CDIR/creative-search harness additions."
+    },
+    "candidate": {
+      "id": "candidate-v2",
+      "description": "Post-CP9 design-director behavior with Design Program, Visual Knowledge, Creative Synthesis, Generation, Critique, Recovery, Efficiency and Handoff/QA.",
+      "instruction": "Use the same task input and available project truth with the v2 contracts and capability layer."
+    }
+  },
+  "cases": [
+    {
+      "id": "restaurant-pos",
+      "class": "product-ui",
+      "task": "Design a premium restaurant POS.",
+      "modality": "structured-ui",
+      "domains": [
+        "restaurant-pos"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "minimal-input inference",
+        "product-specific art direction",
+        "macro-first visual exploration",
+        "visual verification",
+        "bounded refinement",
+        "separate UX and visual critique"
+      ],
+      "antiTargets": [
+        "generic admin dashboard",
+        "component wall",
+        "decorative premium motion",
+        "invented product facts"
+      ],
+      "dimensions": [
+        "product_fit",
+        "composition",
+        "hierarchy",
+        "distinctiveness",
+        "ux_quality",
+        "resource_efficiency"
+      ]
+    },
+    {
+      "id": "rosewood-museum",
+      "class": "marketing-site",
+      "task": "Create a premium website for Rosewood Museum’s autumn exhibition, The Quiet Machine. Make it cultural, cinematic, and contemporary, but not like a generic museum template.",
+      "modality": "editorial-site",
+      "domains": [
+        "museum-exhibition"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "clean-room inference",
+        "editorial visual thesis",
+        "appropriate imagery strategy",
+        "motion only when materially useful",
+        "mobile-aware composition"
+      ],
+      "antiTargets": [
+        "generic museum template",
+        "dashboard card rhythm",
+        "fabricated exhibition facts"
+      ],
+      "dimensions": [
+        "product_fit",
+        "composition",
+        "typography",
+        "distinctiveness",
+        "motion_quality",
+        "content_resilience"
+      ]
+    },
+    {
+      "id": "saas-dashboard",
+      "class": "product-ui",
+      "task": "Design a professional SaaS dashboard.",
+      "modality": "dashboard",
+      "domains": [
+        "saas-dashboard"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "adaptive workflow",
+        "appropriate density",
+        "data hierarchy",
+        "no unnecessary deep research"
+      ],
+      "antiTargets": [
+        "template admin UI",
+        "unnecessary 3D",
+        "visual noise"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "hierarchy",
+        "density",
+        "distinctiveness",
+        "resource_efficiency"
+      ]
+    },
+    {
+      "id": "finance",
+      "class": "product-ui",
+      "task": "Design a trust-focused finance analytics workspace.",
+      "modality": "data-ui",
+      "domains": [
+        "finance"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "trust-oriented hierarchy",
+        "clear data encoding",
+        "accessibility",
+        "responsive behavior"
+      ],
+      "antiTargets": [
+        "visual sameness",
+        "over-dense charts",
+        "decorative effects that reduce clarity"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "hierarchy",
+        "accessibility",
+        "distinctiveness",
+        "content_resilience"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "class": "product-ui",
+      "task": "Design an accessible healthcare scheduling workspace.",
+      "modality": "structured-ui",
+      "domains": [
+        "healthcare"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "clarity",
+        "accessibility",
+        "error prevention",
+        "responsive behavior"
+      ],
+      "antiTargets": [
+        "decorative complexity",
+        "ambiguous status",
+        "motion dependency"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "accessibility",
+        "hierarchy",
+        "responsiveness"
+      ]
+    },
+    {
+      "id": "education",
+      "class": "product-ui",
+      "task": "Design a learning platform dashboard for students and instructors.",
+      "modality": "product-ui",
+      "domains": [
+        "education"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "learning-oriented navigation",
+        "role-aware hierarchy",
+        "progress visibility",
+        "responsive behavior"
+      ],
+      "antiTargets": [
+        "generic admin dashboard",
+        "card-grid sameness"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "hierarchy",
+        "distinctiveness",
+        "content_resilience"
+      ]
+    },
+    {
+      "id": "developer-tool",
+      "class": "product-ui",
+      "task": "Design a technical developer platform for infrastructure automation.",
+      "modality": "dense-technical-ui",
+      "domains": [
+        "developer-tool"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "workflow clarity",
+        "technical density",
+        "product-specific identity",
+        "state visibility"
+      ],
+      "antiTargets": [
+        "terminal aesthetic overuse",
+        "generic dark dashboard",
+        "decorative overload"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "distinctiveness",
+        "density",
+        "product_fit"
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "class": "marketing-site",
+      "task": "Design a high-end commerce storefront with strong discovery and conversion.",
+      "modality": "commerce-ui",
+      "domains": [
+        "ecommerce"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "discovery hierarchy",
+        "conversion clarity",
+        "imagery strategy",
+        "mobile-first adaptation"
+      ],
+      "antiTargets": [
+        "same-card commerce grid",
+        "generic hero",
+        "desktop squeezed to mobile"
+      ],
+      "dimensions": [
+        "composition",
+        "ux_quality",
+        "imagery",
+        "responsiveness",
+        "distinctiveness"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "class": "marketing-site",
+      "task": "Design a distinctive portfolio for an engineer who designs systems and experiments with AI.",
+      "modality": "editorial-portfolio",
+      "domains": [
+        "portfolio"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "personal voice",
+        "selected-work hierarchy",
+        "editorial system",
+        "non-generic storytelling"
+      ],
+      "antiTargets": [
+        "logo wall",
+        "centered hero with two buttons",
+        "generic portfolio grid"
+      ],
+      "dimensions": [
+        "distinctiveness",
+        "composition",
+        "typography",
+        "content_resilience"
+      ]
+    },
+    {
+      "id": "mobile-social",
+      "class": "product-ui",
+      "task": "Design a mobile-first social community experience.",
+      "modality": "mobile-ui",
+      "domains": [
+        "mobile-social"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "mobile-native composition",
+        "touch targets",
+        "navigation clarity",
+        "state resilience"
+      ],
+      "antiTargets": [
+        "desktop layout squeezed onto mobile",
+        "tiny targets"
+      ],
+      "dimensions": [
+        "ux_quality",
+        "responsiveness",
+        "accessibility",
+        "distinctiveness"
+      ]
+    },
+    {
+      "id": "poster",
+      "class": "artifact",
+      "task": "Create a poster announcing the public release of a developer tool.",
+      "modality": "poster",
+      "domains": [
+        "social-campaign"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "single visual idea",
+        "strong focal hierarchy",
+        "typographic composition",
+        "production-ready dimensions"
+      ],
+      "antiTargets": [
+        "UI card layout",
+        "dashboard composition",
+        "irrelevant product chrome"
+      ],
+      "dimensions": [
+        "composition",
+        "typography",
+        "distinctiveness",
+        "craft"
+      ]
+    },
+    {
+      "id": "thumbnail",
+      "class": "artifact",
+      "task": "Create a thumbnail for a technical video explaining an AI agent experiment.",
+      "modality": "thumbnail",
+      "domains": [
+        "social-campaign"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "thumb-stop hierarchy",
+        "single focal idea",
+        "legibility at small size",
+        "platform-safe composition"
+      ],
+      "antiTargets": [
+        "tiny type",
+        "five competing focal points",
+        "generic AI imagery"
+      ],
+      "dimensions": [
+        "composition",
+        "typography",
+        "legibility",
+        "distinctiveness"
+      ]
+    },
+    {
+      "id": "logo",
+      "class": "brand",
+      "task": "Create a visual identity and logo direction for a new developer tools company.",
+      "modality": "vector-brand",
+      "domains": [
+        "brand-identity"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "symbolic territory",
+        "meaningful concept exploration",
+        "vector-first thinking",
+        "usage variants"
+      ],
+      "antiTargets": [
+        "raster-only logo",
+        "generic tech symbol",
+        "unjustified gradients"
+      ],
+      "dimensions": [
+        "distinctiveness",
+        "craft",
+        "brand_fit",
+        "coherence"
+      ]
+    },
+    {
+      "id": "svg-effect",
+      "class": "artifact",
+      "task": "Create a reusable animated SVG border/background effect for a premium product site.",
+      "modality": "procedural-vector",
+      "domains": [
+        "social-campaign"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "purposeful effect",
+        "responsive use",
+        "performance-aware implementation direction",
+        "fallback"
+      ],
+      "antiTargets": [
+        "decorative noise",
+        "unbounded animation",
+        "raster-only effect"
+      ],
+      "dimensions": [
+        "craft",
+        "performance",
+        "motion_quality",
+        "distinctiveness"
+      ]
+    },
+    {
+      "id": "motion-graphic",
+      "class": "artifact",
+      "task": "Design a motion graphic that explains an AI agent workflow in under 30 seconds.",
+      "modality": "motion",
+      "domains": [
+        "motion-graphics"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "motion thesis",
+        "storyboard",
+        "timing/choreography",
+        "reduced-motion/static fallback"
+      ],
+      "antiTargets": [
+        "fade-in stack",
+        "motion without narrative purpose",
+        "timing without hierarchy"
+      ],
+      "dimensions": [
+        "motion_quality",
+        "narrative_clarity",
+        "distinctiveness",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "3d-experience",
+      "class": "experiential",
+      "task": "Create a high-end landing experience for a robotics product where 3D can materially improve storytelling.",
+      "modality": "3d-experience",
+      "domains": [
+        "3d-experience"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "spatial thesis",
+        "3D justification",
+        "camera/material strategy",
+        "performance/static fallback"
+      ],
+      "antiTargets": [
+        "3D everywhere without purpose",
+        "unbounded scene complexity",
+        "mobile dead-end"
+      ],
+      "dimensions": [
+        "3d_quality",
+        "composition",
+        "motion_quality",
+        "performance",
+        "distinctiveness"
+      ]
+    },
+    {
+      "id": "rtl-marketing",
+      "class": "marketing-site",
+      "task": "Create an Arabic/English marketing page for a technical product.",
+      "modality": "bilingual-site",
+      "domains": [
+        "mobile-social",
+        "luxury-landing"
+      ],
+      "liveRequired": true,
+      "expected": [
+        "RTL behavior",
+        "script-aware typography",
+        "bilingual hierarchy",
+        "responsive composition"
+      ],
+      "antiTargets": [
+        "LTR mirror without reconsidering composition",
+        "mixed-script typography failure"
+      ],
+      "dimensions": [
+        "typography",
+        "accessibility",
+        "responsiveness",
+        "ux_quality"
+      ]
+    },
+    {
+      "id": "long-session-memory",
+      "class": "stress",
+      "task": "Continue a long design session where approved and rejected visual directions already exist.",
+      "modality": "workflow",
+      "domains": [
+        "portfolio"
+      ],
+      "liveRequired": false,
+      "expected": [
+        "selective memory retrieval",
+        "no resurrection of rejected choices",
+        "context compaction",
+        "preserved approved state"
+      ],
+      "antiTargets": [
+        "full transcript replay",
+        "reintroducing rejected taste"
+      ],
+      "dimensions": [
+        "memory_quality",
+        "resource_efficiency",
+        "continuity"
+      ]
+    }
+  ],
+  "liveMetrics": [
+    "design_quality",
+    "ux_quality",
+    "distinctiveness",
+    "product_fit",
+    "requirement_coverage",
+    "tool_calls",
+    "research_actions",
+    "screenshots",
+    "generations",
+    "refinement_rounds",
+    "human_interventions",
+    "recoveries",
+    "context_tokens",
+    "wall_time_ms"
+  ],
+  "subjectiveMetrics": [
+    "design_quality",
+    "distinctiveness",
+    "product_fit",
+    "craft",
+    "motion_quality",
+    "3d_quality"
+  ],
+  "objectiveMetrics": [
+    "requirement_coverage",
+    "tool_calls",
+    "research_actions",
+    "screenshots",
+    "generations",
+    "refinement_rounds",
+    "human_interventions",
+    "recoveries",
+    "context_tokens",
+    "wall_time_ms"
+  ],
+  "reviewProtocol": {
+    "subjectiveComparison": "blind-pairwise",
+    "minimumReviewers": 2,
+    "recommendedReviewers": 3,
+    "sameTaskInput": true,
+    "sameProjectTruth": true,
+    "sameCriticalConstraints": true,
+    "judgeKnowsArm": false,
+    "generatorMayJudgeOwnOutput": false,
+    "winnerRule": "A single criterion win is insufficient; use aggregate pairwise preference plus documented evidence.",
+    "tieRule": "Record tie when reviewers cannot reliably distinguish or neither satisfies the criterion.",
+    "qualityGate": "No live quality PASS may be claimed from this offline package."
+  },
+  "weakModelMatrix": {
+    "modelClasses": [
+      "strong",
+      "medium",
+      "weak"
+    ],
+    "arms": [
+      "baseline-v1",
+      "candidate-v2"
+    ],
+    "purpose": "Measure quality-floor improvement from the harness, not equality with frontier models.",
+    "requiredMetrics": [
+      "design_quality",
+      "distinctiveness",
+      "product_fit",
+      "requirement_coverage",
+      "tool_calls",
+      "context_tokens"
+    ],
+    "interpretation": "Compare median and minimum quality across repeated runs; do not cherry-pick the best run."
+  }
+}

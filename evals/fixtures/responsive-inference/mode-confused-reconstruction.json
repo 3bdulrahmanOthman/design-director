@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "resp-inf-mode-confused",
+  "designProgramId": "program-saas-analytics",
+  "taskMode": "RECONSTRUCTION",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 900,
+    "label": "desktop reference capture"
+  },
+  "viewportEvidencePoints": [
+    {
+      "id": "vp-1440",
+      "width": 1440,
+      "height": 900,
+      "label": "reference",
+      "note": "Observed reference capture at the intended reconstruction geometry.",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    }
+  ],
+  "evidenceRefs": [
+    "evidence:ref-capture-1440"
+  ],
+  "deliveryScope": "REFERENCE_GEOMETRY_ONLY"
+}

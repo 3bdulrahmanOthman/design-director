@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "design-director-cp10",
+  "caseCount": 18,
+  "groups": {
+    "ui": [
+      "restaurant-pos",
+      "saas-dashboard",
+      "finance",
+      "healthcare",
+      "education",
+      "developer-tool",
+      "ecommerce",
+      "mobile-social"
+    ],
+    "creative-artifact": [
+      "poster",
+      "thumbnail",
+      "logo",
+      "svg-effect",
+      "motion-graphic",
+      "3d-experience"
+    ],
+    "site": [
+      "rosewood-museum",
+      "portfolio",
+      "rtl-marketing"
+    ],
+    "stress": [
+      "long-session-memory"
+    ]
+  },
+  "coverage": {
+    "outputClasses": [
+      "product-ui",
+      "marketing-site",
+      "artifact",
+      "brand",
+      "experiential",
+      "stress"
+    ],
+    "modalities": [
+      "3d-experience",
+      "bilingual-site",
+      "commerce-ui",
+      "dashboard",
+      "data-ui",
+      "dense-technical-ui",
+      "editorial-portfolio",
+      "editorial-site",
+      "mobile-ui",
+      "motion",
+      "poster",
+      "procedural-vector",
+      "product-ui",
+      "structured-ui",
+      "thumbnail",
+      "vector-brand",
+      "workflow"
+    ]
+  }
+}

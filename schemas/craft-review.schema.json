@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "craft-review.schema.json",
+  "title": "Canonical Craft Review (PHASE-06)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "subject",
+    "dimensions",
+    "craftDisposition",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifactType", "artifactId"],
+      "properties": {
+        "artifactType": {"enum": ["VISUAL_COMP", "RENDERED_ARTIFACT", "DESIGN_ARTIFACT"]},
+        "artifactId": {"type": "string", "minLength": 1}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typography",
+        "layoutAndRhythm",
+        "densityAndHierarchy",
+        "surfacesAndDepth",
+        "imageryAndAssets",
+        "motionAndInteraction",
+        "microCraftAndOpticalAlignment"
+      ],
+      "properties": {
+        "typography": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "layoutAndRhythm": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "densityAndHierarchy": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "surfacesAndDepth": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "imageryAndAssets": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "motionAndInteraction": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "microCraftAndOpticalAlignment": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "evidenceRefs"],
+          "properties": {
+            "status": {"enum": ["PASS", "REFINE", "BLOCKED", "NOT_APPLICABLE"]},
+            "note": {"type": "string", "minLength": 1},
+            "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "craftDisposition": {"enum": ["FINISH_ELIGIBLE", "REFINE", "BLOCKED"]},
+    "renderedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "renderedRef", "renderedSha256", "inspectionSessionRef", "attestation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "renderedRef": {"type": "string", "minLength": 1},
+          "renderedSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "inspectionSessionRef": {"type": "string", "minLength": 1},
+          "attestation": {"type": "object"}
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

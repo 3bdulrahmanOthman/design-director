@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "output-class.schema.json",
+  "title": "Canonical Design Output Class",
+  "type": "string",
+  "enum": [
+    "PRODUCT_UI",
+    "DASHBOARD",
+    "MARKETING_SITE",
+    "PRODUCT_GUIDE_SITE",
+    "MOBILE_APP",
+    "POSTER",
+    "THUMBNAIL",
+    "EDITORIAL",
+    "LOGO",
+    "BRAND_SYSTEM",
+    "ILLUSTRATION",
+    "SVG_GRAPHIC",
+    "DIAGRAM",
+    "MOTION_GRAPHIC",
+    "3D_EXPERIENCE",
+    "EXPERIENTIAL_SITE",
+    "PRESENTATION",
+    "SOCIAL_GRAPHIC"
+  ]
+}

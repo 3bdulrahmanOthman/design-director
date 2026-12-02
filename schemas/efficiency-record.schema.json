@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "id", "phase", "purpose", "expectedValue", "stopCondition", "budgetMode", "action", "resultClass"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "expectedValue": { "type": "string", "minLength": 1 },
+    "stopCondition": { "type": "string", "minLength": 1 },
+    "budgetMode": { "enum": ["FAST", "STANDARD", "DEEP"] },
+    "action": { "type": "string", "minLength": 1 },
+    "resultClass": { "enum": ["evidence", "decision", "artifact", "blocker", "no-material-change"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "resp-inf-multi-screen-without-delivery",
+  "designProgramId": "program-saas-analytics",
+  "taskMode": "RECONSTRUCTION",
+  "deliveryScope": "MULTI_SCREEN",
+  "referenceViewport": {"width": 1200, "height": 900, "label": "reference capture"},
+  "reconstructionTarget": {
+    "note": "Reproduce the reference capture at its declared anchor geometry.",
+    "evidenceRefs": ["evidence:ref-capture-1200"]
+  },
+  "evidenceRefs": ["evidence:ref-capture-1200"]
+}

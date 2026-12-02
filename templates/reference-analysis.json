@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "reference-analysis-001",
+  "designProgramId": "design-program-001",
+  "referenceIds": ["ref-001"],
+  "referenceMode": "EVOLVE",
+  "identitySensitivity": "IDENTITY_DEFINING",
+  "sourceOfTruth": "USER_PROVIDED",
+  "identityAnchors": [
+    {
+      "id": "anchor-001",
+      "dimension": "palette",
+      "importance": "CORE",
+      "treatment": "DEVELOP",
+      "rationale": "Retain the recognizable relationship while allowing a more contemporary expression.",
+      "evidenceRefs": ["evidence-001"],
+      "gateId": null
+    },
+    {
+      "id": "anchor-002",
+      "dimension": "signature",
+      "importance": "CORE",
+      "treatment": "KEEP",
+      "rationale": "The signature visual cue is part of the requested identity continuity.",
+      "evidenceRefs": ["evidence-001"],
+      "gateId": null
+    }
+  ],
+  "keep": ["core signature relationship"],
+  "develop": ["palette expression"],
+  "reject": [],
+  "invent": ["new supporting graphic language"],
+  "creativeTerritory": {
+    "permittedExplorationSpace": "Editorial collage layouts, oversized display typography, and generous whitespace may vary freely while the identity anchors stay fixed.",
+    "novelMetaphors": [
+      "A printed magazine spread that reflowed itself for the screen",
+      "A workshop bench where tools are laid out for assembly"
+    ],
+    "alternateSpatialGrammars": [
+      "Asymmetric editorial grid with overlapping frames",
+      "Single scrolling column with full-bleed interludes"
+    ],
+    "imageryMaterialDirections": [
+      "Risograph-style duotone photography",
+      "Raw concrete beside brushed aluminum finishes"
+    ],
+    "signatureOpportunities": [
+      "A recurring collage tear-line motif at section breaks",
+      "A kinetic masthead that reassembles itself on scroll"
+    ],
+    "evidenceRefs": ["evidence-001"]
+  },
+  "evidenceRefs": ["evidence-001"],
+  "confidence": 0.9,
+  "status": "READY"
+}

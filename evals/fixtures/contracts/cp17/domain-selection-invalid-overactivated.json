@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-selection-bad-overflow",
+  "designProgramId": "program-017",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "status": "READY",
+  "maxActiveDomains": 3,
+  "taskSignals": [
+    "identity-sensitive",
+    "explanatory"
+  ],
+  "activeDomains": [
+    "web-marketing",
+    "editorial-content",
+    "brand-identity",
+    "product-ui"
+  ],
+  "activationEvidence": [
+    {
+      "domainId": "web-marketing",
+      "reasonCodes": [
+        "OUTPUT_CLASS"
+      ]
+    },
+    {
+      "domainId": "editorial-content",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "TASK_SIGNAL"
+      ]
+    },
+    {
+      "domainId": "brand-identity",
+      "reasonCodes": [
+        "TASK_SIGNAL"
+      ]
+    },
+    {
+      "domainId": "product-ui",
+      "reasonCodes": [
+        "OUTPUT_CLASS"
+      ]
+    }
+  ],
+  "omittedDomains": [
+    "product-ui",
+    "motion-graphics"
+  ]
+}

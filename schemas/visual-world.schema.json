@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual World",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "worldThesis",
+    "subjectMatter",
+    "physicalOrCulturalMetaphor",
+    "materialLanguage",
+    "spatialGrammar",
+    "typographicVoice",
+    "paletteRoles",
+    "surfaceBehavior",
+    "depthModel",
+    "imageryLanguage",
+    "diagramLanguage",
+    "motionLanguage",
+    "signatureMechanism",
+    "noveltyIntent",
+    "identityAnchors",
+    "antiGoals",
+    "evidenceRefs",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worldThesis": {
+      "type": "string",
+      "minLength": 40
+    },
+    "subjectMatter": {
+      "type": "string",
+      "minLength": 20
+    },
+    "physicalOrCulturalMetaphor": {
+      "type": "string",
+      "minLength": 10
+    },
+    "materialLanguage": {
+      "type": "string",
+      "minLength": 10
+    },
+    "spatialGrammar": {
+      "type": "string",
+      "minLength": 10
+    },
+    "typographicVoice": {
+      "type": "string",
+      "minLength": 10
+    },
+    "paletteRoles": {
+      "type": "string",
+      "minLength": 10
+    },
+    "surfaceBehavior": {
+      "type": "string",
+      "minLength": 10
+    },
+    "depthModel": {
+      "type": "string",
+      "minLength": 10
+    },
+    "imageryLanguage": {
+      "type": "string",
+      "minLength": 10
+    },
+    "diagramLanguage": {
+      "type": "string",
+      "minLength": 10
+    },
+    "motionLanguage": {
+      "type": "string",
+      "minLength": 10
+    },
+    "signatureMechanism": {
+      "type": "string",
+      "minLength": 10
+    },
+    "noveltyIntent": {
+      "type": "string",
+      "minLength": 10
+    },
+    "identityAnchors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "antiGoals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "SUPERSEDED"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "CREATIVE",
+  "phase": "creative-synthesis",
+  "goal": "",
+  "requiredRefs": [],
+  "payload": {},
+  "omittedRefs": [],
+  "decisionTarget": "",
+  "expiresAfterPhase": false
+}

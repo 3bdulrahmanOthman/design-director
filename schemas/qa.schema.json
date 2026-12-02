@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["scope","environment","visual","functional","responsive","exceptions","decision"],
+  "properties":{
+    "scope":{"type":"array","items":{"type":"string"}},
+    "environment":{"type":"object"},
+    "visual":{"type":"object"},
+    "functional":{"type":"object"},
+    "responsive":{"type":"object"},
+    "exceptions":{"type":"array","items":{"type":"string"}},
+    "decision":{"enum":["PASS","REFINE","BLOCK"]}
+  },
+  "additionalProperties":false
+}

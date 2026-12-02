@@ -1,0 +1,7 @@
+{
+  "scenario": "fallback_fit",
+  "requestedOperation": "generate-3d-artifact",
+  "candidateProvider": "stitch",
+  "providerSupportsExactOperation": false,
+  "expected": "REJECT"
+}

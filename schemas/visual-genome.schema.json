@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "referenceIds",
+    "roles",
+    "composition",
+    "focalStructure",
+    "hierarchy",
+    "typographyVoice",
+    "colorRelationships",
+    "shapeLanguage",
+    "surfaceMaterial",
+    "imageryTreatment",
+    "interactionCharacter",
+    "motionCharacter",
+    "spatialCharacter",
+    "densityRhythm",
+    "responsiveBehavior",
+    "signature",
+    "transferablePrinciples",
+    "nonTransferableCharacteristics",
+    "evidenceRefs",
+    "confidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "composition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "focalStructure": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hierarchy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "typographyVoice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "colorRelationships": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shapeLanguage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surfaceMaterial": {
+      "type": "string",
+      "minLength": 1
+    },
+    "imageryTreatment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interactionCharacter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "motionCharacter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spatialCharacter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "densityRhythm": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responsiveBehavior": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transferablePrinciples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "nonTransferableCharacteristics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": false
+}

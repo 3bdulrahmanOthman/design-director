@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "wpr-neg-unanswered-page-question",
+  "designProgramId": "dp-specimen-archive",
+  "subject": {
+    "artifactType": "RENDERED_ARTIFACT",
+    "artifactId": "render-archive-home-014"
+  },
+  "scales": [
+    {
+      "scale": "COMPONENT",
+      "status": "PASS",
+      "note": "Every card, control, and label variant holds its own craft bar: consistent icon strokes, aligned baselines, and correct states across the specimen tiles.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:tiles",
+        "evidence:inspection-session-31:controls"
+      ]
+    },
+    {
+      "scale": "SECTION",
+      "status": "PASS",
+      "note": "Each section reads well alone: the hero, index band, and case-study spread each carry a clear internal hierarchy and land on the declared grid.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:sections"
+      ]
+    },
+    {
+      "scale": "WHOLE_PAGE",
+      "status": "REFINE",
+      "note": "The scroll holds together but the rhythm reads flat across the middle sections; the page-level verdict is refine, not finish.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:overview",
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    }
+  ],
+  "wholePageChecks": [
+    {
+      "question": "authored-visual-identity",
+      "assessment": "MET",
+      "note": "The lab-glassware world is visible in every band: surface behavior, specimen numerals, and the brand green read as authored decisions, not defaults.",
+      "evidenceRefs": [
+        "evidence:visual-world-v2",
+        "evidence:inspection-session-31:overview"
+      ]
+    },
+    {
+      "question": "focal-sequence",
+      "assessment": "MET",
+      "note": "The eye travels hero specimen, then the oversized index numerals, then the case-study spread; one primary focal point per viewport of scroll.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    },
+    {
+      "question": "intentional-rhythm-variation",
+      "assessment": "CONCERN",
+      "note": "Section spacing and density barely vary from hero to footer; the rhythm reads accidental rather than intentional.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:sections"
+      ]
+    },
+    {
+      "question": "imagery-sufficiency",
+      "assessment": "MET",
+      "note": "Photography and specimen renders carry the chosen world at every section; no band relies on decoration where subject matter was expected.",
+      "evidenceRefs": [
+        "evidence:asset-plan-v2",
+        "evidence:inspection-session-31:overview"
+      ]
+    },
+    {
+      "question": "systematic-repetition",
+      "assessment": "MET",
+      "note": "The tile grid repeats by system: same anatomy, size driven by catalog weight, so repetition reads as the archive's cataloguing rule.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:tiles",
+        "evidence:design-system:grid-tokens"
+      ]
+    },
+    {
+      "question": "world-consistency",
+      "assessment": "MET",
+      "note": "Palette roles, type voice, and surface treatment are the same world from the hero to the footer; no section drops into a generic register.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:overview",
+        "evidence:brand-system:material-language"
+      ]
+    },
+    {
+      "question": "composed-genericity",
+      "assessment": "MET",
+      "note": "Sections viewed together still assert the archive world: the composed page keeps its depth-order idea and never settles into a neutral template.",
+      "evidenceRefs": [
+        "evidence:inspection-session-31:full-scroll"
+      ]
+    }
+  ],
+  "finishDisposition": "REFINE",
+  "evidenceRefs": [
+    "inspection-session-301"
+  ]
+}

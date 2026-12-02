@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "status",
+          "provenance",
+          "temporary",
+          "productionReady"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REFERENCE",
+              "PLACEHOLDER",
+              "EXTERNAL",
+              "GENERATED",
+              "PRODUCTION"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "kind",
+              "source"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "temporary": {
+            "type": "boolean"
+          },
+          "productionReady": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "licenseStatus": {
+            "type": "string"
+          },
+          "dimensions": {
+            "type": "object"
+          },
+          "aspectRatio": {
+            "type": "string"
+          },
+          "responsiveBehavior": {
+            "type": "string"
+          },
+          "accessibility": {
+            "type": "string"
+          },
+          "finalPath": {
+            "type": "string"
+          },
+          "placeholderPath": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PLACEHOLDER"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "temporary": {
+                  "const": true
+                },
+                "productionReady": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "REFERENCE"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "productionReady": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PRODUCTION"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "temporary": {
+                  "const": false
+                },
+                "productionReady": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

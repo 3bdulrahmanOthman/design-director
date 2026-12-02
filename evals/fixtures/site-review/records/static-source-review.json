@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "site-review-fixture-static-source",
+  "designProgramId": "site-review-fixture",
+  "target": "http://127.0.0.1:8765/index.html",
+  "inspectionMode": "STATIC_SOURCE",
+  "scope": ["VISUAL", "CONTENT"],
+  "pages": [
+    {
+      "id": "home",
+      "url": "http://127.0.0.1:8765/index.html",
+      "purpose": "Inspect the authored HTML/CSS source without claiming a rendered or interactive review.",
+      "requiredViewportIds": ["desktop", "mobile"]
+    }
+  ],
+  "viewports": [
+    {"id": "desktop", "class": "DESKTOP", "width": 1440, "height": 900},
+    {"id": "mobile", "class": "MOBILE", "width": 390, "height": 844}
+  ],
+  "observations": [
+    {
+      "id": "obs-source-desktop",
+      "pageId": "home",
+      "viewportId": "desktop",
+      "status": "NOT_TESTED",
+      "observedAt": "2026-11-30T17:26:00.000Z",
+      "note": "Static source cannot confirm the actual desktop rendering, spacing, or contrast; no visual observation is claimed.",
+      "evidenceRefs": []
+    },
+    {
+      "id": "obs-source-mobile",
+      "pageId": "home",
+      "viewportId": "mobile",
+      "status": "NOT_TESTED",
+      "observedAt": "2026-11-30T17:26:10.000Z",
+      "note": "Static source cannot confirm the mobile rendering or responsive behavior; no breakpoint claim is made.",
+      "evidenceRefs": []
+    }
+  ],
+  "journeys": [
+    {
+      "id": "primary-cta",
+      "name": "Primary CTA journey",
+      "steps": [
+        {
+          "id": "step-1",
+          "action": "Activate the primary CTA and reach the selected-work page",
+          "status": "NOT_TESTED",
+          "note": "Static source inspection does not execute navigation or interaction.",
+          "evidenceRefs": []
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "evidenceRefs": ["site/index.html"],
+  "limitations": ["Visual rendering, responsive behavior, and interaction were not inspected from static source."],
+  "disposition": "PARTIAL"
+}

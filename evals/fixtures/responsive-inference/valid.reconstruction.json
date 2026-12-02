@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "resp-inf-valid-reconstruction",
+  "designProgramId": "program-saas-analytics",
+  "taskMode": "RECONSTRUCTION",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 900,
+    "label": "declared reference geometry"
+  },
+  "reconstructionTarget": {
+    "note": "Reproduce the provided desktop reference capture at its declared 1440x900 geometry; literal coordinate matching is the accepted method.",
+    "evidenceRefs": [
+      "evidence:ref-capture-1440"
+    ]
+  },
+  "viewportEvidencePoints": [
+    {
+      "id": "vp-1440",
+      "width": 1440,
+      "height": 900,
+      "label": "reference",
+      "note": "Single reference capture at the declared reconstruction geometry.",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    }
+  ],
+  "evidenceRefs": [
+    "evidence:ref-capture-1440"
+  ],
+  "deliveryScope": "REFERENCE_GEOMETRY_ONLY"
+}

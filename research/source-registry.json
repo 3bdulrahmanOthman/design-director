@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "mobbin",
+      "name": "Mobbin",
+      "roles": [
+        "product_ux",
+        "flows"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "product_ux",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "mobbin",
+      "homepage": "https://mobbin.com",
+      "accessMode": "browser_or_subscription",
+      "bestFor": "real-product screens and flows",
+      "avoidFor": "marketing landing pages",
+      "inspectionCost": "medium"
+    },
+    {
+      "id": "refero",
+      "name": "Refero",
+      "roles": [
+        "product_ux",
+        "patterns",
+        "flows"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "product_ux",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "refero",
+      "homepage": "https://refero.design",
+      "accessMode": "browser_or_subscription",
+      "bestFor": "product UI patterns and flows",
+      "avoidFor": "broad trend discovery",
+      "inspectionCost": "medium"
+    },
+    {
+      "id": "page-flows",
+      "name": "Page Flows",
+      "roles": [
+        "flows",
+        "interaction"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "flows",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "page-flows",
+      "homepage": "https://pageflows.com",
+      "accessMode": "browser_or_subscription",
+      "bestFor": "interaction/task flows",
+      "avoidFor": "pure visual art direction",
+      "inspectionCost": "medium"
+    },
+    {
+      "id": "godly",
+      "name": "Godly",
+      "roles": [
+        "art_direction",
+        "high_end_web"
+      ],
+      "tier": 1,
+      "freshnessDays": 60,
+      "confidence": "medium",
+      "domain": "art_direction",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "godly",
+      "homepage": "https://godly.website",
+      "accessMode": "browser",
+      "bestFor": "high-end art direction",
+      "avoidFor": "dense operational product UX",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "siteinspire",
+      "name": "SiteInspire",
+      "roles": [
+        "web_inspiration",
+        "art_direction"
+      ],
+      "tier": 1,
+      "freshnessDays": 90,
+      "confidence": "medium",
+      "domain": "web_inspiration",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "siteinspire",
+      "homepage": "https://www.siteinspire.com",
+      "accessMode": "browser",
+      "bestFor": "web composition and navigation ideas",
+      "avoidFor": "deep product flow evidence",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "land-book",
+      "name": "Land-book",
+      "roles": [
+        "landing",
+        "web_inspiration"
+      ],
+      "tier": 1,
+      "freshnessDays": 60,
+      "confidence": "medium",
+      "domain": "landing",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "land-book",
+      "homepage": "https://land-book.com",
+      "accessMode": "browser",
+      "bestFor": "landing page composition",
+      "avoidFor": "dense app UI",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "recent-design",
+      "name": "Recent.design",
+      "roles": [
+        "fresh_trends",
+        "web_inspiration",
+        "typography",
+        "motion"
+      ],
+      "tier": 1,
+      "freshnessDays": 14,
+      "confidence": "medium",
+      "domain": "fresh_trends",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "recent-design",
+      "homepage": "https://recent.design",
+      "accessMode": "browser",
+      "bestFor": "fresh visual language",
+      "avoidFor": "stable UX patterns",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "roles": [
+        "web_inspiration",
+        "motion",
+        "art_direction"
+      ],
+      "tier": 2,
+      "freshnessDays": 30,
+      "confidence": "medium",
+      "domain": "web_inspiration",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "awwwards",
+      "homepage": "https://www.awwwards.com",
+      "accessMode": "browser",
+      "bestFor": "experimental web inspiration",
+      "avoidFor": "operational UX evidence",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "jiro",
+      "name": "Jiro",
+      "roles": [
+        "sections",
+        "layout",
+        "components"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "sections",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "jiro",
+      "homepage": "https://jiro.build",
+      "accessMode": "browser",
+      "bestFor": "section/layout patterns",
+      "avoidFor": "product end-to-end flows",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "cta-gallery",
+      "name": "CTA.gallery",
+      "roles": [
+        "cta",
+        "conversion"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "cta",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "cta-gallery",
+      "homepage": "https://www.cta.gallery",
+      "accessMode": "browser",
+      "bestFor": "CTA/conversion patterns",
+      "avoidFor": "application navigation",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "navbar-gallery",
+      "name": "Navbar.gallery",
+      "roles": [
+        "navigation",
+        "menus"
+      ],
+      "tier": 1,
+      "freshnessDays": 180,
+      "confidence": "high",
+      "domain": "navigation",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "navbar-gallery",
+      "homepage": "https://www.navbar.gallery",
+      "accessMode": "browser",
+      "bestFor": "navigation patterns",
+      "avoidFor": "visual identity",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "60fps-design",
+      "name": "60fps.design",
+      "roles": [
+        "motion",
+        "ui_interaction"
+      ],
+      "tier": 1,
+      "freshnessDays": 90,
+      "confidence": "high",
+      "domain": "motion",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "60fps",
+      "homepage": "https://60fps.design",
+      "accessMode": "browser_or_mcp",
+      "bestFor": "UI motion references",
+      "avoidFor": "static layout research",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "motionographer",
+      "name": "Motionographer",
+      "roles": [
+        "motion",
+        "brand_motion",
+        "storytelling"
+      ],
+      "tier": 2,
+      "freshnessDays": 90,
+      "confidence": "medium",
+      "domain": "motion",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "motionographer",
+      "homepage": "https://motionographer.com",
+      "accessMode": "browser",
+      "bestFor": "brand motion/storytelling",
+      "avoidFor": "micro-interaction precision",
+      "inspectionCost": "medium"
+    },
+    {
+      "id": "typewolf",
+      "name": "Typewolf",
+      "roles": [
+        "typography"
+      ],
+      "tier": 1,
+      "freshnessDays": 365,
+      "confidence": "medium",
+      "domain": "typography",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "typewolf",
+      "homepage": "https://www.typewolf.com",
+      "accessMode": "browser",
+      "bestFor": "typography direction and pairing",
+      "avoidFor": "product flow research",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "fonts-in-use",
+      "name": "Fonts In Use",
+      "roles": [
+        "typography",
+        "brand_typography"
+      ],
+      "tier": 1,
+      "freshnessDays": 365,
+      "confidence": "medium",
+      "domain": "typography",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "fonts-in-use",
+      "homepage": "https://fontsinuse.com",
+      "accessMode": "browser",
+      "bestFor": "real-world typography use",
+      "avoidFor": "interaction patterns",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "loadmo-re",
+      "name": "Loadmo.re",
+      "roles": [
+        "mobile",
+        "experimental"
+      ],
+      "tier": 2,
+      "freshnessDays": 90,
+      "confidence": "medium",
+      "domain": "mobile",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "loadmo-re",
+      "homepage": "https://loadmo.re",
+      "accessMode": "browser",
+      "bestFor": "mobile/experimental inspiration",
+      "avoidFor": "desktop enterprise UX",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "posts-design",
+      "name": "Posts.design",
+      "roles": [
+        "social",
+        "brand_visual_language"
+      ],
+      "tier": 2,
+      "freshnessDays": 60,
+      "confidence": "medium",
+      "domain": "social",
+      "selectionNotes": "Use only when its role matches the active research question.",
+      "dedupeKey": "posts-design",
+      "homepage": "https://posts.design",
+      "accessMode": "browser",
+      "bestFor": "social/brand visual language",
+      "avoidFor": "product flow research",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "saasui",
+      "name": "SaaSUI",
+      "roles": [
+        "product_ux",
+        "saas",
+        "dashboards"
+      ],
+      "tier": 2,
+      "freshnessDays": 120,
+      "confidence": "medium",
+      "domain": "product",
+      "selectionNotes": "Use for product UI questions when applicable.",
+      "dedupeKey": "saasui",
+      "homepage": "https://www.saasui.design",
+      "accessMode": "browser",
+      "bestFor": "SaaS/product UI patterns",
+      "avoidFor": "brand identity",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "saasframe",
+      "name": "SaaSFrame",
+      "roles": [
+        "saas",
+        "product_marketing",
+        "product_ux"
+      ],
+      "tier": 2,
+      "freshnessDays": 120,
+      "confidence": "medium",
+      "domain": "saas",
+      "selectionNotes": "Use when the active question concerns SaaS/product surfaces.",
+      "dedupeKey": "saasframe",
+      "homepage": "https://www.saasframe.io",
+      "accessMode": "browser",
+      "bestFor": "SaaS product and marketing references",
+      "avoidFor": "specialized motion research",
+      "inspectionCost": "low"
+    },
+    {
+      "id": "codrops",
+      "name": "Codrops",
+      "roles": [
+        "creative_coding",
+        "interaction",
+        "experimental_web"
+      ],
+      "tier": 2,
+      "freshnessDays": 120,
+      "confidence": "high",
+      "domain": "creative-coding",
+      "selectionNotes": "Use for experimental web interaction/creative coding questions.",
+      "dedupeKey": "codrops",
+      "homepage": "https://tympanus.net/codrops/",
+      "accessMode": "browser",
+      "bestFor": "experimental interaction and creative coding",
+      "avoidFor": "baseline enterprise UX",
+      "inspectionCost": "medium"
+    }
+  ],
+  "routingPolicy": "curated-first-open-second",
+  "aliases": {
+    "loadmore": "loadmo-re"
+  },
+  "selectionPolicy": {
+    "maxSourcesPerQuestion": 3,
+    "maxSameRole": 2,
+    "openDiscoveryAfterCuratedFailure": true,
+    "preferFreshnessFor": [
+      "fresh_trends"
+    ]
+  }
+}

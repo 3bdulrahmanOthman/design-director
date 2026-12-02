@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "stress-run-example",
+  "suiteId": "design-director-cp11",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "cases": [
+    {
+      "caseId": "stress-provider-transient",
+      "status": "NOT_RUN",
+      "evidence": ["Offline contract fixture only."]
+    }
+  ],
+  "contractReadiness": "VERIFIED",
+  "stressExecution": "NOT_RUN",
+  "limitations": ["Target-runtime stress execution is host-specific."]
+}

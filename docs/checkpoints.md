@@ -1,0 +1,55 @@
+# Implementation Checkpoints
+
+Every checkpoint is a four-file review pack: `SPEC.md`, `EVAL.md`, `RESULT.md`, `DECISIONS.md`.
+
+CP0 — Architecture
+
+CP1 — Core
+
+CP2 — Capability Layer (v2)
+
+CP3 — Research / Visual Knowledge
+
+CP4 — Art Direction
+
+CP5 — Generation
+
+CP6 — Critique
+
+CP7 — Recovery
+
+CP8 — Efficiency
+
+CP9 — Handoff/QA
+
+CP10 — Benchmark
+
+CP11 — Stress Test
+
+CP12 — Release
+
+CP13 — Contract Enforcement Foundation
+
+CP14 — Medium Strategy + Output Class
+
+A checkpoint is closed only when its pack is complete and the validation script passes.
+
+
+CP7 recovery records are validated against `schemas/recovery-record.schema.json`; provider-specific recovery routes remain host-specific and are never represented as universal dependencies.
+
+
+## CP15 — Reference Intelligence + Fidelity
+
+Reference mode, identity anchors, evidence-backed fidelity, and negative enforcement.
+
+CP16 — Creative Search + Diversity
+
+CP17 — Domain + Research Routing
+
+CP18 — Multi-Lens Evaluation + Calibration
+
+CP19 — Coverage + Truth + Package Integrity
+
+## CP20 — Site Review + Browser Evidence
+
+Optional evidence-bound review of existing websites across declared pages, desktop/mobile viewports, and safe user journeys. See `research/site-review.md` and `schemas/site-review.schema.json`. Deterministic contract validation and a local live browser fixture review pass at this head (live, screenshot-only, and static-source records with hash-verified evidence); production/target-host live review remains external and is not claimed.

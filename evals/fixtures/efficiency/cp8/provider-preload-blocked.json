@@ -1,0 +1,6 @@
+{
+  "case": "provider-preload-blocked",
+  "loadedProviders": ["stitch"],
+  "activeCapability": "visual_workbench",
+  "justification": "exact operation requires visual workbench"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-safe-with-unjustified",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-landing-021" },
+  "classification": "SAFE",
+  "classificationNote": "Claimed safe despite the tile wall: the repeated identical card grid was recorded but left without a contextual justification, so the classification contradicts its own findings.",
+  "slopFindings": [
+    {
+      "patternId": "identical-tile-repeat",
+      "observation": "Nine equal service tiles repeat one anatomy across two rows with no hierarchy or content-driven variation.",
+      "disposition": "UNJUSTIFIED",
+      "justification": "",
+      "evidenceRefs": ["evidence:inspection-session-33:overview", "evidence:inspection-session-33:tiles"]
+    }
+  ],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "spatialGrammar",
+        "mechanism": "Collapse the nine-tile band into one featured service spread plus a compact index list so the reading order follows the subject's actual service hierarchy.",
+        "evidenceRefs": ["evidence:inspection-session-33:overview", "evidence:content-audit:services"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup"],
+    "uxAccessibilityCheck": {
+      "note": "Collapsed band keeps the same tap targets and label sizes, verified against the accessibility floor in the walkthrough.",
+      "evidenceRefs": ["evidence:ux-walkthrough:task-flow-4"]
+    },
+    "productionConstraintsCheck": {
+      "note": "The collapsed band reuses existing list and spread components from the design system with no new dependencies.",
+      "evidenceRefs": ["evidence:design-system:component-inventory"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-33"]
+}

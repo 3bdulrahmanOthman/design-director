@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "resp-inf-placeholder-statement",
+  "designProgramId": "program-saas-analytics",
+  "taskMode": "DESIGN_INFERENCE",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 900,
+    "label": "desktop reference capture"
+  },
+  "viewportEvidencePoints": [
+    {
+      "id": "vp-1440",
+      "width": 1440,
+      "height": 900,
+      "label": "desktop",
+      "note": "Observed desktop capture with centered container and horizontal navigation.",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "vp-390",
+      "width": 390,
+      "height": 844,
+      "label": "mobile",
+      "note": "Observed mobile capture with drawer navigation and single-column stack.",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    }
+  ],
+  "inferredRules": [
+    {
+      "id": "rule-container",
+      "category": "container-behavior",
+      "statement": "Content sits in a 1200px max-width container centered at wide widths, dropping side gutters to 16px on small screens.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-grid",
+      "category": "grid-layout",
+      "statement": "The 12-column grid collapses to a 4-column grid below 768px and reflows cards into a single column stack under 480px.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    },
+    {
+      "id": "rule-type",
+      "category": "type-scale",
+      "statement": "Headings follow a 1.25 modular scale with line-height tightening from 1.6 to 1.4 on narrow viewports.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-spacing",
+      "category": "spacing-scale",
+      "statement": "Spacing uses an 8px base scale; section padding drops from 96px to 48px at the tablet breakpoint.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-1440"
+      ]
+    },
+    {
+      "id": "rule-breakpoints",
+      "category": "breakpoint-hypotheses",
+      "statement": "Observed structure changes near 768px and 390px; 1024px is hypothesized as a secondary breakpoint for the sidebar.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    },
+    {
+      "id": "rule-image",
+      "category": "image-behavior",
+      "statement": "Placeholder behavior remains tbd for this direction.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    },
+    {
+      "id": "rule-nav",
+      "category": "navigation-transformation",
+      "statement": "The horizontal navigation transforms into a drawer with a menu toggle below 768px.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    },
+    {
+      "id": "rule-cards",
+      "category": "card-list-transformation",
+      "statement": "Three-up card rows stack to one column on small screens, with the card image reordered above the text.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    },
+    {
+      "id": "rule-hierarchy",
+      "category": "mobile-hierarchy",
+      "statement": "On mobile the secondary sidebar content moves below the primary conversion block in the reading order.",
+      "status": "HYPOTHESIS",
+      "evidenceRefs": [
+        "evidence:ref-capture-390"
+      ]
+    }
+  ],
+  "evidenceRefs": [
+    "evidence:ref-capture-1440",
+    "evidence:ref-capture-390"
+  ],
+  "deliveryScope": "REFERENCE_GEOMETRY_ONLY"
+}

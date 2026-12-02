@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-valid-required-escalated",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "visual_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "The direction contract commits to native imagery for the hero narrative; the output class depends on generated visual artifacts to reach its quality bar.",
+  "outputDependency": {
+    "outputClass": "MARKETING_SITE",
+    "phaseStep": "asset execution",
+    "note": "Asset plan marks native imagery as generation-required for the hero system."
+  },
+  "currentAvailability": "TEMPORARILY_FAILED",
+  "availabilityProvenance": {
+    "source": "PROVIDER_PROBE",
+    "note": "Exact-operation probe failed with a transient service error; connectivity and auth were previously valid.",
+    "evidenceRefs": ["ev:probe-generation-op-transient-failure"]
+  },
+  "fallbackClass": "NO_FALLBACK",
+  "qualityImpact": {
+    "level": "BLOCKING",
+    "note": "Without native imagery the hero system collapses to an empty flat composition that no longer meets the declared visual identity bar."
+  },
+  "escalation": {
+    "eligibility": "ELIGIBLE",
+    "hostCatalog": {
+      "note": "Host catalog consulted for a capability instance that satisfies native visual artifact generation at the required quality class.",
+      "evidenceRefs": ["ev:host-catalog-consulted-generation"]
+    },
+    "userDecision": "SWITCH",
+    "note": "User selected switching to the host-offered capability; durable design state is preserved at the resume point before the switch."
+  },
+  "evidenceRefs": ["ev:asset-plan-native-imagery-required", "ev:probe-generation-op-transient-failure"]
+}

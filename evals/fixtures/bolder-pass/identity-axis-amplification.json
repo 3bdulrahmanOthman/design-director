@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-identity-axis-amplification",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "VISUAL_COMP", "artifactId": "comp-north-star-009" },
+  "classification": "FORGETTABLE",
+  "classificationNote": "The composition is technically correct but commits to nothing memorable, so a bounded amplification pass is due; however the pass reaches into the identity anchors, which are constraints, not axes.",
+  "slopFindings": [],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "identityAnchors",
+        "mechanism": "Rework the wordmark lockup spacing and extend the brand mark into a repeating page motif so the identity carries more visual weight.",
+        "evidenceRefs": ["evidence:inspection-session-38:overview"]
+      },
+      {
+        "axis": "spatialGrammar",
+        "mechanism": "Collapse the uniform band layout into one featured specimen spread plus a compact index so the composition commits to the archive's depth order.",
+        "evidenceRefs": ["evidence:visual-world-v2:spatialGrammar", "evidence:inspection-session-38:overview"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup", "anchor:brand-green"],
+    "uxAccessibilityCheck": {
+      "note": "Both moves keep reading order and contrast within the accessibility floor at tested sizes.",
+      "evidenceRefs": ["evidence:contrast-check:hero-pair", "evidence:ux-walkthrough:task-flow-6"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Moves reuse existing grid and motif tokens; no new component class is introduced.",
+      "evidenceRefs": ["evidence:design-system:grid-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-38"]
+}

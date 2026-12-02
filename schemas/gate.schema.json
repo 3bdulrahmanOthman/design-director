@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical Gate Record",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "purpose",
+    "type",
+    "status",
+    "options",
+    "selected",
+    "rationale",
+    "evidence",
+    "humanRequired",
+    "approvalSource",
+    "actorRef",
+    "approvedAt",
+    "authorityContextHash",
+    "timestamp",
+    "reopened",
+    "nextState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "DESIGN_DECISION",
+        "EXTERNAL_ACTION",
+        "CAPABILITY_ADMISSION",
+        "PUBLISH_DEPLOY",
+        "OTHER"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PENDING",
+        "RECOMMENDED",
+        "HUMAN_REVIEW_REQUIRED",
+        "APPROVED",
+        "REJECTED",
+        "REOPENED",
+        "SUPERSEDED"
+      ]
+    },
+    "options": {
+      "type": "array"
+    },
+    "selected": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1
+    },
+    "humanRequired": {
+      "type": "boolean"
+    },
+    "approvalSource": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "USER",
+        "HOST_POLICY",
+        "SYSTEM",
+        null
+      ]
+    },
+    "actorRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approvedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reopened": {
+      "type": "boolean"
+    },
+    "nextState": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorityContextHash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "validationRecords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "APPROVED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "selected",
+          "approvalSource",
+          "authorityContextHash"
+        ]
+      }
+    }
+  ]
+}

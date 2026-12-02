@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "id": "review-example-002",
+  "requestId": "critique-request-002",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "scope": [
+    "visual",
+    "ux",
+    "production"
+  ],
+  "judges": [
+    "design",
+    "ux",
+    "production"
+  ],
+  "requiredJudgeLenses": [
+    "DESIGN",
+    "UX",
+    "PRODUCTION"
+  ],
+  "judgeResults": [
+    {
+      "schemaVersion": 1,
+      "id": "judge-design-002",
+      "reviewId": "review-example-002",
+      "lens": "DESIGN",
+      "status": "PASS",
+      "decision": "PASS",
+      "scope": [
+        "whole-page"
+      ],
+      "dimensions": [
+        {
+          "dimension": "composition",
+          "status": "PASS",
+          "observation": "Primary content remains dominant.",
+          "evidenceRefs": [
+            "capture://artifact-002/v1/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true,
+        "notes": "Judged without generator rationale."
+      },
+      "evidenceRefs": [
+        "capture://artifact-002/v1/desktop"
+      ],
+      "calibrationRefs": [
+        "beautiful-wrong-001",
+        "faithful-derivative-001"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "judge-ux-002",
+      "reviewId": "review-example-002",
+      "lens": "UX",
+      "status": "PASS",
+      "decision": "PASS",
+      "scope": [
+        "navigation",
+        "content"
+      ],
+      "dimensions": [
+        {
+          "dimension": "navigation",
+          "status": "PASS",
+          "observation": "Navigation supports the primary job.",
+          "evidenceRefs": [
+            "capture://artifact-002/v1/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true
+      },
+      "evidenceRefs": [
+        "capture://artifact-002/v1/desktop"
+      ],
+      "calibrationRefs": [
+        "ux-generic-001"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "judge-production-002",
+      "reviewId": "review-example-002",
+      "lens": "PRODUCTION",
+      "status": "PASS",
+      "decision": "PASS",
+      "scope": [
+        "artifact",
+        "responsive"
+      ],
+      "dimensions": [
+        {
+          "dimension": "responsiveFeasibility",
+          "status": "PASS",
+          "observation": "The chosen construction is credible to implement.",
+          "evidenceRefs": [
+            "capture://artifact-002/v1/desktop"
+          ]
+        }
+      ],
+      "findings": [],
+      "independence": {
+        "mode": "separate-context",
+        "generatorRationaleExcluded": true
+      },
+      "evidenceRefs": [
+        "capture://artifact-002/v1/desktop"
+      ],
+      "calibrationRefs": [
+        "technical-weak-001"
+      ]
+    }
+  ],
+  "artifactRefs": [
+    {
+      "artifactId": "artifact-002",
+      "version": "v1",
+      "locator": "capture://artifact-002/v1/desktop"
+    }
+  ],
+  "independence": {
+    "mode": "separate-context",
+    "generatorRationaleExcluded": true,
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independenceRequired": true,
+    "confidence": "REDUCED",
+    "handling": {
+      "class": "REDUCED_CONFIDENCE",
+      "note": "Single-model run: the review shares the creator's model, so the PASS carries reduced confidence until a distinct reviewer authority confirms it."
+    },
+    "notes": "Multi-lens review uses separated role context; same-model review is labeled honestly, never as independent."
+  },
+  "findings": [],
+  "rootCauses": [],
+  "decision": "PASS",
+  "nextAction": "STOP",
+  "convergence": {
+    "iteration": 1,
+    "materialFindingsResolved": 0,
+    "remainingMaterialFindings": 0,
+    "qualityTrend": "IMPROVING"
+  },
+  "calibrationRefs": [
+    "beautiful-wrong-001",
+    "faithful-derivative-001",
+    "technical-weak-001",
+    "semantic-generic-001"
+  ]
+}

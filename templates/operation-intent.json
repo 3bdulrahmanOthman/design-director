@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "operation-intent-001",
+  "operation": "AUDIT",
+  "source": "USER_EXPLICIT",
+  "confidence": 1,
+  "status": "RESOLVED",
+  "scope": "Review the defined design surfaces and requirements.",
+  "requestedOutcome": "A complete evidence-backed audit report.",
+  "rationale": "The user explicitly requested a systematic audit.",
+  "constraints": ["Do not modify the audited subject without separate authorization."],
+  "alternatives": []
+}

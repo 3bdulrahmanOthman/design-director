@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "research-plan-bad-too-much",
+  "designProgramId": "program-017",
+  "domainSelectionId": "domain-selection-017",
+  "status": "ACTIVE",
+  "depth": "STANDARD",
+  "maxSearches": 4,
+  "maxInspections": 6,
+  "questions": [
+    {
+      "id": "rq-composition",
+      "class": "COMPOSITION",
+      "materiality": "MATERIAL",
+      "decisionImpact": "HIGH",
+      "purpose": "Resolve page composition and visual hierarchy for the guide.",
+      "sourceRoles": [
+        "sections",
+        "layout",
+        "art_direction"
+      ],
+      "required": true,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-brand",
+      "class": "BRAND",
+      "materiality": "MATERIAL",
+      "decisionImpact": "HIGH",
+      "purpose": "Determine which identity signals must remain or evolve.",
+      "sourceRoles": [
+        "art_direction",
+        "typography",
+        "web_inspiration"
+      ],
+      "required": true,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-imagery",
+      "class": "IMAGERY",
+      "materiality": "MATERIAL",
+      "decisionImpact": "MEDIUM",
+      "purpose": "Determine imagery treatment consistent with the reference and product truth.",
+      "sourceRoles": [
+        "art_direction",
+        "web_inspiration"
+      ],
+      "required": true,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-nav2",
+      "class": "NAVIGATION",
+      "materiality": "MATERIAL",
+      "decisionImpact": "MEDIUM",
+      "purpose": "extra",
+      "sourceRoles": [
+        "navigation"
+      ],
+      "required": false,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-motion2",
+      "class": "MOTION",
+      "materiality": "MATERIAL",
+      "decisionImpact": "LOW",
+      "purpose": "extra",
+      "sourceRoles": [
+        "motion"
+      ],
+      "required": false,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-type",
+      "class": "TYPOGRAPHY",
+      "materiality": "MATERIAL",
+      "decisionImpact": "MEDIUM",
+      "purpose": "extra",
+      "sourceRoles": [
+        "typography"
+      ],
+      "required": false,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-mobile",
+      "class": "MOBILE",
+      "materiality": "MATERIAL",
+      "decisionImpact": "MEDIUM",
+      "purpose": "extra",
+      "sourceRoles": [
+        "mobile"
+      ],
+      "required": false,
+      "resolvedBy": "RESEARCH"
+    },
+    {
+      "id": "rq-extra",
+      "class": "COMPOSITION",
+      "materiality": "NON_MATERIAL",
+      "decisionImpact": "LOW",
+      "purpose": "extra",
+      "sourceRoles": [],
+      "required": false,
+      "resolvedBy": "NOT_APPLICABLE"
+    }
+  ],
+  "stopCondition": {
+    "type": "EVIDENCE_SATURATED",
+    "maxMaterialQuestions": 4
+  },
+  "selectionRationale": "Only research questions that can change composition, identity, or imagery decisions.",
+  "conflictsExpected": true
+}

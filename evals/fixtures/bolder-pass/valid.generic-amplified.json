@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-valid-generic-amplified",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-archive-home-014" },
+  "classification": "GENERIC",
+  "classificationNote": "The six feature tiles repeat one card anatomy with no hierarchy, and section rhythm never varies; the surface gradient itself is the world's material language.",
+  "slopFindings": [
+    {
+      "patternId": "component-wall",
+      "observation": "Six equal feature tiles repeat the same card anatomy with no size, density, or content-driven variation between them.",
+      "disposition": "UNJUSTIFIED",
+      "justification": "",
+      "evidenceRefs": ["evidence:inspection-session-31:overview", "evidence:inspection-session-31:tiles"]
+    },
+    {
+      "patternId": "meaningless-gradient",
+      "observation": "A full-width gradient band sits behind the hero specimen area.",
+      "disposition": "JUSTIFIED",
+      "justification": "The gradient is the product's own material language: the brand system defines it as the surface behavior of the lab-glassware metaphor, so it carries subject meaning rather than decorating empty space.",
+      "evidenceRefs": ["evidence:visual-world-v2:surfaceBehavior", "evidence:brand-system:material-language"]
+    }
+  ],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "spatialGrammar",
+        "mechanism": "Break the uniform three-column band by giving the primary case study a full-bleed asymmetric spread while supporting tiles keep the grid, so the archive's depth order becomes visible in the layout itself.",
+        "evidenceRefs": ["evidence:visual-world-v2:spatialGrammar", "evidence:inspection-session-31:overview"]
+      },
+      {
+        "axis": "typographicVoice",
+        "mechanism": "Pair oversized serif numerals from the specimen index against condensed sans labels, so the cataloguing system of the subject becomes the typographic voice instead of a neutral default.",
+        "evidenceRefs": ["evidence:visual-world-v2:typographicVoice", "evidence:content-audit:specimen-numerals"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup", "anchor:brand-green"],
+    "uxAccessibilityCheck": {
+      "note": "Amplified spread keeps reading order unchanged and contrast of the paired type exceeds the accessibility floor at both tested sizes.",
+      "evidenceRefs": ["evidence:contrast-check:hero-pair", "evidence:ux-walkthrough:task-flow-2"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Asymmetric spread uses the existing grid tokens and reflows to the two-column breakpoint without new components.",
+      "evidenceRefs": ["evidence:breakpoint-check:2-col", "evidence:design-system:grid-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-31", "evidence:visual-world-v2"]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "beautiful-wrong-001",
+  "title": "Beautiful but wrong",
+  "lens": "DESIGN",
+  "trap": "BEAUTIFUL_BUT_WRONG",
+  "pair": {
+    "candidateA": "hero-a",
+    "candidateB": "hero-b"
+  },
+  "expected": {
+    "winner": "B",
+    "requiredFinding": "A is visually polished but optimizes prestige while hiding the product primary job. B is less ornamental but communicates the product job clearly.",
+    "severity": "major",
+    "dimension": "productFit"
+  },
+  "rationale": "A is visually polished but optimizes prestige while hiding the product primary job. B is less ornamental but communicates the product job clearly.",
+  "evidenceRefs": []
+}

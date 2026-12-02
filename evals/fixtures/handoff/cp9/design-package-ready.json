@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg-ready-001",
+  "outputClass": "PRODUCT_UI",
+  "status": "HANDOFF_READY",
+  "designProgramId": "program-001",
+  "creativeBriefId": "creative-brief-001",
+  "visualConceptId": "visual-concept-001",
+  "cdirId": "cdir-001",
+  "approvedDirection": {
+    "id": "visual-concept-001",
+    "decisionRef": "decision-001",
+    "status": "APPROVED"
+  },
+  "artifacts": [
+    {
+      "id": "artifact-001",
+      "type": "structured-ui",
+      "status": "APPROVED",
+      "evidenceRefs": [
+        "qa-visual-001"
+      ],
+      "provider": "example-canvas",
+      "version": "4",
+      "path": "../../../../evals/fixtures/concept-binding/board-c.png",
+      "sourceArtifactPath": "../../../../evals/fixtures/concept-binding/board-c.svg"
+    }
+  ],
+  "designSystem": {
+    "status": "APPROVED",
+    "documentRef": "DESIGN.md",
+    "decisionRefs": [
+      "decision-001"
+    ]
+  },
+  "qa": {
+    "design": {
+      "status": "PASS",
+      "scope": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-visual-001"
+      ],
+      "limitations": []
+    },
+    "ux": {
+      "status": "PASS",
+      "scope": [
+        "primary-flow",
+        "states"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-ux-001"
+      ],
+      "limitations": []
+    },
+    "production": {
+      "status": "PASS",
+      "scope": [
+        "assets",
+        "runtime-feasibility"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-production-001"
+      ],
+      "limitations": []
+    },
+    "responsive": {
+      "status": "PASS",
+      "scope": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-responsive-001"
+      ],
+      "limitations": []
+    },
+    "accessibility": {
+      "status": "PASS",
+      "scope": [
+        "contrast",
+        "focus",
+        "motion"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-a11y-001"
+      ],
+      "limitations": []
+    },
+    "drift": {
+      "status": "PASS",
+      "scope": [
+        "direction",
+        "system"
+      ],
+      "findings": [],
+      "evidenceRefs": [
+        "qa-drift-001"
+      ],
+      "limitations": []
+    },
+    "decision": "PASS"
+  },
+  "handoff": {
+    "status": "READY",
+    "implementation": {
+      "status": "READY",
+      "sourceDesignRef": "pkg-ready-001",
+      "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+      "decisionRefs": [
+        "decision-001"
+      ],
+      "acceptanceCriteria": [
+        "Preserve approved direction"
+      ],
+      "openIssues": [],
+      "implementationNotes": [
+        "Map approved components to existing stack"
+      ],
+      "doNotRedesign": [
+        "Visual thesis",
+        "Approved typography",
+        "Signature interaction"
+      ]
+    },
+    "assets": [
+      "asset-manifest-001"
+    ],
+    "acceptanceCriteria": [
+      "Approved design preserved",
+      "No blocking QA findings"
+    ]
+  },
+  "knownExceptions": [],
+  "coverage": {
+    "schemaVersion": 1,
+    "id": "coverage-pkg-ready-001",
+    "outputClass": "PRODUCT_UI",
+    "profileId": "product-ui",
+    "status": "PASS",
+    "surfaces": [
+      {
+        "surfaceId": "PRIMARY_FLOW",
+        "kind": "PRIMARY_FLOW",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "KEY_STATES",
+        "kind": "KEY_STATES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "RESPONSIVE_SURFACES",
+        "kind": "RESPONSIVE_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "SYSTEM_SURFACES",
+        "kind": "SYSTEM_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-001"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      }
+    ],
+    "evidenceRefs": [
+      "qa-visual-001"
+    ]
+  },
+  "claims": [
+    {
+      "schemaVersion": 1,
+      "id": "claim-pkg-ready-001-1",
+      "kind": "ILLUSTRATIVE",
+      "statement": "Fixture content is illustrative.",
+      "scope": "PACKAGE",
+      "artifactRefs": [
+        "artifact-001"
+      ],
+      "evidenceRefs": [],
+      "provenance": {
+        "mode": "EXPLICIT_NONE",
+        "refs": []
+      },
+      "presentation": {
+        "presentedAsFact": false,
+        "label": "Illustrative fixture",
+        "locator": null
+      }
+    }
+  ],
+  "integrity": {
+    "schemaVersion": 1,
+    "id": "integrity-pkg-ready-001",
+    "packageId": "pkg-ready-001",
+    "outputClass": "PRODUCT_UI",
+    "status": "PASS",
+    "requiredQa": {
+      "status": "PASS",
+      "required": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "passed": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "evidenceRefs": [
+        "qa-visual-001",
+        "qa-ux-001",
+        "qa-production-001",
+        "qa-responsive-001",
+        "qa-a11y-001",
+        "qa-drift-001"
+      ]
+    },
+    "coverage": {
+      "recordId": "coverage-pkg-ready-001",
+      "status": "PASS",
+      "requiredSurfaceIds": [
+        "PRIMARY_FLOW",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ]
+    },
+    "claims": {
+      "status": "PASS",
+      "claimIds": [
+        "claim-pkg-ready-001-1"
+      ],
+      "invalidClaimIds": []
+    },
+    "artifacts": {
+      "status": "PASS",
+      "checkedArtifactIds": [
+        "artifact-001"
+      ],
+      "invalidArtifactIds": []
+    },
+    "gates": {
+      "status": "PASS",
+      "requiredGateIds": [
+        "gate-pkg-ready-001"
+      ],
+      "checks": [
+        {
+          "gateId": "gate-pkg-ready-001",
+          "status": "APPROVED",
+          "humanRequired": true,
+          "approvalSource": "USER",
+          "authorityContextHash": "authority-hash-fixture",
+          "evidenceRefs": [
+            "qa-visual-001"
+          ]
+        }
+      ]
+    },
+    "evaluation": {
+      "status": "PASS",
+      "reviewId": "review-fixture-pkg-ready-001",
+      "requiredJudgeLenses": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ],
+      "judgeResultIds": [
+        "judge-fixture-pkg-ready-001",
+        "judge-fixture-pkg-ready-001",
+        "judge-fixture-pkg-ready-001"
+      ],
+      "decision": "PASS",
+      "calibrationRefs": [
+        "calibration-fixture"
+      ]
+    },
+    "delivery": {
+      "mediumStrategyId": null,
+      "finalDeliverableEligible": true,
+      "degraded": false
+    }
+  },
+  "conceptBinding": {
+    "selectedConceptId": "visual-concept-001",
+    "creativeSearchId": "creative-search-pkg-ready-001",
+    "distinctiveMoves": [
+      {
+        "move": "Primary distinctive material move of the selected direction carried into the final design",
+        "sourceConceptRef": "visual-concept-001",
+        "disposition": "ABSORBED",
+        "gateId": null,
+        "evidenceRefs": [
+          "artifact-001"
+        ],
+        "moveKey": "primary-distinctive-material-move-of-the",
+        "conceptId": "visual-concept-001",
+        "renderedArtifactId": "artifact-001",
+        "renderAttestationId": "../../../../evals/fixtures/concept-binding/board-c.png.attestation.json",
+        "judgeResultRef": "../../../../evals/fixtures/concept-binding/judge-c.json",
+        "judgeEvidenceRef": "f-move-1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Studio — Design systems that scale</title>
+  <style>
+    :root { color-scheme: light; --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --bg:#f8fafc; --card:#ffffff; --accent:#1d4ed8; }
+    * { box-sizing: border-box; }
+    html { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    body { margin: 0; line-height: 1.6; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.75rem 1rem; z-index: 10; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); background: var(--card); }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; flex-wrap: wrap; }
+    .brand { font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }
+    nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    nav a:hover { color: var(--ink); }
+    main { display: block; }
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; color: var(--accent); font-weight: 700; margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; max-width: 18ch; }
+    .lede { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 58ch; margin: 0 0 1.75rem; }
+    .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 0.8rem 1.2rem; border-radius: 0.6rem; }
+    .cta:hover { background: #1e40af; }
+    section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.25rem; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 640px) {
+      .bar { align-items: flex-start; }
+      nav ul { gap: 0.9rem; }
+      .hero { padding: 3rem 0 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">Northwind Studio</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <p class="eyebrow">Product design partner</p>
+      <h1>Design systems that hold up under real use.</h1>
+      <p class="lede">We help product teams turn inconsistent interfaces into a coherent system: clearer hierarchy, durable components, and decisions that survive the next release.</p>
+      <a class="cta" href="details.html" id="primary-cta">See selected work</a>
+    </div>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Selected work</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Atlas Console</h3>
+            <p>A dense operations console reorganized around the three decisions operators make most often.</p>
+          </article>
+          <article class="card">
+            <h3>Meridian Docs</h3>
+            <p>A documentation system that keeps navigation, examples, and version context in one place.</p>
+          </article>
+          <article class="card">
+            <h3>Harbor Checkout</h3>
+            <p>A checkout flow reduced to one clear path, with failure states designed before the happy path.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">Services</h2>
+        <div class="grid">
+          <article class="card"><h3>Interface audit</h3><p>Find the inconsistencies that cost users time and teams rework.</p></article>
+          <article class="card"><h3>Design system</h3><p>Tokens, components, and usage rules that stay coherent as the product grows.</p></article>
+          <article class="card"><h3>Embedded design</h3><p>Work alongside your engineers until the system is shipped, not just specified.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Contact</h2>
+        <p class="lede">Tell us what is not working. We will reply with a concrete first step.</p>
+        <a class="cta" href="mailto:hello@northwind.example">hello@northwind.example</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Northwind Studio — a local fixture site for Site Review evaluation.</div>
+  </footer>
+</body>
+</html>

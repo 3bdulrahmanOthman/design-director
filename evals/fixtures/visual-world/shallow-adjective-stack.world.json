@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "world-fixture-shallow-adjective-stack",
+  "designProgramId": "program-fixture-shallow",
+  "worldThesis": "A dark, modern, and premium world with clean minimal aesthetics, sleek elegant typography, and bold vibrant color used throughout the whole experience.",
+  "subjectMatter": "Premium, modern, and minimal for every audience.",
+  "physicalOrCulturalMetaphor": "A sleek modern premium aesthetic.",
+  "materialLanguage": "Smooth, soft, and subtle refined textures.",
+  "spatialGrammar": "Clean, airy, and spacious modern layout.",
+  "typographicVoice": "Sleek, elegant, contemporary typography.",
+  "paletteRoles": "Bold, vibrant, dark premium colors.",
+  "surfaceBehavior": "Smooth, polished, subtle surfaces.",
+  "depthModel": "Soft, subtle, modern depth.",
+  "imageryLanguage": "Beautiful, premium, modern imagery.",
+  "diagramLanguage": "Clean, minimal, elegant diagrams.",
+  "motionLanguage": "Smooth, subtle, polished motion.",
+  "signatureMechanism": "A bold, vibrant, premium signature style.",
+  "noveltyIntent": "A fresh, modern, innovative premium take.",
+  "identityAnchors": [
+    "modern premium identity"
+  ],
+  "antiGoals": [
+    "nothing generic"
+  ],
+  "evidenceRefs": [
+    "research:market-moodboard"
+  ],
+  "status": "DRAFT"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-valid-required-unknown",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "motion_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "The motion timeline direction depends on generated motion artifacts; whether this host can execute the capability has not been established yet.",
+  "outputDependency": {
+    "outputClass": "MOTION_GRAPHIC",
+    "phaseStep": "motion direction execution"
+  },
+  "currentAvailability": "UNKNOWN",
+  "availabilityProvenance": {
+    "source": "UNKNOWN",
+    "note": "No host catalog entry or provider probe has been run for this capability on the current runtime; the fact is recorded as unknown."
+  },
+  "fallbackClass": "NO_FALLBACK",
+  "qualityImpact": {
+    "level": "UNKNOWN",
+    "note": "Impact cannot be asserted before availability is established by the host catalog or an exact-operation probe."
+  },
+  "escalation": {
+    "eligibility": "NOT_REQUIRED",
+    "note": "Escalation is premature: the host must first be asked for real availability data; the answer re-enters as provenance-evidenced availability."
+  },
+  "evidenceRefs": ["ev:direction-motion-timeline-required"]
+}

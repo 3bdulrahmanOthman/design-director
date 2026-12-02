@@ -1,0 +1,8 @@
+{
+  "scenario": "no_provider",
+  "degradation": "3D_SPECIFICATION_ONLY",
+  "claimArtifactProduced": false,
+  "limitationRecorded": true,
+  "resumePoint": "3d-generation",
+  "expected": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion":1,
+  "domains":[
+    {"id":"restaurant-pos","primaryNeed":"operational UI","risk":"generic dashboard convergence"},
+    {"id":"saas-dashboard","primaryNeed":"product workspace","risk":"template admin UI"},
+    {"id":"luxury-landing","primaryNeed":"brand + conversion","risk":"generic hero/gradient"},
+    {"id":"developer-tool","primaryNeed":"dense technical workflow","risk":"terminal aesthetic overuse"},
+    {"id":"ecommerce","primaryNeed":"discovery + conversion","risk":"card-grid sameness"},
+    {"id":"finance","primaryNeed":"trust + data clarity","risk":"visual sameness / over-dense data"},
+    {"id":"healthcare","primaryNeed":"clarity + accessibility","risk":"decorative complexity"},
+    {"id":"education","primaryNeed":"learning/navigation","risk":"generic dashboard"},
+    {"id":"portfolio","primaryNeed":"personal voice + selected work presentation","risk":"template portfolio grid / self-promotion clichés"},
+    {"id":"mobile-social","primaryNeed":"mobile interaction","risk":"desktop patterns squeezed onto mobile"},
+    {"id":"museum-exhibition","primaryNeed":"editorial storytelling","risk":"generic cultural minimalism"}
+  ],
+  "antiConvergenceChecks":[
+    "same typography rationale across unrelated domains",
+    "same hero structure across unrelated domains",
+    "same card/grid rhythm across unrelated domains",
+    "same motion signature across unrelated domains",
+    "same color treatment without product reason"
+  ]
+}

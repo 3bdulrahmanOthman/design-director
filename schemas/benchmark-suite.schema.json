@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["schemaVersion", "id", "version", "purpose", "arms", "cases", "liveMetrics", "subjectiveMetrics", "objectiveMetrics", "reviewProtocol", "weakModelMatrix"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "minimum": 1},
+    "id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "purpose": {"type": "string", "minLength": 20},
+    "arms": {"type": "object", "required": ["baseline", "candidate"]},
+    "cases": {"type": "array", "minItems": 15},
+    "liveMetrics": {"type": "array", "minItems": 8},
+    "subjectiveMetrics": {"type": "array", "minItems": 3},
+    "objectiveMetrics": {"type": "array", "minItems": 5},
+    "reviewProtocol": {"type": "object", "required": ["subjectiveComparison", "minimumReviewers", "sameTaskInput", "sameProjectTruth", "generatorMayJudgeOwnOutput", "qualityGate"]},
+    "weakModelMatrix": {"type": "object", "required": ["modelClasses", "arms", "purpose", "requiredMetrics", "interpretation"]}
+  }
+}

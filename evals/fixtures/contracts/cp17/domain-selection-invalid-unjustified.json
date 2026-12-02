@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-selection-bad-unjustified",
+  "designProgramId": "program-017",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "status": "READY",
+  "maxActiveDomains": 3,
+  "taskSignals": [
+    "identity-sensitive",
+    "explanatory"
+  ],
+  "activeDomains": [
+    "web-marketing",
+    "editorial-content",
+    "creative-coding"
+  ],
+  "activationEvidence": [
+    {
+      "domainId": "web-marketing",
+      "reasonCodes": [
+        "OUTPUT_CLASS"
+      ]
+    },
+    {
+      "domainId": "editorial-content",
+      "reasonCodes": [
+        "OUTPUT_CLASS"
+      ]
+    }
+  ],
+  "omittedDomains": [
+    "product-ui",
+    "motion-graphics"
+  ]
+}

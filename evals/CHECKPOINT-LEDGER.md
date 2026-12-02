@@ -1,0 +1,37 @@
+# Checkpoint Ledger — design-director 2.1.0
+
+v2.1.0 release checkpoint lineage. The previous public v1.0.0 tree remains the historical baseline; CP0–CP12 document the staged v2 rewrite and release line; CP13–CP20 document the post-release contract/design-engine hardening line.
+
+Canonical checkpoint identity: `evals/checkpoints/canonical-map.json` (validated by `scripts/run-checkpoints.mjs`).
+
+| Checkpoint | Baseline status | Evidence | Review |
+|---|---|---|---|
+| CP0 | PASS | architecture review + pack | reconciled against implementation |
+| CP1 | PASS | core + schemas + pack | state contract aligned |
+| CP2 | PASS | capability registry + provider state + pack | exact operation enforced |
+| CP3 | PASS | research registry/evidence + pack | adaptive research enforced |
+| CP4 | PASS | thesis/brief/concepts + pack | synthesis, meaningful diversity, anti-generic gate |
+| CP5 | PASS | generation/canvas contracts + pack | provider claims require artifact evidence |
+| CP6 | PASS | critique/verification + pack | root-cause refinement |
+| CP7 | PASS | recovery matrix/policies + pack | side-effect boundaries explicit |
+| CP8 | PASS | context/token/QA economy + pack | budgets and compression enforced |
+| CP9 | PASS | handoff/QA/accessibility + pack | visual and functional separated |
+| CP10 | PASS (contract-level) | fixed benchmark suite + pack | live model/provider quality and pairwise review remain host-specific |
+| CP11 | PASS (contract-level) | stress scenarios + pack | offline stress contracts validated; live stress NOT_RUN |
+| CP12 | PASS (release candidate) | package validation + pack | remaining limitations documented |
+| CP13 | PASS (contract + deterministic boundary harness) | gate/state schema + host-authority context + state-to-state transition harness + negative fixtures | material state transitions and approval authority enforced before advancement |
+| CP14 | PASS (contract + deterministic medium/output harness) | output-class + medium-strategy schemas + compatibility registry + fallback eligibility fixtures | canonical medium selection and output-class compatibility enforced before generation |
+| CP15 | PASS (contract + deterministic reference/fidelity harness) | reference analysis/fidelity schemas + identity treatment rules + negative fixtures | reference identity and fidelity are enforced against the actual design subject |
+| CP16 | PASS (contract + deterministic creative-search harness) | Creative Search schema + computed diversity + negative fixtures | materially distinct directions are required before convergence |
+| CP17 | PASS (contract + deterministic routing harness) | domain selection + research-plan schemas + bounded routing rules | domains/research are need-driven, bounded, and question-first |
+| CP18 | PASS (contract + deterministic evaluation harness) | judge-result + calibration schemas + output-class lens policy | required evaluation lenses, calibration, and independence are enforced |
+| CP19 | PASS (contract + deterministic package-integrity harness) | coverage + claim + package-integrity schemas + negative fixtures | final status is fail-closed on coverage, truth, QA, artifacts, gates, evaluation, and delivery |
+| CP20 | PASS (contract + deterministic semantic validator + local live fixture review) | Site Review schema + page/viewport/journey evidence contract + semantic validator | local live fixture review, screenshot-only review, static-source review, and negative invariants executed; production live review external |
+
+Current candidate status at this branch head: CP3 = PASS (contract-level, maintainer-recorded); CP12 = NOT_RUN (current release acceptance not completed); CP17 = PASS (contract + deterministic routing harness, maintainer-recorded); CP20 = PASS (contract + deterministic semantic validator + local fixture review, maintainer-recorded). The prior CP12 `PASS` is historical baseline evidence, not current release approval. The latest hosted CI run (#14) failed in `renderer-security` after `npm ci` passed; the browser render error remains unexplained, and a rerun is deferred because the Actions usage limit is exhausted. Live provider/runtime evidence remains `NOT_RUN` and is not inferred from static or local-fixture validation.
+
+SKILL body-line ceiling re-baselined 460 → 480 for CP20 (2026-11-29), covering reference-intake and Site Review routing plus their disclosure-map entries. `context-audit` and `validate-skill` enforce the same ceiling.
+
+## Review rule
+
+Green syntax/tests do not equal live integration proof. Provider use, real model quality, quota state, and token measurements must be recorded only when observed in the target runtime.

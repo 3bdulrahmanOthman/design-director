@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Design Director — adaptive design-direction skill for AI agents">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9431c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" fill="#ffffff"/>
+
+  <!-- crop marks -->
+  <g stroke="#afb8c1" stroke-width="1.5" fill="none">
+    <path d="M28,52 V28 H52"/><path d="M1148,28 H1172 V52"/>
+    <path d="M1172,368 V392 H1148"/><path d="M52,392 H28 V368"/>
+  </g>
+
+  <!-- eyebrow -->
+  <text x="600" y="112" text-anchor="middle" class="mono" font-size="13" letter-spacing="4" fill="#59636e">AGENT SKILL · v2.0.1</text>
+
+  <!-- title -->
+  <text x="600" y="206" text-anchor="middle" class="sans" font-size="76" font-weight="700" letter-spacing="-1.5" fill="#1f2328">Design Director</text>
+  <!-- markup-pen underline under "Director" -->
+  <path d="M578,231 C660,239 790,225 872,232" stroke="#c9431c" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.92"/>
+
+  <!-- one-line positioning -->
+  <text x="600" y="272" text-anchor="middle" class="sans" font-size="21" fill="#59636e">An adaptive AI design-direction skill for research-driven, evidence-backed interface design.</text>
+
+  <!-- divider -->
+  <line x1="430" y1="312" x2="770" y2="312" stroke="#d1d9e0" stroke-width="1"/>
+
+  <!-- pipeline -->
+  <text x="600" y="352" text-anchor="middle" class="mono" font-size="13.5" fill="#59636e"><tspan>intent</tspan><tspan fill="#c9431c">  →  </tspan><tspan>research</tspan><tspan fill="#c9431c">  →  </tspan><tspan>evidence</tspan><tspan fill="#c9431c">  →  </tspan><tspan>art direction</tspan><tspan fill="#c9431c">  →  </tspan><tspan>critique</tspan><tspan fill="#c9431c">  →  </tspan><tspan>handoff</tspan></text>
+</svg>

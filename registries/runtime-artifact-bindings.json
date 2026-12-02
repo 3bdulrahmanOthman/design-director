@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "policy": "Runtime artifacts are fail-closed: an artifact type that is not bound here is BLOCKED, and an artifact that fails its canonical schema is BLOCKED and may not be referenced by the next phase, evaluation, or gate.",
+  "bindings": {
+    "reference-analysis": "schemas/reference-analysis.schema.json",
+    "reference-fidelity": "schemas/reference-fidelity.schema.json",
+    "medium-strategy": "schemas/medium-strategy.schema.json",
+    "creative-search": "schemas/creative-search.schema.json",
+    "gate": "schemas/gate.schema.json",
+    "evaluation": "schemas/judge-result.schema.json",
+    "design-package": "schemas/design-package.schema.json",
+    "coverage": "schemas/coverage-record.schema.json",
+    "claim": "schemas/claim.schema.json",
+    "package-integrity": "schemas/package-integrity.schema.json",
+    "visual-inspection-session": "schemas/visual-inspection-session.schema.json",
+    "validation-record": "schemas/validation-record.schema.json",
+    "render-attestation": "schemas/render-attestation.schema.json"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "purpose",
+    "auth",
+    "permissions",
+    "prerequisites",
+    "category",
+    "triggers",
+    "providers",
+    "requiredOperations",
+    "fallback",
+    "recovery",
+    "autonomy",
+    "costClass"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiredOperations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optionalOperations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recovery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "autonomy": {
+      "type": "object"
+    },
+    "providerSelection": {
+      "type": "object"
+    },
+    "costClass": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "sideEffects": {
+      "type": "string"
+    },
+    "degradation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "category": {
+      "type": "string"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permissions": {
+      "type": "object"
+    },
+    "auth": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

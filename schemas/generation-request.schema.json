@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "outputClass",
+    "artifactClass",
+    "operation",
+    "mediumStrategyId",
+    "medium",
+    "generationBrief",
+    "inputRefs",
+    "constraints",
+    "qualityGate",
+    "fallback",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeBriefId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "visualConceptId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "cdirId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "outputClass": {
+      "$ref": "output-class.schema.json"
+    },
+    "artifactClass": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "generate-artifact",
+        "retrieve-artifact",
+        "edit-artifact",
+        "generate-variant",
+        "compose-artifact"
+      ]
+    },
+    "medium": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generationBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective",
+        "visualThesis",
+        "hierarchy",
+        "visualGrammar",
+        "contentAnchors",
+        "acceptanceCriteria"
+      ],
+      "properties": {
+        "objective": {
+          "type": "string",
+          "minLength": 10
+        },
+        "visualThesis": {
+          "type": "string",
+          "minLength": 10
+        },
+        "hierarchy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visualGrammar": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "contentAnchors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "inputRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "designProgram",
+        "creativeBrief",
+        "visualConcept",
+        "cdir",
+        "references",
+        "assets"
+      ],
+      "properties": {
+        "designProgram": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creativeBrief": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visualConcept": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cdir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aspectRatio": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "qualityGate": {
+      "type": "string",
+      "enum": [
+        "none",
+        "artifact-required",
+        "artifact-and-inspection-required"
+      ]
+    },
+    "editOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "variantOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "description",
+        "preservedIntent",
+        "lostCapabilities",
+        "qualityImpact",
+        "finalDeliverableEligible"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "alternate-provider",
+            "alternate-interface",
+            "degraded-render",
+            "specification-only",
+            "human",
+            "NONE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preservedIntent": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lostCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "qualityImpact": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "UNKNOWN"
+          ]
+        },
+        "finalDeliverableEligible": {
+          "type": "boolean"
+        },
+        "authorizationRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "degraded-render",
+                  "specification-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finalDeliverableEligible": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "NONE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finalDeliverableEligible": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "ROUTED",
+        "GENERATING",
+        "RETRIEVING",
+        "INSPECTION_REQUIRED",
+        "DEGRADED",
+        "FAILED",
+        "COMPLETE"
+      ]
+    },
+    "mediumStrategyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeSearchId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  }
+}

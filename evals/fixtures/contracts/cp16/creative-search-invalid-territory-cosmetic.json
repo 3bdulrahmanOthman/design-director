@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "creative-search-cp16",
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "requestedDirectionCount": 2,
+  "conceptRefs": [
+    {
+      "id": "vc-cp16-a",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-a.json"
+    },
+    {
+      "id": "vc-cp16-cosmetic",
+      "ref": "evals/fixtures/contracts/cp16/vc-cp16-cosmetic.json"
+    }
+  ],
+  "searchMode": "EXPLORE",
+  "territorySearch": {
+    "question": "Which visual territory should this exploration open beyond the current candidate set?",
+    "noveltyJustification": "The brief is exploratory: novelty is requested and the visual territory space is still unresolved.",
+    "axes": [
+      "spatial-grammar",
+      "visual-metaphor",
+      "imagery-language",
+      "material-depth-model",
+      "typographic-composition",
+      "interaction-motion-mechanism"
+    ],
+    "minDistinctTerritoryAxes": 3,
+    "evidenceRefs": [
+      "ref-cp16"
+    ]
+  },
+  "diversityRule": {
+    "minDistinctAxes": 3,
+    "minDistinctPrimaryAxes": 1,
+    "primaryAxes": [
+      "composition",
+      "visual-metaphor",
+      "hierarchy",
+      "imagery",
+      "spatial"
+    ],
+    "secondaryAxes": [
+      "density",
+      "typography",
+      "interaction",
+      "motion",
+      "signature",
+      "medium"
+    ]
+  },
+  "pairwiseComparisons": [
+    {
+      "a": "vc-cp16-a",
+      "b": "vc-cp16-cosmetic",
+      "differingAxes": [
+        "composition",
+        "density",
+        "hierarchy",
+        "visual-metaphor"
+      ],
+      "primaryDifferingAxes": [
+        "composition",
+        "hierarchy",
+        "visual-metaphor"
+      ],
+      "territoryDifferingAxes": [],
+      "territoryStatus": "DISTINCT",
+      "status": "DISTINCT",
+      "evidenceRefs": [
+        "vc-cp16-a",
+        "vc-cp16-cosmetic"
+      ]
+    }
+  ],
+  "rejectionPolicy": {
+    "insufficientDiversity": "REJECT_ALL_AND_PIVOT",
+    "rejectAllAllowed": true
+  },
+  "pivotPolicy": {
+    "enabled": true,
+    "maxPivots": 1,
+    "trigger": "INSUFFICIENT_DIVERSITY"
+  },
+  "pivotCount": 0,
+  "selectedConceptId": null,
+  "stopReason": null,
+  "status": "ACTIVE"
+}

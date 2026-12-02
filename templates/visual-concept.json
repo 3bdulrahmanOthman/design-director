@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "vc-example-a",
+  "creativeBriefId": "cb-example",
+  "outputClass": "DASHBOARD",
+  "name": "Command Center",
+  "concept": "A single operational workspace acts as the visual command surface, with supporting context orbiting it rather than competing for equal weight.",
+  "visualThesis": "Make the product feel like a confident command center rather than a generic enterprise dashboard.",
+  "visualMetaphor": "service command center",
+  "focalAnchor": "primary operational workspace",
+  "composition": {
+    "balance": "asymmetric",
+    "readingPath": "headline → primary workspace → high-signal status → secondary context",
+    "dominantScale": "workspace occupies the majority of the visual mass",
+    "negativeSpace": "intentional breathing zone around the primary workspace",
+    "zones": [
+      "primary workspace",
+      "status rail",
+      "supporting context"
+    ]
+  },
+  "hierarchy": [
+    "primary task",
+    "critical status",
+    "supporting context"
+  ],
+  "visualLanguage": "quiet operational editorial",
+  "typography": "compact contemporary sans with strong numeric hierarchy",
+  "color": "neutral field with one operational accent family",
+  "shapeSurface": "matte surfaces, restrained corners, selective depth",
+  "imagery": "real contextual imagery used sparingly",
+  "interactionCharacter": "fast, direct, feedback-rich",
+  "motionIntent": "micro feedback and small state transitions only",
+  "spatialIntent": "flat-first with subtle depth separation",
+  "signatureMoment": "the primary workspace visually outweighs secondary panels by design",
+  "antiPatterns": [
+    "five equal cards",
+    "generic glassmorphism",
+    "decorative glow as identity"
+  ],
+  "distinctiveMoves": [
+    {
+      "axis": "composition",
+      "move": "One dominant workspace replaces the equal-weight card grid.",
+      "key": "dominant-workspace"
+    },
+    {
+      "axis": "hierarchy",
+      "move": "Critical operational status becomes a deliberate visual rail.",
+      "key": "status-rail"
+    },
+    {
+      "axis": "density",
+      "move": "High-density content is concentrated where the job happens, with breathing space outside it.",
+      "key": "concentrated-density"
+    }
+  ],
+  "designDials": {
+    "schemaVersion": 1,
+    "id": "design-dials-example",
+    "variance": {
+      "level": "BALANCED",
+      "intent": "Keep repeated patterns recognizable while varying major regions when content priority changes.",
+      "rationale": "Stable scanning grammar matters, but identical page rhythms would feel monotonous."
+    },
+    "motion": {
+      "level": "SUBTLE",
+      "intent": "Use movement for state feedback and orientation rather than continuous decoration.",
+      "rationale": "Frequent operational use rewards quick feedback with low distraction."
+    },
+    "density": {
+      "level": "DENSE",
+      "intent": "Concentrate high-frequency information near the primary task and separate unrelated groups.",
+      "rationale": "The primary job is operational and benefits from high information throughput."
+    },
+    "rationale": "These are concept-specific trade-offs, not a universal visual preset.",
+    "evidenceRefs": [
+      "design-program-example"
+    ]
+  },
+  "rationale": "The concept translates the operational nature of the product into a composition where the work itself is visually dominant, while preserving enough restraint for rapid scanning.",
+  "evidenceRefs": [
+    "visual-evidence-example"
+  ],
+  "openQuestions": [],
+  "status": "CANDIDATE",
+  "referenceAnalysisId": "reference-analysis-001",
+  "fidelityAssessmentId": "reference-fidelity-001",
+  "creativeSearchId": "creative-search-001"
+}

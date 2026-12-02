@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "version": "2.1.0",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP20 are the post-release hardening checkpoints in the same canonical ledger.",
+  "artifacts": [
+    "SPEC.md",
+    "EVAL.md",
+    "RESULT.md",
+    "DECISIONS.md"
+  ],
+  "checkpoints": [
+    {
+      "id": "CP0",
+      "name": "Architecture",
+      "phase": "architecture-baseline",
+      "purpose": "core/capability boundary, provider neutrality, adaptive workflow, recovery model, context model, evaluation model"
+    },
+    {
+      "id": "CP1",
+      "name": "Core",
+      "phase": "core-director",
+      "purpose": "minimal-input inference, task classification, state, gates"
+    },
+    {
+      "id": "CP2",
+      "name": "Capability",
+      "phase": "capability-layer",
+      "purpose": "probe, provider state, routing, no unrelated tool loading"
+    },
+    {
+      "id": "CP3",
+      "name": "Research / Visual Knowledge",
+      "phase": "research-visual-knowledge",
+      "purpose": "question-first routing, inspectable visual evidence, visual genome, reference synthesis, reference board, freshness, conflict handling, marginal stop"
+    },
+    {
+      "id": "CP4",
+      "name": "Art Direction",
+      "phase": "creative",
+      "purpose": "coherent thesis, meaningful diversity, anti-generic behavior"
+    },
+    {
+      "id": "CP5",
+      "name": "Generation",
+      "phase": "generation",
+      "purpose": "provider-neutral Generation Request, exact operation routing, artifact evidence, no-provider/degraded paths, edit/variant lineage"
+    },
+    {
+      "id": "CP6",
+      "name": "Critique",
+      "phase": "critique",
+      "purpose": "independent design/UX/production judgment, artifact/version evidence, multi-scale findings, root-cause refinement, pivot/reopen, bounded convergence"
+    },
+    {
+      "id": "CP7",
+      "name": "Recovery",
+      "phase": "recovery",
+      "purpose": "missing tools, broken tools, auth, permissions, quota, paid capability, install/start policies"
+    },
+    {
+      "id": "CP8",
+      "name": "Efficiency",
+      "phase": "efficiency",
+      "purpose": "context compaction, progressive disclosure, research budgets, screenshot economy, iteration caps"
+    },
+    {
+      "id": "CP9",
+      "name": "Handoff/QA",
+      "phase": "handoff-qa",
+      "purpose": "systemization, implementation fidelity, responsive checks, functional/visual separation"
+    },
+    {
+      "id": "CP10",
+      "name": "Benchmark",
+      "phase": "benchmark",
+      "purpose": "regression baseline, quality/cost comparison, cross-domain tasks"
+    },
+    {
+      "id": "CP11",
+      "name": "Stress Test",
+      "phase": "stress",
+      "purpose": "provider failures, conflicting evidence, stale cache, malformed content, missing assets, RTL/localization, long sessions"
+    },
+    {
+      "id": "CP12",
+      "name": "Release",
+      "phase": "release",
+      "purpose": "release only when all critical gates pass and known limitations are documented"
+    },
+    {
+      "id": "CP13",
+      "name": "Contract Enforcement Foundation",
+      "phase": "contract-enforcement",
+      "purpose": "canonical gate state machine, approval authority, durable transition evidence, and pre-advancement contract validation"
+    },
+    {
+      "id": "CP14",
+      "name": "Medium Strategy + Output Class",
+      "phase": "medium-strategy-output-class",
+      "purpose": "canonical output class, provider-neutral medium selection, fidelity contract, capability fit, and fallback deliverable eligibility"
+    },
+    {
+      "id": "CP15",
+      "name": "Reference Intelligence + Fidelity",
+      "phase": "reference-intelligence-fidelity",
+      "purpose": "resolve reference mode, identity anchors, treatment decisions, and evidence-backed fidelity against actual design subjects"
+    },
+    {
+      "id": "CP16",
+      "name": "Creative Search + Diversity",
+      "phase": "creative-search-diversity",
+      "purpose": "bounded creative search, computed pairwise diversity, reject-all/pivot behavior, and durable search state"
+    },
+    {
+      "id": "CP17",
+      "name": "Domain + Research Routing",
+      "phase": "domain-research-routing",
+      "purpose": "need-driven domain activation, material-question planning, source-role routing, and bounded research selection"
+    },
+    {
+      "id": "CP18",
+      "name": "Multi-Lens Evaluation + Calibration",
+      "phase": "multilens-evaluation-calibration",
+      "purpose": "output-class-aware judge lens binding, independent evidence, calibrated decision boundaries, and no opaque primary quality score"
+    },
+    {
+      "id": "CP19",
+      "name": "Coverage + Truth + Package Integrity",
+      "phase": "final-package-integrity",
+      "purpose": "output-class surface coverage, explicit claim provenance, required QA/gate/evaluation binding, artifact validity, and final package eligibility"
+    },
+    {
+      "id": "CP20",
+      "name": "Site Review + Browser Evidence",
+      "phase": "site-review",
+      "purpose": "optional evidence-bound review of existing sites across declared pages/viewports and safe journeys; distinguish live browser from screenshot/source-only inspection"
+    }
+  ],
+  "cp6NewFiles": [
+    "qa/design-judge.md",
+    "qa/ux-judge.md",
+    "qa/production-judge.md",
+    "qa/refinement.md",
+    "schemas/critique-request.schema.json",
+    "templates/review.json",
+    "scripts/validate-cp6-critique.mjs",
+    "evals/fixtures/critique/cp6/decision-rules.json",
+    "evals/fixtures/critique/cp6/evidence-gate.json",
+    "evals/fixtures/critique/cp6/independence.json",
+    "evals/fixtures/critique/cp6/multiscale.json"
+  ],
+  "cp8NewFiles": [
+    "policies/efficiency.md",
+    "core/context-packets.md",
+    "schemas/efficiency-budget.schema.json",
+    "schemas/context-packet.schema.json",
+    "schemas/efficiency-record.schema.json",
+    "templates/efficiency-budget.json",
+    "templates/context-packet.json",
+    "templates/EFFICIENCY-RECORD.json",
+    "scripts/validate-cp8-efficiency.mjs",
+    "evals/fixtures/efficiency/cp8/bounded-research.json",
+    "evals/fixtures/efficiency/cp8/raw-output-not-forwarded.json",
+    "evals/fixtures/efficiency/cp8/provider-preload-blocked.json",
+    "evals/fixtures/efficiency/cp8/screenshot-dedup.json",
+    "evals/fixtures/efficiency/cp8/parallel-bound.json",
+    "evals/fixtures/efficiency/cp8/selective-escalation.json"
+  ],
+  "cp10NewFiles": [
+    "evals/benchmark-suite.json",
+    "evals/benchmark-rubric.json",
+    "evals/benchmark-matrix.json",
+    "schemas/benchmark-suite.schema.json",
+    "schemas/benchmark-run.schema.json",
+    "schemas/benchmark-score.schema.json",
+    "schemas/benchmark-comparison.schema.json",
+    "templates/BENCHMARK-RUN.json",
+    "templates/BENCHMARK-SCORE.json",
+    "templates/BENCHMARK-COMPARISON.json",
+    "evals/fixtures/benchmarks/cp10/BENCHMARK-README.md",
+    "evals/fixtures/benchmarks/cp10/NO-LIVE-CLAIM.md",
+    "evals/fixtures/benchmarks/cp10/RUN-RECORD.json",
+    "evals/results/CP10-OFFLINE-RESULT.json",
+    "scripts/validate-cp10-benchmark.mjs"
+  ],
+  "cp11NewFiles": [
+    "policies/stress-testing.md",
+    "schemas/stress-case.schema.json",
+    "schemas/stress-run.schema.json",
+    "evals/stress-suite.json",
+    "evals/fixtures/stress/cp11/RUN-RECORD.json",
+    "evals/results/CP11-OFFLINE-RESULT.json",
+    "scripts/validate-cp11-stress.mjs",
+    "evals/checkpoints/CP11.md",
+    "evals/checkpoints/CP11/SPEC.md",
+    "evals/checkpoints/CP11/EVAL.md",
+    "evals/checkpoints/CP11/RESULT.md",
+    "evals/checkpoints/CP11/DECISIONS.md",
+    "templates/STRESS-RUN.json"
+  ],
+  "cp12NewFiles": [
+    "docs/release/RELEASE-NOTES.md",
+    "docs/release/RELEASE-CHECKLIST.md",
+    "docs/release/RELEASE-RESULT.json",
+    "docs/release/RELEASE-MANIFEST.json",
+    "scripts/build-release-manifest.mjs",
+    "scripts/validate-cp12-release.mjs"
+  ],
+  "cp16NewFiles": [
+    "core/creative-search.md",
+    "creative/creative-search.md",
+    "schemas/creative-search.schema.json",
+    "templates/creative-search.json",
+    "templates/CREATIVE-SEARCH.md",
+    "scripts/validate-cp16-creative-search.mjs",
+    "evals/fixtures/contracts/cp16/creative-search-valid.json",
+    "evals/fixtures/contracts/cp16/vc-cp16-a.json",
+    "evals/fixtures/contracts/cp16/vc-cp16-b.json",
+    "evals/fixtures/contracts/cp16/vc-cp16-c.json",
+    "evals/fixtures/contracts/cp16/creative-search-invalid-secondary-only.json",
+    "evals/fixtures/contracts/cp16/creative-search-invalid-self-report.json",
+    "evals/fixtures/contracts/cp16/vc-cp16-secondary.json",
+    "evals/fixtures/contracts/cp16/vc-cp16-near.json",
+    "evals/checkpoints/CP16.md",
+    "evals/checkpoints/CP16/SPEC.md",
+    "evals/checkpoints/CP16/EVAL.md",
+    "evals/checkpoints/CP16/RESULT.md",
+    "evals/checkpoints/CP16/DECISIONS.md"
+  ],
+  "cp17NewFiles": [
+    "core/domain-routing.md",
+    "research/question-planning.md",
+    "schemas/domain-selection.schema.json",
+    "schemas/research-plan.schema.json",
+    "registries/domain-routing.json",
+    "registries/research-routing.json",
+    "templates/domain-selection.json",
+    "templates/research-plan.json",
+    "scripts/validate-cp17-domain-research-routing.mjs",
+    "evals/fixtures/contracts/cp17/domain-selection-valid-minimal.json",
+    "evals/fixtures/contracts/cp17/research-plan-valid-not-needed.json",
+    "evals/fixtures/contracts/cp17/domain-selection-invalid-overactivated.json",
+    "evals/fixtures/contracts/cp17/domain-selection-invalid-unjustified.json",
+    "evals/fixtures/contracts/cp17/research-plan-invalid-overresearch.json",
+    "evals/fixtures/contracts/cp17/research-plan-invalid-missing-material.json",
+    "evals/checkpoints/CP17.md",
+    "evals/checkpoints/CP17/SPEC.md",
+    "evals/checkpoints/CP17/EVAL.md",
+    "evals/checkpoints/CP17/RESULT.md",
+    "evals/checkpoints/CP17/DECISIONS.md"
+  ],
+  "cp18NewFiles": [
+    "schemas/judge-result.schema.json",
+    "schemas/calibration-case.schema.json",
+    "registries/judge-policy.json",
+    "qa/evaluation-policy.md",
+    "qa/calibration.md",
+    "templates/judge-result.json",
+    "templates/calibration-case.json",
+    "scripts/validate-cp18-multilens-evaluation.mjs",
+    "evals/fixtures/calibration/cp18/beautiful-wrong-001.json",
+    "evals/fixtures/calibration/cp18/faithful-derivative-001.json",
+    "evals/fixtures/calibration/cp18/technical-weak-001.json",
+    "evals/fixtures/calibration/cp18/semantic-generic-001.json",
+    "evals/fixtures/calibration/cp18/ux-generic-001.json",
+    "evals/checkpoints/CP18.md",
+    "evals/checkpoints/CP18/SPEC.md",
+    "evals/checkpoints/CP18/EVAL.md",
+    "evals/checkpoints/CP18/RESULT.md",
+    "evals/checkpoints/CP18/DECISIONS.md"
+  ],
+  "cp19NewFiles": [
+    "schemas/coverage-record.schema.json",
+    "schemas/claim.schema.json",
+    "schemas/package-integrity.schema.json",
+    "registries/package-integrity.json",
+    "qa/design-coverage.md",
+    "qa/claim-integrity.md",
+    "templates/coverage-record.json",
+    "templates/claim.json",
+    "templates/package-integrity.json",
+    "scripts/validate-cp19-package-integrity.mjs",
+    "evals/fixtures/package/cp19/valid-package.json",
+    "evals/fixtures/package/cp19/invalid-incomplete-coverage.json",
+    "evals/fixtures/package/cp19/invalid-unproven-fact.json",
+    "evals/fixtures/package/cp19/invalid-pass-missing-gate.json",
+    "evals/fixtures/package/cp19/invalid-artifact.json",
+    "evals/checkpoints/CP19.md",
+    "evals/checkpoints/CP19/SPEC.md",
+    "evals/checkpoints/CP19/EVAL.md",
+    "evals/checkpoints/CP19/RESULT.md",
+    "evals/checkpoints/CP19/DECISIONS.md"
+  ],
+  "cp20NewFiles": [
+    "research/reference-intake.md",
+    "research/site-review.md",
+    "schemas/site-review.schema.json",
+    "templates/site-review.json",
+    "scripts/validate-cp20-site-review.mjs",
+    "evals/checkpoints/CP20.md",
+    "evals/checkpoints/CP20/SPEC.md",
+    "evals/checkpoints/CP20/EVAL.md",
+    "evals/checkpoints/CP20/RESULT.md",
+    "evals/checkpoints/CP20/DECISIONS.md"
+  ]
+}

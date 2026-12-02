@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "taskClass",
+    "operationIntentId",
+    "requestedOperation",
+    "operationIntentSource",
+    "operationIntentStatus",
+    "product",
+    "surface",
+    "platform",
+    "audience",
+    "primaryJob",
+    "knowns",
+    "importantUnknowns",
+    "requiredCapabilities",
+    "optionalCapabilities",
+    "providerStates",
+    "budgetMode",
+    "humanGateNeeded",
+    "blockers",
+    "nextAction"
+  ],
+  "properties": {
+    "taskClass": {
+      "enum": [
+        "TRIVIAL",
+        "SIMPLE",
+        "STANDARD",
+        "COMPLEX",
+        "EXPLORATORY"
+      ]
+    },
+    "operationIntentId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "requestedOperation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "CREATE",
+        "REDESIGN",
+        "CRITIQUE",
+        "AUDIT",
+        "POLISH",
+        "HARDEN",
+        "ADAPT",
+        "OPTIMIZE",
+        "SPECIFY",
+        null
+      ]
+    },
+    "operationIntentSource": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "USER_EXPLICIT",
+        "INFERRED",
+        null
+      ]
+    },
+    "operationIntentStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "RESOLVED",
+        "NEEDS_CLARIFICATION",
+        null
+      ]
+    },
+    "product": {
+      "type": "string"
+    },
+    "surface": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "audience": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primaryJob": {
+      "type": "string"
+    },
+    "knowns": {
+      "type": "array"
+    },
+    "importantUnknowns": {
+      "type": "array"
+    },
+    "requiredCapabilities": {
+      "type": "array"
+    },
+    "optionalCapabilities": {
+      "type": "array"
+    },
+    "providerStates": {
+      "type": "array"
+    },
+    "budgetMode": {
+      "enum": [
+        "FAST",
+        "STANDARD",
+        "DEEP"
+      ]
+    },
+    "humanGateNeeded": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array"
+    },
+    "nextAction": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "identity": {"concept":"", "emotionalTarget":"", "visualLanguage":""},
+  "tokens": {"color":{},"spacing":{},"radius":{},"elevation":{}},
+  "typography": {"display":"","body":"","ui":"","numerals":"","scripts":[]},
+  "motion": {"level":"MICRO|PRODUCT|BRAND","principles":[],"reducedMotion":{}},
+  "components": {},
+  "usageRules": [],
+  "antiPatterns": []
+}

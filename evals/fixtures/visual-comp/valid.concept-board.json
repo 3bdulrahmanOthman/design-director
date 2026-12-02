@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-comp-valid-concept-board",
+  "designProgramId": "design-program-001",
+  "mediumStrategyId": "medium-strategy-002",
+  "mediumStrategySnapshot": {
+    "mediumStrategyId": "medium-strategy-002",
+    "outputClass": "POSTER",
+    "targetFidelity": "CONCEPT"
+  },
+  "fidelityIntent": "CONCEPT_BOARD",
+  "evidenceClass": "CONCEPT_EVIDENCE",
+  "evidenceRefs": ["concept-board-exploration-001"]
+}

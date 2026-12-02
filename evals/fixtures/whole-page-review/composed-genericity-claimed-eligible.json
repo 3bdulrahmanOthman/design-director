@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "wpr-neg-composed-genericity-eligible",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-archive-home-014" },
+  "scales": [
+    {
+      "scale": "COMPONENT",
+      "status": "PASS",
+      "note": "Every component variant passes its local craft bar with consistent strokes, states, and alignment.",
+      "evidenceRefs": ["evidence:inspection-session-31:tiles"]
+    },
+    {
+      "scale": "SECTION",
+      "status": "PASS",
+      "note": "Every section passes its own review: internal hierarchy, spacing, and imagery all land on the declared grid.",
+      "evidenceRefs": ["evidence:inspection-session-31:sections"]
+    },
+    {
+      "scale": "WHOLE_PAGE",
+      "status": "PASS",
+      "note": "The scroll holds together and no section breaks the world; the page-level risk sits in the composition question, not the voice.",
+      "evidenceRefs": ["evidence:inspection-session-31:overview"]
+    }
+  ],
+  "wholePageChecks": [
+    {
+      "question": "authored-visual-identity",
+      "assessment": "MET",
+      "note": "The lab-glassware world is visible in every band through material language and numerals.",
+      "evidenceRefs": ["evidence:visual-world-v2"]
+    },
+    {
+      "question": "focal-sequence",
+      "assessment": "MET",
+      "note": "Hero specimen, then index numerals, then case study; one focal point per viewport.",
+      "evidenceRefs": ["evidence:inspection-session-31:full-scroll"]
+    },
+    {
+      "question": "intentional-rhythm-variation",
+      "assessment": "MET",
+      "note": "Dense index band, breathing case study, compact footer: rhythm changes with content purpose.",
+      "evidenceRefs": ["evidence:inspection-session-31:sections"]
+    },
+    {
+      "question": "imagery-sufficiency",
+      "assessment": "MET",
+      "note": "Photography and specimen renders carry the world at every section.",
+      "evidenceRefs": ["evidence:asset-plan-v2"]
+    },
+    {
+      "question": "systematic-repetition",
+      "assessment": "MET",
+      "note": "Tiles repeat by the cataloguing rule with size driven by catalog weight.",
+      "evidenceRefs": ["evidence:inspection-session-31:tiles"]
+    },
+    {
+      "question": "signature-mechanism",
+      "assessment": "MET",
+      "note": "The oversized specimen index numerals anchor hero and section markers.",
+      "evidenceRefs": ["evidence:visual-world-v2:signatureMechanism"]
+    },
+    {
+      "question": "world-consistency",
+      "assessment": "MET",
+      "note": "Palette roles and type voice are the same world from hero to footer.",
+      "evidenceRefs": ["evidence:inspection-session-31:overview"]
+    },
+    {
+      "question": "composed-genericity",
+      "assessment": "CONCERN",
+      "note": "Viewed together the sections lose their accents: the composed page reads like a competent neutral editorial template, not the archive world.",
+      "evidenceRefs": ["evidence:inspection-session-31:full-scroll"]
+    }
+  ],
+  "finishDisposition": "FINAL_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "wpr-rc-001",
+      "renderedRef": "renders/whole-page-archive-full.png",
+      "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "inspectionSessionRef": "visual-inspection-301",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "render-archive-home-014",
+        "sourcePath": "artifacts/archive-home-014.html",
+        "sourceSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "renderedPath": "renders/whole-page-archive-full.png",
+        "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": { "width": 1440, "height": 900 },
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["wpr-rc-001", "inspection-session-301"]
+}

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finish + Whole-Page Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "subject",
+    "scales",
+    "wholePageChecks",
+    "finishDisposition",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactType",
+        "artifactId"
+      ],
+      "properties": {
+        "artifactType": {
+          "type": "string",
+          "enum": [
+            "VISUAL_COMP",
+            "RENDERED_ARTIFACT",
+            "DESIGN_ARTIFACT"
+          ]
+        },
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scales": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scale",
+          "status",
+          "note",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "scale": {
+            "type": "string",
+            "enum": [
+              "COMPONENT",
+              "SECTION",
+              "WHOLE_PAGE"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "REFINE",
+              "BLOCKED"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 10
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "wholePageChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "assessment",
+          "note",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "enum": [
+              "authored-visual-identity",
+              "focal-sequence",
+              "intentional-rhythm-variation",
+              "imagery-sufficiency",
+              "systematic-repetition",
+              "signature-mechanism",
+              "world-consistency",
+              "composed-genericity"
+            ]
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "MET",
+              "CONCERN",
+              "UNMET"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 10
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "finishDisposition": {
+      "type": "string",
+      "enum": [
+        "FINAL_ELIGIBLE",
+        "REFINE",
+        "BLOCKED"
+      ]
+    },
+    "renderedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "renderedRef",
+          "renderedSha256",
+          "inspectionSessionRef",
+          "attestation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderedRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderedSha256": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inspectionSessionRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attestation": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

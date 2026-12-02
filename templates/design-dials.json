@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "design-dials-example",
+  "variance": {
+    "level": "BALANCED",
+    "intent": "Keep repeated patterns recognizable while varying major regions when content priority changes.",
+    "rationale": "Stable scanning grammar matters, but identical page rhythms would feel monotonous."
+  },
+  "motion": {
+    "level": "SUBTLE",
+    "intent": "Use movement for state feedback and orientation rather than continuous decoration.",
+    "rationale": "Frequent operational use rewards quick feedback with low distraction."
+  },
+  "density": {
+    "level": "DENSE",
+    "intent": "Concentrate high-frequency information near the primary task and separate unrelated groups.",
+    "rationale": "The primary job is operational and benefits from high information throughput."
+  },
+  "rationale": "These are concept-specific trade-offs, not a universal visual preset.",
+  "evidenceRefs": [
+    "design-program-example"
+  ]
+}

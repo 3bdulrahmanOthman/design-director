@@ -1,0 +1,2240 @@
+{
+  "schemaVersion": 1,
+  "baselineFileCount": 252,
+  "baselineVersion": "design-director v1.2.8 (package version 1.0.0)",
+  "target": "design-director v2 architectural rewrite",
+  "counts": {
+    "KEEP": 59,
+    "REWRITE": 34,
+    "EXTEND": 73,
+    "MOVE": 2,
+    "REMOVE_AFTER_MIGRATION": 3,
+    "HISTORY": 78,
+    "DEPRECATE": 3
+  },
+  "canonicalConcepts": {
+    "entrypoint": "SKILL.md",
+    "architecture": "DESIGN-DIRECTOR-ARCHITECTURE.md",
+    "design_program": "core/design-program.md",
+    "state": "schemas/design-state.schema.json",
+    "capabilities": "registries/capabilities.json",
+    "domains": "registries/domains.json",
+    "visual_knowledge": "research/visual-knowledge.md",
+    "creative_brief": "schemas/creative-brief.schema.json",
+    "visual_concept": "schemas/visual-concept.schema.json",
+    "cdir": "schemas/cdir.schema.json",
+    "medium_strategy": "schemas/medium-strategy.schema.json",
+    "visual_artifact": "schemas/visual-artifact.schema.json",
+    "design_package": "schemas/design-package.schema.json",
+    "taste_memory": "schemas/taste-memory.schema.json",
+    "artifact_branch": "schemas/artifact-branch.schema.json",
+    "review_findings": "schemas/review.schema.json",
+    "motion_contract": "schemas/motion.schema.json",
+    "design_system": "schemas/design-system.schema.json",
+    "asset_manifest": "schemas/asset-manifest.schema.json",
+    "evidence": "schemas/evidence.schema.json",
+    "gates": "schemas/gate.schema.json",
+    "preflight": "schemas/preflight.schema.json",
+    "provider_state": "schemas/provider-state.schema.json",
+    "research_sources": "research/source-registry.json",
+    "checkpoint_identity": "evals/checkpoints/canonical-map.json",
+    "reference_analysis": "schemas/reference-analysis.schema.json",
+    "reference_fidelity": "schemas/reference-fidelity.schema.json"
+  },
+  "legacyAliases": {
+    "visual_workbench": [
+      "capabilities/canvas.md",
+      "visual_canvas"
+    ],
+    "visual_artifact_generation": [
+      "capabilities/visual-generation.md",
+      "visual_generation"
+    ],
+    "implementation_authority": [
+      "capabilities/implementation.md",
+      "implementation"
+    ],
+    "motion_implementation_authority": [
+      "capabilities/motion-implementation.md",
+      "motion_implementation"
+    ],
+    "visual_concept": [
+      "schemas/direction.schema.json",
+      "templates/DIRECTION.md",
+      "templates/direction.yaml"
+    ]
+  },
+  "conflictRules": [
+    {
+      "concept": "visual_workbench",
+      "legacy": [
+        "capabilities/canvas.md",
+        "visual_canvas"
+      ],
+      "resolution": "legacy alias/bridge only; must not be canonical after migration"
+    },
+    {
+      "concept": "visual_artifact_generation",
+      "legacy": [
+        "capabilities/visual-generation.md",
+        "visual_generation"
+      ],
+      "resolution": "legacy alias/bridge only; must not be canonical after migration"
+    },
+    {
+      "concept": "implementation_authority",
+      "legacy": [
+        "capabilities/implementation.md",
+        "implementation"
+      ],
+      "resolution": "legacy alias/bridge only; must not be canonical after migration"
+    },
+    {
+      "concept": "motion_implementation_authority",
+      "legacy": [
+        "capabilities/motion-implementation.md",
+        "motion_implementation"
+      ],
+      "resolution": "legacy alias/bridge only; must not be canonical after migration"
+    },
+    {
+      "concept": "visual_concept",
+      "legacy": [
+        "schemas/direction.schema.json",
+        "templates/DIRECTION.md",
+        "templates/direction.yaml"
+      ],
+      "resolution": "legacy alias/bridge only; must not be canonical after migration"
+    }
+  ],
+  "conflictSurfaces": {
+    "implementation_authority": [
+      "SKILL.md",
+      "DESIGN-DIRECTOR-ARCHITECTURE.md",
+      "core/lifecycle.md",
+      "capabilities/implementation.md",
+      "capabilities/motion-implementation.md",
+      "providers/project-runtime.md",
+      "providers/rendered-prototype.md",
+      "registries/capabilities.json",
+      "scripts/final-audit.mjs",
+      "scripts/validate-manifests.mjs",
+      "scripts/validate-architecture-coverage.mjs",
+      "evals/evals.json",
+      "evals/scenarios.json"
+    ],
+    "visual_generation_authority": [
+      "SKILL.md",
+      "DESIGN-DIRECTOR-ARCHITECTURE.md",
+      "capabilities/visual-generation.md",
+      "capabilities/canvas.md",
+      "creative/visual-generation.md",
+      "providers/rendered-prototype.md",
+      "providers/stitch.md",
+      "registries/capabilities.json",
+      "scripts/final-audit.mjs",
+      "scripts/validate-manifests.mjs",
+      "scripts/validate-architecture-coverage.mjs"
+    ],
+    "direction_authority": [
+      "DESIGN-DIRECTOR-ARCHITECTURE.md",
+      "templates/ART-DIRECTION.md",
+      "templates/DIRECTION.md",
+      "templates/direction.yaml",
+      "schemas/direction.schema.json",
+      "scripts/validate-reconciliation.mjs",
+      "scripts/validate-schemas.mjs",
+      "evals/REGRESSION-CORRECTIONS.md"
+    ],
+    "design_system_end_state": [
+      "DESIGN-DIRECTOR-ARCHITECTURE.md",
+      "core/lifecycle.md",
+      "qa/definition-of-done.md",
+      "handoff/package.md",
+      "templates/DESIGN.md"
+    ]
+  },
+  "removalsAfterMigration": [
+    "capabilities/implementation.md",
+    "capabilities/motion-implementation.md",
+    "capabilities/visual-generation.md"
+  ],
+  "deprecations": [
+    "schemas/direction.schema.json",
+    "templates/DIRECTION.md",
+    "templates/direction.yaml"
+  ],
+  "moves": [
+    "capabilities/canvas.md",
+    "templates/ART-DIRECTION.md"
+  ],
+  "newFiles": [
+    "core/design-program.md",
+    "core/taste-memory.md",
+    "core/design-branching.md",
+    "core/stopping.md",
+    "creative/synthesis.md",
+    "creative/visual-concepts.md",
+    "creative/cdir.md",
+    "creative/medium-strategy.md",
+    "creative/motion-choreography.md",
+    "creative/spatial-scene.md",
+    "creative/procedural-visuals.md",
+    "capabilities/visual-workbench.md",
+    "capabilities/visual-artifact-generation.md",
+    "capabilities/visual-inspection.md",
+    "capabilities/procedural-visual-generation.md",
+    "capabilities/vector-artifact-generation.md",
+    "capabilities/motion-artifact-generation.md",
+    "capabilities/3d-artifact-generation.md",
+    "capabilities/design-lint.md",
+    "handoff/motion.md",
+    "schemas/design-program.schema.json",
+    "schemas/creative-brief.schema.json",
+    "schemas/visual-concept.schema.json",
+    "schemas/cdir.schema.json",
+    "schemas/medium-strategy.schema.json",
+    "schemas/visual-artifact.schema.json",
+    "schemas/design-package.schema.json",
+    "schemas/taste-memory.schema.json",
+    "schemas/artifact-branch.schema.json",
+    "templates/CREATIVE-BRIEF.md",
+    "templates/VISUAL-CONCEPT.md",
+    "templates/visual-concept.yaml",
+    "templates/DESIGN-PACKAGE.md",
+    "templates/MOTION-PACKAGE.md",
+    "templates/3D-PACKAGE.md",
+    "templates/LOGO-PACKAGE.md",
+    "templates/POSTER-PACKAGE.md",
+    "scripts/validate-cp0-reconciliation.mjs",
+    "creative/creative-brief.md",
+    "templates/creative-brief.json",
+    "templates/visual-concept.json",
+    "scripts/validate-cp4-art-direction.mjs",
+    "research/reference-intelligence.md",
+    "templates/REFERENCE-INTELLIGENCE.md",
+    "schemas/reference-analysis.schema.json",
+    "schemas/reference-fidelity.schema.json",
+    "templates/reference-analysis.json",
+    "templates/reference-fidelity.json",
+    "scripts/validate-cp15-reference-intelligence.mjs"
+  ],
+  "files": [
+    {
+      "file": ".gitattributes",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": ".gitignore",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "ARCHITECTURE-REVIEW-RESULT.md",
+      "action": "REWRITE",
+      "authority": "architecture review result",
+      "replacement": "v2 rewrite status + runtime truth",
+      "conflict": "v1.2.8 contract-complete language would be false for v2",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "DESIGN-DIRECTOR-ARCHITECTURE.md",
+      "action": "REWRITE",
+      "authority": "architecture contract",
+      "replacement": "v2 architecture",
+      "conflict": "current lifecycle/registry/end-state conflict with v2",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "LICENSE",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "MANIFEST.md",
+      "action": "REWRITE",
+      "authority": "release manifest",
+      "replacement": "v2 capability/output boundary",
+      "conflict": "currently lists implementation as optional capability",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "PROVENANCE.md",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "README.md",
+      "action": "REWRITE",
+      "authority": "public docs",
+      "replacement": "v2 model + no frontend authority",
+      "conflict": "public architecture is v1-shaped",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "SKILL.md",
+      "action": "REWRITE",
+      "authority": "skill entrypoint",
+      "replacement": "v2 core routing + CDIR + design-only boundary",
+      "conflict": "current skill explicitly exposes implementation and v1 capabilities",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "adapters/aos.md",
+      "action": "KEEP",
+      "authority": "adapters",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "adapters/standalone.md",
+      "action": "KEEP",
+      "authority": "adapters",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/README.md",
+      "action": "EXTEND",
+      "authority": "capability catalog",
+      "replacement": "new semantic capability IDs and aliases",
+      "conflict": "must stop presenting v1 implementation capabilities as active",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/assets.md",
+      "action": "EXTEND",
+      "authority": "capability layer",
+      "replacement": "modality-aware asset strategy",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/broker.md",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/browser.md",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/canvas.md",
+      "action": "MOVE",
+      "authority": "capability layer",
+      "replacement": "capabilities/visual-workbench.md",
+      "conflict": "filename and semantics too canvas/provider-centric; should be semantic capability",
+      "delete_after": "after migration"
+    },
+    {
+      "file": "capabilities/design-system.md",
+      "action": "EXTEND",
+      "authority": "capability layer",
+      "replacement": "compile-only from approved direction",
+      "conflict": "must not become creative source",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/implementation.md",
+      "action": "REMOVE_AFTER_MIGRATION",
+      "authority": "legacy capability",
+      "replacement": "handoff/implementation.md",
+      "conflict": "violates design-only authority boundary",
+      "delete_after": "remove after refs migrate"
+    },
+    {
+      "file": "capabilities/motion-implementation.md",
+      "action": "REMOVE_AFTER_MIGRATION",
+      "authority": "legacy capability",
+      "replacement": "handoff/motion.md + external implementation agent",
+      "conflict": "violates design-only authority boundary",
+      "delete_after": "remove after refs migrate"
+    },
+    {
+      "file": "capabilities/motion.md",
+      "action": "EXTEND",
+      "authority": "capability layer",
+      "replacement": "experience-level motion artifact capability",
+      "conflict": "currently component-level",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/provider-state.md",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/recovery-matrix.json",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/recovery.md",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/typography.md",
+      "action": "KEEP",
+      "authority": "capability layer",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "capabilities/visual-generation.md",
+      "action": "REMOVE_AFTER_MIGRATION",
+      "authority": "legacy capability",
+      "replacement": "visual-artifact-generation + visual-inspection",
+      "conflict": "conflates canvas/UI generation and full-artifact generation",
+      "delete_after": "remove after refs migrate"
+    },
+    {
+      "file": "core/adaptive-planning.md",
+      "action": "REWRITE",
+      "authority": "planning policy",
+      "replacement": "adaptive creative search + convergence",
+      "conflict": "current planning has direction count but no root-cause/pivot model",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "core/decision-memory.md",
+      "action": "EXTEND",
+      "authority": "decision memory",
+      "replacement": "link taste/rejection/artifact memory",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "core/director.md",
+      "action": "REWRITE",
+      "authority": "core director",
+      "replacement": "Design Program + Creative Engine orchestration",
+      "conflict": "current director ends around v1 flow",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "core/gates.md",
+      "action": "EXTEND",
+      "authority": "human gates",
+      "replacement": "creative convergence/identity gates",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "core/intent.md",
+      "action": "EXTEND",
+      "authority": "intent",
+      "replacement": "capture design-only output class",
+      "conflict": "minor extension",
+      "delete_after": "never"
+    },
+    {
+      "file": "core/lifecycle.md",
+      "action": "REWRITE",
+      "authority": "lifecycle",
+      "replacement": "v2 lifecycle through design package + handoff",
+      "conflict": "contains implementation as director stage",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "core/preflight.md",
+      "action": "EXTEND",
+      "authority": "preflight",
+      "replacement": "include medium/tool availability and design package target",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "core/reasoning-routing.md",
+      "action": "REWRITE",
+      "authority": "reasoning routing",
+      "replacement": "route reasoning by complexity and medium, not implementation",
+      "conflict": "current wording includes deterministic implementation",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "core/state.md",
+      "action": "REWRITE",
+      "authority": "state",
+      "replacement": "v2 state with design program, CDIR, branches, artifact state",
+      "conflict": "current state lacks v2 creative state",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "core/task-classification.md",
+      "action": "EXTEND",
+      "authority": "task classification",
+      "replacement": "add modality/output-class inference",
+      "conflict": "must not collapse all work to product UI",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/3d.md",
+      "action": "EXTEND",
+      "authority": "3d strategy",
+      "replacement": "complexity ladder + spatial hypothesis",
+      "conflict": "currently thin",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/art-direction.md",
+      "action": "REWRITE",
+      "authority": "creative intelligence",
+      "replacement": "visual synthesis + thesis + concept constraints",
+      "conflict": "description currently can pass as finished direction",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "creative/assets.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/brand.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/content.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/craft.md",
+      "action": "REWRITE",
+      "authority": "design craft",
+      "replacement": "visual craft + root-cause refinement",
+      "conflict": "currently titled/frontend-oriented",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "creative/creative-coding.md",
+      "action": "EXTEND",
+      "authority": "procedural visual strategy",
+      "replacement": "primitive contracts + provider-neutral execution",
+      "conflict": "currently thin",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/data-visualization.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/design-system.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/effects.md",
+      "action": "EXTEND",
+      "authority": "effects strategy",
+      "replacement": "procedural primitives + performance",
+      "conflict": "currently descriptive",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/illustration.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/image-direction.md",
+      "action": "EXTEND",
+      "authority": "image strategy",
+      "replacement": "full-composition image artifact mode",
+      "conflict": "currently asset-centered",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/motion.md",
+      "action": "REWRITE",
+      "authority": "motion design intelligence",
+      "replacement": "motion thesis/storyboard/choreography",
+      "conflict": "insufficient for motion-heavy experience design",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "creative/section-contract.md",
+      "action": "EXTEND",
+      "authority": "section/page contract",
+      "replacement": "motion/effects/3D/responsive hooks",
+      "conflict": "current section-first contract is narrow",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/taste.md",
+      "action": "KEEP",
+      "authority": "taste vocabulary",
+      "replacement": "core/taste-memory.md stores persistence; this stays aesthetic vocabulary",
+      "conflict": "avoid duplicate persistent memory",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/typography.md",
+      "action": "EXTEND",
+      "authority": "creative intelligence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "creative/visual-generation.md",
+      "action": "REWRITE",
+      "authority": "creative generation policy",
+      "replacement": "CDIR-aware generation, exploration, no HTML-first",
+      "conflict": "UI-centric macro-first flow",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "docs/CONTRACT-RECONCILIATION.md",
+      "action": "REWRITE",
+      "authority": "contract docs",
+      "replacement": "v2 canonical-source map + legacy bridge policy",
+      "conflict": "v1 map becomes wrong after rewrite",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "docs/CORRECTION-REPORT.md",
+      "action": "KEEP",
+      "authority": "historical/release documentation",
+      "replacement": "do not rewrite evidence; add v2 docs separately",
+      "conflict": "immutable baseline evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/FEATURE-COVERAGE-AUDIT.md",
+      "action": "REWRITE",
+      "authority": "coverage docs",
+      "replacement": "v2 capability/domain coverage",
+      "conflict": "v1 coverage",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "docs/FINAL-COMPLETENESS-AUDIT.md",
+      "action": "KEEP",
+      "authority": "historical/release documentation",
+      "replacement": "do not rewrite evidence; add v2 docs separately",
+      "conflict": "immutable baseline evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/FINAL-STATIC-REVIEW.md",
+      "action": "KEEP",
+      "authority": "historical/release documentation",
+      "replacement": "do not rewrite evidence; add v2 docs separately",
+      "conflict": "immutable baseline evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "action": "KEEP",
+      "authority": "historical/release documentation",
+      "replacement": "do not rewrite evidence; add v2 docs separately",
+      "conflict": "immutable baseline evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/assets/architecture-dark.svg",
+      "action": "KEEP",
+      "authority": "docs/history",
+      "replacement": "none",
+      "conflict": "non-canonical release/audit evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/assets/architecture-light.svg",
+      "action": "KEEP",
+      "authority": "docs/history",
+      "replacement": "none",
+      "conflict": "non-canonical release/audit evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/assets/hero-dark.svg",
+      "action": "KEEP",
+      "authority": "docs/history",
+      "replacement": "none",
+      "conflict": "non-canonical release/audit evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/assets/hero-light.svg",
+      "action": "KEEP",
+      "authority": "docs/history",
+      "replacement": "none",
+      "conflict": "non-canonical release/audit evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "docs/build-plan.md",
+      "action": "REWRITE",
+      "authority": "plan docs",
+      "replacement": "v2 migration/checkpoint plan",
+      "conflict": "v1 implementation plan",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "docs/checkpoints.md",
+      "action": "REWRITE",
+      "authority": "checkpoint docs",
+      "replacement": "v2 CP0+ lineage; preserve v1 ledger separately",
+      "conflict": "checkpoint names/purpose will change",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "docs/research-basis.md",
+      "action": "KEEP",
+      "authority": "historical/release documentation",
+      "replacement": "do not rewrite evidence; add v2 docs separately",
+      "conflict": "immutable baseline evidence",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/CHECKPOINT-LEDGER.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/README.md",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/REGRESSION-CORRECTIONS.md",
+      "action": "KEEP",
+      "authority": "repo",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP0.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP0/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP0/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP0/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP0/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP1.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP1/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP1/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP1/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP1/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP10.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP10/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP10/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP10/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP10/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP11.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP11/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP11/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP11/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP11/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP12.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP12/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP12/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP12/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP12/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP2.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP2/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP2/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP2/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP2/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP3.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP3/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP3/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP3/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP3/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP4.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP4/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP4/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP4/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP4/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP5.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP5/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP5/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP5/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP5/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP6.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP6/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP6/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP6/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP6/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP7.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP7/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP7/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP7/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP7/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP8.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP8/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP8/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP8/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP8/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP9.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP9/DECISIONS.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP9/EVAL.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP9/RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/CP9/SPEC.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/checkpoints/canonical-map.json",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/evals.json",
+      "action": "EXTEND",
+      "authority": "eval catalog",
+      "replacement": "add creative search/modality/weak-model/artifact evals",
+      "conflict": "current catalog underweights creative generation",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/README.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/new-project/rosewood-museum/BENCHMARK-REVIEW.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/new-project/rosewood-museum/EXPECTED-DIRECTOR-OUTPUT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/new-project/rosewood-museum/PROJECT-TRUTH.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/new-project/rosewood-museum/RUN-INPUT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/new-project/rosewood-museum/RUN-RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/regression/restaurant-pos/EXPECTED-DIRECTOR-OUTPUT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/regression/restaurant-pos/PROJECT-TRUTH.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/regression/restaurant-pos/RUN-INPUT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/benchmarks/regression/restaurant-pos/RUN-RESULT.md",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/fixtures/manifest.json",
+      "action": "HISTORY",
+      "authority": "immutable v1 evidence",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/generalization-matrix.json",
+      "action": "EXTEND",
+      "authority": "generalization matrix",
+      "replacement": "add poster/logo/motion/3D/SVG/weak-model",
+      "conflict": "coverage too narrow",
+      "delete_after": "never"
+    },
+    {
+      "file": "evals/scenarios.json",
+      "action": "REWRITE",
+      "authority": "scenario catalog",
+      "replacement": "new v2 modality/absence/judge/pivot scenarios",
+      "conflict": "current scenarios include implementation authority",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "handoff/assets.md",
+      "action": "EXTEND",
+      "authority": "handoff",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "handoff/implementation.md",
+      "action": "REWRITE",
+      "authority": "implementation handoff",
+      "replacement": "strict downstream handoff, no implementation authority",
+      "conflict": "good destination but semantics need sharpening",
+      "delete_after": "never"
+    },
+    {
+      "file": "handoff/package.md",
+      "action": "REWRITE",
+      "authority": "design package",
+      "replacement": "universal task-shaped final package",
+      "conflict": "currently too narrow / DESIGN.md-centric",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "package-lock.json",
+      "action": "EXTEND",
+      "authority": "tests/package",
+      "replacement": "none",
+      "conflict": "v1 expectations need v2 extension",
+      "delete_after": "never"
+    },
+    {
+      "file": "package.json",
+      "action": "EXTEND",
+      "authority": "tests/package",
+      "replacement": "none",
+      "conflict": "v1 expectations need v2 extension",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/autonomy.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/budgets.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/context-economy.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/fallbacks.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/observability.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/quotas.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/security.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "policies/token-economy.md",
+      "action": "KEEP",
+      "authority": "policies",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "ports/assets.md",
+      "action": "KEEP",
+      "authority": "ports",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "ports/browser.md",
+      "action": "KEEP",
+      "authority": "ports",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "ports/canvas.md",
+      "action": "KEEP",
+      "authority": "ports",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "ports/research.md",
+      "action": "KEEP",
+      "authority": "ports",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/60fps.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/agent-browser.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/approved-image-generator.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/approved-image-search.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/figma.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/font-metadata.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/host-browser.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/internal-design-system.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/playwright.md",
+      "action": "EXTEND",
+      "authority": "provider contract",
+      "replacement": "reclassify downstream implementation/preview vs design authority",
+      "conflict": "current cards imply design-director can modify implementation",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/project-runtime.md",
+      "action": "EXTEND",
+      "authority": "provider contract",
+      "replacement": "reclassify downstream implementation/preview vs design authority",
+      "conflict": "current cards imply design-director can modify implementation",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/rendered-prototype.md",
+      "action": "EXTEND",
+      "authority": "provider contract",
+      "replacement": "reclassify downstream implementation/preview vs design authority",
+      "conflict": "current cards imply design-director can modify implementation",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/searxng.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/stitch.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/visual-research.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "providers/web-retrieval.md",
+      "action": "KEEP",
+      "authority": "provider contract",
+      "replacement": "none",
+      "conflict": "provider may require v2 capability metadata update",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/accessibility.md",
+      "action": "EXTEND",
+      "authority": "accessibility QA",
+      "replacement": "motion/3D fallbacks + design-level checks",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/anti-patterns.md",
+      "action": "EXTEND",
+      "authority": "anti-slop",
+      "replacement": "generic AI pattern diagnostics before and after generation",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/approval.md",
+      "action": "EXTEND",
+      "authority": "qa",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/browser-qa.md",
+      "action": "EXTEND",
+      "authority": "browser QA",
+      "replacement": "implementation fidelity only when downstream artifact exists",
+      "conflict": "must not imply design ownership",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/critique.md",
+      "action": "REWRITE",
+      "authority": "quality evaluation",
+      "replacement": "independent design/UX/production judges + multi-scale",
+      "conflict": "current combined critique too weak for v2",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "qa/definition-of-done.md",
+      "action": "REWRITE",
+      "authority": "completion contract",
+      "replacement": "task-shaped design package; implementation only as downstream handoff",
+      "conflict": "current DoD allows implementation in scope",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "qa/design-system.md",
+      "action": "EXTEND",
+      "authority": "system QA",
+      "replacement": "validate compile result from approved design",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/drift.md",
+      "action": "EXTEND",
+      "authority": "qa",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/quality-rubric.md",
+      "action": "REWRITE",
+      "authority": "quality evaluation",
+      "replacement": "calibrated dimensions + examples + no opaque score",
+      "conflict": "current rubric lacks calibration",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "qa/rationale-guard.md",
+      "action": "EXTEND",
+      "authority": "qa",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/responsive.md",
+      "action": "EXTEND",
+      "authority": "responsive QA",
+      "replacement": "desktop/tablet/mobile composition validation",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "qa/verification.md",
+      "action": "EXTEND",
+      "authority": "artifact verification",
+      "replacement": "verify creative artifacts, CDIR, package claims",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "registries/anti-patterns.json",
+      "action": "EXTEND",
+      "authority": "registry",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "registries/capabilities.json",
+      "action": "REWRITE",
+      "authority": "capability registry",
+      "replacement": "new canonical IDs + explicit legacy aliases",
+      "conflict": "hardcodes v1 visual/implementation IDs",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "registries/domains.json",
+      "action": "EXTEND",
+      "authority": "domain registry",
+      "replacement": "add output/modality metadata and actual pack inventory",
+      "conflict": "architecture declares domain packs not all present",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/budget.md",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/evidence.md",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/freshness.md",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/quality.md",
+      "action": "EXTEND",
+      "authority": "research quality",
+      "replacement": "reference quality/transferability",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/reference-roles.md",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/router.md",
+      "action": "EXTEND",
+      "authority": "research router",
+      "replacement": "motion/3D/effect precedent routing",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/selection.md",
+      "action": "EXTEND",
+      "authority": "reference selection",
+      "replacement": "signal coverage + diversity",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/source-registry.json",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/source-registry.md",
+      "action": "EXTEND",
+      "authority": "research",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/visual-decomposition.md",
+      "action": "EXTEND",
+      "authority": "visual decomposition",
+      "replacement": "feed visual genome and synthesis",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "research/visual-genome.md",
+      "action": "REWRITE",
+      "authority": "visual knowledge",
+      "replacement": "signals + transferable principles + limits + synthesis",
+      "conflict": "currently descriptive decomposition only",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "research/visual-tournament.md",
+      "action": "REWRITE",
+      "authority": "creative search research",
+      "replacement": "candidate comparison + convergence",
+      "conflict": "currently implementation-plausibility oriented",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "schemas/asset-manifest.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/capability.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/decision.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/design-intent.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/design-state.schema.json",
+      "action": "EXTEND",
+      "authority": "state schema",
+      "replacement": "designProgram/cdir/medium/branches/artifacts",
+      "conflict": "missing v2 fields",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/design-system.schema.json",
+      "action": "EXTEND",
+      "authority": "design system schema",
+      "replacement": "compile from approved package",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/direction.schema.json",
+      "action": "DEPRECATE",
+      "authority": "legacy schema",
+      "replacement": "schemas/visual-concept.schema.json",
+      "conflict": "v1 direction is too generic / clashes with new concept artifact",
+      "delete_after": "after compatibility window"
+    },
+    {
+      "file": "schemas/evidence.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/gate.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/motion.schema.json",
+      "action": "EXTEND",
+      "authority": "motion schema",
+      "replacement": "experience choreography + existing component contract",
+      "conflict": "current fields are usable but insufficient alone",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/preflight.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/provider-state.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/qa.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/review.schema.json",
+      "action": "EXTEND",
+      "authority": "review/finding schema",
+      "replacement": "judge role, scale, root cause, calibration refs",
+      "conflict": "avoid adding duplicate visual-finding schema",
+      "delete_after": "never"
+    },
+    {
+      "file": "schemas/source.schema.json",
+      "action": "KEEP",
+      "authority": "schema",
+      "replacement": "none",
+      "conflict": "none",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/context-audit.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/final-audit.mjs",
+      "action": "REWRITE",
+      "authority": "validation tooling",
+      "replacement": "v2 canonical IDs + deprecation bridge checks",
+      "conflict": "hardcodes v1 surfaces",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "scripts/run-checkpoints.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/run-clean-benchmark.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/validate-architecture-coverage.mjs",
+      "action": "REWRITE",
+      "authority": "validation tooling",
+      "replacement": "v2 canonical IDs + deprecation bridge checks",
+      "conflict": "hardcodes v1 surfaces",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "scripts/validate-behavior.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/validate-evaluation-isolation.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/validate-manifests.mjs",
+      "action": "REWRITE",
+      "authority": "validation tooling",
+      "replacement": "v2 canonical IDs + deprecation bridge checks",
+      "conflict": "hardcodes v1 surfaces",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "scripts/validate-package.mjs",
+      "action": "EXTEND",
+      "authority": "package validation",
+      "replacement": "new v2 required files and legacy-bridge rules",
+      "conflict": "v1 tree will otherwise fail drift after rewrite",
+      "delete_after": "never"
+    },
+    {
+      "file": "scripts/validate-reconciliation.mjs",
+      "action": "REWRITE",
+      "authority": "validation tooling",
+      "replacement": "v2 canonical IDs + deprecation bridge checks",
+      "conflict": "hardcodes v1 surfaces",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "scripts/validate-schemas.mjs",
+      "action": "REWRITE",
+      "authority": "validation tooling",
+      "replacement": "v2 canonical IDs + deprecation bridge checks",
+      "conflict": "hardcodes v1 surfaces",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "scripts/validate-skill.mjs",
+      "action": "EXTEND",
+      "authority": "validation tooling",
+      "replacement": "none",
+      "conflict": "may encode v1 ids",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/ART-DIRECTION.md",
+      "action": "MOVE",
+      "authority": "creative brief template",
+      "replacement": "templates/CREATIVE-BRIEF.md",
+      "conflict": "current template follows v1 direction schema instead of creative brief",
+      "delete_after": "after migration"
+    },
+    {
+      "file": "templates/ASSET-REQUEST.md",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/DECISION.md",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/DESIGN.md",
+      "action": "REWRITE",
+      "authority": "compiled design-system template",
+      "replacement": "compile-only output, not creative source",
+      "conflict": "current name/content can be mistaken for entire design package",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/DIRECTION.md",
+      "action": "DEPRECATE",
+      "authority": "legacy template",
+      "replacement": "templates/VISUAL-CONCEPT.md",
+      "conflict": "v1 direction template",
+      "delete_after": "after compatibility window"
+    },
+    {
+      "file": "templates/HUMAN-GATE.md",
+      "action": "EXTEND",
+      "authority": "human gate template",
+      "replacement": "creative convergence fields",
+      "conflict": "none material",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/RECOVERY-PROMPT.md",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/RESEARCH.md",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/REVIEW.md",
+      "action": "REWRITE",
+      "authority": "review template",
+      "replacement": "independent judge/finding format",
+      "conflict": "predates v2 judge model",
+      "delete_after": "after v2 migration"
+    },
+    {
+      "file": "templates/asset-manifest.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/design-intent.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/design-system.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/direction.yaml",
+      "action": "DEPRECATE",
+      "authority": "legacy template",
+      "replacement": "templates/visual-concept.yaml",
+      "conflict": "v1 direction template",
+      "delete_after": "after compatibility window"
+    },
+    {
+      "file": "templates/qa-report.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/review.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "templates/state.json",
+      "action": "EXTEND",
+      "authority": "template",
+      "replacement": "none",
+      "conflict": "schema/template semantics may be superseded",
+      "delete_after": "never"
+    },
+    {
+      "file": "tests/run-tests.mjs",
+      "action": "EXTEND",
+      "authority": "test harness",
+      "replacement": "v2 migration + creative search + modality tests",
+      "conflict": "v1-only test expectations",
+      "delete_after": "never"
+    }
+  ]
+}

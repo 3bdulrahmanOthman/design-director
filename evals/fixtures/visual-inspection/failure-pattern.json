@@ -1,0 +1,51 @@
+{
+  "description": "Regression for the real 200k-token visual inspection loop: read original, context eviction, reread attempt, slice, repeated identical slice inspections, continued no-progress. The guard must stop the sequence with bounded terminal states.",
+  "session": {
+    "schemaVersion": 1,
+    "id": "visins-regression-001",
+    "artifactIdentity": "user-upload://reference-board.png",
+    "artifactVersion": "v1",
+    "purpose": "verify composition and hierarchy against the creative brief",
+    "units": [],
+    "maxAttemptsPerUnit": 2,
+    "maxExpansions": 1,
+    "maxStalledActions": 3,
+    "status": "ACTIVE",
+    "nextUnit": null,
+    "terminalReason": null,
+    "evidence": [],
+    "actionLog": []
+  },
+  "steps": [
+    {
+      "action": { "type": "inspect", "unitId": "original", "purpose": "assess composition", "artifactVersion": "v1", "evidenceHash": "sha256:aaa" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "original", "purpose": "assess composition", "artifactVersion": "v1", "contextEvicted": true },
+      "expect": "BLOCK:REUSED"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "slice0", "purpose": "crop detail", "artifactVersion": "v1" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "slice0", "purpose": "crop detail", "artifactVersion": "v1" },
+      "expect": "BLOCK:UNRESOLVED"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "slice1", "purpose": "crop detail", "artifactVersion": "v1" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "slice2", "purpose": "crop detail", "artifactVersion": "v1" },
+      "expect": "ALLOW"
+    },
+    {
+      "action": { "type": "inspect", "unitId": "slice3", "purpose": "crop detail", "artifactVersion": "v1" },
+      "expect": "BLOCK:STALLED"
+    }
+  ],
+  "finalStreak": 3,
+  "finalStatus": "STALLED"
+}

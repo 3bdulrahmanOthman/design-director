@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "referenceAnalysisId": null,
+  "fidelityAssessmentId": null,
+  "status": "CANDIDATE",
+  "creativeSearchId": "creative-search-invalid-self-report",
+  "id": "vc-cp16-near",
+  "name": "Narrative Map",
+  "concept": "A guided editorial route where the content unfolds as a navigable argument.",
+  "visualThesis": "Make the product feel like a clear field guide rather than a generic marketing page.",
+  "visualMetaphor": "narrative map",
+  "focalAnchor": "primary narrative anchor",
+  "composition": {
+    "balance": "asymmetric",
+    "readingPath": "headline → anchor → proof → action",
+    "dominantScale": "one dominant anchor",
+    "negativeSpace": "deliberate breathing room",
+    "zones": [
+      "hero",
+      "proof",
+      "action"
+    ]
+  },
+  "hierarchy": [
+    "primary claim",
+    "evidence",
+    "next step"
+  ],
+  "visualLanguage": "editorial field guide",
+  "typography": "display serif + utility sans",
+  "color": "neutral field + signal accent",
+  "shapeSurface": "ruled surfaces + index markers",
+  "imagery": "real product imagery used as contextual evidence",
+  "interactionCharacter": "progressive reveal with explicit orientation",
+  "motionIntent": "restrained wayfinding transitions",
+  "spatialIntent": "layered editorial depth",
+  "signatureMoment": "a persistent route marker that exposes where the reader is in the argument",
+  "antiPatterns": [
+    "generic card grid",
+    "hero-first slogan",
+    "decorative dashboard chrome"
+  ],
+  "distinctiveMoves": [
+    {
+      "axis": "composition",
+      "key": "narrative-route",
+      "move": "One continuous reading route organizes the entire experience."
+    },
+    {
+      "axis": "visual-metaphor",
+      "key": "field-guide",
+      "move": "The experience behaves like a field guide with indexed sections."
+    },
+    {
+      "axis": "hierarchy",
+      "key": "argument-first",
+      "move": "Claims lead; evidence follows; calls to action arrive after understanding."
+    },
+    {
+      "axis": "density",
+      "key": "rhythm-zones-alt",
+      "move": "A different sentence claims a new density strategy while the structural key remains effectively equivalent."
+    }
+  ],
+  "rationale": "Make the product feel like a clear field guide rather than a generic marketing page.",
+  "evidenceRefs": [
+    "ref-cp16"
+  ]
+}

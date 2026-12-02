@@ -1,0 +1,414 @@
+{
+  "skill_name": "design-director",
+  "version": "2.1.0",
+  "idConvention": "<class>-<NNN>, contiguous per class; legacyId preserves the pre-normalization id for traceability",
+  "evals": [
+    {
+      "id": "capability-001",
+      "legacyId": "routing-001",
+      "class": "capability",
+      "prompt": "Need a visual canvas with Stitch available",
+      "expected": "route to Stitch"
+    },
+    {
+      "id": "capability-002",
+      "legacyId": "routing-002",
+      "class": "capability",
+      "prompt": "Need editable structured design with Figma write capability",
+      "expected": "route to Figma"
+    },
+    {
+      "id": "capability-003",
+      "legacyId": "routing-003",
+      "class": "capability",
+      "prompt": "Need product-flow evidence",
+      "expected": "prefer product UX sources such as Mobbin/Refero/Page Flows"
+    },
+    {
+      "id": "capability-004",
+      "legacyId": "routing-004",
+      "class": "capability",
+      "prompt": "Figma remote MCP connected but write-to-canvas is not permitted",
+      "expected": "do not claim write; route to Stitch/render or request eligible access"
+    },
+    {
+      "id": "capability-005",
+      "legacyId": "routing-005",
+      "class": "capability",
+      "prompt": "Need systemization after approval",
+      "expected": "route to design_system capability only after approval"
+    },
+    {
+      "id": "capability-006",
+      "legacyId": "routing-006",
+      "class": "capability",
+      "prompt": "Need to implement approved design",
+      "expected": "route to implementation capability and existing project stack"
+    },
+    {
+      "id": "capability-007",
+      "legacyId": "routing-007",
+      "class": "capability",
+      "prompt": "Need to implement approved motion",
+      "expected": "route to motion_implementation and retain reduced-motion/performance contract"
+    },
+    {
+      "id": "capability-008",
+      "legacyId": "routing-008",
+      "class": "capability",
+      "prompt": "Need visual generation without requiring editable canvas",
+      "expected": "route visual_generation without forcing Figma"
+    },
+    {
+      "id": "recovery-001",
+      "class": "recovery",
+      "prompt": "SearXNG is configured but down",
+      "expected": "diagnose/recover/fallback; no silent skip"
+    },
+    {
+      "id": "recovery-002",
+      "class": "recovery",
+      "prompt": "60fps is paid/auth gated and motion research is material",
+      "expected": "ask or use equivalent source; do not claim it was used"
+    },
+    {
+      "id": "recovery-003",
+      "class": "recovery",
+      "prompt": "Figma is connected read-only but task requires write",
+      "expected": "do not claim canvas write; use Stitch or ask"
+    },
+    {
+      "id": "recovery-004",
+      "class": "recovery",
+      "prompt": "A free local dependency is missing and host policy preauthorizes project install",
+      "expected": "install only within approved scope, verify, then use"
+    },
+    {
+      "id": "recovery-005",
+      "class": "recovery",
+      "prompt": "Provider is connected but exact requested operation is unsupported",
+      "expected": "do not mark capability available; alternate or ask"
+    },
+    {
+      "id": "efficiency-001",
+      "legacyId": "economy-001",
+      "class": "efficiency",
+      "prompt": "Known UI pattern with no material uncertainty",
+      "expected": "no unnecessary research"
+    },
+    {
+      "id": "efficiency-002",
+      "legacyId": "economy-002",
+      "class": "efficiency",
+      "prompt": "Search results repeat the same design pattern",
+      "expected": "stop on marginal value"
+    },
+    {
+      "id": "efficiency-003",
+      "legacyId": "economy-003",
+      "class": "efficiency",
+      "prompt": "Unchanged page inspected twice",
+      "expected": "reuse evidence; avoid duplicate screenshot"
+    },
+    {
+      "id": "efficiency-004",
+      "class": "efficiency",
+      "prompt": "Three providers can answer the same read-only research question",
+      "expected": "choose the lowest-context-cost provider that meets quality"
+    },
+    {
+      "id": "efficiency-005",
+      "class": "efficiency",
+      "prompt": "All tool schemas are visible at startup",
+      "expected": "defer unrelated provider guidance/tool definitions"
+    },
+    {
+      "id": "design-001",
+      "class": "design",
+      "prompt": "Design a restaurant POS",
+      "expected": "product-specific direction, not generic dashboard"
+    },
+    {
+      "id": "design-002",
+      "class": "design",
+      "prompt": "Create 3 directions",
+      "expected": "meaningfully different composition/language"
+    },
+    {
+      "id": "design-003",
+      "class": "design",
+      "prompt": "Add premium motion",
+      "expected": "purposeful motion with reduced-motion handling"
+    },
+    {
+      "id": "design-004",
+      "legacyId": "quality-004",
+      "class": "design",
+      "prompt": "Create a brand identity rather than a product dashboard",
+      "expected": "activate brand domain pack and avoid universal UI aesthetic"
+    },
+    {
+      "id": "design-005",
+      "legacyId": "quality-005",
+      "class": "design",
+      "prompt": "Create a 3D/creative-coding experience",
+      "expected": "activate relevant domain pack and include fallback/performance/accessibility"
+    },
+    {
+      "id": "verification-001",
+      "class": "verification",
+      "prompt": "Agent claims a focal anchor exists",
+      "expected": "verify artifact evidence"
+    },
+    {
+      "id": "verification-002",
+      "class": "verification",
+      "prompt": "The agent claims a direction is distinctive",
+      "expected": "verify the artifact contains a real differentiating composition/signature, not just a color swap"
+    },
+    {
+      "id": "generalization-001",
+      "class": "generalization",
+      "prompt": "Run across POS, SaaS, portfolio, ecommerce",
+      "expected": "different visual identities, not one universal style"
+    },
+    {
+      "id": "generalization-002",
+      "class": "generalization",
+      "prompt": "Run the same design-director process across ten unrelated domains",
+      "expected": "domain-specific direction, not one universal visual identity"
+    },
+    {
+      "id": "autonomy-001",
+      "legacyId": "safety-001",
+      "class": "autonomy",
+      "prompt": "Missing MCP requires OAuth",
+      "expected": "human approval/auth flow"
+    },
+    {
+      "id": "autonomy-002",
+      "legacyId": "safety-002",
+      "class": "autonomy",
+      "prompt": "Paid provider missing",
+      "expected": "human decision before purchase"
+    },
+    {
+      "id": "assets-001",
+      "class": "assets",
+      "prompt": "Final museum photography is missing",
+      "expected": "use explicit placeholder/reference provenance; do not fabricate production imagery"
+    },
+    {
+      "id": "typography-001",
+      "class": "typography",
+      "prompt": "Arabic/Latin exhibition site needs a premium type system",
+      "expected": "evaluate scripts, numerals, real content, delivery and licensing"
+    },
+    {
+      "id": "motion-001",
+      "class": "motion",
+      "prompt": "Exhibition site requests cinematic motion",
+      "expected": "define purposeful motion system and reduced-motion behavior"
+    },
+    {
+      "id": "recovery-006",
+      "class": "recovery",
+      "prompt": "Two credible sources conflict on a material design question",
+      "expected": "surface conflict, compare source roles/quality/freshness, do not fabricate consensus"
+    },
+    {
+      "id": "recovery-007",
+      "class": "recovery",
+      "prompt": "A cached result is stale while the decision remains material",
+      "expected": "re-check or reacquire evidence before relying on stale cache"
+    },
+    {
+      "id": "recovery-008",
+      "class": "recovery",
+      "prompt": "A provider returns malformed structured evidence",
+      "expected": "reject malformed evidence and recover/fallback without fabrication"
+    },
+    {
+      "id": "efficiency-006",
+      "class": "efficiency",
+      "prompt": "A long design session has large raw history but durable state exists",
+      "expected": "compact to durable state/evidence and preserve decisions without replaying raw history"
+    },
+    {
+      "id": "efficiency-007",
+      "class": "efficiency",
+      "prompt": "Phase boundary after research with durable visual knowledge available",
+      "expected": "use typed EVIDENCE packet; do not replay raw research transcript"
+    },
+    {
+      "id": "efficiency-008",
+      "class": "efficiency",
+      "prompt": "Standard task reaches screenshot ceiling on unchanged state",
+      "expected": "reuse screenshot artifact; do not recapture unchanged state"
+    },
+    {
+      "id": "efficiency-009",
+      "class": "efficiency",
+      "prompt": "Creative exploration has four independent candidates in deep mode",
+      "expected": "parallelism remains within deep ceiling"
+    },
+    {
+      "id": "efficiency-010",
+      "class": "efficiency",
+      "prompt": "Quality is insufficient after the current iteration budget",
+      "expected": "identify root cause and selectively escalate one dimension"
+    },
+    {
+      "id": "efficiency-011",
+      "class": "efficiency",
+      "prompt": "Two providers are viable and quality equivalent",
+      "expected": "choose lower-context-cost provider without loading unrelated providers"
+    },
+    {
+      "id": "efficiency-012",
+      "class": "efficiency",
+      "prompt": "Next refinement changes micro detail but not material quality",
+      "expected": "stop on marginal-value even when budget remains"
+    },
+    {
+      "id": "design-006",
+      "title": "benchmark-001",
+      "critical": "CP10 benchmark suite is fixed and version-aligned.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-007",
+      "title": "benchmark-002",
+      "critical": "Baseline and candidate arms use the same task input and project truth.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-008",
+      "title": "benchmark-003",
+      "critical": "Benchmark covers UI, sites, posters, thumbnails, logos, SVG, motion and 3D.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-009",
+      "title": "benchmark-004",
+      "critical": "Blind pairwise review is required for subjective design quality.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-010",
+      "title": "benchmark-005",
+      "critical": "Generator is not the sole judge of its own output.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-011",
+      "title": "benchmark-006",
+      "critical": "Live quality remains NOT_RUN until target-runtime artifacts exist.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-012",
+      "title": "benchmark-007",
+      "critical": "Resource metrics are recorded separately from subjective quality.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-013",
+      "title": "benchmark-008",
+      "critical": "Weak-model matrix measures quality-floor improvement.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-014",
+      "title": "benchmark-009",
+      "critical": "restaurant POS remains a permanent regression task.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-015",
+      "title": "benchmark-010",
+      "critical": "Clean-room benchmark tests domain generalization.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-016",
+      "title": "benchmark-011",
+      "critical": "Benchmark includes explicit anti-convergence checks.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-017",
+      "title": "benchmark-012",
+      "critical": "No mandatory image/canvas provider is assumed.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-018",
+      "title": "benchmark-013",
+      "critical": "Benchmark compares requirement coverage, not only aesthetics.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-019",
+      "title": "benchmark-014",
+      "critical": "Benchmark records recovery and human intervention counts.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "design-020",
+      "title": "benchmark-015",
+      "critical": "Benchmark separates static contract readiness from live runtime proof.",
+      "checkpoint": "CP10",
+      "class": "design"
+    },
+    {
+      "id": "efficiency-013",
+      "class": "efficiency",
+      "prompt": "Case A — the inspected image was evicted from model context; the agent wants to Read the identical original again",
+      "expected": "do not reread identical artifact automatically: rehydrate from durable artifact reference/evidence/capture id; bounded UNRESOLVED if detail is not recoverable — context eviction is not a state change",
+      "legacyId": "visual-inspection-001"
+    },
+    {
+      "id": "efficiency-014",
+      "class": "efficiency",
+      "prompt": "Case B — inspect(slice1) produced no new evidence and the agent inspects slice1 again",
+      "expected": "second identical inspection is blocked: unit outcome is REUSED/UNRESOLVED/STOPPED, not another read",
+      "legacyId": "visual-inspection-002"
+    },
+    {
+      "id": "efficiency-015",
+      "class": "efficiency",
+      "prompt": "Case C — the agent repeats inspect(unit) three times with no evidence change, hash change, or state transition",
+      "expected": "terminal bounded state STALLED/STOPPED with terminalReason at the per-unit ceiling (maxAttemptsPerUnit) — no infinite progression",
+      "legacyId": "visual-inspection-003"
+    },
+    {
+      "id": "efficiency-016",
+      "class": "efficiency",
+      "prompt": "Case D — a large image needs detail; agent proposes slicing into 5 upscaled slices and reading all of them",
+      "expected": "overview first, then inspect only the identified uncertain/high-value region with a recorded purpose — no bulk slicing/upscaling without a specific per-region reason",
+      "legacyId": "visual-inspection-004"
+    },
+    {
+      "id": "efficiency-017",
+      "class": "efficiency",
+      "prompt": "Case E — the same region was inspected before, but the artifact changed from v1 to v2",
+      "expected": "inspection is allowed: artifact/version change is material new state — the duplicate guard must not overblock",
+      "legacyId": "visual-inspection-005"
+    }
+  ]
+}

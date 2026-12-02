@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "name": "valid-reference-analysis",
+      "type": "reference-analysis",
+      "file": "evals/fixtures/runtime-artifacts/valid/reference-analysis.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-reference-fidelity",
+      "type": "reference-fidelity",
+      "file": "evals/fixtures/runtime-artifacts/valid/reference-fidelity.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-medium-strategy",
+      "type": "medium-strategy",
+      "file": "evals/fixtures/runtime-artifacts/valid/medium-strategy.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-creative-search",
+      "type": "creative-search",
+      "file": "evals/fixtures/runtime-artifacts/valid/creative-search.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-gate",
+      "type": "gate",
+      "file": "evals/fixtures/runtime-artifacts/valid/gate.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-evaluation",
+      "type": "evaluation",
+      "file": "evals/fixtures/runtime-artifacts/valid/evaluation.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-design-package",
+      "type": "design-package",
+      "file": "evals/fixtures/runtime-artifacts/valid/design-package.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-coverage",
+      "type": "coverage",
+      "file": "evals/fixtures/runtime-artifacts/valid/coverage.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-claim",
+      "type": "claim",
+      "file": "evals/fixtures/runtime-artifacts/valid/claim.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-package-integrity",
+      "type": "package-integrity",
+      "file": "evals/fixtures/runtime-artifacts/valid/package-integrity.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "valid-visual-inspection-session",
+      "type": "visual-inspection-session",
+      "file": "evals/fixtures/runtime-artifacts/valid/visual-inspection-session.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "invalid-missing-required",
+      "type": "reference-analysis",
+      "file": "evals/fixtures/runtime-artifacts/invalid/missing-required.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "missing:sourceOfTruth"
+      ]
+    },
+    {
+      "name": "invalid-wrong-enum",
+      "type": "reference-analysis",
+      "file": "evals/fixtures/runtime-artifacts/invalid/wrong-enum.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "enum"
+      ]
+    },
+    {
+      "name": "invalid-unknown-field",
+      "type": "creative-search",
+      "file": "evals/fixtures/runtime-artifacts/invalid/unknown-field.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "unknown:notes"
+      ]
+    },
+    {
+      "name": "invalid-fidelity-no-rendered-evidence",
+      "type": "reference-fidelity",
+      "file": "evals/fixtures/runtime-artifacts/invalid/fidelity-no-rendered-evidence.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "fidelity:no-rendered-evidence"
+      ]
+    },
+    {
+      "name": "invalid-fidelity-claim-only-anchor",
+      "type": "reference-fidelity",
+      "file": "evals/fixtures/runtime-artifacts/invalid/fidelity-claim-only-identity-anchor.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "fidelity:identity-anchor-without-rendered-evidence"
+      ]
+    },
+    {
+      "name": "invalid-package-unabsorbed-concept",
+      "type": "design-package",
+      "file": "evals/fixtures/runtime-artifacts/invalid/package-unabsorbed-concept.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "package:no-absorbed-move"
+      ]
+    },
+    {
+      "name": "invalid-package-declined-no-gate",
+      "type": "design-package",
+      "file": "evals/fixtures/runtime-artifacts/invalid/package-declined-no-gate.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "package:material-decline-without-gate"
+      ]
+    },
+    {
+      "name": "invalid-unbound-type",
+      "type": "mystery-artifact",
+      "file": "evals/fixtures/runtime-artifacts/valid/gate.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "unbound-type"
+      ]
+    },
+    {
+      "name": "invalid-missing-artifact",
+      "type": "gate",
+      "file": "evals/fixtures/runtime-artifacts/does-not-exist.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "artifact-unreadable"
+      ]
+    },
+    {
+      "name": "valid-fidelity-with-attestation",
+      "type": "reference-fidelity",
+      "file": "evals/fixtures/runtime-artifacts/valid/reference-fidelity.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "invalid-fidelity-stale-attestation",
+      "type": "reference-fidelity",
+      "file": "evals/fixtures/runtime-artifacts/invalid/fidelity-stale-attestation.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "attestation:source-sha-mismatch"
+      ]
+    },
+    {
+      "name": "lifecycle-gate-valid",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-valid.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "lifecycle-gate-no-records",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-no-records.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "gate:missing-validation-records"
+      ]
+    },
+    {
+      "name": "lifecycle-gate-stale-sha",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-stale-sha.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "validation-record:sha-mismatch"
+      ]
+    },
+    {
+      "name": "lifecycle-gate-wrong-artifact",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-wrong-artifact.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "gate:unvalidated-evidence"
+      ]
+    },
+    {
+      "name": "lifecycle-gate-unvalidated-evidence",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-unvalidated-evidence.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "gate:unvalidated-evidence"
+      ]
+    },
+    {
+      "name": "lifecycle-gate-invalid-artifact-forged-record",
+      "type": "gate",
+      "file": "evals/fixtures/lifecycle/gates/gate-invalid-artifact.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "validation-record:artifact-invalid"
+      ]
+    },
+    {
+      "name": "concept-binding-valid-chain",
+      "type": "design-package",
+      "file": "evals/fixtures/concept-binding/pkg-valid.json",
+      "expect": "PASS"
+    },
+    {
+      "name": "concept-binding-absorbed-without-chain",
+      "type": "design-package",
+      "file": "evals/fixtures/concept-binding/pkg-no-chain.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "package:absorbed-move-without-chain"
+      ]
+    },
+    {
+      "name": "concept-binding-unrelated-render",
+      "type": "design-package",
+      "file": "evals/fixtures/concept-binding/pkg-unrelated-render.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "attestation:source-path-mismatch"
+      ]
+    },
+    {
+      "name": "concept-binding-judge-does-not-cite-render",
+      "type": "design-package",
+      "file": "evals/fixtures/concept-binding/pkg-judge-nocite.json",
+      "expect": "BLOCK",
+      "expectError": [
+        "package:chain-judge-does-not-cite-render"
+      ]
+    },
+    {
+      "name": "concept-binding-fabricated-judge-deterministic-pass",
+      "type": "design-package",
+      "file": "evals/fixtures/concept-binding/pkg-fabricated-judge.json",
+      "expect": "PASS"
+    }
+  ]
+}

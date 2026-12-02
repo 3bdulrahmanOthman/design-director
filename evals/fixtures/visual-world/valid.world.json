@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "world-fixture-roastery",
+  "designProgramId": "program-fixture-roastery",
+  "worldThesis": "The store behaves like the roastery tasting counter brought online: kraft paper, ink-stamped roast data, and cupping-notes typography turn each product page into a measured sensory record, so shoppers taste the origin before the beans ship.",
+  "subjectMatter": "A specialty coffee roastery direct-to-cup shop: single-origin beans, roast logs, brewing gear, and subscribe-and-save plans for home brewers.",
+  "physicalOrCulturalMetaphor": "Third-wave coffee culture's lab-notebook discipline: every roast is an experiment recorded on paper tags and tasting cards.",
+  "materialLanguage": "Unbleached kraft, letterpress-creased cards, glass jars, twine, and matte ink stamps; paper and glass, never glossy laminate.",
+  "spatialGrammar": "One measured column: the roast-data ledger above the fold, jar photography at one-to-one scale, tasting notes stacked like index cards in a card catalogue.",
+  "typographicVoice": "Monospaced figures for batch, altitude, and roast date set against a warm serif for tasting prose; numerals always tabular.",
+  "paletteRoles": "Kraft tan carries the chrome, ink brown carries data, and one saturated origin-color band per bean marks terroir; white is reserved for measurement text.",
+  "surfaceBehavior": "Matte, slightly fibrous paper; ink sits on top rather than embossing; no gloss and no glass reflections outside jar photography.",
+  "depthModel": "Flat paper layers with one-pixel card shadows; depth comes from stacking like physical tasting cards, never from gradients.",
+  "imageryLanguage": "Full-bleed macro photography of beans and brewing lit like specimen shots; product jars are cut-outs resting directly on kraft.",
+  "diagramLanguage": "Roast curves and brewing ratios drawn as thin ink lines on graph-paper grids with hand-annotated callouts.",
+  "motionLanguage": "Pages flip like tasting cards: short ease-out lifts, an ink-stamp confirmation that presses down and settles; reduced-motion swaps flips for fades.",
+  "signatureMechanism": "Every batch carries an ink-stamped roast mark whose ink color is that origin's band color; the stamp recurs across pages, emails, and packaging.",
+  "noveltyIntent": "Reject the glossy grocery default: measurement-led retail where the data presentation itself is the brand voice, not decoration around it.",
+  "identityAnchors": [
+    "roast-stamp mark",
+    "kraft paper ground",
+    "tabular roast-data figures"
+  ],
+  "antiGoals": [
+    "glossy grocery-app polish",
+    "generic SaaS card grids",
+    "gradient decoration standing in for materiality"
+  ],
+  "evidenceRefs": [
+    "research:third-wave-coffee-culture",
+    "research:roastery-teardown",
+    "evidence:cupping-note-photography"
+  ],
+  "status": "ACTIVE"
+}

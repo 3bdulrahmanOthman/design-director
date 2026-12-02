@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-002",
+  "purpose": "Choose the identity-defining direction",
+  "type": "CAPABILITY_ADMISSION",
+  "status": "APPROVED",
+  "options": [
+    "DIRECTION_A",
+    "DIRECTION_B"
+  ],
+  "selected": "READ_ONLY",
+  "rationale": "The direction changes the product identity.",
+  "evidence": [
+    "artifact-001"
+  ],
+  "humanRequired": false,
+  "approvalSource": "SYSTEM",
+  "actorRef": "host-policy:read-only",
+  "approvedAt": "2026-10-05T10:02:00Z",
+  "timestamp": "2026-10-05T10:00:00Z",
+  "reopened": false,
+  "nextState": "ROUTE",
+  "authorityContextHash": "2867cd553d302a0737a0be44475d427d26052db4280ddefe29855cb125cb7768"
+}

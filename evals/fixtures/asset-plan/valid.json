@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "asset-plan-valid",
+  "designProgramId": "program-asset-ambition",
+  "mediumStrategyId": "medium-strategy-asset-ambition",
+  "imageNative": true,
+  "requiredImageCapabilities": ["asset_generation"],
+  "evidenceRefs": ["evidence:visual-world:asset-ambition", "evidence:asset-research:hero-precedent"],
+  "assets": [
+    {
+      "id": "hero-brand-illustration",
+      "role": "hero brand illustration carrying the visual-world signature mechanism",
+      "type": "editorial-illustration",
+      "importance": "MATERIAL",
+      "assetKind": "GENERATED",
+      "provenance": { "kind": "generation", "source": "asset_generation capability via approved host provider" },
+      "generationRequired": true,
+      "generationAvailable": true,
+      "fallback": { "kind": "NONE", "note": "generation confirmed available; no fallback planned" },
+      "qualityImpact": "NONE",
+      "finalEligibility": "FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:asset-research:hero-precedent", "evidence:visual-world:asset-ambition"]
+    },
+    {
+      "id": "team-photo",
+      "role": "authentic team photography for the about surface",
+      "type": "photograph",
+      "importance": "SUPPORTING",
+      "assetKind": "REAL",
+      "provenance": { "kind": "project-asset", "source": "client-provided photography library" },
+      "generationRequired": false,
+      "generationAvailable": false,
+      "fallback": { "kind": "NONE", "note": "existing project asset used as-is" },
+      "qualityImpact": "NONE",
+      "finalEligibility": "FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:project-assets:team-library"]
+    },
+    {
+      "id": "background-texture",
+      "role": "ambient background texture",
+      "type": "procedural-texture",
+      "importance": "COSMETIC",
+      "assetKind": "PROCEDURAL",
+      "provenance": { "kind": "procedural", "source": "parameterized gradient/noise field in-code" },
+      "generationRequired": false,
+      "generationAvailable": false,
+      "fallback": { "kind": "NONE", "note": "procedural by design" },
+      "qualityImpact": "LOW",
+      "finalEligibility": "FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:visual-world:surface-behavior"]
+    },
+    {
+      "id": "video-poster",
+      "role": "poster frame for the deferred launch video",
+      "type": "poster-frame",
+      "importance": "SUPPORTING",
+      "assetKind": "PLACEHOLDER",
+      "provenance": { "kind": "placeholder", "source": "design-system placeholder plate" },
+      "generationRequired": false,
+      "generationAvailable": false,
+      "fallback": { "kind": "NONE", "note": "honest placeholder until the video shoot lands" },
+      "qualityImpact": "LOW",
+      "finalEligibility": "NOT_FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:project-plan:video-schedule"]
+    }
+  ]
+}

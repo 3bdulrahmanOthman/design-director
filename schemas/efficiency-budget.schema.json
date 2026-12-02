@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "mode", "contextPackets", "toolActions", "screenshotCaptures", "visualReads", "visualRetries", "visualExpansions", "parallelBranches", "majorIterations", "escalations"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "mode": { "enum": ["FAST", "STANDARD", "DEEP"] },
+    "contextPackets": { "type": "integer", "minimum": 0 },
+    "toolActions": { "type": "integer", "minimum": 0 },
+    "screenshotCaptures": { "type": "integer", "minimum": 0 },
+    "visualReads": { "type": "integer", "minimum": 0 },
+    "visualRetries": { "type": "integer", "minimum": 0 },
+    "visualExpansions": { "type": "integer", "minimum": 0 },
+    "parallelBranches": { "type": "integer", "minimum": 0 },
+    "majorIterations": { "type": "integer", "minimum": 0 },
+    "escalations": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": false
+}

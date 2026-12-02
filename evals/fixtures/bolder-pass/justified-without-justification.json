@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-justified-without-justification",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "DESIGN_ARTIFACT", "artifactId": "concept-board-013" },
+  "classification": "GENERIC",
+  "classificationNote": "The monotone section rhythm was recorded, but the JUSTIFIED label carries no reasoning, so the contextual legitimacy claim is an assertion rather than a decision.",
+  "slopFindings": [
+    {
+      "patternId": "monotone-section-rhythm",
+      "observation": "Every section repeats the same image-left/text-right density with no variation across the full page flow.",
+      "disposition": "JUSTIFIED",
+      "justification": "",
+      "evidenceRefs": ["evidence:inspection-session-36:sections"]
+    }
+  ],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "spatialGrammar",
+        "mechanism": "Alternate the section spread between full-bleed and indexed-list densities so the archive's depth order is legible in the page rhythm itself.",
+        "evidenceRefs": ["evidence:visual-world-v2:spatialGrammar", "evidence:inspection-session-36:sections"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup"],
+    "uxAccessibilityCheck": {
+      "note": "Alternating spreads keep heading order and focus sequence intact in the keyboard walkthrough.",
+      "evidenceRefs": ["evidence:ux-walkthrough:keyboard-order"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Both spread densities exist as layout tokens already; no new breakpoint behavior is introduced.",
+      "evidenceRefs": ["evidence:design-system:layout-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-36"]
+}

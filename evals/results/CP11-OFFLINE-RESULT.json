@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "cp11-offline-result",
+  "suiteId": "design-director-cp11",
+  "status": "PASS",
+  "liveExecution": false,
+  "contractReadiness": "VERIFIED",
+  "stressExecution": "NOT_RUN",
+  "limitations": [
+    "Target-runtime stress execution was not run in this offline package.",
+    "Provider outage/auth/quota behavior and long-session resource measurements remain host-specific."
+  ]
+}

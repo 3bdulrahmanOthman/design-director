@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "id": "design-package-template",
+  "outputClass": "PRODUCT_UI",
+  "status": "DRAFT",
+  "designProgramId": "design-program-template",
+  "creativeBriefId": "creative-brief-template",
+  "visualConceptId": "visual-concept-template",
+  "cdirId": "cdir-template",
+  "approvedDirection": {
+    "id": "visual-concept-template",
+    "decisionRef": "decision-template",
+    "status": "APPROVED"
+  },
+  "artifacts": [
+    {
+      "id": "artifact-template",
+      "type": "structured-ui",
+      "status": "CANDIDATE",
+      "evidenceRefs": [
+        "artifact-evidence-template"
+      ],
+      "provider": null,
+      "version": "template",
+      "path": "../../../../evals/fixtures/concept-binding/board-c.png",
+      "sourceArtifactPath": "../../../../evals/fixtures/concept-binding/board-c.svg"
+    }
+  ],
+  "designSystem": {
+    "status": "COMPILED",
+    "documentRef": "DESIGN.md",
+    "decisionRefs": [
+      "decision-template"
+    ]
+  },
+  "qa": {
+    "design": {
+      "status": "NOT_RUN",
+      "scope": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "ux": {
+      "status": "NOT_RUN",
+      "scope": [
+        "primary-flow",
+        "states"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "production": {
+      "status": "NOT_RUN",
+      "scope": [
+        "feasibility",
+        "assets"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "responsive": {
+      "status": "NOT_RUN",
+      "scope": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "accessibility": {
+      "status": "NOT_RUN",
+      "scope": [
+        "contrast",
+        "focus",
+        "motion"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "drift": {
+      "status": "NOT_RUN",
+      "scope": [
+        "approved-direction"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Template only."
+      ]
+    },
+    "decision": "REFINE"
+  },
+  "handoff": {
+    "status": "NOT_READY",
+    "implementation": {
+      "status": "DRAFT",
+      "sourceDesignRef": "design-package-template",
+      "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+      "decisionRefs": [
+        "decision-template"
+      ],
+      "acceptanceCriteria": [
+        "Preserve approved design intent"
+      ],
+      "openIssues": [
+        "Template is not approved for implementation."
+      ],
+      "implementationNotes": [],
+      "doNotRedesign": [
+        "Visual thesis",
+        "identity-defining decisions"
+      ]
+    },
+    "assets": [
+      "asset-manifest-template"
+    ],
+    "acceptanceCriteria": [
+      "Complete task-appropriate QA before handoff"
+    ]
+  },
+  "knownExceptions": [
+    "Template artifact; not a production package."
+  ],
+  "coverage": {
+    "schemaVersion": 1,
+    "id": "coverage-template",
+    "outputClass": "PRODUCT_UI",
+    "profileId": "product-ui",
+    "status": "PASS",
+    "surfaces": [
+      {
+        "surfaceId": "PRIMARY_FLOW",
+        "kind": "PRIMARY_FLOW",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-template"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-template"
+        ],
+        "claimRefs": [],
+        "notes": "Template coverage record."
+      },
+      {
+        "surfaceId": "KEY_STATES",
+        "kind": "KEY_STATES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-template"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-template"
+        ],
+        "claimRefs": [],
+        "notes": "Template coverage record."
+      },
+      {
+        "surfaceId": "RESPONSIVE_SURFACES",
+        "kind": "RESPONSIVE_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-template"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-template"
+        ],
+        "claimRefs": [],
+        "notes": "Template coverage record."
+      },
+      {
+        "surfaceId": "SYSTEM_SURFACES",
+        "kind": "SYSTEM_SURFACES",
+        "required": true,
+        "status": "PASS",
+        "artifactRefs": [
+          "artifact-template"
+        ],
+        "evidenceRefs": [
+          "artifact-evidence-template"
+        ],
+        "claimRefs": [],
+        "notes": "Template coverage record."
+      }
+    ],
+    "evidenceRefs": [
+      "artifact-evidence-template"
+    ]
+  },
+  "claims": [
+    {
+      "schemaVersion": 1,
+      "id": "claim-template",
+      "kind": "ILLUSTRATIVE",
+      "statement": "Example metric shown only to demonstrate layout.",
+      "scope": "PACKAGE",
+      "artifactRefs": [
+        "artifact-template"
+      ],
+      "evidenceRefs": [],
+      "provenance": {
+        "mode": "EXPLICIT_NONE",
+        "refs": []
+      },
+      "presentation": {
+        "presentedAsFact": false,
+        "label": "Illustrative example",
+        "locator": null
+      }
+    }
+  ],
+  "integrity": {
+    "schemaVersion": 1,
+    "id": "package-integrity-template",
+    "packageId": "design-package-template",
+    "outputClass": "PRODUCT_UI",
+    "status": "BLOCK",
+    "requiredQa": {
+      "status": "BLOCK",
+      "required": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "passed": [],
+      "evidenceRefs": []
+    },
+    "coverage": {
+      "recordId": "coverage-template",
+      "status": "BLOCK",
+      "requiredSurfaceIds": [
+        "PRIMARY_FLOW",
+        "KEY_STATES",
+        "RESPONSIVE_SURFACES",
+        "SYSTEM_SURFACES"
+      ]
+    },
+    "claims": {
+      "status": "BLOCK",
+      "claimIds": [
+        "claim-template"
+      ],
+      "invalidClaimIds": [
+        "claim-template"
+      ]
+    },
+    "artifacts": {
+      "status": "BLOCK",
+      "checkedArtifactIds": [
+        "artifact-template"
+      ],
+      "invalidArtifactIds": [
+        "artifact-template"
+      ]
+    },
+    "gates": {
+      "status": "BLOCK",
+      "requiredGateIds": [
+        "gate-template"
+      ],
+      "checks": []
+    },
+    "evaluation": {
+      "status": "BLOCK",
+      "reviewId": "review-template",
+      "requiredJudgeLenses": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ],
+      "judgeResultIds": [],
+      "decision": "BLOCK",
+      "calibrationRefs": [
+        "calibration-template"
+      ]
+    },
+    "delivery": {
+      "mediumStrategyId": null,
+      "finalDeliverableEligible": false,
+      "degraded": false
+    }
+  },
+  "conceptBinding": {
+    "selectedConceptId": "visual-concept-template",
+    "creativeSearchId": "creative-search-design-package-template",
+    "distinctiveMoves": [
+      {
+        "move": "Primary distinctive material move of the selected direction carried into the final design",
+        "sourceConceptRef": "visual-concept-template",
+        "disposition": "ABSORBED",
+        "gateId": null,
+        "evidenceRefs": [
+          "artifact-template"
+        ],
+        "moveKey": "primary-distinctive-material-move-of-the",
+        "conceptId": "visual-concept-template",
+        "renderedArtifactId": "artifact-template",
+        "renderAttestationId": "../../../../evals/fixtures/concept-binding/board-c.png.attestation.json",
+        "judgeResultRef": "../../../../evals/fixtures/concept-binding/judge-c.json",
+        "judgeEvidenceRef": "f-move-1"
+      }
+    ]
+  }
+}

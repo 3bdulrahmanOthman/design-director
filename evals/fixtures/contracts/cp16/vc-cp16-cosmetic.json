@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "referenceAnalysisId": null,
+  "fidelityAssessmentId": null,
+  "status": "CANDIDATE",
+  "creativeSearchId": "creative-search-cp16",
+  "id": "vc-cp16-cosmetic",
+  "name": "Narrative Map",
+  "concept": "A guided editorial route where the content unfolds as a navigable argument.",
+  "visualThesis": "Make the product feel like a clear field guide rather than a generic marketing page.",
+  "visualMetaphor": "narrative map",
+  "focalAnchor": "primary narrative anchor",
+  "composition": {
+    "balance": "asymmetric",
+    "readingPath": "headline → anchor → proof → action",
+    "dominantScale": "one dominant anchor",
+    "negativeSpace": "deliberate breathing room",
+    "zones": [
+      "hero",
+      "proof",
+      "action"
+    ]
+  },
+  "hierarchy": [
+    "primary claim",
+    "evidence",
+    "next step"
+  ],
+  "visualLanguage": "editorial field guide",
+  "typography": "dark display serif + light utility sans",
+  "color": "dark charcoal field + neon signal accent",
+  "shapeSurface": "neon ruled surfaces + index markers",
+  "imagery": "muted real product imagery used as contextual evidence",
+  "interactionCharacter": "progressive reveal with explicit orientation",
+  "motionIntent": "restrained wayfinding transitions",
+  "spatialIntent": "warm layered editorial depth",
+  "signatureMoment": "a persistent route marker that exposes where the reader is in the argument",
+  "antiPatterns": [
+    "generic card grid",
+    "hero-first slogan",
+    "decorative dashboard chrome"
+  ],
+  "distinctiveMoves": [
+    {
+      "axis": "composition",
+      "key": "narrative-route-v2",
+      "move": "One continuous reading route organizes the entire experience."
+    },
+    {
+      "axis": "visual-metaphor",
+      "key": "field-guide-v2",
+      "move": "The experience behaves like a field guide with indexed sections."
+    },
+    {
+      "axis": "hierarchy",
+      "key": "argument-first-v2",
+      "move": "Claims lead; evidence follows; calls to action arrive after understanding."
+    },
+    {
+      "axis": "density",
+      "key": "rhythm-zones-v2",
+      "move": "Dense evidence alternates with generous explanatory breathing zones."
+    }
+  ],
+  "rationale": "Make the product feel like a clear field guide rather than a generic marketing page.",
+  "evidenceRefs": [
+    "ref-cp16"
+  ]
+}

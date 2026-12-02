@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Validation Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "artifactId",
+    "artifactType",
+    "artifactRef",
+    "artifactSha256",
+    "validator",
+    "validatorVersion",
+    "result",
+    "validatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactType": {
+      "enum": [
+        "reference-analysis",
+        "reference-fidelity",
+        "medium-strategy",
+        "creative-search",
+        "gate",
+        "evaluation",
+        "design-package",
+        "coverage",
+        "claim",
+        "package-integrity",
+        "visual-inspection-session"
+      ]
+    },
+    "artifactRef": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\]).+"
+    },
+    "artifactSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "validator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validatorVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "BLOCK"
+      ]
+    },
+    "validatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

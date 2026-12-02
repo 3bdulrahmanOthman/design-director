@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg-blocked-001",
+  "outputClass": "MARKETING_SITE",
+  "status": "REVIEW",
+  "designProgramId": "program-blocked-001",
+  "approvedDirection": {
+    "id": "visual-concept-blocked",
+    "decisionRef": "decision-blocked-001",
+    "status": "APPROVED"
+  },
+  "artifacts": [
+    {
+      "id": "artifact-blocked-001",
+      "type": "structured-ui",
+      "status": "SELECTED",
+      "evidenceRefs": [
+        "qa-visual-blocked"
+      ],
+      "provider": null,
+      "version": "1",
+      "path": "../../../../evals/fixtures/concept-binding/board-c.png",
+      "sourceArtifactPath": "../../../../evals/fixtures/concept-binding/board-c.svg"
+    }
+  ],
+  "designSystem": {
+    "status": "COMPILED",
+    "documentRef": "DESIGN.md",
+    "decisionRefs": [
+      "decision-blocked-001"
+    ]
+  },
+  "qa": {
+    "design": {
+      "status": "REFINE",
+      "scope": [
+        "macro"
+      ],
+      "findings": [
+        {
+          "id": "f-major",
+          "severity": "MAJOR",
+          "rootCause": "CONCEPT",
+          "status": "OPEN",
+          "observation": "Hero concept remains generic.",
+          "recommendation": "Reopen creative direction.",
+          "evidenceRefs": [
+            "artifact-blocked-001"
+          ],
+          "locator": "hero"
+        }
+      ],
+      "evidenceRefs": [
+        "artifact-blocked-001"
+      ],
+      "limitations": []
+    },
+    "ux": {
+      "status": "PASS",
+      "scope": [
+        "navigation"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": []
+    },
+    "production": {
+      "status": "PASS",
+      "scope": [
+        "feasibility"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": []
+    },
+    "responsive": {
+      "status": "NOT_RUN",
+      "scope": [
+        "desktop",
+        "mobile"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Awaiting refined direction."
+      ]
+    },
+    "accessibility": {
+      "status": "NOT_RUN",
+      "scope": [],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": []
+    },
+    "drift": {
+      "status": "NOT_RUN",
+      "scope": [
+        "direction"
+      ],
+      "findings": [],
+      "evidenceRefs": [],
+      "limitations": [
+        "Blocked by design refinement."
+      ]
+    },
+    "decision": "REFINE"
+  },
+  "handoff": {
+    "status": "NOT_READY",
+    "implementation": {
+      "status": "BLOCKED",
+      "sourceDesignRef": "pkg-blocked-001",
+      "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+      "decisionRefs": [
+        "decision-blocked-001"
+      ],
+      "acceptanceCriteria": [
+        "Resolve major concept finding first"
+      ],
+      "openIssues": [
+        "Generic hero concept"
+      ],
+      "implementationNotes": [],
+      "doNotRedesign": []
+    },
+    "assets": [],
+    "acceptanceCriteria": [
+      "Resolve major concept finding"
+    ]
+  },
+  "knownExceptions": [],
+  "coverage": {
+    "schemaVersion": 1,
+    "id": "coverage-pkg-blocked-001",
+    "outputClass": "MARKETING_SITE",
+    "profileId": "marketing-site",
+    "status": "BLOCK",
+    "surfaces": [
+      {
+        "surfaceId": "HERO",
+        "kind": "HERO",
+        "required": true,
+        "status": "BLOCK",
+        "artifactRefs": [
+          "artifact-blocked-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-blocked"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "VALUE_CONTENT",
+        "kind": "VALUE_CONTENT",
+        "required": true,
+        "status": "BLOCK",
+        "artifactRefs": [
+          "artifact-blocked-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-blocked"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "PROOF",
+        "kind": "PROOF",
+        "required": true,
+        "status": "BLOCK",
+        "artifactRefs": [
+          "artifact-blocked-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-blocked"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "CONVERSION",
+        "kind": "CONVERSION",
+        "required": true,
+        "status": "BLOCK",
+        "artifactRefs": [
+          "artifact-blocked-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-blocked"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      },
+      {
+        "surfaceId": "FOOTER",
+        "kind": "FOOTER",
+        "required": true,
+        "status": "BLOCK",
+        "artifactRefs": [
+          "artifact-blocked-001"
+        ],
+        "evidenceRefs": [
+          "qa-visual-blocked"
+        ],
+        "claimRefs": [],
+        "notes": "Fixture surface coverage."
+      }
+    ],
+    "evidenceRefs": [
+      "qa-visual-blocked"
+    ]
+  },
+  "claims": [
+    {
+      "schemaVersion": 1,
+      "id": "claim-pkg-blocked-001-1",
+      "kind": "ILLUSTRATIVE",
+      "statement": "Fixture content is illustrative.",
+      "scope": "PACKAGE",
+      "artifactRefs": [
+        "artifact-blocked-001"
+      ],
+      "evidenceRefs": [],
+      "provenance": {
+        "mode": "EXPLICIT_NONE",
+        "refs": []
+      },
+      "presentation": {
+        "presentedAsFact": false,
+        "label": "Illustrative fixture",
+        "locator": null
+      }
+    }
+  ],
+  "integrity": {
+    "schemaVersion": 1,
+    "id": "integrity-pkg-blocked-001",
+    "packageId": "pkg-blocked-001",
+    "outputClass": "MARKETING_SITE",
+    "status": "BLOCK",
+    "requiredQa": {
+      "status": "BLOCK",
+      "required": [
+        "design",
+        "ux",
+        "production",
+        "responsive",
+        "accessibility",
+        "drift"
+      ],
+      "passed": [
+        "ux",
+        "production"
+      ],
+      "evidenceRefs": [
+        "artifact-blocked-001"
+      ]
+    },
+    "coverage": {
+      "recordId": "coverage-pkg-blocked-001",
+      "status": "BLOCK",
+      "requiredSurfaceIds": [
+        "HERO",
+        "VALUE_CONTENT",
+        "PROOF",
+        "CONVERSION",
+        "FOOTER"
+      ]
+    },
+    "claims": {
+      "status": "PASS",
+      "claimIds": [
+        "claim-pkg-blocked-001-1"
+      ],
+      "invalidClaimIds": []
+    },
+    "artifacts": {
+      "status": "BLOCK",
+      "checkedArtifactIds": [
+        "artifact-blocked-001"
+      ],
+      "invalidArtifactIds": [
+        "artifact-blocked-001"
+      ]
+    },
+    "gates": {
+      "status": "BLOCK",
+      "requiredGateIds": [
+        "gate-pkg-blocked-001"
+      ],
+      "checks": [
+        {
+          "gateId": "gate-pkg-blocked-001",
+          "status": "PENDING",
+          "humanRequired": true,
+          "approvalSource": null,
+          "authorityContextHash": null,
+          "evidenceRefs": [
+            "qa-visual-blocked"
+          ]
+        }
+      ]
+    },
+    "evaluation": {
+      "status": "BLOCK",
+      "reviewId": "review-fixture-pkg-blocked-001",
+      "requiredJudgeLenses": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ],
+      "judgeResultIds": [
+        "judge-fixture-pkg-blocked-001",
+        "judge-fixture-pkg-blocked-001",
+        "judge-fixture-pkg-blocked-001"
+      ],
+      "decision": "BLOCK",
+      "calibrationRefs": [
+        "calibration-fixture"
+      ]
+    },
+    "delivery": {
+      "mediumStrategyId": null,
+      "finalDeliverableEligible": false,
+      "degraded": false
+    }
+  },
+  "conceptBinding": {
+    "selectedConceptId": "visual-concept-blocked",
+    "creativeSearchId": "creative-search-pkg-blocked-001",
+    "distinctiveMoves": [
+      {
+        "move": "Primary distinctive material move of the selected direction carried into the final design",
+        "sourceConceptRef": "visual-concept-blocked",
+        "disposition": "ABSORBED",
+        "gateId": null,
+        "evidenceRefs": [
+          "artifact-blocked-001"
+        ],
+        "moveKey": "primary-distinctive-material-move-of-the",
+        "conceptId": "visual-concept-blocked",
+        "renderedArtifactId": "artifact-blocked-001",
+        "renderAttestationId": "../../../../evals/fixtures/concept-binding/board-c.png.attestation.json",
+        "judgeResultRef": "../../../../evals/fixtures/concept-binding/judge-c.json",
+        "judgeEvidenceRef": "f-move-1"
+      }
+    ]
+  }
+}

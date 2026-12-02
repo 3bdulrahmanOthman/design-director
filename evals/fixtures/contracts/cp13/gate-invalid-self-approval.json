@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-invalid-self",
+  "purpose": "Choose the identity-defining direction",
+  "type": "DESIGN_DECISION",
+  "status": "APPROVED",
+  "options": [
+    "DIRECTION_A",
+    "DIRECTION_B"
+  ],
+  "selected": "DIRECTION_A",
+  "rationale": "The user explicitly approved direction A.",
+  "evidence": [
+    "artifact-001"
+  ],
+  "humanRequired": true,
+  "approvalSource": "SYSTEM",
+  "actorRef": "director-agent",
+  "approvedAt": "2026-10-05T10:05:00Z",
+  "timestamp": "2026-10-05T10:00:00Z",
+  "reopened": false,
+  "nextState": "CONVERGE",
+  "authorityContextHash": "2867cd553d302a0737a0be44475d427d26052db4280ddefe29855cb125cb7768"
+}

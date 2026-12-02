@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual-comp.schema.json",
+  "title": "Canonical North-Star Composition (PHASE-05)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "fidelityIntent",
+    "evidenceClass",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "mediumStrategyId": {"type": "string", "minLength": 1},
+    "mediumStrategySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outputClass", "targetFidelity"],
+      "properties": {
+        "mediumStrategyId": {"type": "string", "minLength": 1},
+        "outputClass": {"type": "string", "minLength": 1},
+        "targetFidelity": {"enum": ["SPECIFICATION", "CONCEPT", "PROTOTYPE", "NATIVE_EDITABLE", "PRODUCTION_READY"]}
+      }
+    },
+    "fidelityIntent": {"enum": ["CONCEPT_BOARD", "NORTH_STAR_COMPOSITION"]},
+    "evidenceClass": {"enum": ["CONCEPT_EVIDENCE", "HIGH_FIDELITY_COMPOSITION"]},
+    "targetViewports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["width", "height", "label"],
+        "properties": {
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "label": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "contentVolume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["realContent", "note"],
+      "properties": {
+        "realContent": {"type": "boolean"},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "specification"],
+      "properties": {
+        "status": {"enum": ["FINAL_INTENDED", "PLACEHOLDER"]},
+        "specification": {"type": "string", "minLength": 1}
+      }
+    },
+    "spacingGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "specification"],
+      "properties": {
+        "status": {"enum": ["REAL", "PLACEHOLDER"]},
+        "specification": {"type": "string", "minLength": 1}
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "plan"],
+      "properties": {
+        "status": {"enum": ["FINAL_INTENDED", "PLACEHOLDER"]},
+        "plan": {"type": "string", "minLength": 1},
+        "assetPlanId": {"type": "string", "minLength": 1}
+      }
+    },
+    "focalHierarchy": {"type": "string", "minLength": 1},
+    "sectionTransitions": {"type": "string", "minLength": 1},
+    "responsiveIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "note"],
+      "properties": {
+        "status": {"enum": ["PLANNED", "NOT_APPLICABLE"]},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "compositionEligibility": {"enum": ["FINAL_ELIGIBLE", "NOT_FINAL_ELIGIBLE"]},
+    "renderedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "renderedRef", "renderedSha256", "inspectionSessionRef", "attestation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "renderedRef": {"type": "string", "minLength": 1},
+          "renderedSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "inspectionSessionRef": {"type": "string", "minLength": 1},
+          "attestation": {"type": "object"}
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

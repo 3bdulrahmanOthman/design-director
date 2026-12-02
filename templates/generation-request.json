@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "genreq-example-001",
+  "designProgramId": "design-program-001",
+  "creativeBriefId": "cb-example",
+  "visualConceptId": "vc-example-a",
+  "cdirId": "cdir-example-001",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "artifactClass": "STRUCTURED_VISUAL",
+  "operation": "generate-artifact",
+  "medium": "WEB_EXPERIENCE",
+  "generationBrief": {
+    "objective": "Create the approved hero visual composition using real product content.",
+    "visualThesis": "Make the product feel distinctive and deliberate rather than template-driven.",
+    "hierarchy": [
+      "primary message",
+      "focal product visual",
+      "primary action"
+    ],
+    "visualGrammar": [
+      "project-specific typography",
+      "controlled contrast",
+      "distinctive spatial composition"
+    ],
+    "contentAnchors": [
+      "product name",
+      "primary value proposition"
+    ],
+    "acceptanceCriteria": [
+      "matches the approved thesis",
+      "uses the intended focal hierarchy",
+      "is materially distinct from the generic baseline"
+    ]
+  },
+  "inputRefs": {
+    "designProgram": "design-program-001",
+    "creativeBrief": "cb-example",
+    "visualConcept": "vc-example-a",
+    "cdir": "cdir-example-001",
+    "references": [
+      "ref-001"
+    ],
+    "assets": []
+  },
+  "dimensions": {
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "16:10",
+    "format": "preview"
+  },
+  "constraints": [
+    "do not invent unapproved brand identity",
+    "do not substitute generic dashboard composition"
+  ],
+  "qualityGate": "artifact-and-inspection-required",
+  "editOf": null,
+  "variantOf": null,
+  "fallback": {
+    "mode": "specification-only",
+    "description": "Use only if no exact generation provider is available.",
+    "preservedIntent": [
+      "information hierarchy",
+      "visual thesis",
+      "responsive composition"
+    ],
+    "lostCapabilities": [
+      "executable visual artifact",
+      "interactive preview"
+    ],
+    "qualityImpact": "HIGH",
+    "finalDeliverableEligible": false,
+    "authorizationRef": null
+  },
+  "status": "DRAFT",
+  "mediumStrategyId": "medium-strategy-001"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-001",
+  "purpose": "Direction convergence for the template design program",
+  "type": "DESIGN_DECISION",
+  "status": "RECOMMENDED",
+  "options": [
+    {
+      "id": "A",
+      "label": "Concept A",
+      "verdict": "DECLINED"
+    },
+    {
+      "id": "B",
+      "label": "Concept B",
+      "verdict": "RECOMMENDED"
+    }
+  ],
+  "selected": "Concept B",
+  "rationale": "Winner on product fit and identity continuity.",
+  "evidence": [
+    "reference-fidelity.json"
+  ],
+  "humanRequired": true,
+  "approvalSource": null,
+  "actorRef": null,
+  "approvedAt": null,
+  "authorityContextHash": null,
+  "timestamp": "2026-10-05",
+  "reopened": false,
+  "nextState": "On USER approval: package APPROVED. Without approval: HUMAN_REVIEW_REQUIRED.",
+  "validationRecords": [
+    "records/reference-fidelity.validation.json"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "scenario": "approved_artifact",
+  "artifactStatus": "APPROVED",
+  "recoveryAction": "ALTERNATE_PROVIDER",
+  "overwriteExisting": false,
+  "newArtifactLineageRequired": true,
+  "expected": "PASS"
+}

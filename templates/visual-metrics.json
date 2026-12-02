@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-metrics-example",
+  "subject": {
+    "artifactType": "ui-source-tree",
+    "artifactRef": "artifacts/dashboard/",
+    "artifactSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "scope": "SOURCE",
+  "measurementMethod": {
+    "tool": "project-source-audit",
+    "version": "1.0.0",
+    "procedure": "Count distinct literal color values, font-size declarations, radius/shadow families, and token usage in the declared source scope.",
+    "environment": "Node.js 22; repository working tree at the measured revision"
+  },
+  "measuredAt": "2026-11-28T00:00:00Z",
+  "measurements": [
+    {
+      "id": "color-count",
+      "category": "COLOR",
+      "label": "Distinct literal color values",
+      "status": "OBSERVED",
+      "value": 8,
+      "unit": "distinct values",
+      "evidenceRefs": [
+        "source-audit:src/styles.css#sha256=0000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    {
+      "id": "rendered-contrast",
+      "category": "CONTRAST",
+      "label": "Text/background contrast pairs",
+      "status": "NOT_MEASURABLE",
+      "evidenceRefs": [],
+      "limitation": "No rendered browser capture was available for this measurement."
+    }
+  ],
+  "limitations": [
+    "Source token counts do not establish visual quality or prove that rendered colors are used together."
+  ],
+  "notes": "Raw observations only; interpret them against the product, direction, and rendered evidence."
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-valid-refine",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "REFINE",
+      "note": "Body line-height collapses on the FAQ block at mobile width; typeset pass needed on the 14px step before the result can finish.",
+      "evidenceRefs": ["inspection-notes-typography-mobile"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Grid and section rhythm hold at both declared viewports; column edges align after the content reflow.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order is preserved; the pricing table density stays legible against its breathing room.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Card elevation and content surfaces follow the declared depth model without shadow conflicts.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Final-imagery treatment is consistent; no crop or grading defects observed at either viewport.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "motionAndInteraction": {
+      "status": "NOT_APPLICABLE",
+      "note": "Subject is a static rendered artifact reviewed for print-like delivery; no motion or interaction states are in scope.",
+      "evidenceRefs": []
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Icon weights, radii, and optical baseline alignment are consistent across all inspected components.",
+      "evidenceRefs": ["rc-001"]
+    }
+  },
+  "craftDisposition": "REFINE",
+  "evidenceRefs": ["inspection-session-201"]
+}

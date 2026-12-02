@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-provider-leak",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "visual_inspection",
+  "importance": "PREFERRED",
+  "reason": "Raster inspection of generated boards would be materially better through the Figma inspection interface rather than a generic browser capture.",
+  "outputDependency": {
+    "outputClass": "DASHBOARD",
+    "phaseStep": "rendered board inspection"
+  },
+  "currentAvailability": "UNAVAILABLE",
+  "availabilityProvenance": {
+    "source": "PROVIDER_PROBE",
+    "note": "Exact-operation probe reports the inspection interface as unreachable on the current runtime.",
+    "evidenceRefs": ["ev:probe-inspection-unreachable"]
+  },
+  "fallbackClass": "DEGRADED_WITH_DECLARED_LOSS",
+  "qualityImpact": {
+    "level": "MINOR",
+    "note": "Generic browser capture still covers the required raster inspection duties with slightly weaker fidelity tooling."
+  },
+  "escalation": {
+    "eligibility": "NOT_ELIGIBLE",
+    "note": "No host path for the preferred inspection interface; degrade with the declared loss."
+  },
+  "evidenceRefs": ["ev:probe-inspection-unreachable"]
+}

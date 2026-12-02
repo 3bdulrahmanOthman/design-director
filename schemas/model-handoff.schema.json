@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model Handoff (PHASE-11 Model Handoff)",
+  "description": "Canonical model-handoff checkpoint: a state-preserving record that lets the destination model resume the workflow from the checkpoint instead of reconstructing history from memory. Provider-neutral: the record expresses capability requirements, handoff reason, and state requirements only — the host remains the source of truth for actual model availability and selection, and the record never names a provider or model.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "checkpoint",
+    "reason",
+    "stateSnapshot",
+    "completeness",
+    "requiredModelCharacteristics",
+    "resumePoint",
+    "disposition",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "designProgramId": { "type": "string", "minLength": 1 },
+    "checkpoint": {
+      "description": "Checkpoint identity/version the destination model resumes from. The durable state artifact referenced here is the resume authority — not a fresh start and not a session-memory reconstruction.",
+      "type": "object",
+      "required": ["checkpointId", "stateRef"],
+      "properties": {
+        "checkpointId": { "type": "string", "minLength": 1 },
+        "stateRef": {
+          "description": "Reference to the durable state artifact (the design-state/checkpoint artifact) preserved for the destination model.",
+          "type": "string",
+          "minLength": 1
+        },
+        "stateVersion": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "reason": {
+      "description": "Why the handoff is happening. ESCALATION_SWITCH follows a capability-escalation SWITCH outcome and must reference the escalation records in the state snapshot.",
+      "type": "object",
+      "required": ["class", "note"],
+      "properties": {
+        "class": {
+          "enum": ["ESCALATION_SWITCH", "CAPABILITY_LIMIT", "CONTEXT_LIMIT", "SESSION_BOUNDARY", "HOST_DIRECTED", "USER_REQUESTED"]
+        },
+        "note": { "type": "string", "minLength": 10 }
+      },
+      "additionalProperties": false
+    },
+    "stateSnapshot": {
+      "description": "The preserved design state carried across the handoff. Every field is declared; a material section that does not exist yet at the checkpoint's phase position must be declared ABSENT_JUSTIFIED in completeness — never silently dropped.",
+      "type": "object",
+      "required": [
+        "currentPhase",
+        "outputClass",
+        "visualWorldRef",
+        "identityTerritoryRefs",
+        "creativeSearchRefs",
+        "selectedConceptRef",
+        "assetPlanRef",
+        "northStarRefs",
+        "qaFindingsRefs",
+        "gateRefs",
+        "evaluationRefs",
+        "decisionRefs",
+        "openQuestionRefs",
+        "pendingRecoveryRefs",
+        "pendingEscalationRefs",
+        "pendingNote"
+      ],
+      "properties": {
+        "currentPhase": { "type": "string", "minLength": 1 },
+        "outputClass": { "type": "string", "minLength": 1 },
+        "visualWorldRef": { "type": ["string", "null"], "minLength": 1 },
+        "identityTerritoryRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "creativeSearchRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "selectedConceptRef": { "type": ["string", "null"], "minLength": 1 },
+        "assetPlanRef": { "type": ["string", "null"], "minLength": 1 },
+        "northStarRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "qaFindingsRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "gateRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evaluationRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "decisionRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "openQuestionRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "pendingRecoveryRefs": {
+          "description": "Recovery records (schemas/recovery-record.schema.json) still open at the checkpoint.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "pendingEscalationRefs": {
+          "description": "Capability-requirement records (schemas/capability-requirement.schema.json) still open at the checkpoint — the handoff consumes capability escalation; it never re-declares capability availability.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "pendingNote": { "type": "string", "minLength": 10 }
+      },
+      "additionalProperties": false
+    },
+    "completeness": {
+      "description": "Per-section preservation declaration. The completeness of coverage (every state section declared exactly once) is owned by the gate, not the grammar: a section silently left out is a policy failure, so minItems is deliberately below the section count.",
+      "type": "array",
+      "minItems": 13,
+      "items": {
+        "type": "object",
+        "required": ["section", "status"],
+        "properties": {
+          "section": {
+            "enum": [
+              "current_phase",
+              "output_class",
+              "visual_world",
+              "identity_territory",
+              "creative_search",
+              "selected_concept",
+              "asset_plan",
+              "north_star",
+              "qa_findings",
+              "gate_state",
+              "evaluation",
+              "decisions",
+              "open_questions",
+              "recovery_escalation"
+            ]
+          },
+          "status": { "enum": ["PRESERVED", "ABSENT_JUSTIFIED"] },
+          "justification": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requiredModelCharacteristics": {
+      "description": "What the destination must be able to do, expressed semantically: capability ids from registries/capabilities.json with importance. Provider-neutral — the host performs the actual selection from its catalog; this record never names a model or provider and never asserts availability.",
+      "type": "object",
+      "required": ["capabilities"],
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["capability", "importance"],
+            "properties": {
+              "capability": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "importance": { "enum": ["REQUIRED", "PREFERRED", "OPTIONAL"] },
+              "reason": { "type": "string", "minLength": 10 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "resumePoint": {
+      "description": "Where the destination model continues: the next phase/step in the workflow, consistent with the durable state's resume-point vocabulary (core/state.md).",
+      "type": "string",
+      "minLength": 1
+    },
+    "disposition": {
+      "description": "READY = the checkpoint is complete enough for the destination to resume from it. BLOCKED = state/evidence cannot be preserved (blockedReason required); a BLOCKED handoff must not be consumed as a resume authority.",
+      "enum": ["READY", "BLOCKED"]
+    },
+    "blockedReason": {
+      "description": "Required when disposition is BLOCKED: what could not be preserved and why.",
+      "type": "string",
+      "minLength": 10
+    },
+    "evidenceRefs": {
+      "description": "Evidence carried across the handoff and grounding this record (checkpoint artifacts, decision records, evaluation results).",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

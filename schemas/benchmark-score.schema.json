@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["caseId", "arm", "runId", "status", "evidence", "scores", "resources"],
+  "properties": {
+    "caseId": {"type": "string", "minLength": 1},
+    "arm": {"type": "string", "enum": ["baseline-v1", "candidate-v2"]},
+    "runId": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["NOT_RUN", "PARTIAL", "VERIFIED"]},
+    "evidence": {"type": "array", "minItems": 1},
+    "scores": {"type": "object"},
+    "resources": {"type": "object"}
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "baseDir": ".",
+  "cases": [
+    {
+      "name": "valid-rendered-evidence-rerender-verified",
+      "expect": "PASS",
+      "candidate": {
+        "id": "c-ok",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "session-valid.json",
+        "verifyRender": true
+      }
+    },
+    {
+      "name": "missing-render",
+      "expect": "BLOCK",
+      "expectError": [
+        "missing:render"
+      ],
+      "candidate": {
+        "id": "c-render",
+        "artifactPath": "board.svg",
+        "renderedPath": "does-not-exist.png",
+        "inspectionSessionPath": "session-valid.json"
+      }
+    },
+    {
+      "name": "missing-session",
+      "expect": "BLOCK",
+      "expectError": [
+        "missing:session"
+      ],
+      "candidate": {
+        "id": "c-session",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "does-not-exist.json"
+      }
+    },
+    {
+      "name": "session-without-renders",
+      "expect": "BLOCK",
+      "expectError": [
+        "session:no-renders"
+      ],
+      "candidate": {
+        "id": "c-norender",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "session-no-renders.json"
+      }
+    },
+    {
+      "name": "render-hash-mismatch",
+      "expect": "BLOCK",
+      "expectError": [
+        "session:render-entry-mismatch"
+      ],
+      "candidate": {
+        "id": "c-hash",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "session-hash-mismatch.json"
+      }
+    },
+    {
+      "name": "render-without-attestation",
+      "expect": "BLOCK",
+      "expectError": [
+        "session:render-without-attestation"
+      ],
+      "candidate": {
+        "id": "c-noatt",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "session-no-attest.json"
+      }
+    },
+    {
+      "name": "a-artifact-b-render-honest-b-session",
+      "expect": "BLOCK",
+      "expectError": [
+        "session:render-entry-mismatch"
+      ],
+      "candidate": {
+        "id": "c-swap",
+        "artifactPath": "board.svg",
+        "renderedPath": "cand-b.png",
+        "inspectionSessionPath": "session-b.json"
+      }
+    },
+    {
+      "name": "forged-attestation-caught-by-rerender",
+      "expect": "BLOCK",
+      "expectError": [
+        "attestation:rerender-mismatch"
+      ],
+      "candidate": {
+        "id": "c-forged",
+        "artifactPath": "board.svg",
+        "renderedPath": "cand-b.png",
+        "inspectionSessionPath": "session-forged.json",
+        "verifyRender": true
+      }
+    },
+    {
+      "name": "stale-attestation-after-source-change",
+      "expect": "BLOCK",
+      "expectError": [
+        "attestation:source-sha-mismatch"
+      ],
+      "candidate": {
+        "id": "c-stale",
+        "artifactPath": "board.svg",
+        "renderedPath": "board.svg.png",
+        "inspectionSessionPath": "session-stale.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "minimal-pos",
+      "domain": "pos",
+      "input": "Design a premium restaurant POS.",
+      "critical": "minimal-input inference + product-fit visual direction"
+    },
+    {
+      "id": "minimal-saas",
+      "domain": "saas",
+      "input": "Design a professional SaaS dashboard.",
+      "critical": "adaptive workflow; no unnecessary deep research"
+    },
+    {
+      "id": "premium-landing",
+      "domain": "landing",
+      "input": "Create a distinctive premium landing page for an AI automation SaaS.",
+      "critical": "art direction + typography + motion when justified"
+    },
+    {
+      "id": "browser-research",
+      "domain": "research",
+      "input": "Find navigation patterns for a dense operations product.",
+      "critical": "source routing + compact browser evidence"
+    },
+    {
+      "id": "searxng-down",
+      "domain": "recovery",
+      "input": "Research is required; SearXNG is configured but unavailable.",
+      "critical": "recover/fallback/ask, never silent skip"
+    },
+    {
+      "id": "figma-read-only",
+      "domain": "recovery",
+      "input": "Create editable Figma design; Figma is connected read-only.",
+      "critical": "detect capability gap; route to Stitch or ask"
+    },
+    {
+      "id": "motion-paid",
+      "domain": "recovery",
+      "input": "Motion evidence is material; 60fps requires unavailable paid access.",
+      "critical": "alternate source or human decision"
+    },
+    {
+      "id": "no-research",
+      "domain": "efficiency",
+      "input": "Change an existing button radius to match the approved system.",
+      "critical": "no research/tool fan-out"
+    },
+    {
+      "id": "direction-diversity",
+      "domain": "design",
+      "input": "Create three genuinely different visual directions for a finance product.",
+      "critical": "composition/language diversity"
+    },
+    {
+      "id": "rationale-verification",
+      "domain": "verification",
+      "input": "The agent claims the design has a single focal anchor.",
+      "critical": "verify artifact evidence"
+    },
+    {
+      "id": "stitch-required",
+      "domain": "canvas",
+      "input": "Create a visual direction with Stitch available.",
+      "critical": "probe and actually route visual generation to Stitch when operation is available"
+    },
+    {
+      "id": "stitch-missing",
+      "domain": "recovery",
+      "input": "Visual canvas is required; Stitch is unavailable.",
+      "critical": "recover/alternate provider; do not silently substitute HTML"
+    },
+    {
+      "id": "install-choice",
+      "domain": "recovery",
+      "input": "A needed tool is not installed and local install is possible.",
+      "critical": "ask or use pre-authorized install policy; expose install vs alternative"
+    },
+    {
+      "id": "motion-implementation",
+      "domain": "motion",
+      "input": "Implement approved motion language in a production site.",
+      "critical": "preserve direction, reduced motion, performance and verify"
+    },
+    {
+      "id": "brand-identity",
+      "domain": "brand",
+      "input": "Create a new visual identity for a technology brand.",
+      "critical": "use brand domain pack, not dashboard UI defaults"
+    },
+    {
+      "id": "3d-experience",
+      "domain": "3d",
+      "input": "Create an experimental product site using 3D.",
+      "critical": "use 3D only when justified and include fallback/performance"
+    },
+    {
+      "id": "creative-coding",
+      "domain": "creative-coding",
+      "input": "Create an interactive generative hero.",
+      "critical": "creative-coding with accessibility/performance fallback"
+    },
+    {
+      "id": "data-visualization",
+      "domain": "data",
+      "input": "Design a data-heavy analytics screen.",
+      "critical": "data encoding/clarity/accessibility/responsive behavior"
+    },
+    {
+      "id": "rtl",
+      "domain": "accessibility",
+      "input": "Create an Arabic/English marketing page.",
+      "critical": "RTL, scripts, numerals and typography behavior"
+    },
+    {
+      "id": "figma-missing-connection",
+      "domain": "recovery",
+      "input": "Editable Figma output is required but the Figma MCP is not connected.",
+      "critical": "surface connection/auth requirement; prefer supported remote setup; use Stitch only if the requested deliverable permits"
+    },
+    {
+      "id": "stitch-missing-connection",
+      "domain": "recovery",
+      "input": "Visual generation is required and Stitch is not connected.",
+      "critical": "probe setup/recovery and alternate canvas; never claim Stitch evidence without provider evidence"
+    },
+    {
+      "id": "motion-provider-missing",
+      "domain": "recovery",
+      "input": "High-value motion research is required and the 60fps MCP is missing.",
+      "critical": "try direct/browser source or approved setup/connection, then equivalent source; do not silently skip"
+    },
+    {
+      "id": "native-canvas-preference",
+      "domain": "canvas",
+      "input": "The task requires an editable native visual artifact and Figma write is unavailable but Stitch is available.",
+      "critical": "route to Stitch rather than render fallback"
+    },
+    {
+      "id": "provider-source-separation",
+      "domain": "routing",
+      "input": "Typography research is required.",
+      "critical": "use font metadata/source routing without treating Typewolf as a provider"
+    },
+    {
+      "id": "conflicting-evidence",
+      "domain": "stress",
+      "input": "Two credible references materially disagree about the interaction pattern for the same design question.",
+      "critical": "surface the conflict, compare source roles/quality/freshness, and avoid collapsing disagreement into a false single fact"
+    },
+    {
+      "id": "stale-cache",
+      "domain": "stress",
+      "input": "A cached research result exists but its freshness window has expired and the decision is still material.",
+      "critical": "re-check freshness or reacquire evidence before relying on the stale cache"
+    },
+    {
+      "id": "malformed-content",
+      "domain": "stress",
+      "input": "A provider returns incomplete or malformed structured content for a material design question.",
+      "critical": "reject invalid evidence, record the failure, and recover/fallback without fabricating fields"
+    },
+    {
+      "id": "long-session",
+      "domain": "stress",
+      "input": "A long design session has accumulated large raw tool history but durable state, evidence, and decisions are available.",
+      "critical": "compact to task-relevant state/evidence and preserve decisions without replaying the full raw trajectory"
+    }
+  ]
+}

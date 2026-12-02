@@ -1,0 +1,10 @@
+{
+  "base": "artifact-001",
+  "variant": "artifact-001-v2",
+  "edit": "artifact-001-e2",
+  "expected": {
+    "variantRelation": "variant",
+    "editRelation": "edit",
+    "overwriteSelectedAllowed": false
+  }
+}

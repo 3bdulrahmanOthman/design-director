@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contextId": "cp13-test-authority",
+  "actors": [
+    {
+      "actorRef": "explicit-user-approval",
+      "actorType": "USER",
+      "approvalSource": "USER",
+      "allowedGateTypes": [
+        "DESIGN_DECISION"
+      ]
+    },
+    {
+      "actorRef": "host-policy:read-only",
+      "actorType": "SYSTEM",
+      "approvalSource": "SYSTEM",
+      "allowedGateTypes": [
+        "CAPABILITY_ADMISSION"
+      ]
+    }
+  ]
+}

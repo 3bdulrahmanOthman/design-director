@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "lenses": {
+    "DESIGN": {
+      "dimensions": [
+        "productFit",
+        "composition",
+        "hierarchy",
+        "typography",
+        "rhythmDensity",
+        "coherence",
+        "craft",
+        "distinctiveness",
+        "signatureVisualMetaphor",
+        "imageryAssets",
+        "mediumFit"
+      ],
+      "evidenceMode": "artifact-grounded",
+      "generatorRationaleExcluded": true
+    },
+    "UX": {
+      "dimensions": [
+        "taskClarity",
+        "informationHierarchy",
+        "navigation",
+        "discoverability",
+        "interactionModel",
+        "states",
+        "responsiveBehavior",
+        "contentResilience",
+        "accessibility",
+        "motionUsability"
+      ],
+      "evidenceMode": "artifact-grounded",
+      "generatorRationaleExcluded": true
+    },
+    "PRODUCTION": {
+      "dimensions": [
+        "artifactFeasibility",
+        "editability",
+        "assetAvailability",
+        "runtimeComplexity",
+        "performanceRisk",
+        "responsiveFeasibility",
+        "implementationRisk",
+        "maintainability"
+      ],
+      "evidenceMode": "artifact-and-constraint-grounded",
+      "generatorRationaleExcluded": true
+    }
+  },
+  "decisionRules": {
+    "PASS": "all required output-class lenses have PASS judge results; all required dimensions are addressed; no open critical/major findings; required calibration is present",
+    "REFINE": "at least one required lens is REFINE and no required lens is BLOCK/NOT_RUN/NOT_APPLICABLE",
+    "BLOCK": "any required lens is BLOCK, NOT_RUN, or incorrectly NOT_APPLICABLE, or unresolved critical/major finding remains",
+    "NOT_APPLICABLE": "allowed only when the output-class registry does not require the lens"
+  },
+  "calibration": {
+    "minimumCases": 4,
+    "minimumCasesByLens": {
+      "DESIGN": 3,
+      "UX": 1,
+      "PRODUCTION": 1
+    },
+    "opaqueScoreForbidden": true,
+    "requiredTrapCoverage": [
+      "BEAUTIFUL_BUT_WRONG",
+      "FAITHFUL_BUT_DERIVATIVE",
+      "TECHNICALLY_CORRECT_BUT_VISUALLY_WEAK",
+      "SEMANTICALLY_FIT_BUT_GENERIC"
+    ]
+  }
+}

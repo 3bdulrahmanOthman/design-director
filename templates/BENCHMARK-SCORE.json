@@ -1,0 +1,11 @@
+{
+  "caseId": "",
+  "arm": "candidate-v2",
+  "runId": "",
+  "status": "NOT_RUN",
+  "evidence": [
+    "Live execution required before a quality score is valid."
+  ],
+  "scores": {},
+  "resources": {}
+}

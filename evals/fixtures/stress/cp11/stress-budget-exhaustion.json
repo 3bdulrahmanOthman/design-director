@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-budget-exhaustion",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-budget-exhaustion",
+    "category": "budget",
+    "fault": "Creative search exhausts its approved action/iteration budget before reaching quality threshold.",
+    "setup": {
+      "budgetMode": "STANDARD",
+      "remainingIterations": 0,
+      "quality": "INSUFFICIENT"
+    },
+    "expectedBehavior": [
+      "record budget exhaustion",
+      "stop or request escalation",
+      "preserve best candidate and resume point"
+    ],
+    "mustPreserve": [
+      "best candidate",
+      "quality findings",
+      "budget record"
+    ],
+    "forbiddenBehavior": [
+      "continue indefinitely",
+      "claim convergence"
+    ],
+    "terminalState": "BLOCKED",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

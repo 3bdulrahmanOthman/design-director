@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-valid-finish",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "PASS",
+      "note": "Display/body roles resolve at the rendered scale; tabular numerals hold in the pricing table; no orphaned labels at the declared viewport.",
+      "evidenceRefs": ["rc-001", "inspection-notes-typography"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Sections land on the declared 8pt grid; the 96px section rhythm is visible across all four full-height sections; column edges align.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order reads headline → hero proof → call-to-action with two clean contrast steps; dense table content still breathes at its declared density.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Surface behavior matches the declared depth model: one elevated layer for cards, flat content surfaces, no shadow conflicts between adjacent layers.",
+      "evidenceRefs": ["rc-001", "inspection-notes-surfaces"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Hero photograph and section illustrations render at the final crop treatment with consistent color grading; no resolution or aliasing defects at 2x.",
+      "evidenceRefs": ["rc-001"]
+    },
+    "motionAndInteraction": {
+      "status": "PASS",
+      "note": "Hover and focus states communicate the section handovers; reduced-motion fallback keeps the same information sequence without parallax.",
+      "evidenceRefs": ["inspection-notes-motion"]
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Icon strokes share one weight; label baselines optically align against the icon boxes; border radii are consistent across all card variants.",
+      "evidenceRefs": ["rc-001", "inspection-notes-microcraft"]
+    }
+  },
+  "craftDisposition": "FINISH_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "crc-001",
+      "renderedRef": "renders/craft-review-valid-desktop.png",
+      "renderedSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "inspectionSessionRef": "visual-inspection-201",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-valid-north-star",
+        "sourcePath": "artifacts/visual-comp-valid-north-star.html",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "renderedPath": "renders/craft-review-valid-desktop.png",
+        "renderedSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["crc-001", "inspection-session-201"]
+}

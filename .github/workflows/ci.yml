@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Pin the browser installer to the verified v2.2.0 commit. The renderer
+      # security test needs a real Chromium-family executable, not a PATH guess.
+      - name: Set up Chrome for renderer security tests
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4
+        with:
+          chrome-version: stable
+
+      # ubuntu-latest restricts unprivileged user namespaces, which Chromium's sandbox needs.
+      # Enable them so the renderer test runs with the browser sandbox ON (no --no-sandbox).
+      - name: Allow unprivileged user namespaces for the browser sandbox
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo sysctl -w kernel.unprivileged_userns_clone=1 || true
+
+      - name: Verify and export Chrome path
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          test -x "$CHROME_PATH"
+          "$CHROME_PATH" --version
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+
+      - name: Install tracked workspace
+        run: npm ci
+
+      - name: Run static/contract test suite
+        run: npm test

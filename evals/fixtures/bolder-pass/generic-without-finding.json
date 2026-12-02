@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-generic-without-finding",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "DESIGN_ARTIFACT", "artifactId": "concept-board-011" },
+  "classification": "GENERIC",
+  "classificationNote": "Declared generic, but the record names no finding: a generic-pattern result with nothing recorded is a classification without a reason, so the check cannot be reviewed or trusted.",
+  "slopFindings": [],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "materialLanguage",
+        "mechanism": "Bring the pressed-metal surface behavior from the workshop metaphor into primary panels so weight is felt before color in every section.",
+        "evidenceRefs": ["evidence:visual-world-v2:materialLanguage"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup"],
+    "uxAccessibilityCheck": {
+      "note": "Panel surface change leaves text contrast and touch target sizes unchanged at both tested breakpoints.",
+      "evidenceRefs": ["evidence:contrast-check:panels"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Surface treatment maps to existing token pairs and requires no new asset pipeline step.",
+      "evidenceRefs": ["evidence:design-system:surface-tokens"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-34"]
+}

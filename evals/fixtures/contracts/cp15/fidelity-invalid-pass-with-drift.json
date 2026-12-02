@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "fidelity-invalid-drift",
+  "designProgramId": "design-program-001",
+  "referenceAnalysisId": "reference-analysis-001",
+  "referenceMode": "EVOLVE",
+  "subjectType": "VISUAL_CONCEPT",
+  "subjectId": "concept-001",
+  "anchorAssessments": [
+    {
+      "anchorId": "anchor-001",
+      "treatment": "DEVELOP",
+      "expected": "Keep the recognizable palette relationship.",
+      "observed": "Palette relationship was removed entirely.",
+      "status": "DRIFT",
+      "materiality": "MATERIAL",
+      "evidenceRefs": [
+        "artifact-evidence-001"
+      ],
+      "gateId": null
+    }
+  ],
+  "materialDriftCount": 1,
+  "unknownCount": 0,
+  "territoryConformance": {
+    "status": "WITHIN_TERRITORY",
+    "evidenceRefs": [
+      "artifact-evidence-001"
+    ]
+  },
+  "overallStatus": "PASS",
+  "evidenceRefs": [
+    "artifact-evidence-001"
+  ],
+  "confidence": 0.9
+}

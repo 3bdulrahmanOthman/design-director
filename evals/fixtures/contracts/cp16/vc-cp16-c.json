@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "referenceAnalysisId": null,
+  "fidelityAssessmentId": null,
+  "status": "CANDIDATE",
+  "creativeSearchId": "creative-search-cp16",
+  "id": "vc-cp16-c",
+  "name": "Artifact Journal",
+  "concept": "A sequence of large artifacts and annotations that lets readers understand the product through concrete examples.",
+  "visualThesis": "Make the product feel credible through crafted evidence and close reading rather than broad claims.",
+  "visualMetaphor": "annotated journal",
+  "focalAnchor": "primary narrative anchor",
+  "composition": {
+    "balance": "image-led",
+    "readingPath": "artifact → annotation → implication → next artifact",
+    "dominantScale": "artifacts dominate the visual field",
+    "negativeSpace": "wide margins frame evidence",
+    "zones": [
+      "artifact stage",
+      "annotation rail",
+      "conclusion"
+    ]
+  },
+  "hierarchy": [
+    "concrete artifact",
+    "annotation",
+    "implication"
+  ],
+  "visualLanguage": "museum/editorial archive",
+  "typography": "high-contrast serif + restrained sans",
+  "color": "quiet warm neutrals + one archival accent",
+  "shapeSurface": "framed media with archival labels",
+  "imagery": "large real artifacts/examples as primary content",
+  "interactionCharacter": "annotation-driven browsing",
+  "motionIntent": "calm entrance/exit motion",
+  "spatialIntent": "exhibit-like spatial staging",
+  "signatureMoment": "one artifact enlarged into a full reading surface",
+  "antiPatterns": [
+    "generic feature list",
+    "stock hero collage",
+    "equal-size media cards"
+  ],
+  "distinctiveMoves": [
+    {
+      "axis": "composition",
+      "key": "artifact-stage",
+      "move": "Large artifacts become the primary composition rather than supporting cards."
+    },
+    {
+      "axis": "visual-metaphor",
+      "key": "annotated-journal",
+      "move": "Each section reads like an annotated entry in a working journal."
+    },
+    {
+      "axis": "imagery",
+      "key": "artifact-led",
+      "move": "Concrete examples carry the visual narrative instead of decorative imagery."
+    },
+    {
+      "axis": "signature",
+      "key": "close-reading",
+      "move": "Annotations become a visible second reading layer around artifacts."
+    }
+  ],
+  "rationale": "Make the product feel credible through crafted evidence and close reading rather than broad claims.",
+  "evidenceRefs": [
+    "ref-cp16"
+  ]
+}

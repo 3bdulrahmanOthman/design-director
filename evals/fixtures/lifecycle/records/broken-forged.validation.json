@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "validation-broken-forged",
+  "artifactId": "ra-broken",
+  "artifactType": "reference-analysis",
+  "artifactRef": "../artifact-broken.json",
+  "artifactSha256": "41b354f3badf8e085f2888589ce7d90e75fdaba75b87cfc1e59535fd0fa59da4",
+  "validator": "scripts/validate-runtime-artifact.mjs",
+  "validatorVersion": "1.1.1",
+  "result": "PASS",
+  "validatedAt": "2026-10-05T00:00:00.000Z",
+  "notes": "hand-forged PASS for an invalid artifact"
+}

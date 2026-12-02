@@ -1,0 +1,87 @@
+{
+  "goal": "identity-defining design choice",
+  "constraints": [
+    "preserve project identity"
+  ],
+  "knowns": [
+    "material decision"
+  ],
+  "openQuestions": [],
+  "evidence": [
+    "artifact-001"
+  ],
+  "decisions": [],
+  "approvedDecisions": [],
+  "rejectedDirections": [],
+  "selectedDirection": null,
+  "activeCapabilities": [],
+  "activeProviders": [],
+  "gates": [
+    {
+      "schemaVersion": 2,
+      "id": "gate-001",
+      "purpose": "Choose the identity-defining direction",
+      "type": "DESIGN_DECISION",
+      "status": "RECOMMENDED",
+      "options": [
+        "DIRECTION_A",
+        "DIRECTION_B"
+      ],
+      "selected": null,
+      "rationale": "The user explicitly approved direction A.",
+      "evidence": [
+        "artifact-001"
+      ],
+      "humanRequired": true,
+      "approvalSource": null,
+      "actorRef": null,
+      "approvedAt": null,
+      "timestamp": "2026-10-05T10:00:00Z",
+      "reopened": false,
+      "nextState": "HUMAN_REVIEW_REQUIRED",
+      "authorityContextHash": null
+    }
+  ],
+  "currentPhase": "HUMAN_REVIEW_REQUIRED",
+  "budget": {},
+  "blockers": [],
+  "nextAction": "await approval",
+  "designProgramId": "program-001",
+  "designProgramStatus": "READY",
+  "outputClass": "MARKETING_SITE",
+  "cdirId": null,
+  "cdirStatus": null,
+  "creativeBriefId": null,
+  "creativeBriefStatus": null,
+  "visualConceptIds": [],
+  "visualConceptStatus": "EXPLORING",
+  "visualThesis": null,
+  "creativeBranches": [],
+  "artifactRefs": [
+    "artifact-001"
+  ],
+  "researchStatus": null,
+  "researchQuestionIds": [],
+  "visualKnowledgeId": null,
+  "referenceBoardId": null,
+  "generationRequestId": null,
+  "generationStatus": null,
+  "generationResultIds": [],
+  "generationProvider": null,
+  "generationArtifactIds": [],
+  "generationLimitations": [],
+  "designPackageId": null,
+  "designPackageStatus": null,
+  "handoffStatus": null,
+  "transitionHistory": [],
+  "evaluationStatus": "NOT_STARTED",
+  "evaluationReviewId": null,
+  "evaluationJudgeResultIds": [],
+  "evaluationCalibrationRefs": [],
+  "evaluationRequiredJudgeLenses": [
+    "DESIGN",
+    "UX",
+    "PRODUCTION"
+  ],
+  "evaluationDecision": null
+}

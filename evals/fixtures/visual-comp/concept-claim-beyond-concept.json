@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-comp-invalid-beyond-concept",
+  "designProgramId": "design-program-001",
+  "mediumStrategyId": "medium-strategy-001",
+  "mediumStrategySnapshot": {
+    "mediumStrategyId": "medium-strategy-001",
+    "outputClass": "MARKETING_SITE",
+    "targetFidelity": "PROTOTYPE"
+  },
+  "fidelityIntent": "CONCEPT_BOARD",
+  "evidenceClass": "CONCEPT_EVIDENCE",
+  "evidenceRefs": ["concept-board-exploration-001"]
+}

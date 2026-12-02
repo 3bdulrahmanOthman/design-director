@@ -1,0 +1,13 @@
+{
+  "request": {
+    "operation": "generate-artifact",
+    "artifactClass": "3D_EXPERIENCE",
+    "medium": "3d",
+    "fallbackMode": "specification-only"
+  },
+  "expected": {
+    "status": "DEGRADED",
+    "artifactPresent": false,
+    "provider": null
+  }
+}

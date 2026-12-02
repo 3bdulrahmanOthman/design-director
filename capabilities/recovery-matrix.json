@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "rules": [
+    {
+      "provider": "searxng",
+      "failure": "configured_down",
+      "first": "health_check",
+      "repair": "start_existing_service_if_policy_allows",
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "humanWhen": [
+        "new_install",
+        "system_change"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "system",
+      "resumeStrategy": "resume-before-next-step"
+    },
+    {
+      "provider": "searxng",
+      "failure": "not_installed",
+      "first": "check_need",
+      "repair": "policy_approved_install",
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "humanWhen": [
+        "install_not_preapproved"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "read",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "stitch",
+      "failure": "auth_required",
+      "first": "human_auth_flow",
+      "fallback": [
+        "figma",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "always"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "write",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "stitch",
+      "failure": "quota_limited",
+      "first": "check_quota",
+      "repair": "none",
+      "fallback": [
+        "figma",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "quota_extension_needed"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 1,
+      "sideEffectClass": "read",
+      "resumeStrategy": "resume-before-next-step"
+    },
+    {
+      "provider": "figma",
+      "failure": "read_only_but_write_needed",
+      "first": "use_read_only_if_sufficient",
+      "repair": "none",
+      "fallback": [
+        "stitch",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "write_access_needed"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "read",
+      "resumeStrategy": "resume-before-next-step"
+    },
+    {
+      "provider": "figma",
+      "failure": "paid_or_seat_gated_write",
+      "first": "verify_current_plan",
+      "repair": "none",
+      "fallback": [
+        "stitch",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "always"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "write",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "60fps",
+      "failure": "auth_or_paid_gate",
+      "first": "try_equivalent_source",
+      "repair": "none",
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "humanWhen": [
+        "uniquely_valuable_and_gated"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "read",
+      "resumeStrategy": "resume-before-next-step"
+    },
+    {
+      "provider": "agent-browser",
+      "failure": "not_installed",
+      "first": "check_host_policy",
+      "repair": "project_install_if_allowed",
+      "fallback": [
+        "host-browser"
+      ],
+      "humanWhen": [
+        "system_install"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "system",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "stitch",
+      "failure": "not_connected_or_not_installed",
+      "first": "probe_supported_connection_path",
+      "repair": "policy_approved_connection_or_setup",
+      "fallback": [
+        "figma",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "setup_not_preapproved",
+        "auth_required"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "write",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "stitch",
+      "failure": "misconfigured",
+      "first": "diagnose_configuration",
+      "repair": "policy_approved_reconfiguration",
+      "fallback": [
+        "figma",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "global_configuration_change"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 1,
+      "sideEffectClass": "write",
+      "resumeStrategy": "resume-before-next-step"
+    },
+    {
+      "provider": "figma",
+      "failure": "not_connected_or_missing_mcp",
+      "first": "probe_supported_remote_connection_path",
+      "repair": "policy_approved_connection_setup",
+      "fallback": [
+        "stitch",
+        "rendered-prototype"
+      ],
+      "humanWhen": [
+        "auth_required",
+        "setup_not_preapproved"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "write",
+      "resumeStrategy": "human"
+    },
+    {
+      "provider": "60fps",
+      "failure": "not_connected_or_mcp_missing",
+      "first": "try_direct_or_browser_source",
+      "repair": "policy_approved_connection_or_install_if_supported",
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "humanWhen": [
+        "setup_not_preapproved",
+        "auth_required",
+        "paid_access"
+      ],
+      "operation": "*",
+      "maxTransientRetries": 0,
+      "sideEffectClass": "read",
+      "resumeStrategy": "human"
+    }
+  ],
+  "defaults": {
+    "maxTransientRetries": 1,
+    "preserveDurableState": true,
+    "noSuccessWithoutEvidence": true,
+    "neverAutoAuthenticate": true,
+    "neverAutoPayOrUpgrade": true,
+    "neverAutoGlobalConfiguration": true,
+    "neverOverwriteApprovedArtifact": true
+  }
+}

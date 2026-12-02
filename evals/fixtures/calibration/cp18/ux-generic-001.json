@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ux-generic-001",
+  "title": "UX polish hides navigation failure",
+  "lens": "UX",
+  "trap": "UX_POLISH_HIDES_NAV_FAILURE",
+  "pair": {
+    "candidateA": "ux-a",
+    "candidateB": "ux-b"
+  },
+  "expected": {
+    "winner": "B",
+    "requiredFinding": "A looks polished but the navigation hierarchy breaks the primary task. B is less decorative but preserves a clear path.",
+    "severity": "major",
+    "dimension": "navigation"
+  },
+  "rationale": "A looks polished but the navigation hierarchy breaks the primary task. B is less decorative but preserves a clear path.",
+  "evidenceRefs": []
+}

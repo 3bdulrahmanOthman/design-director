@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "question",
+    "source",
+    "sourceRole",
+    "observation",
+    "whyItMatters",
+    "portablePrinciples",
+    "contextLimits",
+    "visualEvidence",
+    "confidence",
+    "decisionImpact"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRole": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "observation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "whyItMatters": {
+      "type": "string",
+      "minLength": 1
+    },
+    "portablePrinciples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "contextLimits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visualEvidence": {
+      "type": "object",
+      "required": [
+        "artifactType",
+        "locator",
+        "inspectionMode",
+        "exactness"
+      ],
+      "properties": {
+        "artifactType": {
+          "enum": [
+            "page",
+            "screenshot",
+            "region",
+            "video",
+            "frame",
+            "canvas",
+            "asset",
+            "user-reference"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspectionMode": {
+          "enum": [
+            "visual",
+            "browser",
+            "canvas",
+            "provider",
+            "user-supplied"
+          ]
+        },
+        "exactness": {
+          "enum": [
+            "exact",
+            "approximate"
+          ]
+        },
+        "region": {
+          "type": "string"
+        },
+        "captureRef": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "freshness": {
+      "type": "string"
+    },
+    "decisionImpact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonTransferableCharacteristics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

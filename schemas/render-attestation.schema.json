@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Render Attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceArtifactId",
+    "sourcePath",
+    "sourceSha256",
+    "renderedPath",
+    "renderedSha256",
+    "renderer",
+    "rendererVersion",
+    "viewport",
+    "renderCommand",
+    "renderedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "sourceArtifactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\]).+"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "renderedPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\]).+"
+    },
+    "renderedSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "renderer": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "edge-headless",
+        "chrome-headless",
+        "chromium-headless",
+        "host-render-pipeline"
+      ]
+    },
+    "rendererVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "renderCommand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "renderedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "rendererPlatform": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rendererArchitecture": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

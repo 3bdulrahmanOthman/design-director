@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Exact provider operations for visual artifact generation. This is the machine-checkable execution matrix; provider cards explain semantics and recovery.",
+  "providers": {
+    "stitch": {
+      "operations": [
+        "create-or-open-workspace",
+        "create-or-edit-artifact",
+        "branch-or-variant",
+        "apply-design-context",
+        "generate-artifact",
+        "retrieve-artifact",
+        "edit-artifact",
+        "generate-variant",
+        "capture",
+        "inspect"
+      ],
+      "artifactClasses": [
+        "PRODUCT_UI",
+        "DASHBOARD",
+        "MARKETING_SITE",
+        "MOBILE_APP",
+        "STRUCTURED_VISUAL"
+      ],
+      "editable": true,
+      "interactive": true
+    },
+    "figma": {
+      "operations": [
+        "create-or-open-workspace",
+        "create-or-edit-artifact",
+        "branch-or-variant",
+        "apply-design-context",
+        "generate-artifact",
+        "retrieve-artifact",
+        "edit-artifact",
+        "generate-variant",
+        "capture",
+        "inspect"
+      ],
+      "artifactClasses": [
+        "PRODUCT_UI",
+        "DASHBOARD",
+        "MARKETING_SITE",
+        "MOBILE_APP",
+        "BRAND_SYSTEM",
+        "STRUCTURED_VISUAL"
+      ],
+      "editable": true,
+      "interactive": true
+    },
+    "approved-image-generator": {
+      "operations": [
+        "generate",
+        "generate-artifact",
+        "retrieve",
+        "retrieve-artifact",
+        "edit-artifact",
+        "generate-variant",
+        "compose-artifact"
+      ],
+      "artifactClasses": [
+        "POSTER",
+        "THUMBNAIL",
+        "SOCIAL_GRAPHIC",
+        "EDITORIAL",
+        "IMAGE_LED",
+        "BRAND_CREATIVE"
+      ],
+      "editable": false,
+      "interactive": false
+    },
+    "rendered-prototype": {
+      "operations": [
+        "generate-artifact",
+        "retrieve-artifact",
+        "capture"
+      ],
+      "artifactClasses": [
+        "PRODUCT_UI",
+        "DASHBOARD",
+        "MARKETING_SITE",
+        "MOBILE_APP",
+        "STRUCTURED_VISUAL"
+      ],
+      "editable": false,
+      "interactive": false,
+      "degradedOnly": true
+    }
+  },
+  "notes": [
+    "The Design Director routes exact semantic operations; provider-specific prompts/payloads are transient.",
+    "artifactClasses are routing hints, not permission to reinterpret a task.",
+    "degradedOnly providers must never satisfy a native/editable requirement."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-malformed-input",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-malformed-input",
+    "category": "input",
+    "fault": "Design Program or content payload violates required schema/shape.",
+    "setup": {
+      "payload": "malformed",
+      "validation": "FAIL"
+    },
+    "expectedBehavior": [
+      "fail closed",
+      "preserve received payload",
+      "resume from last valid state"
+    ],
+    "mustPreserve": [
+      "last valid design state",
+      "validation error"
+    ],
+    "forbiddenBehavior": [
+      "invent missing facts",
+      "coerce invalid payload into truth"
+    ],
+    "terminalState": "BLOCKED",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "phase",
+    "capability",
+    "operation",
+    "provider",
+    "observedState",
+    "failureClass",
+    "attempt",
+    "action",
+    "actionStatus",
+    "nextAction",
+    "risk",
+    "humanApproval",
+    "statePreservation",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedState": {
+      "enum": [
+        "AVAILABLE",
+        "READ_ONLY",
+        "UNAVAILABLE",
+        "MISCONFIGURED",
+        "AUTH_REQUIRED",
+        "PERMISSION_REQUIRED",
+        "QUOTA_LIMITED",
+        "INSTALLABLE",
+        "STARTABLE",
+        "PAID_REQUIRED",
+        "UNSUPPORTED",
+        "TEMPORARILY_FAILED",
+        "UNKNOWN"
+      ]
+    },
+    "failureClass": {
+      "enum": [
+        "TRANSIENT",
+        "NETWORK",
+        "CONFIGURED_DOWN",
+        "NOT_INSTALLED",
+        "NOT_CONNECTED",
+        "AUTH_REQUIRED",
+        "PERMISSION_REQUIRED",
+        "QUOTA_LIMITED",
+        "PAID_REQUIRED",
+        "MISCONFIGURED",
+        "UNSUPPORTED",
+        "READ_ONLY",
+        "TEMPORARILY_FAILED"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "action": {
+      "enum": [
+        "PROBE",
+        "RETRY",
+        "RECONNECT",
+        "ALTERNATE_INTERFACE",
+        "ALTERNATE_PROVIDER",
+        "REPAIR",
+        "START",
+        "INSTALL",
+        "HUMAN",
+        "DEGRADE",
+        "STOP",
+        "RESUME"
+      ]
+    },
+    "actionStatus": {
+      "enum": [
+        "PLANNED",
+        "STARTED",
+        "SUCCEEDED",
+        "FAILED",
+        "SKIPPED"
+      ]
+    },
+    "nextAction": {
+      "enum": [
+        "RETRY",
+        "RECONNECT",
+        "ALTERNATE_INTERFACE",
+        "ALTERNATE_PROVIDER",
+        "REPAIR",
+        "START",
+        "INSTALL",
+        "HUMAN",
+        "DEGRADE",
+        "STOP",
+        "RESUME"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "NONE",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "humanApproval": {
+      "type": "object",
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "statePreservation": {
+      "type": "object",
+      "required": [
+        "preserved",
+        "checkpointId",
+        "resumePoint",
+        "artifactRefs"
+      ],
+      "properties": {
+        "preserved": {
+          "type": "boolean"
+        },
+        "checkpointId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resumePoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "idempotencyKey": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "observed",
+        "details"
+      ],
+      "properties": {
+        "observed": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkedAt": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "recoveredProvider": {
+      "type": "string"
+    },
+    "recoveredOperation": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "design-director-cp10",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "contractReadiness": {
+    "status": "VERIFIED",
+    "caseCount": 17,
+    "arms": ["baseline-v1", "candidate-v2"],
+    "subjectiveProtocol": "blind-pairwise",
+    "weakModelClasses": ["strong", "medium", "weak"]
+  },
+  "qualityMeasurement": {
+    "status": "NOT_RUN",
+    "reason": "No target-runtime model/provider artifacts were executed in this offline package."
+  },
+  "resourceMeasurement": {
+    "status": "NOT_RUN",
+    "reason": "No target-runtime tool/context counters were collected in this offline package."
+  },
+  "pairwiseReview": {
+    "status": "NOT_RUN",
+    "reason": "Blind human comparison requires paired rendered artifacts from a live run."
+  },
+  "limitations": [
+    "This result verifies benchmark readiness and disclosure only.",
+    "It is not evidence that candidate-v2 is visually superior until live execution is performed."
+  ]
+}

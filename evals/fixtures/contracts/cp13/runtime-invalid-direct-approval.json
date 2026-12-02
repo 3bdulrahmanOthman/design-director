@@ -1,0 +1,123 @@
+{
+  "goal": "identity-defining design choice",
+  "constraints": [
+    "preserve project identity"
+  ],
+  "knowns": [
+    "material decision"
+  ],
+  "openQuestions": [],
+  "evidence": [
+    "artifact-001"
+  ],
+  "decisions": [],
+  "approvedDecisions": [
+    {
+      "id": "decision-001",
+      "decision": "Use direction A",
+      "reason": "User approved the direction.",
+      "evidence": [
+        "artifact-001"
+      ],
+      "status": "approved",
+      "scope": "identity",
+      "consequences": [
+        "converge on direction A"
+      ],
+      "supersedes": null,
+      "approvalGateId": "gate-001"
+    }
+  ],
+  "rejectedDirections": [],
+  "selectedDirection": null,
+  "activeCapabilities": [],
+  "activeProviders": [],
+  "gates": [
+    {
+      "schemaVersion": 2,
+      "id": "gate-001",
+      "purpose": "Choose the identity-defining direction",
+      "type": "DESIGN_DECISION",
+      "status": "APPROVED",
+      "options": [
+        "DIRECTION_A",
+        "DIRECTION_B"
+      ],
+      "selected": "DIRECTION_A",
+      "rationale": "The user explicitly approved direction A.",
+      "evidence": [
+        "artifact-001"
+      ],
+      "humanRequired": true,
+      "approvalSource": "USER",
+      "actorRef": "explicit-user-approval",
+      "approvedAt": "2026-10-05T10:05:00Z",
+      "timestamp": "2026-10-05T10:00:00Z",
+      "reopened": false,
+      "nextState": "CONVERGE",
+      "authorityContextHash": "2867cd553d302a0737a0be44475d427d26052db4280ddefe29855cb125cb7768"
+    }
+  ],
+  "currentPhase": "CONVERGE",
+  "budget": {},
+  "blockers": [],
+  "nextAction": "continue with systemization",
+  "designProgramId": "program-001",
+  "designProgramStatus": "READY",
+  "outputClass": "MARKETING_SITE",
+  "cdirId": null,
+  "cdirStatus": null,
+  "creativeBriefId": null,
+  "creativeBriefStatus": null,
+  "visualConceptIds": [],
+  "visualConceptStatus": "EXPLORING",
+  "visualThesis": null,
+  "creativeBranches": [],
+  "artifactRefs": [
+    "artifact-001"
+  ],
+  "researchStatus": null,
+  "researchQuestionIds": [],
+  "visualKnowledgeId": null,
+  "referenceBoardId": null,
+  "generationRequestId": null,
+  "generationStatus": null,
+  "generationResultIds": [],
+  "generationProvider": null,
+  "generationArtifactIds": [],
+  "generationLimitations": [],
+  "designPackageId": null,
+  "designPackageStatus": null,
+  "handoffStatus": null,
+  "transitionHistory": [
+    {
+      "from": "RECOMMENDED",
+      "to": "APPROVED",
+      "at": "2026-10-05T10:05:00Z",
+      "actorType": "USER",
+      "gateRef": "gate-001",
+      "evidenceRefs": [
+        "artifact-001"
+      ]
+    },
+    {
+      "from": "HUMAN_REVIEW_REQUIRED",
+      "to": "CONVERGE",
+      "at": "2026-10-05T10:06:00Z",
+      "actorType": "USER",
+      "evidenceRefs": [
+        "artifact-001"
+      ]
+    }
+  ],
+  "evaluationStatus": "NOT_STARTED",
+  "evaluationReviewId": null,
+  "evaluationJudgeResultIds": [],
+  "evaluationCalibrationRefs": [],
+  "evaluationRequiredJudgeLenses": [
+    "DESIGN",
+    "UX",
+    "PRODUCTION"
+  ],
+  "evaluationDecision": null
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "type", "phase", "goal", "requiredRefs", "payload", "decisionTarget", "expiresAfterPhase"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "enum": ["PROGRAM", "EVIDENCE", "CREATIVE", "GENERATION", "JUDGE", "HANDOFF"] },
+    "phase": { "type": "string", "minLength": 1 },
+    "goal": { "type": "string", "minLength": 1 },
+    "requiredRefs": { "type": "array", "items": { "type": "string" } },
+    "payload": { "type": "object" },
+    "omittedRefs": { "type": "array", "items": { "type": "string" } },
+    "decisionTarget": { "type": "string", "minLength": 1 },
+    "expiresAfterPhase": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

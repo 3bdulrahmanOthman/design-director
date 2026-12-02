@@ -1,0 +1,7 @@
+{
+  "case": "raw-output-not-forwarded",
+  "from": "RESEARCH",
+  "to": "CREATIVE",
+  "forwarded": ["visualKnowledgeId", "referenceBoardId"],
+  "forbidden": ["rawHtmlTranscript", "fullSearchTranscript", "unchangedScreenshots"]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "creativeBriefId": "cb-cp16",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "referenceAnalysisId": null,
+  "fidelityAssessmentId": null,
+  "status": "CANDIDATE",
+  "creativeSearchId": "creative-search-cp16",
+  "id": "vc-cp16-b",
+  "name": "Structured Atlas",
+  "concept": "A spatial atlas where the product is understood through relationships, systems, and landmarks.",
+  "visualThesis": "Make the product feel like an intelligible system that can be navigated spatially.",
+  "visualMetaphor": "systems atlas",
+  "focalAnchor": "primary narrative anchor",
+  "composition": {
+    "balance": "modular asymmetric",
+    "readingPath": "overview → systems → relationships → detail",
+    "dominantScale": "relationship map dominates the field",
+    "negativeSpace": "open zones separate system clusters",
+    "zones": [
+      "system map",
+      "detail panel",
+      "legend"
+    ]
+  },
+  "hierarchy": [
+    "system overview",
+    "relationship context",
+    "detail"
+  ],
+  "visualLanguage": "cartographic systems language",
+  "typography": "compact grotesk + mono labels",
+  "color": "paper-like neutrals + indexed marks",
+  "shapeSurface": "grid, coordinates, bounded nodes",
+  "imagery": "diagrammatic product imagery and system fragments",
+  "interactionCharacter": "direct manipulation of system relationships",
+  "motionIntent": "small route and focus transitions",
+  "spatialIntent": "explicit spatial grouping",
+  "signatureMoment": "a live relationship map that changes the reading order",
+  "antiPatterns": [
+    "generic dashboard cards",
+    "decorative gradients",
+    "linear landing-page stack"
+  ],
+  "distinctiveMoves": [
+    {
+      "axis": "composition",
+      "key": "spatial-map",
+      "move": "The main layout is organized as a relationship field rather than a vertical story."
+    },
+    {
+      "axis": "visual-metaphor",
+      "key": "systems-atlas",
+      "move": "The page behaves like an atlas of connected systems."
+    },
+    {
+      "axis": "imagery",
+      "key": "diagram-evidence",
+      "move": "Visual evidence is diagrammatic and relational instead of photographic-first."
+    },
+    {
+      "axis": "spatial",
+      "key": "relationship-depth",
+      "move": "Depth encodes relationship and locality instead of decoration."
+    }
+  ],
+  "rationale": "Make the product feel like an intelligible system that can be navigated spatially.",
+  "evidenceRefs": [
+    "ref-cp16"
+  ]
+}

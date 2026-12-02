@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "wpr-neg-section-only-finish",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-archive-home-014" },
+  "scales": [
+    {
+      "scale": "COMPONENT",
+      "status": "PASS",
+      "note": "Every component variant passes its local craft bar with consistent strokes, states, and alignment.",
+      "evidenceRefs": ["evidence:inspection-session-31:tiles"]
+    },
+    {
+      "scale": "SECTION",
+      "status": "PASS",
+      "note": "Every section passes its own review: internal hierarchy, spacing, and imagery all land on the declared grid.",
+      "evidenceRefs": ["evidence:inspection-session-31:sections"]
+    }
+  ],
+  "wholePageChecks": [],
+  "finishDisposition": "FINAL_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "wpr-rc-001",
+      "renderedRef": "renders/whole-page-archive-full.png",
+      "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "inspectionSessionRef": "visual-inspection-301",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "render-archive-home-014",
+        "sourcePath": "artifacts/archive-home-014.html",
+        "sourceSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "renderedPath": "renders/whole-page-archive-full.png",
+        "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": { "width": 1440, "height": 900 },
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["wpr-rc-001", "inspection-session-301"]
+}

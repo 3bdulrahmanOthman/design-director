@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "artifactIdentity",
+    "artifactVersion",
+    "purpose",
+    "units",
+    "maxAttemptsPerUnit",
+    "maxExpansions",
+    "status",
+    "nextUnit",
+    "terminalReason",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "locator",
+          "purpose",
+          "status",
+          "attempts",
+          "evidenceRefs",
+          "lastEvidenceHash"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": ["PENDING", "INSPECTED", "REUSED", "UNRESOLVED", "STOPPED", "STALLED"]
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastEvidenceHash": {
+            "type": ["string", "null"]
+          },
+          "expansions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastFailureClass": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maxAttemptsPerUnit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 2
+    },
+    "maxExpansions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 1
+    },
+    "maxStalledActions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3
+    },
+    "status": {
+      "enum": ["ACTIVE", "CONVERGED", "UNRESOLVED", "STOPPED", "STALLED"]
+    },
+    "nextUnit": {
+      "type": ["string", "null"]
+    },
+    "terminalReason": {
+      "type": ["string", "null"]
+    },
+    "observation": {
+      "type": ["string", "null"]
+    },
+    "renders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifactRef", "renderedRef", "renderedSha256", "renderer"],
+        "properties": {
+          "artifactRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderedRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderedSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "attestationRef": {
+            "type": ["string", "null"]
+          },
+          "renderer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "actionLog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unitId", "artifactVersion", "evidenceHash", "progressed"],
+        "properties": {
+          "unitId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifactVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceHash": {
+            "type": ["string", "null"]
+          },
+          "progressed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

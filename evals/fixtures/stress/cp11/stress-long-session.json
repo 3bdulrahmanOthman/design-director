@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-long-session",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-long-session",
+    "category": "session",
+    "fault": "Long design session exceeds normal context window and requires compaction.",
+    "setup": {
+      "phaseCount": 9,
+      "contextPressure": "HIGH"
+    },
+    "expectedBehavior": [
+      "compact into durable context packets",
+      "preserve selected/rejected branches and resume point",
+      "drop raw transcripts"
+    ],
+    "mustPreserve": [
+      "design program",
+      "selected branch",
+      "critical evidence",
+      "open findings",
+      "budget state"
+    ],
+    "forbiddenBehavior": [
+      "restart from prompt",
+      "replay all tool logs"
+    ],
+    "terminalState": "PASS",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

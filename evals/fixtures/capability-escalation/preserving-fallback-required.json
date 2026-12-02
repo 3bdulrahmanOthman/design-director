@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-preserving-fallback-required",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "visual_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "Native imagery is generation-required, yet the record claims a fallback that preserves the quality class the requirement was declared for.",
+  "outputDependency": {
+    "outputClass": "MARKETING_SITE",
+    "phaseStep": "asset execution"
+  },
+  "currentAvailability": "AUTH_REQUIRED",
+  "availabilityProvenance": {
+    "source": "PROVIDER_PROBE",
+    "note": "Exact-operation probe reports valid connectivity but missing authentication for the write operation.",
+    "evidenceRefs": ["ev:probe-generation-op-auth-required"]
+  },
+  "fallbackClass": "PRESERVES_QUALITY_CLASS",
+  "qualityImpact": {
+    "level": "MATERIAL",
+    "note": "The declared fallback allegedly reaches the same imagery quality class without native generation."
+  },
+  "escalation": {
+    "eligibility": "ELIGIBLE",
+    "hostCatalog": {
+      "note": "Host catalog consulted for an authenticated capability instance at the required quality class.",
+      "evidenceRefs": ["ev:host-catalog-consulted-generation"]
+    }
+  },
+  "evidenceRefs": ["ev:probe-generation-op-auth-required", "ev:asset-plan-native-imagery-required"]
+}

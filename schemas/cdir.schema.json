@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creative Design Intermediate Representation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "outputClass",
+    "mediumStrategyId",
+    "visualThesis",
+    "composition",
+    "hierarchy",
+    "elements",
+    "visualGrammar",
+    "assets",
+    "interaction",
+    "motion",
+    "spatial",
+    "responsive",
+    "accessibility",
+    "performance",
+    "references",
+    "constraints",
+    "fallback"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeBriefId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "visualConceptId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "outputClass": {
+      "$ref": "output-class.schema.json"
+    },
+    "visualThesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "focalAnchor",
+        "readingOrder",
+        "primaryAxis",
+        "balance",
+        "depth",
+        "density",
+        "negativeSpace",
+        "majorZones"
+      ],
+      "properties": {
+        "focalAnchor": {
+          "type": "string"
+        },
+        "readingOrder": {
+          "type": "string"
+        },
+        "primaryAxis": {
+          "type": "string"
+        },
+        "balance": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "string"
+        },
+        "density": {
+          "type": "string"
+        },
+        "negativeSpace": {
+          "type": "string"
+        },
+        "majorZones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hierarchy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "scale": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "visualTreatment": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "relationship": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assetRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "interactionRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "motionRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "visualGrammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typography",
+        "color",
+        "shape",
+        "surface",
+        "imagery",
+        "signature"
+      ],
+      "properties": {
+        "typography": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        },
+        "imagery": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "modality",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string"
+        },
+        "behaviors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "purpose",
+        "fallback"
+      ],
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fallback": {
+          "type": "string"
+        },
+        "choreography": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "purpose",
+        "fallback"
+      ],
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fallback": {
+          "type": "string"
+        }
+      }
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string"
+        },
+        "desktop": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tablet": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mobile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contrast",
+        "motionAlternative"
+      ],
+      "properties": {
+        "contrast": {
+          "type": "string"
+        },
+        "motionAlternative": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "budget",
+        "risk"
+      ],
+      "properties": {
+        "budget": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "principle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "principle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "description"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "provider-substitute",
+            "procedural",
+            "static",
+            "specification-only",
+            "NONE"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "mediumStrategyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creativeSearchId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  }
+}

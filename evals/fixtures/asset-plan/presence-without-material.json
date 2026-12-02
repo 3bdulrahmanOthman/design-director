@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "asset-plan-invalid-presence-without-material",
+  "designProgramId": "program-asset-ambition",
+  "imageNative": true,
+  "requiredImageCapabilities": ["asset_generation"],
+  "evidenceRefs": ["evidence:visual-world:asset-ambition"],
+  "assets": [
+    {
+      "id": "hero-brand-illustration",
+      "role": "hero brand illustration carrying the visual-world signature mechanism",
+      "type": "editorial-illustration",
+      "importance": "SUPPORTING",
+      "assetKind": "GENERATED",
+      "provenance": { "kind": "generation", "source": "asset_generation capability via approved host provider" },
+      "generationRequired": true,
+      "generationAvailable": true,
+      "fallback": { "kind": "NONE", "note": "generation confirmed available" },
+      "qualityImpact": "NONE",
+      "finalEligibility": "FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:visual-world:asset-ambition"]
+    },
+    {
+      "id": "background-texture",
+      "role": "ambient background texture",
+      "type": "procedural-texture",
+      "importance": "COSMETIC",
+      "assetKind": "PROCEDURAL",
+      "provenance": { "kind": "procedural", "source": "parameterized gradient/noise field in-code" },
+      "generationRequired": false,
+      "generationAvailable": false,
+      "fallback": { "kind": "NONE", "note": "procedural by design" },
+      "qualityImpact": "LOW",
+      "finalEligibility": "FINAL_ELIGIBLE",
+      "evidenceRefs": ["evidence:visual-world:surface-behavior"]
+    }
+  ]
+}

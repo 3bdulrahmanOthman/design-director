@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 3,
+  "capabilities": {
+    "research": {
+      "id": "research",
+      "purpose": "Find evidence that reduces material design uncertainty",
+      "providers": [
+        "visual-research",
+        "searxng",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "sideEffects": "read-only",
+      "triggers": [
+        "material design uncertainty",
+        "current/trend claim",
+        "domain-specific UX question"
+      ],
+      "requiredOperations": [
+        "search",
+        "inspect-or-retrieve",
+        "evidence-summary"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "research",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "browser_recon": {
+      "id": "browser_recon",
+      "purpose": "Inspect live public pages and reveal visual evidence",
+      "providers": [
+        "agent-browser",
+        "host-browser"
+      ],
+      "fallback": [
+        "host-browser"
+      ],
+      "sideEffects": "read-only",
+      "triggers": [
+        "live-site inspection",
+        "gallery inspection",
+        "visual/source verification"
+      ],
+      "requiredOperations": [
+        "open",
+        "inspect",
+        "capture"
+      ],
+      "optionalOperations": [
+        "interact"
+      ],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "low",
+      "category": "browser",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "asset_research": {
+      "id": "asset_research",
+      "purpose": "Find suitable visual assets or references",
+      "providers": [
+        "agent-browser",
+        "approved-image-search"
+      ],
+      "fallback": [
+        "agent-browser"
+      ],
+      "triggers": [
+        "missing imagery",
+        "reference asset needed"
+      ],
+      "requiredOperations": [
+        "discover",
+        "retrieve",
+        "provenance"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "low",
+      "category": "assets",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "asset_generation": {
+      "id": "asset_generation",
+      "purpose": "Create project-consistent imagery or graphics",
+      "providers": [
+        "approved-image-generator"
+      ],
+      "fallback": [
+        "approved-image-search",
+        "agent-browser"
+      ],
+      "triggers": [
+        "custom visual asset materially improves result"
+      ],
+      "requiredOperations": [
+        "generate",
+        "retrieve"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "sideEffects": "write-scoped",
+      "degradation": [
+        "external-source-via-asset-research",
+        "placeholder"
+      ],
+      "category": "assets",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "typography_research": {
+      "id": "typography_research",
+      "purpose": "Select typography by role, language and delivery constraints",
+      "providers": [
+        "font-metadata",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "fallback": [
+        "font-metadata",
+        "agent-browser"
+      ],
+      "triggers": [
+        "brand typography",
+        "non-default language/script",
+        "highly visible type"
+      ],
+      "requiredOperations": [
+        "candidate-discovery",
+        "specimen",
+        "delivery-check"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "low",
+      "category": "typography",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "motion_research": {
+      "id": "motion_research",
+      "purpose": "Study motion and interaction patterns",
+      "providers": [
+        "60fps",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "fallback": [
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "triggers": [
+        "motion materially affects UX/brand"
+      ],
+      "requiredOperations": [
+        "reference-search",
+        "inspect"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "low",
+      "category": "motion",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "design_system": {
+      "id": "design_system",
+      "purpose": "Compile approved direction into semantic system rules",
+      "providers": [
+        "internal-design-system",
+        "figma"
+      ],
+      "fallback": [
+        "internal-design-system"
+      ],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "approved direction",
+        "systemization needed"
+      ],
+      "requiredOperations": [
+        "plan",
+        "execute",
+        "verify"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "systemization",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "visual_qa": {
+      "id": "visual_qa",
+      "purpose": "Verify rendered visual output",
+      "providers": [
+        "playwright",
+        "host-browser"
+      ],
+      "fallback": [
+        "host-browser"
+      ],
+      "triggers": [
+        "rendered implementation exists"
+      ],
+      "requiredOperations": [
+        "capture",
+        "compare",
+        "report"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "qa",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "ux_qa": {
+      "id": "ux_qa",
+      "purpose": "Verify interaction, accessibility and content behavior",
+      "providers": [
+        "playwright",
+        "host-browser"
+      ],
+      "fallback": [
+        "host-browser"
+      ],
+      "triggers": [
+        "interactive implementation exists"
+      ],
+      "requiredOperations": [
+        "interact",
+        "verify",
+        "report"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "qa",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      }
+    },
+    "visual_workbench": {
+      "id": "visual_workbench",
+      "purpose": "Use an editable/spatial visual workspace for design exploration and structured visual artifacts",
+      "providers": [
+        "stitch",
+        "figma"
+      ],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "visual exploration",
+        "editable design artifact",
+        "variant comparison"
+      ],
+      "requiredOperations": [
+        "create-or-open-workspace",
+        "create-or-edit-artifact",
+        "branch-or-variant",
+        "retrieve-artifact"
+      ],
+      "optionalOperations": [
+        "apply-design-context"
+      ],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "category": "workbench",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "provider-dependent"
+      },
+      "degradation": [
+        "design-specification-only"
+      ]
+    },
+    "visual_artifact_generation": {
+      "id": "visual_artifact_generation",
+      "purpose": "Generate the full visual artifact required by the task, independent of a specific medium",
+      "providers": [
+        "stitch",
+        "figma",
+        "approved-image-generator"
+      ],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "material visual artifact required",
+        "poster",
+        "social graphic",
+        "visual concept",
+        "structured visual design",
+        "creative visual artifact",
+        "image-led composition",
+        "full-page visual concept"
+      ],
+      "requiredOperations": [
+        "generate-artifact",
+        "retrieve-artifact"
+      ],
+      "optionalOperations": [
+        "edit-artifact",
+        "generate-variant",
+        "compose-artifact"
+      ],
+      "providerSelection": {
+        "mode": "best-fit-exact-operation",
+        "prefer": "lowest-context-cost-that-meets-requirement",
+        "requirements": [
+          "exact-operation",
+          "task-fit",
+          "artifact-fidelity",
+          "editability-when-required",
+          "provider-state"
+        ]
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "category": "generation",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "provider-dependent"
+      },
+      "degradation": [
+        "specification-only",
+        "render-only-when-task-permits"
+      ]
+    },
+    "visual_inspection": {
+      "id": "visual_inspection",
+      "purpose": "Capture, retrieve, compare, and inspect actual visual artifacts",
+      "providers": [
+        "stitch",
+        "figma",
+        "playwright",
+        "host-browser"
+      ],
+      "fallback": [
+        "host-browser"
+      ],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "material visual gate",
+        "artifact inspection",
+        "render comparison"
+      ],
+      "requiredOperations": [
+        "capture",
+        "retrieve",
+        "inspect",
+        "compare"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "inspection",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "auth": {
+        "required": "provider-dependent"
+      },
+      "degradation": [
+        "unverified"
+      ]
+    },
+    "procedural_visual_generation": {
+      "id": "procedural_visual_generation",
+      "purpose": "Generate responsive parameterized visual effects and backgrounds",
+      "providers": [],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "procedural background",
+        "animated border",
+        "shader field",
+        "parameterized effect"
+      ],
+      "requiredOperations": [
+        "generate-procedural-artifact",
+        "retrieve-artifact",
+        "inspect-output",
+        "export"
+      ],
+      "optionalOperations": [],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "medium",
+      "category": "creative",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "none-currently; provider-dependent when enabled"
+      },
+      "degradation": [
+        "specification-only"
+      ]
+    },
+    "vector_artifact_generation": {
+      "id": "vector_artifact_generation",
+      "purpose": "Generate vector-first artifacts such as SVG, logos, icons, and scalable graphics",
+      "providers": [],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "logo",
+        "svg",
+        "vector illustration",
+        "scalable decorative graphic"
+      ],
+      "requiredOperations": [
+        "generate-vector-artifact",
+        "retrieve-artifact",
+        "export-svg"
+      ],
+      "optionalOperations": [
+        "edit-vector"
+      ],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "category": "creative",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "none-currently; provider-dependent when enabled"
+      },
+      "degradation": [
+        "specification-only"
+      ]
+    },
+    "motion_artifact_generation": {
+      "id": "motion_artifact_generation",
+      "purpose": "Generate or edit motion artifacts after approved motion design exists",
+      "providers": [],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "motion artifact required",
+        "animated visual",
+        "motion prototype"
+      ],
+      "requiredOperations": [
+        "generate-motion-artifact",
+        "retrieve-artifact",
+        "render-preview"
+      ],
+      "optionalOperations": [
+        "edit-motion"
+      ],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "category": "motion",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "none-currently; provider-dependent when enabled"
+      },
+      "degradation": [
+        "motion-specification-only"
+      ]
+    },
+    "3d_artifact_generation": {
+      "id": "3d_artifact_generation",
+      "purpose": "Generate or edit 3D scene artifacts after spatial design exists",
+      "providers": [],
+      "fallback": [],
+      "sideEffects": "write-scoped",
+      "triggers": [
+        "3D scene",
+        "immersive visual",
+        "spatial experience"
+      ],
+      "requiredOperations": [
+        "generate-3d-artifact",
+        "retrieve-artifact",
+        "render-preview"
+      ],
+      "optionalOperations": [
+        "edit-scene"
+      ],
+      "providerSelection": {
+        "mode": "best-fit",
+        "prefer": "lowest-context-cost-that-meets-requirement"
+      },
+      "recovery": [
+        "retry",
+        "alternate-interface",
+        "alternate-provider",
+        "policy-approved-repair",
+        "human",
+        "stop"
+      ],
+      "autonomy": {
+        "readOnly": "auto",
+        "install": "ask",
+        "auth": "ask",
+        "paid": "ask",
+        "destructive": "ask"
+      },
+      "costClass": "high",
+      "category": "3d",
+      "prerequisites": [],
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "auth": {
+        "required": "none-currently; provider-dependent when enabled"
+      },
+      "degradation": [
+        "3d-specification-only"
+      ]
+    }
+  }
+}

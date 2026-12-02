@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "site-review-001",
+  "designProgramId": "design-001",
+  "target": "https://preview.example.test",
+  "inspectionMode": "LIVE_BROWSER",
+  "scope": ["VISUAL", "RESPONSIVE", "NAVIGATION", "INTERACTION"],
+  "pages": [
+    {"id": "home", "url": "https://preview.example.test/", "purpose": "Explain the product and route visitors to the primary action.", "requiredViewportIds": ["desktop", "mobile"]}
+  ],
+  "viewports": [
+    {"id": "desktop", "class": "DESKTOP", "width": 1440, "height": 900},
+    {"id": "mobile", "class": "MOBILE", "width": 390, "height": 844}
+  ],
+  "observations": [
+    {"id": "obs-home-desktop", "pageId": "home", "viewportId": "desktop", "status": "OBSERVED", "observedAt": "2026-11-29T10:00:00Z", "note": "Example only: replace with an actual host-observed browser inspection.", "evidenceRefs": ["screenshot-home-desktop"], "screenshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "inspectionSessionRef": "host-session-example"},
+    {"id": "obs-home-mobile", "pageId": "home", "viewportId": "mobile", "status": "OBSERVED", "observedAt": "2026-11-29T10:00:00Z", "note": "Example only: replace with an actual host-observed browser inspection.", "evidenceRefs": ["screenshot-home-mobile"], "screenshotSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "inspectionSessionRef": "host-session-example"}
+  ],
+  "journeys": [
+    {"id": "primary-cta", "name": "Primary CTA journey", "steps": [{"id": "step-1", "action": "Activate the primary navigation CTA", "status": "NOT_TESTED", "note": "Example only: test safely in the target host before claiming interaction success.", "evidenceRefs": []}]}
+  ],
+  "findings": [],
+  "evidenceRefs": ["screenshot-home-desktop", "screenshot-home-mobile"],
+  "limitations": ["Example fixture only; all screenshot references and observations must be replaced with real evidence."],
+  "disposition": "PARTIAL"
+}

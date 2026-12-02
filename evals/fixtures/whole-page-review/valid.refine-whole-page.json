@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "wpr-valid-refine-whole-page",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "VISUAL_COMP", "artifactId": "visual-comp-archive-v3" },
+  "scales": [
+    {
+      "scale": "COMPONENT",
+      "status": "PASS",
+      "note": "Component craft holds: type roles resolve, controls are consistent, and every card variant aligns to the grid.",
+      "evidenceRefs": ["evidence:inspection-session-33:tiles"]
+    },
+    {
+      "scale": "SECTION",
+      "status": "PASS",
+      "note": "Each section is individually sound: internal hierarchy, spacing, and imagery land on the declared rhythm.",
+      "evidenceRefs": ["evidence:inspection-session-33:sections"]
+    },
+    {
+      "scale": "WHOLE_PAGE",
+      "status": "REFINE",
+      "note": "Composed top to bottom the page settles into one uniform middle-distance band: every section breathes the same, so the whole reads flatter than its parts.",
+      "evidenceRefs": ["evidence:inspection-session-33:full-scroll"]
+    }
+  ],
+  "wholePageChecks": [
+    {
+      "question": "authored-visual-identity",
+      "assessment": "MET",
+      "note": "The material language and numerals keep the archive world present in every band.",
+      "evidenceRefs": ["evidence:visual-world-v2"]
+    },
+    {
+      "question": "focal-sequence",
+      "assessment": "MET",
+      "note": "One primary focal point per scroll viewport; the hero and case study order the read.",
+      "evidenceRefs": ["evidence:inspection-session-33:full-scroll"]
+    },
+    {
+      "question": "intentional-rhythm-variation",
+      "assessment": "CONCERN",
+      "note": "Section spacing and density barely vary from hero to footer; the rhythm reads accidental rather than intentional.",
+      "evidenceRefs": ["evidence:inspection-session-33:sections"]
+    },
+    {
+      "question": "imagery-sufficiency",
+      "assessment": "MET",
+      "note": "Imagery carries the world in every section; no band leans on decoration.",
+      "evidenceRefs": ["evidence:asset-plan-v2"]
+    },
+    {
+      "question": "systematic-repetition",
+      "assessment": "MET",
+      "note": "Tiles repeat by the cataloguing rule with size driven by catalog weight.",
+      "evidenceRefs": ["evidence:inspection-session-33:tiles"]
+    },
+    {
+      "question": "signature-mechanism",
+      "assessment": "MET",
+      "note": "The specimen index numerals anchor the hero and recur as section markers.",
+      "evidenceRefs": ["evidence:visual-world-v2:signatureMechanism"]
+    },
+    {
+      "question": "world-consistency",
+      "assessment": "MET",
+      "note": "Palette roles and type voice are the same world from top to bottom.",
+      "evidenceRefs": ["evidence:inspection-session-33:overview"]
+    },
+    {
+      "question": "composed-genericity",
+      "assessment": "CONCERN",
+      "note": "Viewed together the sections lose their individual accents and the composed page reads generic-editorial rather than archive.",
+      "evidenceRefs": ["evidence:inspection-session-33:full-scroll"]
+    }
+  ],
+  "finishDisposition": "REFINE",
+  "evidenceRefs": ["inspection-session-303"]
+}

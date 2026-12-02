@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "judge-cb-c",
+  "reviewId": "review-cb",
+  "lens": "DESIGN",
+  "status": "PASS",
+  "decision": "PASS",
+  "scope": [
+    "winner-pack"
+  ],
+  "dimensions": [
+    {
+      "dimension": "signatureMechanism",
+      "status": "PASS",
+      "observation": "Record-circle mechanism is present in the rendered candidate.",
+      "evidenceRefs": [
+        "board-c.png"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-move-1",
+      "severity": "observation",
+      "scale": "macro",
+      "principle": "distinctive move materialized",
+      "rootCause": "concept",
+      "evidenceRef": "board-c.png",
+      "observation": "Independent judge observation: record mechanism visible in render.",
+      "status": "RESOLVED"
+    }
+  ],
+  "independence": {
+    "mode": "separate-context",
+    "generatorRationaleExcluded": true
+  },
+  "evidenceRefs": [
+    "board-c.png"
+  ],
+  "calibrationRefs": [
+    "trap-semantically-fit-but-generic"
+  ]
+}

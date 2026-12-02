@@ -1,0 +1,16 @@
+{
+  "invalidResult": {
+    "status": "OBSERVED",
+    "observed": true,
+    "artifact": {
+      "present": false,
+      "artifactId": null,
+      "locator": null,
+      "preview": null
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "OBSERVED requires observed/retrievable artifact evidence"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "questionClassToSourceRoles": {
+    "PRODUCT_UX": [
+      "product_ux",
+      "flows",
+      "patterns"
+    ],
+    "COMPOSITION": [
+      "sections",
+      "layout",
+      "web_inspiration",
+      "art_direction"
+    ],
+    "TYPOGRAPHY": [
+      "typography",
+      "web_inspiration"
+    ],
+    "IMAGERY": [
+      "art_direction",
+      "web_inspiration"
+    ],
+    "NAVIGATION": [
+      "navigation",
+      "menus",
+      "sections"
+    ],
+    "CONVERSION": [
+      "cta",
+      "conversion",
+      "landing"
+    ],
+    "MOTION": [
+      "motion",
+      "art_direction"
+    ],
+    "3D_SPATIAL": [
+      "experimental",
+      "experimental_web",
+      "art_direction"
+    ],
+    "INTERACTION": [
+      "interaction",
+      "components",
+      "flows"
+    ],
+    "MOBILE": [
+      "mobile",
+      "product_ux",
+      "interaction"
+    ],
+    "BRAND": [
+      "art_direction",
+      "web_inspiration",
+      "typography"
+    ],
+    "SOCIAL": [
+      "social",
+      "brand_visual_language",
+      "storytelling"
+    ],
+    "CREATIVE_CODING": [
+      "creative_coding",
+      "interaction",
+      "art_direction"
+    ],
+    "FRESH_TREND": [
+      "fresh_trends",
+      "web_inspiration"
+    ],
+    "PERFORMANCE": [
+      "experimental_web",
+      "interaction"
+    ],
+    "DATA": [
+      "dashboards",
+      "components"
+    ]
+  },
+  "materialityRules": {
+    "identityReference": "When referenceMode is EVOLVE or PRESERVE and identity-sensitive signal is active, BRAND and IMAGERY questions are material unless user evidence already answers them.",
+    "productGuide": "PRODUCT_GUIDE_SITE requires COMPOSITION; add NAVIGATION or TYPOGRAPHY when structure/reading hierarchy remains uncertain.",
+    "noResearch": "Trivial/direct-edit tasks may be NOT_NEEDED; do not fabricate research to satisfy a quota.",
+    "maxMaterialQuestions": 4,
+    "maxQuestions": 6
+  },
+  "depthBudgets": {
+    "FAST": {
+      "maxSearches": 2,
+      "maxInspections": 3
+    },
+    "STANDARD": {
+      "maxSearches": 4,
+      "maxInspections": 6
+    },
+    "DEEP": {
+      "maxSearches": 8,
+      "maxInspections": 12
+    }
+  },
+  "stopRules": [
+    "decision answered",
+    "evidence converged",
+    "additional evidence low-impact",
+    "budget exhausted",
+    "new evidence unlikely to change active decision"
+  ]
+}

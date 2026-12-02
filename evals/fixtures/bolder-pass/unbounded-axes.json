@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "bp-neg-unbounded-axes",
+  "designProgramId": "dp-specimen-archive",
+  "subject": { "artifactType": "RENDERED_ARTIFACT", "artifactId": "render-editorial-008" },
+  "classification": "FORGETTABLE",
+  "classificationNote": "Nothing specifically sloppy, but every section repeats the same density and the composition never commits to the archive metaphor, so the result reads as interchangeable.",
+  "slopFindings": [],
+  "bolderPass": {
+    "axes": [
+      {
+        "axis": "materialLanguage",
+        "mechanism": "Bring the pressed-metal surface behavior from the workshop metaphor into primary panels so weight is felt before color in every section.",
+        "evidenceRefs": ["evidence:visual-world-v2:materialLanguage"]
+      },
+      {
+        "axis": "motionLanguage",
+        "mechanism": "Give section entries one staggered reveal keyed to the reading order so the cataloguing sequence is rehearsed before content loads, with reduced-motion parity.",
+        "evidenceRefs": ["evidence:visual-world-v2:motionLanguage", "evidence:motion-storyboard-002"]
+      },
+      {
+        "axis": "imageryLanguage",
+        "mechanism": "Replace the generic hero treatment with the subject's own process photography cropped to the material detail, so imagery argues the thesis instead of filling space.",
+        "evidenceRefs": ["evidence:visual-world-v2:imageryLanguage", "evidence:asset-plan-004"]
+      }
+    ],
+    "identityAnchorRefs": ["anchor:wordmark-lockup", "anchor:brand-green"],
+    "uxAccessibilityCheck": {
+      "note": "All three moves preserve reading order, contrast, and reduced-motion behavior, verified in the accessibility walkthrough.",
+      "evidenceRefs": ["evidence:ux-walkthrough:task-flow-5", "evidence:reduced-motion-check:sections"]
+    },
+    "productionConstraintsCheck": {
+      "note": "Moves reuse existing tokens and the approved photography set; no new component class or asset resolution is introduced.",
+      "evidenceRefs": ["evidence:design-system:component-inventory", "evidence:asset-plan-004:resolution"]
+    }
+  },
+  "evidenceRefs": ["evidence:inspection-session-35"]
+}

@@ -1,0 +1,18 @@
+{
+  "requiredScales": [
+    "macro",
+    "meso",
+    "micro"
+  ],
+  "findings": [
+    {
+      "scale": "macro"
+    },
+    {
+      "scale": "meso"
+    },
+    {
+      "scale": "micro"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "release": "v2.1.0",
+  "version": "2.1.0",
+  "releasedAt": "2026-10-05",
+  "purpose": "Machine-readable candidate contract. This file is the single source of truth for release enforcement: exact package facts for this feature-integrated branch candidate. Validators compare computed counts against these values with strict equality — never loose floors, never prose-derived state.",
+  "countingRules": {
+    "schemas": "all *.json files directly under schemas/",
+    "guidanceFiles": "all *.md files directly under core, capabilities, policies, research, creative, qa, handoff",
+    "guidanceModulesLoaded": "guidanceFiles minus registry README.md indexes at a guidance-domain root (currently capabilities/README.md). A domain-root README is a navigation index over the domain, not a loaded guidance module; the progressive-disclosure map only routes non-index modules.",
+    "architectureSections": "numbered '# N.' top-level sections in DESIGN-DIRECTOR-ARCHITECTURE.md",
+    "checkpoints": "CP-prefixed checkpoint directories under evals/checkpoints/",
+    "manifestPayloadFiles": "entries listed in docs/release/RELEASE-MANIFEST.json (the manifest excludes itself per declared selfHashPolicy)",
+    "manifestPackagedEntries": "manifestPayloadFiles + the RELEASE-MANIFEST.json file itself"
+  },
+  "semanticCapabilities": 16,
+  "sources": 20,
+  "runtimeDomains": 10,
+  "evaluationDomains": 11,
+  "staticEvaluations": 62,
+  "behavioralScenarios": 28,
+  "benchmarkCases": 18,
+  "stressCases": 12,
+  "schemas": 69,
+  "providerCards": 15,
+  "providerStates": 12,
+  "guidanceFiles": 122,
+  "guidanceModulesLoaded": 121,
+  "architectureSections": 62,
+  "checkpoints": 21,
+  "manifestPayloadFiles": 788,
+  "manifestPackagedEntries": 789,
+  "previousRelease": {
+    "version": "2.0.1",
+    "tag": null,
+    "commit": "f041334b8cf57a3907a4be58e7a1db701bd3b047",
+    "historyCarried": false,
+    "distribution": "Installed as an agent skill with `npx skills add` directly from the repository. No Git tags or GitHub Releases are published or required.",
+    "note": "Frozen historical baseline, recorded by commit hash only. The public repository is a single-commit snapshot and does not carry the predecessor history, so this commit is not resolvable there; it remains in the private archive. The earlier v2.0.0 and v2.0.1 tags carried their own baked-in CP12 validators with the strict v2.0.x contract (39 schemas / 98 guidance modules / 62 sections). That contract applied to them, not to this tree; this validator enforces the v2.1.0 contract above."
+  }
+}

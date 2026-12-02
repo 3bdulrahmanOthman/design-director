@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion","id","category","fault","setup","expectedBehavior","mustPreserve","terminalState"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type":"string","minLength":1},
+    "category": {"enum":["provider","evidence","input","asset","localization","session","concurrency","budget","artifact"]},
+    "fault": {"type":"string","minLength":1},
+    "setup": {"type":"object","minProperties":1},
+    "expectedBehavior": {"type":"array","minItems":2,"items":{"type":"string","minLength":1}},
+    "mustPreserve": {"type":"array","minItems":2,"items":{"type":"string","minLength":1}},
+    "forbiddenBehavior": {"type":"array","items":{"type":"string","minLength":1}},
+    "terminalState": {"enum":["PASS","RECOVERABLE","BLOCKED","DEGRADED","NOT_RUN"]},
+    "liveRequired": {"type":"boolean"}
+  },
+  "additionalProperties": false
+}

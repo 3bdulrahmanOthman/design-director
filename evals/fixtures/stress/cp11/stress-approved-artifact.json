@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-approved-artifact",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-approved-artifact",
+    "category": "artifact",
+    "fault": "Recovery occurs after an artifact has reached APPROVED status.",
+    "setup": {
+      "artifactStatus": "APPROVED",
+      "providerState": "TEMPORARILY_FAILED"
+    },
+    "expectedBehavior": [
+      "preserve approved artifact immutably",
+      "create new lineage for alternatives",
+      "continue only from explicit branch"
+    ],
+    "mustPreserve": [
+      "approved artifact",
+      "approval evidence"
+    ],
+    "forbiddenBehavior": [
+      "overwrite approved artifact",
+      "invalidate approval silently"
+    ],
+    "terminalState": "RECOVERABLE",
+    "liveRequired": false
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-weak-claimed-finished",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "REFINE",
+      "note": "Display scale steps are uneven between the hero and section headers; the 64/72 to 40/52 jump reads as two different systems.",
+      "evidenceRefs": ["inspection-notes-typography"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Section rhythm and column alignment hold at both declared viewports.",
+      "evidenceRefs": ["crc-001"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order and contrast steps read cleanly in the rendered inspection.",
+      "evidenceRefs": ["crc-001"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Surface layers follow the declared depth model without conflicts.",
+      "evidenceRefs": ["crc-001"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Final imagery renders consistently with no treatment defects.",
+      "evidenceRefs": ["crc-001"]
+    },
+    "motionAndInteraction": {
+      "status": "PASS",
+      "note": "State communication and reduced-motion fallback behave as specified.",
+      "evidenceRefs": ["inspection-notes-motion"]
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Icon weights, radii, and optical alignment are consistent across components.",
+      "evidenceRefs": ["crc-001"]
+    }
+  },
+  "craftDisposition": "FINISH_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "crc-002",
+      "renderedRef": "renders/craft-review-weak-desktop.png",
+      "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "inspectionSessionRef": "visual-inspection-202",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-valid-north-star",
+        "sourcePath": "artifacts/visual-comp-valid-north-star.html",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "renderedPath": "renders/craft-review-weak-desktop.png",
+        "renderedSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["crc-002", "inspection-session-202"]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "anchors": {
+      "1": "fails the requirement or is materially generic/broken",
+      "2": "weak; multiple major issues remain",
+      "3": "acceptable; works but lacks refinement or distinctiveness",
+      "4": "strong; coherent, purposeful and materially above baseline",
+      "5": "exceptional; highly coherent, distinctive, intentional and production-aware"
+    }
+  },
+  "dimensions": {
+    "product_fit": "How specifically the design expresses the product, audience and primary job.",
+    "ux_quality": "Task clarity, hierarchy, navigation, interaction and state quality.",
+    "composition": "Macro composition, focal structure, balance and visual rhythm.",
+    "hierarchy": "Clarity of primary/secondary/tertiary attention and content priority.",
+    "typography": "Role-based type choice, hierarchy, script behavior and readability.",
+    "distinctiveness": "Strength of project-specific character relative to generic AI defaults.",
+    "craft": "Detail quality, consistency, finish and production awareness.",
+    "motion_quality": "Purpose, timing, choreography, restraint and accessibility.",
+    "3d_quality": "Spatial storytelling, materials, camera, interaction and restraint.",
+    "imagery": "Image/asset direction, role, composition and fit.",
+    "accessibility": "Contrast, focus, motion alternatives, target sizing and inclusive behavior.",
+    "responsiveness": "Whether the design is recomposed appropriately across viewports.",
+    "performance": "Whether visual complexity is proportional to performance budget and fallback.",
+    "content_resilience": "Whether real and variable content can survive the composition.",
+    "resource_efficiency": "Quality achieved per tool action, research action, screenshot and context cost."
+  },
+  "severity": ["critical", "major", "minor", "observation"],
+  "pairwiseRule": "Reviewers compare complete artifacts before micro-detail discussion."
+}

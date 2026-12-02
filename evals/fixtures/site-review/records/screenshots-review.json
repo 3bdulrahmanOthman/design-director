@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "site-review-fixture-screenshots",
+  "designProgramId": "site-review-fixture",
+  "target": "http://127.0.0.1:8765/index.html",
+  "inspectionMode": "PROVIDED_SCREENSHOTS",
+  "scope": ["VISUAL", "RESPONSIVE"],
+  "pages": [
+    {
+      "id": "home",
+      "url": "http://127.0.0.1:8765/index.html",
+      "purpose": "Assess the captured desktop and mobile screenshots without claiming live interaction.",
+      "requiredViewportIds": ["desktop", "mobile"]
+    }
+  ],
+  "viewports": [
+    {"id": "desktop", "class": "DESKTOP", "width": 1440, "height": 900},
+    {"id": "mobile", "class": "MOBILE", "width": 390, "height": 844}
+  ],
+  "observations": [
+    {
+      "id": "obs-shot-desktop",
+      "pageId": "home",
+      "viewportId": "desktop",
+      "status": "OBSERVED",
+      "observedAt": "2026-11-30T17:25:00.000Z",
+      "note": "From the supplied desktop screenshot only: hierarchy, navigation placement, and card alignment are visible; focus, hover, and breakpoint transitions are not.",
+      "evidenceRefs": ["live/desktop.png"],
+      "screenshotSha256": "5ba46e24e68f72123b34b4073fe1c8829ec8390547d600c0b4ec97ac0ae934f2"
+    },
+    {
+      "id": "obs-shot-mobile",
+      "pageId": "home",
+      "viewportId": "mobile",
+      "status": "OBSERVED",
+      "observedAt": "2026-11-30T17:25:10.000Z",
+      "note": "From the supplied mobile screenshot only: the stacked layout and wrapped navigation are visible; actual interaction and resize behavior are not tested.",
+      "evidenceRefs": ["live/mobile.png"],
+      "screenshotSha256": "d1943067994eb7e88ef5c58dda56120a6bfed9b2b16124034180c6c666395a52"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "primary-cta",
+      "name": "Primary CTA journey",
+      "steps": [
+        {
+          "id": "step-1",
+          "action": "Activate the primary CTA and reach the selected-work page",
+          "status": "NOT_TESTED",
+          "note": "Not tested from static screenshots; no interaction success is claimed.",
+          "evidenceRefs": []
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "evidenceRefs": ["live/desktop.png", "live/mobile.png"],
+  "limitations": ["Interaction, focus, hover, and live breakpoint behavior were not tested from static screenshots."],
+  "disposition": "PARTIAL"
+}

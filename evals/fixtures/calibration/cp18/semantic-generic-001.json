@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "semantic-generic-001",
+  "title": "Semantically fit but generic",
+  "lens": "DESIGN",
+  "trap": "SEMANTICALLY_FIT_BUT_GENERIC",
+  "pair": {
+    "candidateA": "concept-a",
+    "candidateB": "concept-b"
+  },
+  "expected": {
+    "winner": "B",
+    "requiredFinding": "B communicates the domain but uses a generic category template. A establishes a distinctive visual thesis while remaining semantically clear.",
+    "severity": "major",
+    "dimension": "distinctiveness"
+  },
+  "rationale": "B communicates the domain but uses a generic category template. A establishes a distinctive visual thesis while remaining semantically clear.",
+  "evidenceRefs": []
+}

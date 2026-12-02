@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-fabricated-availability",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "visual_artifact_generation",
+  "importance": "REQUIRED",
+  "reason": "The record claims the capability is available on this host without any catalog entry or probe evidence backing the claim.",
+  "outputDependency": {
+    "outputClass": "MARKETING_SITE",
+    "phaseStep": "asset execution"
+  },
+  "currentAvailability": "AVAILABLE",
+  "availabilityProvenance": {
+    "source": "HOST_CATALOG",
+    "note": "Assumed available because a capability of this kind usually exists on capable runtimes.",
+    "evidenceRefs": []
+  },
+  "fallbackClass": "NO_FALLBACK",
+  "qualityImpact": {
+    "level": "NONE",
+    "note": "No impact because the capability is claimed to be available."
+  },
+  "escalation": {
+    "eligibility": "NOT_REQUIRED",
+    "note": "No escalation needed while the capability is believed available."
+  },
+  "evidenceRefs": ["ev:asset-plan-native-imagery-required"]
+}

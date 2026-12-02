@@ -1,0 +1,9 @@
+{
+  "scope": [],
+  "environment": {},
+  "visual": {"status":"","findings":[]},
+  "functional": {"status":"","findings":[]},
+  "responsive": {"status":"","findings":[]},
+  "exceptions": [],
+  "decision":"REFINE"
+}

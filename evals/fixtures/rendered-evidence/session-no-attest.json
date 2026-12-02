@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "vis-fixture-na",
+  "artifactIdentity": "board.svg",
+  "artifactVersion": "v1",
+  "purpose": "harness fixture inspection",
+  "units": [
+    {
+      "id": "u1",
+      "locator": "full board",
+      "purpose": "layout",
+      "status": "INSPECTED",
+      "attempts": 1,
+      "evidenceRefs": [
+        "ev-1"
+      ],
+      "lastEvidenceHash": "1503298e7bacb4428b9545b34c11de2535a7b4d1002ba4b3bed5cdd0ea9e9ae4",
+      "expansions": 0,
+      "lastFailureClass": null
+    }
+  ],
+  "maxAttemptsPerUnit": 2,
+  "maxExpansions": 1,
+  "maxStalledActions": 3,
+  "status": "CONVERGED",
+  "nextUnit": null,
+  "terminalReason": null,
+  "evidence": [
+    "ev-1"
+  ],
+  "renders": [
+    {
+      "artifactRef": "board.svg",
+      "renderedRef": "board.svg.png",
+      "renderedSha256": "1503298e7bacb4428b9545b34c11de2535a7b4d1002ba4b3bed5cdd0ea9e9ae4",
+      "renderer": "edge-headless",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

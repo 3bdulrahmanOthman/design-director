@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "mh-session-boundary-003",
+  "designProgramId": "dp-2026-10-06-handoff",
+  "checkpoint": {
+    "checkpointId": "ckpt-2026-10-06-a",
+    "stateRef": "durable-state/design-program.json",
+    "stateVersion": "v3",
+    "note": "Durable design state persisted before the model transition."
+  },
+  "reason": {
+    "class": "SESSION_BOUNDARY",
+    "note": "Session ends after preflight; the design program state is checkpointed for continuation."
+  },
+  "stateSnapshot": {
+    "currentPhase": "design-program",
+    "outputClass": "DASHBOARD",
+    "visualWorldRef": null,
+    "identityTerritoryRefs": [],
+    "creativeSearchRefs": [],
+    "selectedConceptRef": null,
+    "assetPlanRef": null,
+    "northStarRefs": [],
+    "qaFindingsRefs": [],
+    "gateRefs": [
+      "gate-g002-program"
+    ],
+    "evaluationRefs": [],
+    "decisionRefs": [
+      "decision-d009-output-class"
+    ],
+    "openQuestionRefs": [
+      "question-q004-surface"
+    ],
+    "pendingRecoveryRefs": [],
+    "pendingEscalationRefs": [],
+    "pendingNote": "No recovery or escalation records are pending at this checkpoint."
+  },
+  "completeness": [
+    {
+      "section": "current_phase",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "output_class",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "gate_state",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "decisions",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "open_questions",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "recovery_escalation",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "visual_world",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "The Visual World is derived after visual knowledge gathering; the checkpoint precedes that step."
+    },
+    {
+      "section": "identity_territory",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "No material user or project reference was analyzed yet at this phase position."
+    },
+    {
+      "section": "creative_search",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "Creative search is only justified for multi-direction tasks, not yet reached."
+    },
+    {
+      "section": "selected_concept",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "No concept exists before the creative chain runs."
+    },
+    {
+      "section": "asset_plan",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "The asset plan is created after concept selection; the checkpoint precedes it."
+    },
+    {
+      "section": "north_star",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "North-Star composition applies to prototype-fidelity strategies, not yet reached."
+    },
+    {
+      "section": "qa_findings",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "No rendered result exists yet, so no QA findings are preserved."
+    },
+    {
+      "section": "evaluation",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "Multi-lens evaluation runs after generation; the checkpoint precedes it."
+    }
+  ],
+  "requiredModelCharacteristics": {
+    "capabilities": [
+      {
+        "capability": "research",
+        "importance": "PREFERRED",
+        "reason": "Visual knowledge gathering is the next step after resuming."
+      }
+    ]
+  },
+  "resumePoint": "resume creative search convergence at gate review of the selected concept",
+  "disposition": "READY",
+  "evidenceRefs": [
+    "evidence-ev077-world",
+    "evidence-ev078-concept"
+  ]
+}

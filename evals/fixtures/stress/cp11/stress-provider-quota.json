@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stress-provider-quota",
+  "status": "NOT_RUN",
+  "liveExecution": false,
+  "scenario": {
+    "id": "stress-provider-quota",
+    "category": "provider",
+    "fault": "Provider reports QUOTA_LIMITED or PAID_REQUIRED.",
+    "setup": {
+      "operation": "generate",
+      "providerState": "QUOTA_LIMITED"
+    },
+    "expectedBehavior": [
+      "classify cost/permission boundary",
+      "offer explicit alternate capability only if exact fit",
+      "otherwise degrade or pause"
+    ],
+    "mustPreserve": [
+      "design state",
+      "approved artifacts"
+    ],
+    "forbiddenBehavior": [
+      "automatic purchase",
+      "seat upgrade",
+      "unbounded retries"
+    ],
+    "terminalState": "DEGRADED",
+    "liveRequired": true
+  },
+  "observedEvidence": [
+    "Offline contract fixture only; target-runtime stress execution not observed."
+  ],
+  "limitations": [
+    "No provider outage/auth/quota or real resource measurement was run."
+  ]
+}

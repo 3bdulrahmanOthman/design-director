@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-comp-invalid-no-viewports",
+  "designProgramId": "design-program-001",
+  "mediumStrategyId": "medium-strategy-001",
+  "mediumStrategySnapshot": {
+    "mediumStrategyId": "medium-strategy-001",
+    "outputClass": "MARKETING_SITE",
+    "targetFidelity": "PROTOTYPE"
+  },
+  "fidelityIntent": "NORTH_STAR_COMPOSITION",
+  "evidenceClass": "HIGH_FIDELITY_COMPOSITION",
+  "targetViewports": [],
+  "contentVolume": {
+    "realContent": true,
+    "note": "Full launch-copy volume: headline, three product sections with production copy, pricing table, FAQ with twelve real questions."
+  },
+  "typography": {
+    "status": "FINAL_INTENDED",
+    "specification": "Display serif for headlines at a 64/72 scale stepping to 18/28 body text."
+  },
+  "spacingGeometry": {
+    "status": "REAL",
+    "specification": "8pt baseline grid with a 96px section rhythm and 24px card gutters."
+  },
+  "imagery": {
+    "status": "FINAL_INTENDED",
+    "plan": "Hero photograph and three section illustrations from the approved asset plan."
+  },
+  "focalHierarchy": "Headline claim first, hero image proof second, primary call-to-action third.",
+  "sectionTransitions": "Full-bleed image breaks between product sections.",
+  "compositionEligibility": "NOT_FINAL_ELIGIBLE",
+  "evidenceRefs": ["composition-sketch-001"]
+}

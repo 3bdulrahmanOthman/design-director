@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "artifactClass": "MARKETING_SITE",
+      "expectedProvider": "stitch-or-figma"
+    },
+    {
+      "artifactClass": "POSTER",
+      "expectedProvider": "approved-image-generator"
+    },
+    {
+      "artifactClass": "3D_EXPERIENCE",
+      "expectedProvider": null
+    }
+  ]
+}

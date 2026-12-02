@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "domainSelectionId",
+    "status",
+    "depth",
+    "maxSearches",
+    "maxInspections",
+    "questions",
+    "stopCondition"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domainSelectionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "NOT_NEEDED",
+        "DRAFT",
+        "ACTIVE",
+        "SATURATED",
+        "BLOCKED",
+        "SUPERSEDED"
+      ]
+    },
+    "depth": {
+      "enum": [
+        "FAST",
+        "STANDARD",
+        "DEEP"
+      ]
+    },
+    "maxSearches": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "maxInspections": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class",
+          "decisionImpact",
+          "id",
+          "materiality",
+          "purpose",
+          "required",
+          "resolvedBy",
+          "sourceRoles"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class": {
+            "enum": [
+              "3D_SPATIAL",
+              "BRAND",
+              "COMPOSITION",
+              "CONVERSION",
+              "CREATIVE_CODING",
+              "DATA",
+              "FRESH_TREND",
+              "IMAGERY",
+              "INTERACTION",
+              "MOBILE",
+              "MOTION",
+              "NAVIGATION",
+              "PERFORMANCE",
+              "PRODUCT_UX",
+              "SOCIAL",
+              "TYPOGRAPHY"
+            ]
+          },
+          "materiality": {
+            "enum": [
+              "MATERIAL",
+              "NON_MATERIAL"
+            ]
+          },
+          "decisionImpact": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceRoles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "resolvedBy": {
+            "enum": [
+              "USER_EVIDENCE",
+              "RESEARCH",
+              "ASSUMPTION",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "resolvedBy": {
+                  "const": "USER_EVIDENCE"
+                }
+              },
+              "required": [
+                "resolvedBy"
+              ]
+            },
+            "then": {
+              "required": [
+                "evidenceRefs"
+              ]
+            }
+          }
+        ]
+      },
+      "uniqueItems": false
+    },
+    "stopCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "maxMaterialQuestions"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "DECISION_ANSWERED",
+            "EVIDENCE_SATURATED",
+            "LOW_MARGINAL_VALUE",
+            "BUDGET_EXHAUSTED"
+          ]
+        },
+        "maxMaterialQuestions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "selectionRationale": {
+      "type": "string"
+    },
+    "conflictsExpected": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "NOT_NEEDED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "selectionRationale"
+        ],
+        "properties": {
+          "selectionRationale": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    }
+  ]
+}

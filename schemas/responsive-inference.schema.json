@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "responsive-inference.schema.json",
+  "title": "Responsive Inference task mode (PHASE-09)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "taskMode",
+    "deliveryScope",
+    "referenceViewport",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "taskMode": {"enum": ["RECONSTRUCTION", "DESIGN_INFERENCE"]},
+    "deliveryScope": {"enum": ["REFERENCE_GEOMETRY_ONLY", "MULTI_SCREEN"]},
+    "deliveryViewports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "width", "height", "role", "note"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "role": {"enum": ["REFERENCE_ANCHOR", "DELIVERY", "MOBILE"]},
+          "note": {"type": "string", "minLength": 10}
+        }
+      }
+    },
+    "referenceViewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "label"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "label": {"type": "string", "minLength": 1}
+      }
+    },
+    "reconstructionTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note", "evidenceRefs"],
+      "properties": {
+        "note": {"type": "string", "minLength": 10},
+        "evidenceRefs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "viewportEvidencePoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "width", "label", "note", "evidenceRefs"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "label": {"type": "string", "minLength": 1},
+          "note": {"type": "string", "minLength": 10},
+          "evidenceRefs": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "inferredRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "statement", "status", "evidenceRefs"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {
+            "enum": [
+              "container-behavior",
+              "grid-layout",
+              "type-scale",
+              "spacing-scale",
+              "breakpoint-hypotheses",
+              "image-behavior",
+              "navigation-transformation",
+              "card-list-transformation",
+              "mobile-hierarchy"
+            ]
+          },
+          "statement": {"type": "string", "minLength": 10},
+          "status": {"enum": ["HYPOTHESIS", "VERIFIED"]},
+          "evidenceRefs": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

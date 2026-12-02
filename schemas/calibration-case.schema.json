@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calibration-case.schema.json",
+  "title": "Judge Calibration Case",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "lens",
+    "trap",
+    "pair",
+    "expected",
+    "rationale"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lens": {
+      "enum": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ]
+    },
+    "trap": {
+      "enum": [
+        "BEAUTIFUL_BUT_WRONG",
+        "FAITHFUL_BUT_DERIVATIVE",
+        "TECHNICALLY_CORRECT_BUT_VISUALLY_WEAK",
+        "SEMANTICALLY_FIT_BUT_GENERIC",
+        "UX_POLISH_HIDES_NAV_FAILURE"
+      ]
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateA",
+        "candidateB"
+      ],
+      "properties": {
+        "candidateA": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidateB": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "winner",
+        "requiredFinding",
+        "severity",
+        "dimension"
+      ],
+      "properties": {
+        "winner": {
+          "enum": [
+            "A",
+            "B",
+            "TIE_NOT_ALLOWED"
+          ]
+        },
+        "requiredFinding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "major",
+            "minor",
+            "observation"
+          ]
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

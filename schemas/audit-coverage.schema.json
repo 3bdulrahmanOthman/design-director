@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit Coverage Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "subject", "scope", "checks", "coverage", "completion", "decision"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "subject": { "type": "string", "minLength": 1 },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "requirement", "required"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "requirement": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scopeId", "status", "evidenceRefs", "note"],
+        "properties": {
+          "scopeId": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["NOT_CHECKED", "PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"] },
+          "evidenceRefs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "note": { "type": "string" },
+          "findingClass": { "type": "string", "enum": ["DEFECT", "IMPROVEMENT", "OWNER_DECISION"] },
+          "severity": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"] }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredChecks", "completedRequiredChecks", "percent"],
+      "properties": {
+        "requiredChecks": { "type": "integer", "minimum": 1 },
+        "completedRequiredChecks": { "type": "integer", "minimum": 0 },
+        "percent": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "completion": { "type": "string", "enum": ["INCOMPLETE", "COMPLETE_WITH_FINDINGS", "COMPLETE"] },
+    "decision": { "type": "string", "enum": ["BLOCKED", "FINDINGS", "PASS"] }
+  }
+}

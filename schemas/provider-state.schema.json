@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["provider","state","checkedAt","capabilities","permissions","auth","quota"],
+  "properties":{
+    "provider":{"type":"string"},
+    "state":{"enum":["AVAILABLE","READ_ONLY","UNAVAILABLE","MISCONFIGURED","AUTH_REQUIRED","PERMISSION_REQUIRED","QUOTA_LIMITED","INSTALLABLE","STARTABLE","PAID_REQUIRED","UNSUPPORTED","TEMPORARILY_FAILED"]},
+    "checkedAt":{"type":"string"},
+    "capabilities":{"type":"object"},
+    "permissions":{"type":"object"},
+    "auth":{"type":"object"},
+    "quota":{"type":"object"},
+    "reason":{"type":"string"},
+    "recovery":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}

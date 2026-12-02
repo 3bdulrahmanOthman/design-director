@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "evidence-001",
+  "question": "What hero composition creates a stronger first-read hierarchy?",
+  "source": "reference-001",
+  "sourceRole": [
+    "COMPOSITION"
+  ],
+  "observation": "The reference uses one oversized focal object with a narrow supporting rail.",
+  "whyItMatters": "A dominant anchor creates clearer first-read hierarchy than several equal visual blocks.",
+  "portablePrinciples": [
+    "Use one dominant anchor when the message can be understood through a single focal idea."
+  ],
+  "contextLimits": [
+    "The pattern depends on enough horizontal space and a relatively simple hero message."
+  ],
+  "visualEvidence": {
+    "artifactType": "screenshot",
+    "locator": "reference-001#hero",
+    "inspectionMode": "visual",
+    "exactness": "exact",
+    "region": "hero",
+    "captureRef": "capture-001"
+  },
+  "confidence": 0.8,
+  "freshness": "runtime-checked",
+  "decisionImpact": "Inform the hero composition strategy.",
+  "nonTransferableCharacteristics": [
+    "Distinctive brand identity and proprietary artwork."
+  ]
+}

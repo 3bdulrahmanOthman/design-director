@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "craft-review-placeholder-note",
+  "designProgramId": "design-program-001",
+  "subject": {"artifactType": "VISUAL_COMP", "artifactId": "visual-comp-valid-north-star"},
+  "dimensions": {
+    "typography": {
+      "status": "PASS",
+      "note": "Type roles and scale resolve as specified in the rendered inspection.",
+      "evidenceRefs": ["crc-006"]
+    },
+    "layoutAndRhythm": {
+      "status": "PASS",
+      "note": "Grid rhythm and alignment hold at the rendered viewport.",
+      "evidenceRefs": ["crc-006"]
+    },
+    "densityAndHierarchy": {
+      "status": "PASS",
+      "note": "Focal order and density steps read cleanly in the render.",
+      "evidenceRefs": ["crc-006"]
+    },
+    "surfacesAndDepth": {
+      "status": "PASS",
+      "note": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+      "evidenceRefs": ["crc-006"]
+    },
+    "imageryAndAssets": {
+      "status": "PASS",
+      "note": "Final imagery renders consistently with no treatment defects.",
+      "evidenceRefs": ["crc-006"]
+    },
+    "motionAndInteraction": {
+      "status": "PASS",
+      "note": "State communication verified in the rendered inspection.",
+      "evidenceRefs": ["inspection-notes-motion"]
+    },
+    "microCraftAndOpticalAlignment": {
+      "status": "PASS",
+      "note": "Micro-craft details are consistent across the rendered components.",
+      "evidenceRefs": ["crc-006"]
+    }
+  },
+  "craftDisposition": "FINISH_ELIGIBLE",
+  "renderedEvidence": [
+    {
+      "id": "crc-006",
+      "renderedRef": "renders/craft-review-placeholder-desktop.png",
+      "renderedSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "inspectionSessionRef": "visual-inspection-206",
+      "attestation": {
+        "schemaVersion": 1,
+        "sourceArtifactId": "visual-comp-valid-north-star",
+        "sourcePath": "artifacts/visual-comp-valid-north-star.html",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "renderedPath": "renders/craft-review-placeholder-desktop.png",
+        "renderedSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "renderer": "host-render-pipeline",
+        "rendererVersion": "1.0.0",
+        "viewport": {"width": 1440, "height": 900},
+        "renderCommand": "host render pipeline invocation recorded by the host session",
+        "renderedAt": "2026-10-06T00:00:00Z"
+      }
+    }
+  ],
+  "evidenceRefs": ["crc-006", "inspection-session-206"]
+}

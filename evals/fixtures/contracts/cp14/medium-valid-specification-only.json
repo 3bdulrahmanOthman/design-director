@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "medium-strategy-001",
+  "designProgramId": "design-program-001",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "medium": "WEB_EXPERIENCE",
+  "status": "DEGRADED",
+  "rationale": "A product guide needs a coherent multi-surface web experience with explicit narrative and interaction behavior; a web medium preserves those requirements without forcing a provider-specific implementation.",
+  "selectionBasis": [
+    "multi-surface explanatory content",
+    "responsive web behavior",
+    "task-appropriate visual hierarchy"
+  ],
+  "targetFidelity": "PROTOTYPE",
+  "minimumFidelity": "CONCEPT",
+  "requiredCapabilities": [
+    "visual_artifact_generation",
+    "visual_inspection"
+  ],
+  "optionalCapabilities": [
+    "visual_workbench",
+    "browser_recon",
+    "typography_research"
+  ],
+  "fallback": {
+    "mode": "SPECIFICATION_ONLY",
+    "preservedIntent": [
+      "information hierarchy",
+      "visual thesis",
+      "responsive composition"
+    ],
+    "lostCapabilities": [
+      "executable visual artifact",
+      "interactive preview"
+    ],
+    "qualityImpact": "HIGH",
+    "finalDeliverableEligible": false,
+    "authorizationRef": null
+  },
+  "deliverableEligibility": {
+    "finalDeliverableEligible": false,
+    "reason": "No exact executable provider is available.",
+    "blockingReasons": [
+      "no exact provider",
+      "artifact not observed"
+    ]
+  }
+}

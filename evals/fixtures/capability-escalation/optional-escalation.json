@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "capreq-neg-optional-escalation",
+  "designProgramId": "program-escalation-fixture",
+  "capability": "procedural_visual_generation",
+  "importance": "OPTIONAL",
+  "reason": "A generative background texture would add depth to one section; the record escalates an optional nicety as if it were material work.",
+  "outputDependency": {
+    "outputClass": "DIAGRAM",
+    "phaseStep": "background texture exploration"
+  },
+  "currentAvailability": "UNSUPPORTED",
+  "availabilityProvenance": {
+    "source": "HOST_CATALOG",
+    "note": "The canonical capability registry records this capability as recognized but unbacked.",
+    "evidenceRefs": ["ev:registry-unbacked-status"]
+  },
+  "fallbackClass": "DEGRADED_WITH_DECLARED_LOSS",
+  "qualityImpact": {
+    "level": "NONE",
+    "note": "The direction remains fully deliverable without the optional texture."
+  },
+  "escalation": {
+    "eligibility": "ELIGIBLE",
+    "hostCatalog": {
+      "note": "Host catalog consulted to find an execution provider for an optional texture capability.",
+      "evidenceRefs": ["ev:host-catalog-consulted-texture"]
+    }
+  },
+  "evidenceRefs": ["ev:registry-unbacked-status"]
+}

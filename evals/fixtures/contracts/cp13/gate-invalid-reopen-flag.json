@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "gate-invalid-reopen",
+  "purpose": "Choose the identity-defining direction",
+  "type": "DESIGN_DECISION",
+  "status": "REOPENED",
+  "options": [
+    "DIRECTION_A",
+    "DIRECTION_B"
+  ],
+  "selected": null,
+  "rationale": "The direction changes the product identity.",
+  "evidence": [
+    "artifact-001"
+  ],
+  "humanRequired": true,
+  "approvalSource": null,
+  "actorRef": null,
+  "approvedAt": null,
+  "timestamp": "2026-10-05T10:00:00Z",
+  "reopened": false,
+  "nextState": "REVIEW",
+  "authorityContextHash": null
+}

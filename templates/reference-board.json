@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "board-001",
+  "designProgramId": "design-001",
+  "questionIds": [
+    "question-001"
+  ],
+  "references": [
+    {
+      "evidenceId": "evidence-001",
+      "role": "COMPOSITION",
+      "visualSignal": "One dominant focal anchor with subordinate support.",
+      "transferRule": "Transfer the hierarchy principle, not the source-specific composition.",
+      "doNotCopy": [
+        "Proprietary imagery",
+        "Distinctive brand identity",
+        "Exact spatial arrangement"
+      ]
+    }
+  ],
+  "selectionRationale": "Selected because it directly answers the hero hierarchy question and contains inspectable evidence.",
+  "coverage": [
+    "composition"
+  ],
+  "conflicts": [],
+  "status": "DRAFT"
+}

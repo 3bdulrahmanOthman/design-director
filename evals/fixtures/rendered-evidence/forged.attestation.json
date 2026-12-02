@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceArtifactId": "board.svg",
+  "sourcePath": "board.svg",
+  "sourceSha256": "af302dee150f32200ea6f2c6d13802d3be094ba1611ec638fd23a99574c99a5f",
+  "renderedPath": "cand-b.png",
+  "renderedSha256": "efe85ec2026a7fa4965d38f9cf336533539a68e86c7f866e4bd87844d62c1f44",
+  "renderer": "edge-headless",
+  "rendererVersion": "158.0.4370.45",
+  "viewport": {
+    "width": 64,
+    "height": 64
+  },
+  "renderCommand": "edge-headless --headless=new --disable-gpu --blink-settings=scriptEnabled=false --host-resolver-rules=MAP * ~NOTFOUND --window-size=64,64 <file-url> (capture: CDP Page.captureScreenshot)",
+  "renderedAt": "2026-10-05T00:00:00.000Z"
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "judge-result.schema.json",
+  "title": "Canonical Judge Result",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "reviewId",
+    "lens",
+    "status",
+    "scope",
+    "decision",
+    "dimensions",
+    "findings",
+    "independence",
+    "evidenceRefs",
+    "calibrationRefs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lens": {
+      "enum": [
+        "DESIGN",
+        "UX",
+        "PRODUCTION"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "REFINE",
+        "BLOCK",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "status",
+          "observation",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "findingRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "scale",
+          "principle",
+          "rootCause",
+          "evidenceRef",
+          "observation",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor",
+              "observation"
+            ]
+          },
+          "scale": {
+            "enum": [
+              "macro",
+              "meso",
+              "micro"
+            ]
+          },
+          "principle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rootCause": {
+            "enum": [
+              "product",
+              "ux",
+              "thesis",
+              "concept",
+              "composition",
+              "hierarchy",
+              "system",
+              "component",
+              "asset",
+              "motion",
+              "3d",
+              "implementation"
+            ]
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "ACCEPTED_EXCEPTION"
+            ]
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "REFINE",
+        "BLOCK"
+      ]
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "generatorRationaleExcluded"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "separate-agent",
+            "separate-context",
+            "same-runtime-separated-role",
+            "blind-review"
+          ]
+        },
+        "generatorRationaleExcluded": {
+          "const": true
+        },
+        "generatorProvider": {
+          "type": "string"
+        },
+        "judgeProvider": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "calibrationRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

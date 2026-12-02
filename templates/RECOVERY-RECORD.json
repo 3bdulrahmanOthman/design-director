@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "recovery-001",
+  "designProgramId": "program-001",
+  "phase": "generation",
+  "capability": "visual_artifact_generation",
+  "operation": "generate-artifact",
+  "provider": "example-provider",
+  "observedState": "TEMPORARILY_FAILED",
+  "failureClass": "TRANSIENT",
+  "attempt": 1,
+  "action": "RETRY",
+  "actionStatus": "PLANNED",
+  "nextAction": "RETRY",
+  "risk": "LOW",
+  "humanApproval": {
+    "required": false
+  },
+  "statePreservation": {
+    "preserved": true,
+    "checkpointId": "state-cp6",
+    "resumePoint": "generation",
+    "artifactRefs": [
+      "artifact-001"
+    ],
+    "idempotencyKey": "idem-001"
+  },
+  "evidence": {
+    "observed": true,
+    "details": "Transient provider failure observed during exact operation probe."
+  },
+  "limitations": []
+}

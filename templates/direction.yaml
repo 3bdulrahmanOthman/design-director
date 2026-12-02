@@ -1,0 +1,24 @@
+name: ""
+concept: ""
+emotionalTarget: ""
+productCharacter: ""
+visualLanguage: ""
+composition: ""
+hierarchy: ""
+density: ""
+typography:
+  display: ""
+  body: ""
+  ui: ""
+color:
+  base: ""
+  accent: ""
+  semantic: ""
+shape: ""
+surfaceMaterial: ""
+imagery: ""
+motion: ""
+signatureElement: ""
+interactionCharacter: ""
+antiPatterns: []
+implementationImplications: []

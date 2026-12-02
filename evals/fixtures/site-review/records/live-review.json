@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "site-review-fixture-live",
+  "designProgramId": "site-review-fixture",
+  "target": "http://127.0.0.1:8765/index.html",
+  "inspectionMode": "LIVE_BROWSER",
+  "scope": ["VISUAL", "RESPONSIVE", "NAVIGATION"],
+  "pages": [
+    {
+      "id": "home",
+      "url": "http://127.0.0.1:8765/index.html",
+      "purpose": "Verify the responsive overview page and its primary navigation path.",
+      "requiredViewportIds": ["desktop", "mobile"]
+    }
+  ],
+  "viewports": [
+    {"id": "desktop", "class": "DESKTOP", "width": 1440, "height": 900},
+    {"id": "mobile", "class": "MOBILE", "width": 390, "height": 844}
+  ],
+  "observations": [
+    {
+      "id": "obs-home-desktop",
+      "pageId": "home",
+      "viewportId": "desktop",
+      "status": "OBSERVED",
+      "observedAt": "2026-11-30T17:24:00.000Z",
+      "note": "Observed in a live Playwright browser at 1440x900: header navigation, hero hierarchy, primary CTA, and the three-card work grid render with clear contrast and alignment.",
+      "evidenceRefs": ["live/desktop.png"],
+      "screenshotSha256": "5ba46e24e68f72123b34b4073fe1c8829ec8390547d600c0b4ec97ac0ae934f2",
+      "inspectionSessionRef": "playwright-mcp-local-fixture-2026-11-30"
+    },
+    {
+      "id": "obs-home-mobile",
+      "pageId": "home",
+      "viewportId": "mobile",
+      "status": "OBSERVED",
+      "observedAt": "2026-11-30T17:24:10.000Z",
+      "note": "Observed in the same live session at 390x844: navigation wraps, the hero copy stays readable, the CTA remains reachable, and cards stack into one column.",
+      "evidenceRefs": ["live/mobile.png"],
+      "screenshotSha256": "d1943067994eb7e88ef5c58dda56120a6bfed9b2b16124034180c6c666395a52",
+      "inspectionSessionRef": "playwright-mcp-local-fixture-2026-11-30"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "primary-cta",
+      "name": "Primary CTA journey",
+      "steps": [
+        {
+          "id": "step-1",
+          "action": "Activate the primary CTA and reach the selected-work page",
+          "status": "OBSERVED_SUCCESS",
+          "note": "Clicking the primary CTA in the live browser navigated to details.html; the destination page rendered with its heading and project cards.",
+          "evidenceRefs": ["live/journey-desktop.png"]
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "evidenceRefs": ["live/desktop.png", "live/mobile.png", "live/journey-desktop.png"],
+  "limitations": [],
+  "disposition": "PASS"
+}

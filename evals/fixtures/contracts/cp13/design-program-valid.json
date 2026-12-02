@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "design-program-001",
+  "task": "Design a professional product experience",
+  "outputClass": "PRODUCT_UI",
+  "product": "Example Product",
+  "audience": null,
+  "primaryJob": "Complete the primary product task clearly",
+  "surface": "responsive digital experience",
+  "platform": "web",
+  "constraints": [],
+  "knowns": [],
+  "unknowns": [],
+  "successCriteria": [
+    "Clear primary task",
+    "Coherent visual direction",
+    "Usable responsive design"
+  ],
+  "requiredCapabilities": [],
+  "optionalCapabilities": [],
+  "qualityTarget": {
+    "level": "professional",
+    "focus": [],
+    "description": ""
+  },
+  "referenceMode": null,
+  "referenceAnalysisId": null
+}

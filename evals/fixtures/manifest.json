@@ -1,0 +1,61 @@
+{
+  "policy": "evaluation-only",
+  "loadDuringNormalDesign": false,
+  "classes": {
+    "regression": {
+      "path": "benchmarks/regression",
+      "role": "known-failure regression fixtures"
+    },
+    "new-project": {
+      "path": "benchmarks/new-project",
+      "role": "clean-room generalization fixtures"
+    },
+    "cp10": {
+      "path": "benchmarks/cp10",
+      "role": "benchmark protocol and offline benchmark contract; never loaded during normal design"
+    },
+    "visual-world": {
+      "path": "visual-world",
+      "role": "phase-local validation fixtures for the PHASE-01 Visual World contract; never loaded during normal design"
+    },
+    "asset-plan": {
+      "path": "asset-plan",
+      "role": "phase-local validation fixtures for the PHASE-04 Asset Ambition contract; never loaded during normal design"
+    },
+    "visual-comp": {
+      "path": "visual-comp",
+      "role": "phase-local validation fixtures for the PHASE-05 North-Star Composition contract; never loaded during normal design"
+    },
+    "craft-review": {
+      "path": "craft-review",
+      "role": "phase-local validation fixtures for the PHASE-06 Craft Floor contract; never loaded during normal design"
+    },
+    "bolder-pass": {
+      "path": "bolder-pass",
+      "role": "phase-local validation fixtures for the PHASE-07 Bolder Pass + Anti-Slop contract; never loaded during normal design"
+    },
+    "whole-page-review": {
+      "path": "whole-page-review",
+      "role": "phase-local validation fixtures for the PHASE-08 Finish + Whole-Page Review contract; never loaded during normal design"
+    },
+    "responsive-inference": {
+      "path": "responsive-inference",
+      "role": "phase-local validation fixtures for the PHASE-09 Responsive Inference contract; never loaded during normal design"
+    },
+    "capability-escalation": {
+      "path": "capability-escalation",
+      "role": "phase-local validation fixtures for the PHASE-10 Capability Escalation contract; never loaded during normal design"
+    },
+    "model-handoff": {
+      "path": "model-handoff",
+      "role": "phase-local validation fixtures for the PHASE-11 Model Handoff contract; never loaded during normal design"
+    },
+    "independent-review": {
+      "path": "independent-review",
+      "role": "phase-local validation fixtures for the PHASE-12 Independent Reviewer contract; never loaded during normal design"
+    }
+  },
+  "rules": [
+    "Never treat fixtures as design inspiration or source evidence unless a task explicitly asks to inspect the fixture."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "genres-example-001",
+  "requestId": "genreq-example-001",
+  "status": "DEGRADED",
+  "observed": false,
+  "provider": null,
+  "operation": null,
+  "executedAt": null,
+  "artifact": {
+    "present": false,
+    "artifactClass": "STRUCTURED_VISUAL",
+    "artifactId": null,
+    "locator": null,
+    "preview": null,
+    "dimensions": null
+  },
+  "lineage": {
+    "baseArtifactId": null,
+    "relation": "degraded-specification"
+  },
+  "inspection": {
+    "required": true,
+    "status": "PENDING",
+    "evidenceRefs": []
+  },
+  "provenance": {
+    "source": null,
+    "providerEvidenceRef": null
+  },
+  "limitations": [
+    "No exact generation provider was available; visual execution remains specification-only."
+  ],
+  "deliverableEligible": false
+}

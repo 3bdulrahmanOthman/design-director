@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "mh-neg-provider-leak-005",
+  "designProgramId": "dp-2026-10-06-handoff",
+  "checkpoint": {
+    "checkpointId": "ckpt-2026-10-06-a",
+    "stateRef": "durable-state/design-program.json",
+    "stateVersion": "v3",
+    "note": "Durable design state persisted before the model transition."
+  },
+  "reason": {
+    "class": "SESSION_BOUNDARY",
+    "note": "Host-directed model transition at a session boundary between execution models."
+  },
+  "stateSnapshot": {
+    "currentPhase": "creative-search",
+    "outputClass": "DASHBOARD",
+    "visualWorldRef": "visual-world-vw-014",
+    "identityTerritoryRefs": [
+      "reference-analysis-ra-021"
+    ],
+    "creativeSearchRefs": [
+      "creative-search-cs-007"
+    ],
+    "selectedConceptRef": "visual-concept-vc-032",
+    "assetPlanRef": null,
+    "northStarRefs": [],
+    "qaFindingsRefs": [],
+    "gateRefs": [
+      "gate-g009-territory"
+    ],
+    "evaluationRefs": [],
+    "decisionRefs": [
+      "decision-d051-territory-choice"
+    ],
+    "openQuestionRefs": [
+      "question-q018-density"
+    ],
+    "pendingRecoveryRefs": [],
+    "pendingEscalationRefs": [],
+    "pendingNote": "No recovery or escalation records are pending at this checkpoint."
+  },
+  "completeness": [
+    {
+      "section": "current_phase",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "output_class",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "visual_world",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "identity_territory",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "creative_search",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "selected_concept",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "asset_plan",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "The checkpoint sits before concept selection; the asset plan is created after the concept step."
+    },
+    {
+      "section": "north_star",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "North-Star composition is created only for PROTOTYPE-and-above media strategies, not yet reached."
+    },
+    {
+      "section": "qa_findings",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "No rendered result exists yet at this phase position, so no QA findings are preserved."
+    },
+    {
+      "section": "gate_state",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "evaluation",
+      "status": "ABSENT_JUSTIFIED",
+      "justification": "Multi-lens evaluation runs after generation; the checkpoint precedes it."
+    },
+    {
+      "section": "decisions",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "open_questions",
+      "status": "PRESERVED"
+    },
+    {
+      "section": "recovery_escalation",
+      "status": "PRESERVED"
+    }
+  ],
+  "requiredModelCharacteristics": {
+    "capabilities": [
+      {
+        "capability": "visual_workbench",
+        "importance": "REQUIRED",
+        "reason": "Dashboard composition editing must continue at the same quality class."
+      }
+    ],
+    "note": "Prefer the newest GPT-class model the host offers for this transition."
+  },
+  "resumePoint": "resume creative search convergence at gate review of the selected concept",
+  "disposition": "READY",
+  "evidenceRefs": [
+    "evidence-ev077-world",
+    "evidence-ev078-concept"
+  ]
+}

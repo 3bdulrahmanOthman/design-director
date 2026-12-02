@@ -1,0 +1,10 @@
+{
+  "status": "DRAFT",
+  "sourceDesignRef": "design-package-template",
+  "implementationBoundary": "DOWNSTREAM_IMPLEMENTATION",
+  "decisionRefs": ["decision-template"],
+  "acceptanceCriteria": ["Use only approved design decisions"],
+  "openIssues": ["Awaiting final QA and approval."],
+  "implementationNotes": [],
+  "doNotRedesign": ["Identity-defining design decisions"]
+}

@@ -65,6 +65,10 @@
     "information-architecture": {
       "path": "information-architecture",
       "role": "phase-local validation fixtures for the CP23 Information Architecture and Navigation contract; never loaded during normal design"
+    },
+    "journey-screen-map": {
+      "path": "journey-screen-map",
+      "role": "phase-local validation fixtures for the CP24 User Journey, Task Flow, and Screen Map contract; never loaded during normal design"
     }
   },
   "rules": [

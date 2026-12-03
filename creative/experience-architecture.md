@@ -4,7 +4,8 @@ Experience Architecture is an optional, authored, pre-design model of a product'
 
 It is split into small records that compose by stable id:
 
-- **Information Architecture and Navigation** (this section): `schemas/information-architecture.schema.json`, template `templates/information-architecture.json`, gate `scripts/validate-cp23-information-architecture.mjs`.
+- **Information Architecture and Navigation**: `schemas/information-architecture.schema.json`, template `templates/information-architecture.json`, gate `scripts/validate-cp23-information-architecture.mjs`.
+- **User Journeys, Task Flows, and Screen Map**: `schemas/journey-screen-map.schema.json`, template `templates/journey-screen-map.json`, gate `scripts/validate-cp24-journey-screen-map.mjs`.
 
 ## When to activate
 
@@ -32,6 +33,23 @@ A record holds:
 The validator rejects: duplicate node, role, navigation, or route ids; zero or several roots; orphan nodes and cycles; pages with children; areas not under the root; navigation items that name unknown nodes; global items that are not top-level; local items outside their scope; missing active-location treatment; role references that are unknown; a node visible to a role its parent hides; a navigation item visible to a role the node hides; pages and areas that a declared role cannot reach from the root; a role that reaches nothing; duplicate sibling labels; pages with no route id; and activation signals the structure does not support.
 
 Reachability is computed per role over navigation models and cross links starting at the root. A model only helps once its scope node is reachable.
+
+## User Journeys, Task Flows, and Screen Map
+
+One consolidated record, because journeys, steps, and screens only make sense together and the traceability chain crosses all of them. It is justified over three separate schemas because each link (job to journey, step to screen) must resolve inside one document.
+
+A record holds:
+
+- **Roles and jobs**: who the product serves and the job each role is trying to get done. Jobs are stated plainly. No persona exercise is required.
+- **Screens** with a stable id, purpose, primary task, optional route id, optional parent and related screens, and a `critical` flag.
+- **Journeys** of kind `CRITICAL`, `ALTERNATE`, or `RECOVERY`, each tied to one role and one of that role's jobs. A journey has an entry step, steps that each name a screen, transitions (`NEXT`, `BRANCH`, `FAILURE`, `RETURN`), and endings (`SUCCESS`, `ABANDON`, `FAILURE_EXIT`, `HANDOFF`). A step that can fail is marked `failureProne` and needs a `FAILURE` transition. A `RECOVERY` journey names the journey it recovers.
+- **Link to Information Architecture**: when `informationArchitectureRef` is present, screen route ids must match page route ids in that record, every page needs a screen, and a journey step must not use a screen its role cannot see.
+
+Activation is optional and checked against the declared model: `MULTI_SCREEN` needs two or more screens, `MULTIPLE_ROLES` needs two or more roles, and `RECOVERY_CRITICAL` needs a failure-prone step and a recovery journey. Single-screen and simple creative work does not activate it.
+
+The gate (`scripts/validate-cp24-journey-screen-map.mjs`) rejects: unresolved step, entry, and ending references; orphan steps and screens; dead-end steps; failure-prone steps with no failure path; critical journeys with no reachable success; a job tied to the wrong role; jobs with no critical journey; critical screens no critical journey visits; missing recovery coverage; recovery journeys that name an unknown target; screen parent cycles; duplicate ids; and unsupported activation.
+
+This is authored journey intent. What users actually did, or what a built site actually offers, is post-hoc evidence and stays with Site Review.
 
 ## Boundary with Site Review and UX Judge
 

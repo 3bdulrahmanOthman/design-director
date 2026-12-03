@@ -48,7 +48,8 @@
     "cp20:audit": "node scripts/validate-cp20-site-review.mjs",
   "cp21:audit": "node scripts/validate-cp21-interaction-contracts.mjs",
   "cp22:audit": "node scripts/validate-cp22-interaction-resilience.mjs",
-  "cp23:audit": "node scripts/validate-cp23-information-architecture.mjs"
+  "cp23:audit": "node scripts/validate-cp23-information-architecture.mjs",
+  "cp24:audit": "node scripts/validate-cp24-journey-screen-map.mjs"
   },
   "license": "MIT"
 }

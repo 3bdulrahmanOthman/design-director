@@ -32,7 +32,7 @@
     },
     {
       "path": "MANIFEST.md",
-      "sha256": "efae839e1de614e63b92beea3e9125d0d8d9ad2647bf03fea4cda8b1d94e3960"
+      "sha256": "51fadfa73a7fd9682fb0381719ed5c5a7842c121f0b1736b3e11cf8b7bf71ba2"
     },
     {
       "path": "PROVENANCE.md",
@@ -40,7 +40,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "88eae8e232a9968bcab9fb44d1e26edb4c5cafcd822846ae1ffed1a725f1f364"
+      "sha256": "63914a73313288e28b92d0fe6ea048e01b6dcd9073c6c3955868b99b2516c364"
     },
     {
       "path": "SKILL.md",
@@ -388,15 +388,15 @@
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
-      "sha256": "751916d6acb79dba8fc84af9a5c4ffa5ee0b976f8d9a05648e442e87180d336d"
+      "sha256": "1f7ad4d0adf654f4214415586be9de6c7bcebd6aeb076c07863c175466f485c0"
     },
     {
       "path": "docs/release/RELEASE-NOTES.md",
-      "sha256": "76d18ab4a28349a02d68d3189a4fcadf430b17b37caf345ddd2b250cacb220ad"
+      "sha256": "7242a454d4fb5362b643e47b847308510acf39a6a671db61b5e9f79ac2137b14"
     },
     {
       "path": "docs/release/RELEASE-RESULT.json",
-      "sha256": "30fd61ba07cb74cd69d3f3d75097f80f77134af7c6cd935b88d85eaafb1958f4"
+      "sha256": "784d6f4b29b14c5568a473b2552ebb2e58fcc43a14ff64828bfc84416e712033"
     },
     {
       "path": "docs/research-basis.md",
@@ -404,7 +404,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "93b8a705750483b869b82b73e73108efae8e2e43009d06580c81b858ab7e7f45"
+      "sha256": "67ce3a78f3501aebd5a3591559d1a5045f39c309896b8e03faa18c42113f36b3"
     },
     {
       "path": "evals/README.md",
@@ -508,7 +508,7 @@
     },
     {
       "path": "evals/checkpoints/CP12.md",
-      "sha256": "b089c703d4cf4c0cc46eae45a7404571dfc9123d04fee34c6d15622c645279db"
+      "sha256": "2af0be6a9c2a057a6d83383f240996d87d26f7d5612427e7fd19f966ca264559"
     },
     {
       "path": "evals/checkpoints/CP12/DECISIONS.md",
@@ -520,7 +520,7 @@
     },
     {
       "path": "evals/checkpoints/CP12/RESULT.md",
-      "sha256": "c4c3553e270998070f68e439b93bcb85d1f9706799c9e01c9cbd4af7c01bae0c"
+      "sha256": "a2d377569339183626b3f8ca89f2e9ab3c1d2decdd323a57461abfd9043ebc93"
     },
     {
       "path": "evals/checkpoints/CP12/SPEC.md",

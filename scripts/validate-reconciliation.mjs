@@ -228,7 +228,13 @@ function validateJsonSchema(value, schema, pathName = '$') {
     // from reconciliation walks. Do not extend this set with ad-hoc names; new categories need a
     // recorded decision. The former broad *.zip suffix exemption was removed with this decision.
     const HOST_SESSION_ARTIFACTS = new Set(['.mimosa', '.v2c', '.zcode', '.playwright-mcp']);
-    for(const e of fs.readdirSync(root)){if(e==='.git'||e==='node_modules'||HOST_SESSION_ARTIFACTS.has(e))continue;if(!listed.has(e))fail('R13',`tree-missing-root:${e}`);}
+    // NON_ARCHITECTURE_ROOTS is the named experimental-capability category (issue #27 decision,
+    // recorded in .github/PROJECT-GOVERNANCE.md): isolated experiment content that is not
+    // runtime-active, so it is outside the canonical architecture tree contract. Mirrored in
+    // scripts/build-release-manifest.mjs and scripts/validate-cp12-release.mjs, which exclude
+    // the same category from the release payload.
+    const NON_ARCHITECTURE_ROOTS = new Set(['experimental']);
+    for(const e of fs.readdirSync(root)){if(e==='.git'||e==='node_modules'||HOST_SESSION_ARTIFACTS.has(e)||NON_ARCHITECTURE_ROOTS.has(e))continue;if(!listed.has(e))fail('R13',`tree-missing-root:${e}`);}
     // File-listed directories must be exact; opaque operational pack directories are at least required to exist and be named by the tree.
     const exactDirs=['core','capabilities','policies','research','creative','schemas'];
     for(const d of exactDirs){const actual=fs.readdirSync(path.join(root,d)).sort();const listedFiles=[...listed].filter(x=>x.startsWith(`${d}/`)&&!x.slice(d.length+1).includes('/')).map(x=>x.slice(d.length+1)).sort();for(const a of actual)if(!listedFiles.includes(a))fail('R13',`tree-missing:${d}/${a}`);for(const l of listedFiles)if(!actual.includes(l))fail('R13',`tree-extra:${d}/${l}`);}

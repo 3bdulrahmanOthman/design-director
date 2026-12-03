@@ -1,0 +1,35 @@
+{
+  "activation": "OMITTED",
+  "reason": "A single-product page has one entity with no relationships, lifecycle, or localization, so the model is not warranted.",
+  "candidate": {
+    "schemaVersion": 1,
+    "id": "content-fixture-simple-product",
+    "designProgramId": "design-fixture",
+    "basis": "AUTHORED_PRE_DESIGN",
+    "entities": [
+      {
+        "id": "product",
+        "label": "Product",
+        "purpose": "Product content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": true
+          },
+          {
+            "id": "price",
+            "label": "Price",
+            "type": "NUMBER",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "views": [],
+    "references": []
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP24 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP25 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -158,6 +158,12 @@
       "name": "User Journey, Task Flow, and Screen Map Contracts",
       "phase": "experience-architecture",
       "purpose": "optional authored model of roles, jobs, journeys, failure and recovery paths, and screens with traceability validation, kept separate from post-hoc Site Review evidence"
+    },
+    {
+      "id": "CP25",
+      "name": "Content and Entity Model Contracts",
+      "phase": "experience-architecture",
+      "purpose": "optional semantic model of content entities, relationships, views, and references, validated deterministically without duplicating a database schema or CMS configuration"
     }
   ],
   "cp6NewFiles": [
@@ -376,5 +382,17 @@
     "evals/checkpoints/CP24/EVAL.md",
     "evals/checkpoints/CP24/RESULT.md",
     "evals/checkpoints/CP24/DECISIONS.md"
+  ],
+  "cp25NewFiles": [
+    "schemas/content-entity-model.schema.json",
+    "templates/content-entity-model.json",
+    "scripts/validate-cp25-content-entity-model.mjs",
+    "evals/fixtures/content-entity-model/README.md",
+    "evals/fixtures/content-entity-model/expectations.json",
+    "evals/checkpoints/CP25.md",
+    "evals/checkpoints/CP25/SPEC.md",
+    "evals/checkpoints/CP25/EVAL.md",
+    "evals/checkpoints/CP25/RESULT.md",
+    "evals/checkpoints/CP25/DECISIONS.md"
   ]
 }

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content and Entity Model Contract",
+  "description": "Authored, semantic model of the content a product is made of: entities, attributes, relationships, collection and detail views, and references from screens, journeys, and patterns. It is not a database schema, a CMS configuration, or a visual presentation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "designProgramId", "basis", "activation", "entities", "relationships", "views", "references", "assumptions", "openDecisions", "limitations", "status"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "basis": {"enum": ["AUTHORED_PRE_DESIGN", "INFERRED_FROM_BRIEF", "INFERRED_FROM_REFERENCE"]},
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signals", "rationale"],
+      "properties": {
+        "signals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["MULTIPLE_ENTITIES", "ENTITY_RELATIONSHIPS", "LIFECYCLE", "LOCALIZATION"]}},
+        "rationale": {"type": "string", "minLength": 10}
+      }
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "purpose", "identityAttributeId", "attributes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "label": {"type": "string", "minLength": 2},
+          "purpose": {"type": "string", "minLength": 5},
+          "identityAttributeId": {"type": "string", "minLength": 1},
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "type", "required"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+                "label": {"type": "string", "minLength": 2},
+                "type": {"enum": ["TEXT", "RICH_TEXT", "NUMBER", "DATE", "BOOLEAN", "ENUM", "MEDIA", "REFERENCE"]},
+                "required": {"type": "boolean"},
+                "values": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+                "relationshipId": {"type": "string", "minLength": 1},
+                "localized": {"type": "boolean"}
+              }
+            }
+          },
+          "lifecycle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["states", "initial"],
+            "properties": {
+              "states": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+              "initial": {"type": "string", "minLength": 2}
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "fromEntityId", "toEntityId", "cardinality", "required"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "fromEntityId": {"type": "string", "minLength": 1},
+          "toEntityId": {"type": "string", "minLength": 1},
+          "cardinality": {"enum": ["ONE_TO_ONE", "ONE_TO_MANY", "MANY_TO_ONE", "MANY_TO_MANY"]},
+          "required": {"type": "boolean"},
+          "meaning": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "entityId", "kind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "entityId": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["COLLECTION", "DETAIL"]},
+          "detailViewId": {"type": "string", "minLength": 1},
+          "hierarchyRelationshipId": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "refId", "entityIds"],
+        "properties": {
+          "kind": {"enum": ["SCREEN", "JOURNEY", "PATTERN"]},
+          "refId": {"type": "string", "minLength": 1},
+          "entityIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "assumptions": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "openDecisions": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "status": {"enum": ["DRAFT", "REVIEWED"]}
+  }
+}

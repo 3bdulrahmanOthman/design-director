@@ -6,6 +6,7 @@ It is split into small records that compose by stable id:
 
 - **Information Architecture and Navigation**: `schemas/information-architecture.schema.json`, template `templates/information-architecture.json`, gate `scripts/validate-cp23-information-architecture.mjs`.
 - **User Journeys, Task Flows, and Screen Map**: `schemas/journey-screen-map.schema.json`, template `templates/journey-screen-map.json`, gate `scripts/validate-cp24-journey-screen-map.mjs`.
+- **Content and Entity Model**: `schemas/content-entity-model.schema.json`, template `templates/content-entity-model.json`, gate `scripts/validate-cp25-content-entity-model.mjs`.
 
 ## When to activate
 
@@ -50,6 +51,21 @@ Activation is optional and checked against the declared model: `MULTI_SCREEN` ne
 The gate (`scripts/validate-cp24-journey-screen-map.mjs`) rejects: unresolved step, entry, and ending references; orphan steps and screens; dead-end steps; failure-prone steps with no failure path; critical journeys with no reachable success; a job tied to the wrong role; jobs with no critical journey; critical screens no critical journey visits; missing recovery coverage; recovery journeys that name an unknown target; screen parent cycles; duplicate ids; and unsupported activation.
 
 This is authored journey intent. What users actually did, or what a built site actually offers, is post-hoc evidence and stays with Site Review.
+
+## Content and Entity Model
+
+Optional and separate from the other two records. Use it only when content structure materially shapes the experience: several kinds of content that relate to each other, a lifecycle that changes what users see, or localized content. A single-product page or a brochure site with one kind of content does not activate it.
+
+A record holds:
+
+- **Entities** with a stable id, a purpose, an identity attribute, and attributes of semantic types (`TEXT`, `RICH_TEXT`, `NUMBER`, `DATE`, `BOOLEAN`, `ENUM`, `MEDIA`, `REFERENCE`). Each attribute says whether it is required. A lifecycle (a few named states and an initial one) and localization appear only when relevant.
+- **Relationships** between entities with a cardinality and whether the link is required. A `REFERENCE` attribute names the relationship it follows.
+- **Views**: a collection view that points to its detail view, and an optional hierarchy over a self-relationship.
+- **References** from screens, journeys, and patterns to the entities they show. Screen and journey ids resolve against the journey and Screen Map record when one is supplied.
+
+The gate (`scripts/validate-cp25-content-entity-model.mjs`) rejects: duplicate ids; relationships with unknown entities; orphan entities; entities with no required attribute or an unknown or optional identity attribute; enum attributes with no values; reference attributes that do not follow a relationship from their entity; invalid lifecycles; a lifecycle or localized attribute with no matching activation signal; collection views with no detail view or a mismatched one; hierarchy views not backed by a self-relationship; references to unknown entities or targets; and activation signals the model does not support.
+
+This is a semantic model of content, not a database schema or CMS configuration. It has no table, column, key, index, or field-configuration vocabulary, and no visual presentation. Those stay downstream.
 
 ## Boundary with Site Review and UX Judge
 

@@ -1,0 +1,65 @@
+{
+  "journeyMap": {
+    "screens": [
+      {
+        "id": "article-list"
+      },
+      {
+        "id": "article-detail"
+      },
+      {
+        "id": "author-profile"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "read-article"
+      }
+    ]
+  },
+  "record": {
+    "schemaVersion": 1,
+    "id": "content-fixture-site",
+    "designProgramId": "design-fixture",
+    "basis": "AUTHORED_PRE_DESIGN",
+    "activation": {
+      "signals": [
+        "MULTIPLE_ENTITIES"
+      ],
+      "rationale": "A content-heavy publication with articles, authors, and categories, a publishing lifecycle, and localized text."
+    },
+    "entities": [
+      {
+        "id": "author",
+        "label": "Author",
+        "purpose": "Author content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": true
+          },
+          {
+            "id": "bio",
+            "label": "Bio",
+            "type": "RICH_TEXT",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "views": [],
+    "references": [],
+    "assumptions": [
+      "Synthetic fixture; no real product is described."
+    ],
+    "openDecisions": [],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT"
+  }
+}

@@ -1,0 +1,50 @@
+name: Documentation correction
+description: Report stale, contradictory, missing, or misleading project documentation.
+title: "[Docs]: "
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: Identify the documentation problem.
+    validations:
+      required: true
+  - type: textarea
+    id: locations
+    attributes:
+      label: Affected documents
+      description: List exact paths and the relevant sections or statements.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source of truth and evidence
+      description: Identify the canonical contract, code, workflow run, or decision that establishes the correct information.
+    validations:
+      required: true
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Conflict or missing information
+      description: Explain what is stale, duplicated, ambiguous, or contradictory.
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Proposed resolution
+      description: Explain the correction and how consistency with related documents will be maintained.
+    validations:
+      required: true
+  - type: checkboxes
+    id: integrity
+    attributes:
+      label: Documentation integrity
+      options:
+        - label: I checked whether the affected files are covered by docs/release/RELEASE-MANIFEST.json.
+          required: false
+        - label: I identified whether the release manifest must be regenerated.
+          required: false
+        - label: I distinguished current evidence from historical records.
+          required: false

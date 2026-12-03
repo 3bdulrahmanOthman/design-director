@@ -33,6 +33,10 @@ When a product carries an authored journey and Screen Map record (`schemas/journ
 
 When a product carries an authored Content and Entity Model (`schemas/content-entity-model.schema.json`), the judge checks that screens present the declared entities and relationships. The model is authored intent. Observed content findings stay in UX Judge and Site Review output.
 
+## Existing system sources
+
+When a product carries an authored System Source Intake record (`schemas/system-source-intake.schema.json`), the judge reads its conflicts and open questions as known uncertainty and does not treat documented claims as observed behavior. The record is authored intent. Observed findings stay in UX Judge and Site Review output.
+
 ## Principle
 
 A polished visual artifact is not automatically a good UX artifact. UX findings are recorded separately from visual findings so one cannot mask the other.

@@ -254,6 +254,12 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP26 System Source Intake Contracts
+
+- added an optional, semantic System Source Intake record: source types, inspection status, stance and freshness, per-category authority, facts with observations, conflicts, and unresolved questions
+- validates unavailable sources inferred as inspected, unrecorded conflicts, authority violations, stale documentation, and universal hierarchies; provider names are rejected in the schema
+- does not duplicate Reference Intelligence, and does not compile or redesign a system
+
 ### CP25 Content and Entity Model Contracts
 
 - added an optional, semantic Content and Entity Model: entities, attributes, relationships with cardinality, collection and detail views, and references from screens, journeys, and patterns

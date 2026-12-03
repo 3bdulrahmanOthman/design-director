@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP25 development head reconciled against the v2.0.1 release baseline; CP13–CP25 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP26 development head reconciled against the v2.0.1 release baseline; CP13–CP26 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2597,6 +2597,7 @@ design-director/
 │   ├── visual-genome.md
 │   ├── visual-knowledge.md
 │   ├── reference-intake.md
+│   ├── system-source-intake.md
 │   ├── site-review.md
 │   └── visual-tournament.md
 │
@@ -2717,6 +2718,7 @@ design-director/
 │   ├── design-dials.schema.json
 │   ├── operation-intent.schema.json
 │   ├── content-entity-model.schema.json
+│   ├── system-source-intake.schema.json
 │   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
 │   ├── journey-screen-map.schema.json
@@ -3335,3 +3337,9 @@ Activation is complexity-driven and checked against the declared model, so singl
 The Content and Entity Model is the third and last record of the optional Experience Architecture capability. `schemas/content-entity-model.schema.json` models entities, attributes of semantic types, relationships with cardinality, collection and detail views, and references from screens, journeys, and patterns. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp25-content-entity-model.mjs`.
 
 Activation is complexity-driven and checked against the declared model, so a single-entity product carries no record. Lifecycle and localization appear only when relevant. The model is semantic: it does not duplicate a database schema or CMS configuration and carries no visual presentation. The gate also rejects such vocabulary in the schema.
+
+## System Source Intake (CP26)
+
+System Source Intake is the first record of the optional System Intelligence capability. `schemas/system-source-intake.schema.json` records which semantic sources of an existing system were inspected, with stance, freshness, per-category authority, facts with observations, conflicts, and unresolved questions. Guidance is `research/system-source-intake.md`; the deterministic gate is `scripts/validate-cp26-system-source-intake.mjs`.
+
+Activation is signal-driven, so new products carry no record. Source types are semantic and providers stay optional. The record neither duplicates Reference Intelligence nor compiles or redesigns a system, and the Design Program binds it only through the optional `systemSourceIntakeId`.

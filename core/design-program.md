@@ -93,6 +93,10 @@ PRESERVE | EVOLVE | REINVENT
 
 When a reference is used, bind the program to `referenceAnalysisId`. Never silently treat a material identity reference as generic inspiration.
 
+## Existing-system tasks
+
+When the project already contains or documents a design system, bind the program to `systemSourceIntakeId`. The field is optional and is not a lifecycle stage; tasks without an existing system omit it. See `research/system-source-intake.md`.
+
 ## Quality gate
 
 A Design Program is ready when the next design decision can be made without guessing the task itself.

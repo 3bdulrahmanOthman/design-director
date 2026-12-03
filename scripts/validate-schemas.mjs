@@ -68,7 +68,8 @@ const requiredSchemaFiles = [
   'schemas/interaction-resilience.schema.json',
   'schemas/information-architecture.schema.json',
   'schemas/journey-screen-map.schema.json',
-  'schemas/content-entity-model.schema.json'
+  'schemas/content-entity-model.schema.json',
+  'schemas/system-source-intake.schema.json'
 ];
 for (const file of requiredSchemaFiles) {
   let schema;
@@ -127,7 +128,8 @@ const templatePairs = [
   ['templates/interaction-resilience.json', 'interaction-resilience'],
   ['templates/information-architecture.json', 'information-architecture'],
   ['templates/journey-screen-map.json', 'journey-screen-map'],
-  ['templates/content-entity-model.json', 'content-entity-model']
+  ['templates/content-entity-model.json', 'content-entity-model'],
+  ['templates/system-source-intake.json', 'system-source-intake']
 ];
 const requiredFields = {
   'design-intent': ['product','audience','primaryJob','surface','platform','constraints','unknowns','successCriteria'],
@@ -169,7 +171,8 @@ const requiredFields = {
   'interaction-resilience': ['schemaVersion','id','designProgramId','contractRef','applicability','recovery','accessibility','assumptions','limitations','status'],
   'information-architecture': ['schemaVersion','id','designProgramId','basis','activation','rootNodeId','roles','nodes','navigation','crossLinks','assumptions','openDecisions','limitations','status'],
   'journey-screen-map': ['schemaVersion','id','designProgramId','basis','activation','roles','screens','journeys','assumptions','openDecisions','limitations','status'],
-  'content-entity-model': ['schemaVersion','id','designProgramId','basis','activation','entities','relationships','views','references','assumptions','openDecisions','limitations','status']
+  'content-entity-model': ['schemaVersion','id','designProgramId','basis','activation','entities','relationships','views','references','assumptions','openDecisions','limitations','status'],
+  'system-source-intake': ['schemaVersion','id','designProgramId','activation','sources','authorityMap','facts','conflicts','unresolvedQuestions','limitations','status']
 };
 for (const [file, kind] of templatePairs) {
   let value;

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "intake-fixture-conflicting-tokens",
+  "designProgramId": "design-fixture",
+  "activation": {
+    "signals": [
+      "SYSTEM_IN_PROJECT_FILES",
+      "SYSTEM_IN_DESIGN_FILE"
+    ],
+    "expectedSourceTypes": [
+      "REPOSITORY",
+      "DESIGN_FILE"
+    ],
+    "rationale": "The product ships a token set and has a design file; the two disagree on a value."
+  },
+  "sources": [
+    {
+      "id": "repo",
+      "type": "REPOSITORY",
+      "locator": "synthetic://repo",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_IMPLEMENTATION",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18",
+      "revision": "rev-synthetic-1"
+    },
+    {
+      "id": "design",
+      "type": "DESIGN_FILE",
+      "locator": "synthetic://design",
+      "status": "INSPECTED",
+      "stance": "INTENDED_DESIGN",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-19"
+    }
+  ],
+  "authorityMap": [
+    {
+      "category": "TOKEN_VALUE",
+      "order": [
+        "REPOSITORY",
+        "CONSUMING_APPLICATION",
+        "COMPONENT_WORKBENCH",
+        "DOCUMENTATION",
+        "DESIGN_FILE"
+      ],
+      "rationale": "Synthetic ranking for TOKEN_VALUE facts in this fixture."
+    },
+    {
+      "category": "VISUAL_INTENT",
+      "order": [
+        "DESIGN_FILE",
+        "DOCUMENTATION",
+        "REPOSITORY"
+      ],
+      "rationale": "Synthetic ranking for VISUAL_INTENT facts in this fixture."
+    }
+  ],
+  "facts": [
+    {
+      "id": "brand-primary",
+      "category": "TOKEN_VALUE",
+      "subject": "color.brand.primary",
+      "basis": "MIXED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "#1F4FD8",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/1F4FD8"
+        },
+        {
+          "sourceId": "design",
+          "value": "#2255E0",
+          "confidence": "MEDIUM",
+          "evidenceRef": "evidence://design/2255E0"
+        }
+      ],
+      "resolvedValue": "#2255E0"
+    },
+    {
+      "id": "space-base",
+      "category": "TOKEN_VALUE",
+      "subject": "space.base",
+      "basis": "MIXED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "8px",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/8px"
+        },
+        {
+          "sourceId": "design",
+          "value": "10px",
+          "confidence": "LOW",
+          "evidenceRef": "evidence://design/10px"
+        }
+      ]
+    },
+    {
+      "id": "brand-tone",
+      "category": "VISUAL_INTENT",
+      "subject": "Brand tone",
+      "basis": "INTENDED",
+      "observations": [
+        {
+          "sourceId": "design",
+          "value": "calm and precise",
+          "confidence": "MEDIUM",
+          "evidenceRef": "evidence://design/calmandpreci"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "brand-primary-conflict",
+      "factId": "brand-primary",
+      "status": "ADJUDICATED",
+      "adjudication": {
+        "authoritativeSourceId": "design",
+        "rationale": "The shipped token set is what products actually render."
+      }
+    },
+    {
+      "id": "space-base-conflict",
+      "factId": "space-base",
+      "status": "OPEN"
+    }
+  ],
+  "unresolvedQuestions": [
+    {
+      "id": "q-space-base",
+      "question": "Which spacing base is intended: the shipped 8px or the design file 10px?",
+      "blocking": true,
+      "factIds": [
+        "space-base"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture; no real system was inspected."
+  ],
+  "status": "DRAFT"
+}

@@ -1,0 +1,89 @@
+name: Feature or improvement
+description: Propose a capability, enhancement, or refactor.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user or maintainer problem first. Proposals should extend the existing provider-neutral, capability-first architecture rather than introduce a parallel workflow without a clear reason.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: The outcome being proposed.
+    validations:
+      required: true
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: Work type
+      options:
+        - New capability
+        - Enhancement to an existing capability
+        - Architecture or contract refactor
+        - Evaluation or validation improvement
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and user need
+      description: Who encounters this problem, in what context, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: Current behavior and existing capabilities
+      description: Explain what the project does today and why the existing capability is insufficient. Link relevant modules, schemas, or issues.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome
+      description: Describe observable behavior or the contract that should exist.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: State what is included and what must remain out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write testable conditions, including failure and boundary cases.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: Identify schemas, validators, positive/negative fixtures, evaluations, and any runtime evidence required.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and compatibility
+      description: Include related issues, provider/host constraints, migration impact, and backward-compatibility considerations.
+    validations:
+      required: false
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Documentation impact
+      description: List the canonical architecture, capability, README, manifest, changelog, or decision records that need to change.
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Relevant research, examples, discussion, or prior decisions.
+    validations:
+      required: false

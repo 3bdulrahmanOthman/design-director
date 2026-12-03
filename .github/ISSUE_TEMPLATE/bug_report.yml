@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a reproducible defect in Design Director.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report observable behavior. Do not include credentials, private user data, or confidential project material.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: A concise description of the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reliable reproduction, including the exact prompt or fixture where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, screenshots, artifact references, failing assertions, or other non-sensitive evidence.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Host, model/provider (if relevant), operating system, and version/commit.
+    validations:
+      required: false
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Regression status
+      options:
+        - Unknown
+        - Regression introduced by a known change
+        - Previously worked; now fails
+        - Reproducible on a clean install
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: Maintainers set project priority separately during triage.
+      options:
+        - Blocks release or corrupts a core contract
+        - Breaks a major workflow
+        - Degrades a non-critical workflow
+        - Minor or cosmetic
+        - Unknown
+    validations:
+      required: true

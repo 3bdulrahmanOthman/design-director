@@ -388,7 +388,7 @@
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
-      "sha256": "6be81ca1b21dc74aeba1794f1cbbfaee08c8197ddbce7a3cf719aea60589577c"
+      "sha256": "8e1e8f188b45cc5c9b156e0b7f16e0ebc5cab7c3c77ae566b02c24ea0e3019db"
     },
     {
       "path": "docs/release/RELEASE-NOTES.md",
@@ -396,7 +396,7 @@
     },
     {
       "path": "docs/release/RELEASE-RESULT.json",
-      "sha256": "801236443b15df75db42e29aecba15e69f30df5d2823b988d3f8a4c936fd7858"
+      "sha256": "eaff4ae78b9a14ba817679920b33f595ffa3012524c6e8ded7f3dab8c34b66ce"
     },
     {
       "path": "docs/research-basis.md",

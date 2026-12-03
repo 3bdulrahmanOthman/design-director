@@ -124,7 +124,7 @@ The current `v2.1.0` tree is an **open-source preparation candidate**, not an ap
 
 The inspected `main` commit, `85f0bbac151b266543fdc6b4d51a1346670d6af0`, completed its push-triggered GitHub Actions CI run (#2, run ID `46958939385`) successfully on 2026-12-02. This is a result for that exact commit and workflow run; it is not a claim about every later branch or run.
 
-An earlier PR run (#14) failed in `renderer-security` with a browser-render error. That failure remains historical evidence and must not be presented as the result for the inspected `main` head. Current CP12 release acceptance remains `NOT_RUN`.
+The earlier candidate record for PR #1 described a failed `renderer-security` attempt as run #14. That is historical evidence from the prior candidate record, not the successful push run for the inspected `main` head. Current CP12 release acceptance remains `NOT_RUN`.
 
 Live provider execution, model-quality comparisons, human pairwise review, and target-host stress measurements are not claimed. See the [release notes](docs/release/RELEASE-NOTES.md) and [release result](docs/release/RELEASE-RESULT.json) for the exact validation boundary.
 

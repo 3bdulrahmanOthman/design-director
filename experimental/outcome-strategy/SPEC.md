@@ -43,7 +43,11 @@ The experiment must establish whether this relationship is genuinely missing, or
 | Package integrity and Design Package | Required output-class coverage, proof/content/conversion coverage, delivery and handoff | A replacement package or duplicated coverage system |
 | Existing Design / UX / Production review | Review observations, findings, evidence, and decisions | A new universal judge lifecycle |
 
-**Required first step in implementation:** verify this map against the exact current schemas and validators. If a concept is already adequately represented, reference its existing identifier instead of introducing another field.
+**Verification status: COMPLETE.** Every row above was checked against the current files and validators at `main` @ `a26c20e`. The verified detail, including the three rows that are only partially equivalent, is in [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md) §2 and §3. Corrections that follow from it:
+
+- `designProgram.successCriteria` is a free-text acceptance list, not an outcome model; `designProgram.audience` is one free-text string with no decision roles.
+- `registries/package-integrity.json` owns marketing-site **surface coverage** ids (`HERO`, `VALUE_CONTENT`, `PROOF`, `CONVERSION`, `FOOTER`) that must reach PASS with artifact and evidence refs. It does not model a value proposition, a claim-to-proof map, or a conversion event.
+- The Design Program schema is closed (`additionalProperties: false`) and is a canonical runtime contract. This experiment therefore references the Design Program by id and never extends it.
 
 ## 4. Candidate capability boundary
 
@@ -110,7 +114,11 @@ Do not force one of the two profiles just to produce an artifact.
 
 ## 6. Evidence and uncertainty rules
 
-The capability must reuse the repository's canonical evidence and provenance vocabulary. Before implementation, inspect the relevant schemas and select existing status values and reference mechanisms; do not introduce a competing provenance enum.
+The capability reuses the repository's canonical evidence and provenance vocabulary; it introduces no competing enum.
+
+- Canonical claim record: `schemas/claim.schema.json` — `kind` (`FACTUAL`, `ILLUSTRATIVE`, `PLACEHOLDER`, `REFERENCE`), `provenance.mode` (`EVIDENCE`, `SOURCE`, `USER`, `GENERATED`, `EXPLICIT_NONE`), `scope`, `evidenceRefs`.
+- Canonical research evidence: `schemas/evidence.schema.json`.
+- Statement-level status in the candidate artifact uses `EVIDENCED | INFERRED | HYPOTHESIS | UNKNOWN`, mapped to the claim vocabulary as: `EVIDENCED` → `EVIDENCE`/`SOURCE`/`USER`; `INFERRED` and `HYPOTHESIS` → `GENERATED` with an explicit label; `UNKNOWN` → `EXPLICIT_NONE`. A statement marked `EVIDENCED` without an evidence reference is invalid.
 
 Rules:
 - Separate observed project facts, user-confirmed facts, inference, hypotheses, unknowns, and conflicts using the canonical vocabulary.
@@ -126,7 +134,7 @@ Rules:
 
 The prototype may document candidate routing, but must not modify canonical routing during the experiment.
 
-Candidate routing rules:
+Candidate routing rules (reason codes reuse the existing Domain Selection vocabulary `OUTPUT_CLASS`, `TASK_SIGNAL`, `EXPLICIT_USER_INTENT`, `MATERIAL_QUESTION`):
 1. Start from the existing Design Program and Domain Selection.
 2. Inspect the existing evidence and current contracts before deciding that a strategy profile is needed.
 3. Select a profile only when output class, task intent, and a material unresolved outcome question support it.
@@ -171,9 +179,14 @@ The prototype may explore one task-scoped artifact with:
 
 Do not finalize property names, requiredness, enums, or schema version until the evaluation identifies the smallest useful contract.
 
+Constraints confirmed by the architecture review: the artifact is a separate task-scoped record, not a Design Program field (that schema is closed), and it references Design Program, claim, evidence, and experience-architecture ids instead of restating them.
+
 ## 11. Open design questions
 
 The experiment must answer:
+
+Status after the architecture review: (1) resolved in the prototype — one shared record with profile-specific sections, because both profiles share the same activation, evidence, uncertainty, and traceability envelope; (2) resolved — an optional capability selected per task, never a mandatory stage; (3) resolved — Design Program, Domain Selection, claim, and evidence ids are reused directly with no adapter; (4) resolved — decision roles are a short list that references the single Design Program audience; (5) open, needs evaluation — products with both acquisition and in-product outcomes; (6) resolved — a value proposition may only be `EVIDENCED` with an evidence reference, otherwise `INFERRED`, `HYPOTHESIS`, or `UNKNOWN`; (7) open, needs evaluation — this is the central evaluation question.
+
 1. Is one shared artifact with profile-specific branches clearer than two separate artifacts?
 2. Is `Outcome Strategy` a required capability only for selected task types, or an optional capability activated by material uncertainty?
 3. Which current evidence and claim identifiers can be reused without adapters?
@@ -184,13 +197,13 @@ The experiment must answer:
 
 ## 12. Research basis
 
-These sources inform the hypothesis; they do not prove that this implementation will improve Design Director. The evaluation must test that claim.
+These sources inform the hypothesis; they do not prove that this implementation will improve Design Director. The evaluation must test that claim. Each source was re-verified against its live page, and the verification level and limit are recorded in [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md) §5.
 
-- Nielsen Norman Group, [Minimize Design Risk by Focusing on Outcomes Not Features](https://www.nngroup.com/articles/outcomes-vs-features/): distinguish the problem/outcome from the product or feature output.
-- GOV.UK Service Manual, [Learning about users and their needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs): user needs should be evidence-based and expressed independently of a proposed solution.
-- GOV.UK Service Standard, [Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs): understand the full context and validate assumptions early.
-- Rodden, Hutchinson & Fu, CHI 2010, [Measuring the User Experience on a Large Scale](https://doi.org/10.1145/1753326.1753687): HEART and mapping product goals to user-centered signals/metrics.
-- Federal Trade Commission, [Bringing Dark Patterns to Light](https://www.ftc.gov/reports/bringing-dark-patterns-light): design practices can obscure or subvert consumer choice and autonomy.
+- Nielsen Norman Group, [Minimize Design Risk by Focusing on Outcomes Not Features](https://www.nngroup.com/articles/outcomes-vs-features/) (2016): distinguish the problem an output solves from the output itself. Body read.
+- GOV.UK Service Manual, [Learning about users and their needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs): user needs are expressed independently of a proposed solution. Body read.
+- GOV.UK Service Standard, [Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs): understand the full context of what the user is trying to achieve, and test assumptions early. Body read.
+- Rodden, Hutchinson & Fu, CHI 2010, [Measuring the User Experience on a Large Scale](https://doi.org/10.1145/1753326.1753687): HEART, mapping product goals to user-centered signals and metrics. DOI and title verified; abstract not inspected from this environment.
+- Federal Trade Commission, [Bringing Dark Patterns to Light](https://search.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf) (staff report, September 2022): design practices can obscure or subvert consumer choice and autonomy. The earlier `ftc.gov/reports/...` URL did not resolve; this is the verified report location.
 
 ## 13. Exit decision
 

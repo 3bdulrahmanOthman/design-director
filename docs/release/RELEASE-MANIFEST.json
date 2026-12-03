@@ -32,7 +32,7 @@
     },
     {
       "path": "MANIFEST.md",
-      "sha256": "88e7ae7083dfb3112b3bcb8bc5f188a2ac7ae8ba5febdc7c1a44c3e34a270e14"
+      "sha256": "871c004e9abd9d9e78845092c75e2d680b95d863be774672817c952b7fe7616e"
     },
     {
       "path": "PROVENANCE.md",
@@ -40,7 +40,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "916e3b27e06a6670866f3d9596df9ec9525e4d14955853d877fb2227e4a628ab"
+      "sha256": "9b3e4dc48c86348327a4662eadb3fbc705d292ac39342059a4cd0cb2bb7844e4"
     },
     {
       "path": "SKILL.md",
@@ -388,15 +388,15 @@
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
-      "sha256": "8e1e8f188b45cc5c9b156e0b7f16e0ebc5cab7c3c77ae566b02c24ea0e3019db"
+      "sha256": "50303373c1239d8ab781a3213209a647d2a89c2866442d8f35387a9d5e2a0315"
     },
     {
       "path": "docs/release/RELEASE-NOTES.md",
-      "sha256": "cff463eca5ca130d204d6e2c596834128cddccf0b83ca64ee2dd14fbdb74f1fa"
+      "sha256": "b6c40c262b8a95a15e5a8f72ed132e87d3a569cd218ff61a6f93a3d5413cd582"
     },
     {
       "path": "docs/release/RELEASE-RESULT.json",
-      "sha256": "eaff4ae78b9a14ba817679920b33f595ffa3012524c6e8ded7f3dab8c34b66ce"
+      "sha256": "19cea89bc266538461d199b8dc648244d3d5179ba1d247dfadff0db893bb3823"
     },
     {
       "path": "docs/research-basis.md",
@@ -404,7 +404,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "48f24391ed40cfc3f4ebe3b724332dc92b6d81333e3564881f9a5b5fb3d892f9"
+      "sha256": "5074e54c67397bd871a2ec96a758944c87e0ab2b4e78c1212de7d47f324ec8c9"
     },
     {
       "path": "evals/README.md",

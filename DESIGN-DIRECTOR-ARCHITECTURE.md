@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP27 development head reconciled against the v2.0.1 release baseline; CP13–CP27 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP28 development head reconciled against the v2.0.1 release baseline; CP13–CP28 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2720,6 +2720,8 @@ design-director/
 │   ├── content-entity-model.schema.json
 │   ├── system-source-intake.schema.json
 │   ├── system-relationship.schema.json
+│   ├── system-proof.schema.json
+│   ├── system-governance.schema.json
 │   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
 │   ├── journey-screen-map.schema.json
@@ -3350,3 +3352,9 @@ Activation is signal-driven, so new products carry no record. Source types are s
 System Relationship is the second record of the optional System Intelligence capability. `schemas/system-relationship.schema.json` records the relationship mode (`ADOPT`, `EXTEND`, `EVOLVE`, `NEW_DIRECTION`, `REPLACE`, `PARALLEL`), retained and uninherited anchors, decision evidence, changes, consumer impact, migration approval, and isolation. `MIGRATE` is a plan, not a mode. Guidance is `creative/design-system.md`; the deterministic gate is `scripts/validate-cp27-system-relationship.mjs`.
 
 No new compiler is added. `schemas/design-system.schema.json` gains optional token layers with alias lineage and variants, component contracts, pattern contracts, and version and compatibility metadata. The Design Program binds the record through the optional `systemRelationshipId` and `systemRelationshipMode`.
+
+## System Proof and Governance (CP28)
+
+System Proof and Governance is the third and last record set of the optional System Intelligence capability. `schemas/system-proof.schema.json` links requirements to rendered evidence bound through `render-attestation` and to existing Whole-Page Review, Craft Floor, Site Review, and package-integrity results. `schemas/system-governance.schema.json` records version lifecycle, provenance, compatibility, deprecation, migration, consumer usage, and drift classification. Guidance is `qa/design-system.md` and `qa/drift.md`; the deterministic gate is `scripts/validate-cp28-system-proof-governance.mjs`.
+
+Schema validation alone is never system proof. Drift extends the four classes of `qa/drift.md` and adds no second drift engine. The Design Program binds the records through the optional `systemProofId` and `systemGovernanceId`.

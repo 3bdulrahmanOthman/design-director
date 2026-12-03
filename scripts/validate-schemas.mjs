@@ -70,7 +70,9 @@ const requiredSchemaFiles = [
   'schemas/journey-screen-map.schema.json',
   'schemas/content-entity-model.schema.json',
   'schemas/system-source-intake.schema.json',
-  'schemas/system-relationship.schema.json'
+  'schemas/system-relationship.schema.json',
+  'schemas/system-proof.schema.json',
+  'schemas/system-governance.schema.json'
 ];
 for (const file of requiredSchemaFiles) {
   let schema;
@@ -131,7 +133,9 @@ const templatePairs = [
   ['templates/journey-screen-map.json', 'journey-screen-map'],
   ['templates/content-entity-model.json', 'content-entity-model'],
   ['templates/system-source-intake.json', 'system-source-intake'],
-  ['templates/system-relationship.json', 'system-relationship']
+  ['templates/system-relationship.json', 'system-relationship'],
+  ['templates/system-proof.json', 'system-proof'],
+  ['templates/system-governance.json', 'system-governance']
 ];
 const requiredFields = {
   'design-intent': ['product','audience','primaryJob','surface','platform','constraints','unknowns','successCriteria'],
@@ -175,7 +179,9 @@ const requiredFields = {
   'journey-screen-map': ['schemaVersion','id','designProgramId','basis','activation','roles','screens','journeys','assumptions','openDecisions','limitations','status'],
   'content-entity-model': ['schemaVersion','id','designProgramId','basis','activation','entities','relationships','views','references','assumptions','openDecisions','limitations','status'],
   'system-source-intake': ['schemaVersion','id','designProgramId','activation','sources','authorityMap','facts','conflicts','unresolvedQuestions','limitations','status'],
-  'system-relationship': ['schemaVersion','id','designProgramId','systemSourceIntakeId','mode','status','anchors','constraints','decisionEvidence','changes','consumers','migration','isolation','directionApprovalRef','limitations']
+  'system-relationship': ['schemaVersion','id','designProgramId','systemSourceIntakeId','mode','status','anchors','constraints','decisionEvidence','changes','consumers','migration','isolation','directionApprovalRef','limitations'],
+  'system-proof': ['schemaVersion','id','designProgramId','systemRef','requirements','proofItems','structuralEvidence','disposition','limitations'],
+  'system-governance': ['schemaVersion','id','designProgramId','systemId','version','owner','provenance','approval','proofRef','changeHistory','compatibility','deprecations','migrations','consumerUsages','driftFindings','disposition','limitations']
 };
 for (const [file, kind] of templatePairs) {
   let value;

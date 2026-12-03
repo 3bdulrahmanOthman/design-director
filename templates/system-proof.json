@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "proof-001",
+  "designProgramId": "design-001",
+  "systemRef": {
+    "systemId": "system-001",
+    "version": "0.1.0"
+  },
+  "requirements": [
+    {
+      "id": "requirement-1",
+      "targetKind": "COMPONENT",
+      "targetId": "component-id",
+      "required": true
+    }
+  ],
+  "proofItems": [],
+  "structuralEvidence": [],
+  "disposition": "UNPROVEN",
+  "limitations": [
+    "Template record; no rendered proof exists yet."
+  ]
+}

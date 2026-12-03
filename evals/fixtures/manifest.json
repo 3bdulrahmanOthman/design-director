@@ -70,6 +70,10 @@
       "path": "journey-screen-map",
       "role": "phase-local validation fixtures for the CP24 User Journey, Task Flow, and Screen Map contract; never loaded during normal design"
     },
+    "system-proof-governance": {
+      "path": "system-proof-governance",
+      "role": "phase-local validation fixtures for the CP28 System Proof and Governance contracts; never loaded during normal design"
+    },
     "system-relationship": {
       "path": "system-relationship",
       "role": "phase-local validation fixtures for the CP27 System Relationship contract; never loaded during normal design"

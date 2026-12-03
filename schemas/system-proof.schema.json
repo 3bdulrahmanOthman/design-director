@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "System Proof",
+  "description": "Evidence-linked proof that a design system works in rendered experiences. Structural validation is recorded separately and never counts as proof.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "systemRef",
+    "requirements",
+    "proofItems",
+    "structuralEvidence",
+    "disposition",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "systemRef": {
+      "type": "object",
+      "required": [
+        "systemId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "systemId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetKind",
+          "targetId",
+          "required"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetKind": {
+            "type": "string",
+            "enum": [
+              "TOKEN",
+              "COMPONENT",
+              "PATTERN",
+              "THEME",
+              "RESPONSIVE_CONDITION",
+              "ACCESSIBILITY"
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "proofItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "requirementIds",
+          "context",
+          "tokensExercised",
+          "renderedRef",
+          "renderedSha256",
+          "attestation",
+          "reviewRefs",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "context": {
+            "type": "object",
+            "required": [
+              "screen",
+              "theme",
+              "viewport",
+              "states"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "screen": {
+                "type": "string",
+                "minLength": 1
+              },
+              "theme": {
+                "type": "string",
+                "minLength": 1
+              },
+              "viewport": {
+                "type": "object",
+                "required": [
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "integer"
+                  },
+                  "height": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "tokensExercised": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "renderedRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderedSha256": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attestation": {
+            "type": "object"
+          },
+          "reviewRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "ref",
+                "disposition"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "WHOLE_PAGE_REVIEW",
+                    "CRAFT_REVIEW",
+                    "SITE_REVIEW",
+                    "PACKAGE_INTEGRITY"
+                  ]
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "REFINE",
+                    "BLOCKED"
+                  ]
+                }
+              }
+            }
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "PROVEN",
+              "FAILED"
+            ]
+          }
+        }
+      }
+    },
+    "structuralEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "ref"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SCHEMA_VALIDATION",
+              "CONTRACT_VALIDATOR",
+              "LINT"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "PROVEN",
+        "PARTIAL",
+        "UNPROVEN"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

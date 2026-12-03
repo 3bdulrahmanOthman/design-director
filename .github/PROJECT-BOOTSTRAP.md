@@ -59,7 +59,42 @@ gh label list --repo 3bdulrahmanOthman/design-director --limit 100
 
 The catalog defines orthogonal type, priority, area, and contribution labels. Do not delete GitHub's default labels or unrelated existing labels during synchronization.
 
-## 2. Create and link the Project
+## 2. Apply triage labels and create native sub-issue relationships
+
+Run this after synchronizing the labels. It aligns issue type, priority, and area with the triage recorded in each issue body.
+
+```bash
+REPO="3bdulrahmanOthman/design-director"
+
+gh issue edit 1 --repo "$REPO" --add-label bug --add-label "priority:p0" --add-label "area:qa"
+gh issue edit 2 --repo "$REPO" --add-label documentation --add-label "priority:p0" --add-label "area:release"
+
+gh issue edit 3 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 4 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 5 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 6 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
+
+gh issue edit 7 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 8 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:interaction"
+
+gh issue edit 12 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 13 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 14 --repo "$REPO" --add-label feature --add-label "priority:p2" --add-label "area:experience-architecture"
+gh issue edit 15 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:interaction"
+gh issue edit 16 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:interaction"
+```
+
+The implementation issues should also be connected as native GitHub sub-issues. Run these commands once; they add the parent/child relationships and do not replace the references in the issue bodies:
+
+```bash
+gh issue edit 3 --repo "$REPO" --add-sub-issue 4 --add-sub-issue 5 --add-sub-issue 6
+gh issue edit 7 --repo "$REPO" --add-sub-issue 12 --add-sub-issue 13 --add-sub-issue 14
+gh issue edit 8 --repo "$REPO" --add-sub-issue 15 --add-sub-issue 16
+```
+
+Issue #17 is a closed duplicate of #16; do not label it as active work or attach it to the parent.
+
+## 3. Create and link the Project
 
 First inspect existing Projects to avoid creating a duplicate:
 
@@ -107,7 +142,7 @@ gh project field-create "$PROJECT_NUMBER" \
 
 Use the Status field for workflow state. In the Project UI, configure its options as Backlog, Ready, In progress, In review, Done, and Blocked; then set the Board view to use Status as its column field. Use Priority and Area as project fields for sorting and filtering; keep labels for issue classification and discoverability. GitHub's built-in issue status may also be synced with the Project Status field, so enable that workflow only if you want issue status and Project status to stay coupled.
 
-## 3. Add the active work items
+## 4. Add the active work items
 
 The commands below add the active issues and open PRs created during the baseline/governance pass. Issue #17 is a closed duplicate of #16 and is intentionally excluded.
 
@@ -123,11 +158,11 @@ for number in 9 10 11; do
 done
 ```
 
-## 4. Configure the board view
+## 5. Configure the board view
 
 Open the Project in GitHub and create or switch to a Board view grouped by **Status**. Keep a Table view as the detailed triage view. Useful visible fields are Status, Priority, Area, Assignees, Labels, and Repository.
 
-## 5. Verify
+## 6. Verify
 
 ```bash
 gh project view "$PROJECT_NUMBER" --owner "$OWNER"
@@ -136,6 +171,14 @@ gh project item-list "$PROJECT_NUMBER" --owner "$OWNER" --limit 100
 ```
 
 Expected initial contents: issues #1–#8 and #12–#16, plus open PRs #9–#11. The closed duplicate #17 must not be added.
+
+## Official GitHub CLI references
+
+- [`gh label create`](https://cli.github.com/manual/gh_label_create) — `--force` creates or updates an existing label's color and description.
+- [`gh project`](https://cli.github.com/manual/gh_project) — Projects commands and required `project` authentication scope.
+- [`gh project field-create`](https://cli.github.com/manual/gh_project_field-create) — custom single-select fields.
+- [`gh project item-add`](https://cli.github.com/manual/gh_project_item-add) — add issues and pull requests to the Project.
+- [GitHub CLI reference](https://cli.github.com/manual/gh_help_reference) — includes `gh issue edit --add-sub-issue` and `gh project link`.
 
 ## Boundaries
 

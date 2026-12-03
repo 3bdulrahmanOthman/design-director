@@ -16,8 +16,10 @@ BASE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 EXECUTED_AT = "2026-12-03"
 COMMIT = "2a63597"
 RUNTIME = {
-    "agentHost": "single agent session (host runtime; model identity not exposed)",
-    "modelIdentity": "not exposed to the agent by the host",
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
     "repositoryCommit": COMMIT,
     "branch": "experiment/outcome-strategy",
     "tools": ["filesystem read", "git"],

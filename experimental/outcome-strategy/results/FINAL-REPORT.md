@@ -92,7 +92,7 @@ A passing static validator is not evidence of live agent quality, and this repor
 
 ## 9. Unresolved limitations
 
-- Single agent, single session, same model for generation and scoring.
+- Single agent, single session, same model class for generation and scoring. The exact model name and version were not exposed to the agent by the host, and are recorded as such in every run record rather than guessed.
 - No rendered design artifacts: downstream impact is judged on the design decisions and the recorded rationale, not on a rendered page.
 - Scenario inputs were written for this experiment and are not drawn from real client work.
 - The evaluation cannot separate the capability's contribution from the agent's own care in the candidate arm; the only control is that the baseline arm received no strategy instructions and the same inputs.

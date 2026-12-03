@@ -85,3 +85,7 @@ Optional relationship modes for an existing system, plus strengthened token, com
 ## CP28 — System Proof and Governance Contracts
 
 Optional evidence-linked system proof and lifecycle governance records. See `qa/design-system.md`, `qa/drift.md`, `schemas/system-proof.schema.json`, and `schemas/system-governance.schema.json`. Deterministic contract validation and fixtures pass at this head; no real render or system is evaluated.
+
+## CP29 — Package System Binding
+
+Optional system version, proof, and governance references in the Design Package, validated against the proof and governance records. See `qa/final-design-package.md` and `handoff/implementation.md`. Deterministic contract validation and fixtures pass at this head; the CP19 package-integrity gate is unchanged.

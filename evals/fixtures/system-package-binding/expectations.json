@@ -1,0 +1,20 @@
+{
+  "description": "Each negative bundle carries one targeted defect and must raise a finding starting with the listed code.",
+  "invalid": {
+    "ref-without-version.json": "binding:ref-without-version",
+    "proof-unresolved.json": "binding:proof-unresolved",
+    "proof-version-mismatch.json": "binding:proof-version-mismatch",
+    "governance-unresolved.json": "binding:governance-unresolved",
+    "governance-version-mismatch.json": "binding:governance-version-mismatch",
+    "retired-system.json": "binding:retired-system",
+    "governance-proof-mismatch.json": "binding:governance-proof-mismatch",
+    "approved-without-proof.json": "binding:approved-without-proof",
+    "approved-with-unproven-system.json": "binding:approved-with-unproven-system",
+    "final-without-governance.json": "binding:final-without-governance",
+    "final-with-draft-system.json": "binding:final-with-draft-system",
+    "final-with-deprecated-system.json": "binding:final-with-deprecated-system",
+    "final-with-ungoverned-system.json": "binding:final-with-ungoverned-system",
+    "binding-on-not-applicable.json": "binding:on-not-applicable",
+    "malformed-version.json": "schema.designSystem.systemVersion:pattern"
+  }
+}

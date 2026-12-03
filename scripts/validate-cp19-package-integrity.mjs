@@ -68,9 +68,6 @@ function uniq(a) { return [...new Set(a)]; }
 function systemizationErrors(pkg, label) {
   const outputPolicy = outputs[pkg.outputClass]?.systemization;
   const finalStatus = ['APPROVED', 'HANDOFF_READY'].includes(pkg.status);
-  const systemization = systemizationErrors(pkg, label);
-  for (const issue of systemization) fail(issue);
-  const systemizationOk = systemization.length === 0;
   const out = [];
   const failSystemization = (reason) => out.push(`${label}:systemization:${reason}`);
   const hasRefs = (value) => Array.isArray(value) && value.length > 0 && value.every((x) => typeof x === 'string' && x.trim().length > 0);
@@ -200,6 +197,9 @@ function recompute(pkg, label) {
   });
 
   const finalStatus = ['APPROVED', 'HANDOFF_READY'].includes(pkg.status);
+  const systemization = systemizationErrors(pkg, label);
+  for (const issue of systemization) fail(issue);
+  const systemizationOk = systemization.length === 0;
   const artifacts = pkg.artifacts ?? [];
   const artifactsOk = artifacts.length > 0 && artifacts.every((a) => a.status === 'APPROVED' && a.evidenceRefs?.length > 0 && typeof a.id === 'string' && a.id.length > 0);
 

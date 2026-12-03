@@ -117,7 +117,8 @@ function systemizationErrors(pkg, label) {
 for (const f of [
   'schemas/design-package.schema.json','schemas/coverage-record.schema.json','schemas/claim.schema.json','schemas/package-integrity.schema.json',
   'registries/output-classes.json','registries/package-integrity.json','qa/design-coverage.md','qa/claim-integrity.md','qa/final-design-package.md',
-  'templates/design-package.json','templates/coverage-record.json','templates/claim.json','templates/package-integrity.json'
+  'templates/design-package.json','templates/coverage-record.json','templates/claim.json','templates/package-integrity.json',
+  'evals/fixtures/package/cp19/systemization-cases.json'
 ]) if (!exists(f)) fail(`missing:${f}`);
 
 const packageSchema = json('schemas/design-package.schema.json');
@@ -129,6 +130,7 @@ const policy = json('registries/package-integrity.json');
 const cp18Policy = json('registries/judge-policy.json');
 
 for (const [cls, rec] of Object.entries(outputs)) {
+  if (!['REQUIRED', 'TASK_APPROPRIATE', 'NOT_REQUIRED'].includes(rec.systemization)) fail(`output-class:${cls}:invalid-systemization-policy`);
   const p = policy.outputClasses[cls];
   if (!p) fail(`policy:missing-output-class:${cls}`);
   else {

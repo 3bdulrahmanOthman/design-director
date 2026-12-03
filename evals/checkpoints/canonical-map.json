@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP26 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP27 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -170,6 +170,12 @@
       "name": "System Source Intake Contracts",
       "phase": "system-intelligence",
       "purpose": "optional semantic record of the sources of an existing design system, with inspection status, freshness, per-category authority, and conflicts, validated deterministically without duplicating Reference Intelligence"
+    },
+    {
+      "id": "CP27",
+      "name": "System Relationship Modes and Contract Strengthening",
+      "phase": "system-intelligence",
+      "purpose": "optional relationship modes for an existing system and strengthened token, component, pattern, and compatibility contracts in the existing design-system record, validated deterministically without a new compiler"
     }
   ],
   "cp6NewFiles": [
@@ -413,5 +419,17 @@
     "evals/checkpoints/CP26/EVAL.md",
     "evals/checkpoints/CP26/RESULT.md",
     "evals/checkpoints/CP26/DECISIONS.md"
+  ],
+  "cp27NewFiles": [
+    "schemas/system-relationship.schema.json",
+    "templates/system-relationship.json",
+    "scripts/validate-cp27-system-relationship.mjs",
+    "evals/fixtures/system-relationship/README.md",
+    "evals/fixtures/system-relationship/expectations.json",
+    "evals/checkpoints/CP27.md",
+    "evals/checkpoints/CP27/SPEC.md",
+    "evals/checkpoints/CP27/EVAL.md",
+    "evals/checkpoints/CP27/RESULT.md",
+    "evals/checkpoints/CP27/DECISIONS.md"
   ]
 }

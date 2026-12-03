@@ -157,6 +157,28 @@
       ],
       "minLength": 1
     },
+    "systemRelationshipMode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "ADOPT",
+        "EXTEND",
+        "EVOLVE",
+        "NEW_DIRECTION",
+        "REPLACE",
+        "PARALLEL",
+        null
+      ]
+    },
+    "systemRelationshipId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
     "researchPlanId": {
       "type": [
         "string",

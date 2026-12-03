@@ -1,0 +1,17 @@
+{
+  "designSystem": {
+    "identity": {
+      "concept": "Synthetic concept",
+      "emotionalTarget": "Calm",
+      "visualLanguage": "Plain"
+    },
+    "tokens": {},
+    "typography": {},
+    "motion": {
+      "level": "MICRO"
+    },
+    "components": {},
+    "usageRules": [],
+    "antiPatterns": []
+  }
+}

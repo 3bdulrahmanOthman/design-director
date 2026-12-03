@@ -1,0 +1,349 @@
+{
+  "relationship": {
+    "schemaVersion": 1,
+    "id": "rel-fixture",
+    "designProgramId": "design-fixture",
+    "systemSourceIntakeId": "intake-fixture",
+    "mode": "PARALLEL",
+    "status": "DECIDED",
+    "anchors": [
+      {
+        "id": "a-identity",
+        "kind": "IDENTITY",
+        "disposition": "RETAIN",
+        "rationale": "Synthetic RETAIN rationale for a-identity.",
+        "targetId": "color-action"
+      },
+      {
+        "id": "a-a11y",
+        "kind": "ACCESSIBILITY",
+        "disposition": "RETAIN",
+        "rationale": "Synthetic RETAIN rationale for a-a11y.",
+        "targetId": null
+      }
+    ],
+    "constraints": [
+      {
+        "id": "c1",
+        "kind": "COMPATIBILITY",
+        "statement": "Existing consumers keep working."
+      }
+    ],
+    "decisionEvidence": [
+      {
+        "id": "e1",
+        "kind": "INTAKE_FACT",
+        "ref": "f-primary",
+        "note": "Synthetic evidence e1."
+      }
+    ],
+    "changes": [],
+    "consumers": {
+      "affected": false,
+      "descriptions": []
+    },
+    "migration": {
+      "required": false,
+      "steps": [],
+      "approval": {
+        "status": "NOT_REQUESTED",
+        "ref": null
+      }
+    },
+    "isolation": {
+      "productionMutation": "SCOPED",
+      "scope": "Experimental branch of the system, not wired to any consumer"
+    },
+    "directionApprovalRef": null,
+    "limitations": [
+      "Synthetic fixture."
+    ]
+  },
+  "intake": {
+    "id": "intake-fixture",
+    "facts": [
+      {
+        "id": "f-primary"
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "k-space"
+      }
+    ],
+    "unresolvedQuestions": [
+      {
+        "id": "q1",
+        "blocking": false
+      }
+    ]
+  },
+  "designSystem": {
+    "identity": {
+      "concept": "Synthetic concept",
+      "emotionalTarget": "Calm",
+      "visualLanguage": "Plain"
+    },
+    "tokens": {},
+    "typography": {},
+    "motion": {
+      "level": "MICRO"
+    },
+    "components": {},
+    "usageRules": [],
+    "antiPatterns": [],
+    "relationshipId": "rel-fixture",
+    "version": {
+      "current": "1.0.0",
+      "previous": null,
+      "change": "NONE",
+      "removedIds": [],
+      "breakingChanges": [],
+      "deprecations": []
+    },
+    "tokenContract": {
+      "axes": {
+        "theme": [
+          "light",
+          "dark"
+        ],
+        "brand": [],
+        "density": [
+          "compact"
+        ],
+        "platform": []
+      },
+      "tokens": [
+        {
+          "id": "blue-600",
+          "layer": "PRIMITIVE",
+          "category": "COLOR",
+          "value": "#1F4FD8",
+          "aliasOf": null,
+          "purpose": "Raw blue.",
+          "variants": []
+        },
+        {
+          "id": "blue-300",
+          "layer": "PRIMITIVE",
+          "category": "COLOR",
+          "value": "#7FA0F0",
+          "aliasOf": null,
+          "purpose": "Raw light blue.",
+          "variants": []
+        },
+        {
+          "id": "space-8",
+          "layer": "PRIMITIVE",
+          "category": "SPACING",
+          "value": "8px",
+          "aliasOf": null,
+          "purpose": "Raw spacing step.",
+          "variants": []
+        },
+        {
+          "id": "space-4",
+          "layer": "PRIMITIVE",
+          "category": "SPACING",
+          "value": "4px",
+          "aliasOf": null,
+          "purpose": "Raw small spacing step.",
+          "variants": []
+        },
+        {
+          "id": "color-action",
+          "layer": "SEMANTIC",
+          "category": "COLOR",
+          "value": null,
+          "aliasOf": "blue-600",
+          "purpose": "Fill for the primary action.",
+          "variants": [
+            {
+              "axis": "theme",
+              "value": "dark",
+              "aliasOf": "blue-300"
+            }
+          ]
+        },
+        {
+          "id": "space-inset",
+          "layer": "SEMANTIC",
+          "category": "SPACING",
+          "value": null,
+          "aliasOf": "space-8",
+          "purpose": "Default inner padding.",
+          "variants": [
+            {
+              "axis": "density",
+              "value": "compact",
+              "aliasOf": "space-4"
+            }
+          ]
+        }
+      ]
+    },
+    "componentContracts": [
+      {
+        "id": "button",
+        "purpose": "Triggers one action.",
+        "anatomy": [
+          {
+            "part": "label",
+            "required": true
+          },
+          {
+            "part": "icon",
+            "required": false
+          }
+        ],
+        "variants": [
+          "primary",
+          "quiet"
+        ],
+        "properties": [
+          {
+            "name": "size",
+            "type": "ENUM",
+            "required": false,
+            "values": [
+              "sm",
+              "md"
+            ]
+          },
+          {
+            "name": "disabled",
+            "type": "BOOLEAN",
+            "required": false,
+            "values": []
+          }
+        ],
+        "states": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ],
+        "defaultState": "default",
+        "tokens": [
+          "color-action",
+          "space-inset"
+        ],
+        "interactionRef": "interaction-button",
+        "accessibility": {
+          "role": "button",
+          "keyboard": [
+            "Enter and Space activate"
+          ],
+          "nameSource": "CONTENT"
+        },
+        "responsive": [
+          {
+            "breakpoint": "narrow",
+            "behavior": "Full width in a form footer"
+          }
+        ],
+        "usage": [
+          "One primary button per view"
+        ],
+        "antiUsage": [
+          "Never use for navigation"
+        ]
+      },
+      {
+        "id": "field",
+        "purpose": "Captures one value.",
+        "anatomy": [
+          {
+            "part": "input",
+            "required": true
+          }
+        ],
+        "variants": [
+          "text"
+        ],
+        "properties": [],
+        "states": [
+          "default",
+          "error"
+        ],
+        "defaultState": "default",
+        "tokens": [
+          "space-inset"
+        ],
+        "interactionRef": null,
+        "accessibility": {
+          "role": "textbox",
+          "keyboard": [
+            "Tab focuses"
+          ],
+          "nameSource": "LABEL_PROP"
+        },
+        "responsive": [
+          {
+            "breakpoint": "narrow",
+            "behavior": "Stacked label"
+          }
+        ],
+        "usage": [
+          "Always label"
+        ],
+        "antiUsage": [
+          "No placeholder-only labels"
+        ]
+      }
+    ],
+    "patternContracts": [
+      {
+        "id": "form-footer",
+        "purpose": "Ends a form with its actions.",
+        "composition": [
+          {
+            "ref": "button",
+            "refKind": "COMPONENT",
+            "role": "submit",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          "Primary action last"
+        ],
+        "usage": [
+          "Forms"
+        ],
+        "antiUsage": [
+          "Not for dialogs"
+        ]
+      },
+      {
+        "id": "form",
+        "purpose": "A complete form.",
+        "composition": [
+          {
+            "ref": "field",
+            "refKind": "COMPONENT",
+            "role": "entry",
+            "min": 1,
+            "max": 20
+          },
+          {
+            "ref": "form-footer",
+            "refKind": "PATTERN",
+            "role": "footer",
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "rules": [
+          "Footer after fields"
+        ],
+        "usage": [
+          "Data entry"
+        ],
+        "antiUsage": [
+          "Not for search"
+        ]
+      }
+    ]
+  }
+}

@@ -508,7 +508,7 @@
     },
     {
       "path": "evals/checkpoints/CP12.md",
-      "sha256": "190cf6b99a4fcc5075a7ee0fc5d31801346168ddf5583c44f92bf4ea9a483034"
+      "sha256": "b089c703d4cf4c0cc46eae45a7404571dfc9123d04fee34c6d15622c645279db"
     },
     {
       "path": "evals/checkpoints/CP12/DECISIONS.md",
@@ -520,7 +520,7 @@
     },
     {
       "path": "evals/checkpoints/CP12/RESULT.md",
-      "sha256": "7b0a3e3a1a0123513012d89444e70f500a62b8edb7973f1feb9983688ae8879a"
+      "sha256": "c4c3553e270998070f68e439b93bcb85d1f9706799c9e01c9cbd4af7c01bae0c"
     },
     {
       "path": "evals/checkpoints/CP12/SPEC.md",

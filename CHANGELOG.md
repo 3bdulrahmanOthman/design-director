@@ -254,6 +254,13 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP21 Interaction State, Event, and Transition Contracts
+
+- added an optional Interaction Contract for component and flow behavior: states, typed events, guards, effects, and transitions
+- kept behavior separate from the visual Motion Contract; motion may only reference an existing behavioral transition
+- added deterministic validation for duplicate or unreachable states, undefined events, invalid endpoints, contradictory transitions, dead ends, and missing feedback, cancel, or undo paths
+- added three positive and nineteen negative fixtures
+
 ### CP20 Site Review + Browser Evidence
 
 - added optional evidence-bound Site Review across declared pages, viewports, and safe user journeys

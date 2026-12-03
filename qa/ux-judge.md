@@ -17,6 +17,10 @@ Use only when the task has interaction, navigation, content structure, or produc
 - accessibility
 - motion usability
 
+## Behavioral model
+
+When an interaction or flow is complex enough to carry an authored behavioral model, the UX Judge reviews the experience against it. The model is the Interaction Contract (`schemas/interaction-contract.schema.json`, guidance `creative/interaction-contracts.md`); the judge checks observed behavior against the declared states and transitions and does not re-derive or duplicate them.
+
 ## Principle
 
 A polished visual artifact is not automatically a good UX artifact. UX findings are recorded separately from visual findings so one cannot mask the other.

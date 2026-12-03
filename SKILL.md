@@ -374,6 +374,7 @@ research/site-review.md
 
 creative/art-direction.md
 creative/synthesis.md
+creative/interaction-contracts.md
 creative/creative-search.md
 creative/creative-brief.md
 creative/visual-concepts.md

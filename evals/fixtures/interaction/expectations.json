@@ -1,0 +1,24 @@
+{
+  "description": "Each negative fixture carries one targeted defect and must raise a finding starting with the listed code.",
+  "invalid": {
+    "duplicate-state-id.json": "states:duplicate-id",
+    "unreachable-state.json": "state:unreachable",
+    "undefined-event.json": "transition:unknown-event",
+    "invalid-endpoint-to.json": "transition:unknown-to",
+    "invalid-endpoint-from.json": "transition:unknown-from",
+    "contradictory-priority.json": "transitions:duplicate-priority",
+    "unguarded-shadows-guarded.json": "transitions:unguarded-not-last",
+    "dead-end-state.json": "state:dead-end",
+    "terminal-with-outgoing.json": "terminal:outgoing-transition",
+    "transient-without-feedback.json": "transient:feedback-required",
+    "cancellable-without-cancel-path.json": "interruption:cancel-path-required",
+    "reversible-without-undo.json": "reversible:undo-required",
+    "reversible-wrong-undo.json": "reversible:undo-mismatch",
+    "guard-reads-missing-field.json": "guard:unknown-payload-field",
+    "unused-event.json": "event:unused",
+    "motion-ref-unknown-transition.json": "motion:unknown-transition",
+    "no-initial-state.json": "initial:exactly-one-required",
+    "transition-carries-motion-property.json": "schema.transitions[0]:unknown:duration",
+    "activation-without-signals.json": "schema.activation.signals:minItems"
+  }
+}

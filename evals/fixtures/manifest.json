@@ -53,6 +53,10 @@
     "independent-review": {
       "path": "independent-review",
       "role": "phase-local validation fixtures for the PHASE-12 Independent Reviewer contract; never loaded during normal design"
+    },
+    "interaction": {
+      "path": "interaction",
+      "role": "phase-local validation fixtures for the CP21 Interaction Contract; never loaded during normal design"
     }
   },
   "rules": [

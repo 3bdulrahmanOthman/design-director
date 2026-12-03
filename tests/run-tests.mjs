@@ -61,6 +61,7 @@ run('cp17-domain-research-routing', 'scripts/validate-cp17-domain-research-routi
 run('cp18-multilens-evaluation', 'scripts/validate-cp18-multilens-evaluation.mjs');
 run('cp19-package-integrity', 'scripts/validate-cp19-package-integrity.mjs');
 run('cp20-site-review', 'scripts/validate-cp20-site-review.mjs');
+run('cp21-interaction-contracts', 'scripts/validate-cp21-interaction-contracts.mjs');
 run('runtime-artifact-gate', 'scripts/validate-runtime-artifact.mjs', ['--harness']);
 run('rendered-evidence-gate', 'scripts/validate-rendered-evidence.mjs', ['--harness']);
 run('architecture-coverage', 'scripts/validate-architecture-coverage.mjs');

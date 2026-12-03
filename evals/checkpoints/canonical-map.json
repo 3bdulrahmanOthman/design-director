@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP20 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP21 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -134,6 +134,12 @@
       "name": "Site Review + Browser Evidence",
       "phase": "site-review",
       "purpose": "optional evidence-bound review of existing sites across declared pages/viewports and safe journeys; distinguish live browser from screenshot/source-only inspection"
+    },
+    {
+      "id": "CP21",
+      "name": "Interaction State, Event, and Transition Contracts",
+      "phase": "interaction-contracts",
+      "purpose": "optional provider-neutral behavioral model of components and flows (states, events, guards, transitions, effects) validated deterministically and kept separate from the visual motion contract"
     }
   ],
   "cp6NewFiles": [
@@ -302,5 +308,18 @@
     "evals/checkpoints/CP20/EVAL.md",
     "evals/checkpoints/CP20/RESULT.md",
     "evals/checkpoints/CP20/DECISIONS.md"
+  ],
+  "cp21NewFiles": [
+    "creative/interaction-contracts.md",
+    "schemas/interaction-contract.schema.json",
+    "templates/interaction-contract.json",
+    "scripts/validate-cp21-interaction-contracts.mjs",
+    "evals/fixtures/interaction/README.md",
+    "evals/fixtures/interaction/expectations.json",
+    "evals/checkpoints/CP21.md",
+    "evals/checkpoints/CP21/SPEC.md",
+    "evals/checkpoints/CP21/EVAL.md",
+    "evals/checkpoints/CP21/RESULT.md",
+    "evals/checkpoints/CP21/DECISIONS.md"
   ]
 }

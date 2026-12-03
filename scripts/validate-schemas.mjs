@@ -63,7 +63,8 @@ const requiredSchemaFiles = [
   'schemas/coverage-record.schema.json',
   'schemas/claim.schema.json',
   'schemas/package-integrity.schema.json',
-  'schemas/site-review.schema.json'
+  'schemas/site-review.schema.json',
+  'schemas/interaction-contract.schema.json'
 ];
 for (const file of requiredSchemaFiles) {
   let schema;
@@ -117,7 +118,8 @@ const templatePairs = [
   ['templates/coverage-record.json', 'coverage-record'],
   ['templates/claim.json', 'claim'],
   ['templates/package-integrity.json', 'package-integrity'],
-  ['templates/site-review.json', 'site-review']
+  ['templates/site-review.json', 'site-review'],
+  ['templates/interaction-contract.json', 'interaction-contract']
 ];
 const requiredFields = {
   'design-intent': ['product','audience','primaryJob','surface','platform','constraints','unknowns','successCriteria'],
@@ -154,7 +156,8 @@ const requiredFields = {
   'coverage-record': ['schemaVersion','id','outputClass','profileId','status','surfaces','evidenceRefs'],
   'claim': ['schemaVersion','id','kind','statement','scope','artifactRefs','evidenceRefs','provenance','presentation'],
   'package-integrity': ['schemaVersion','id','packageId','outputClass','status','requiredQa','coverage','claims','artifacts','gates','evaluation','delivery'],
-  'site-review': ['schemaVersion','id','designProgramId','target','inspectionMode','scope','pages','viewports','observations','journeys','findings','evidenceRefs','limitations','disposition']
+  'site-review': ['schemaVersion','id','designProgramId','target','inspectionMode','scope','pages','viewports','observations','journeys','findings','evidenceRefs','limitations','disposition'],
+  'interaction-contract': ['schemaVersion','id','designProgramId','subject','activation','initialStateId','states','events','guards','effects','transitions','assumptions','limitations','status']
 };
 for (const [file, kind] of templatePairs) {
   let value;

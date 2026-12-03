@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 789,
+  "fileCount": 822,
   "files": [
     {
       "path": ".gitattributes",
@@ -20,11 +20,11 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9084a053c93b0850db4ef36399924458cda764ca725f9b4073ac382889f89e47"
+      "sha256": "a062fa3691f0c2fa4d4d4a7163e63cb5a167fa031dd1f188a6f71e942ff9f554"
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "07aa645b478f814b418a50e2291d81ff309ab58b587cb1c74748e8d126288f6e"
+      "sha256": "1924510772135fbe6cdeb77966c2c131f60a2ff221448abd00a1b4cf4b4c6168"
     },
     {
       "path": "LICENSE",
@@ -44,7 +44,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "cff43f6e84936ed49c52ad0db9bccb9e7f20eb07a7bd3c04026035d3917723d7"
+      "sha256": "16789f6cbe00a7d3bdf0879dcd433dc233ff950afec33b0a90f4dee392eab240"
     },
     {
       "path": "adapters/standalone.md",
@@ -263,6 +263,10 @@
       "sha256": "94de83f02d928a13ff72ed58a8bdc74156a0ea78817c794eae0bb4442fc89283"
     },
     {
+      "path": "creative/interaction-contracts.md",
+      "sha256": "2c53fe4623f31ec175a5e61407a1b4a53fc704156336ffa2b78bc56ea036bce4"
+    },
+    {
       "path": "creative/medium-strategy.md",
       "sha256": "2587d72dd1f44598a12bd9a0165c36e84b1eab0194752ab0c3c1431bd2f8b85e"
     },
@@ -352,7 +356,7 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "05f0cccd3c7c35ab3b27dd3ade33dbf9367fe68e68429d492cc66bc1027d4100"
+      "sha256": "57ff4a2a50f1d879f17e5d728e9e562ae39c5cc8bd632702075f048c843e3447"
     },
     {
       "path": "docs/assets/AI Design Director Architecture.png",
@@ -384,7 +388,7 @@
     },
     {
       "path": "docs/checkpoints.md",
-      "sha256": "cfa7dc46683d90bd52aeace97b9fa92b67bf2d6a5fa46953c96ac1ea5d7867df"
+      "sha256": "2bb64e656966058834c371a21aa22b6a89daec4c8ae08b76c707a6a76a1a2457"
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
@@ -404,7 +408,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "67ce3a78f3501aebd5a3591559d1a5045f39c309896b8e03faa18c42113f36b3"
+      "sha256": "3758692ab395c86be15924a38c0eef2169548c3dd18eeeb0b6c6d78954198ae0"
     },
     {
       "path": "evals/README.md",
@@ -711,6 +715,26 @@
       "sha256": "f5f1842ec53f165ae45597a7492d4939ccfe5ff66f0f757b682ccdcaa51affa6"
     },
     {
+      "path": "evals/checkpoints/CP21.md",
+      "sha256": "46a41c42319b5b63f29d53cb1e3eaac6f9ab56b666d14e2635c1accff488bea5"
+    },
+    {
+      "path": "evals/checkpoints/CP21/DECISIONS.md",
+      "sha256": "453e2ba1277a262e829eee7fe8d9abcee711b855b6701b238773847bfac7db7f"
+    },
+    {
+      "path": "evals/checkpoints/CP21/EVAL.md",
+      "sha256": "b2e20fdedf24cc780e966d30e682debd869cbad87a9f8fe407311b30481c41a6"
+    },
+    {
+      "path": "evals/checkpoints/CP21/RESULT.md",
+      "sha256": "d49aeea2340d9031ada313739516d58ab69c1e3a8dc2890b446f2d76b52089e8"
+    },
+    {
+      "path": "evals/checkpoints/CP21/SPEC.md",
+      "sha256": "330e0cb50df932351acc15324e5bdf4c0cd540f3e0a6e4a90b27ef31c9d0c9e7"
+    },
+    {
       "path": "evals/checkpoints/CP3.md",
       "sha256": "44e81a267fca93b22155b5f4206945b1d4162100ee0d6b71162b95c6db402c02"
     },
@@ -852,7 +876,7 @@
     },
     {
       "path": "evals/checkpoints/canonical-map.json",
-      "sha256": "1e13ca4abc787bcc2724d00ac873f1feb15a0b5750fdd96c20ceff519c77c2b5"
+      "sha256": "4dc94c8ef5466b8a59474bad8091e4f0e2b2f6db7ebf424530da50c0b335914d"
     },
     {
       "path": "evals/evals.json",
@@ -1495,6 +1519,102 @@
       "sha256": "f0217ff3d647ab89f5bea70e5289f81db7b4100a3ae8312a3993704d9ccc41f2"
     },
     {
+      "path": "evals/fixtures/interaction/README.md",
+      "sha256": "a22b3a9cfd9b3ebcc6a700b234a8403872c073d6c6c303a2abe1f796658a592f"
+    },
+    {
+      "path": "evals/fixtures/interaction/expectations.json",
+      "sha256": "d36b9aa89c52705f3e14becc529c0a0efbdf86b9721e0f7a4cc266146ca1527a"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/activation-without-signals.json",
+      "sha256": "5ad5fc7467522e0eab994e44f64dd99f3117fc96f323f27585ac3587108a041e"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/cancellable-without-cancel-path.json",
+      "sha256": "637666d061ee9e44429a5b0f6d6c10dca58132b4f9d317cbdc1fdab31424d7f6"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/contradictory-priority.json",
+      "sha256": "9aa49faaade7142201a308d947c1fa4de0f750b07b66c5a12f80c2d27620de5c"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/dead-end-state.json",
+      "sha256": "61130754692050392b1e49120f09f4011f14a79c34676d62a13ed834ee6875ee"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/duplicate-state-id.json",
+      "sha256": "d6c3783605a3be9a5ecd0cbffa123b2da91da1dd4104fd612bfa22acf1e63a47"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/guard-reads-missing-field.json",
+      "sha256": "ad16a26e3a09b4308d596c80d56161815e475686dffe3b66d81e108a0eb5848c"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/invalid-endpoint-from.json",
+      "sha256": "7b9a79757d7b3e6130f0e9d7e372b0b09f5361dddff2bbf146514249e483f8eb"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/invalid-endpoint-to.json",
+      "sha256": "30013d50bfcd281ede16f7041c6cc8dcd4baa67c99e394716f10e729959301be"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/motion-ref-unknown-transition.json",
+      "sha256": "787f4fe6b90b7367f5b84f1f0e419617b7c2c89a77d346edbc65299cade29d84"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/no-initial-state.json",
+      "sha256": "8b72031900ace7c93819ac7b7fecfee9cd44e3b5b0b060c1304bf1559c084942"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/reversible-without-undo.json",
+      "sha256": "042453c00aff9d7afc173ed10d179c987e5c98f7c84c6f554afa50868127bfe8"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/reversible-wrong-undo.json",
+      "sha256": "ff43960bfa1c3d575832e15e792024afbbf2454e3f47a1d78a4d6904f25a97e7"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/terminal-with-outgoing.json",
+      "sha256": "e754583445becac479cbe82ad3a6a5a3ce225f84d6754900b8c8db58b1babaa5"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/transient-without-feedback.json",
+      "sha256": "88a9bef9f0f31259ec5e03b1e713c0148d431c44436e13d342ff0d69671366ce"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/transition-carries-motion-property.json",
+      "sha256": "5af1d4c9098504490f775a57578e24f08fb7dacdefd87e06dc1cd5033225d146"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/undefined-event.json",
+      "sha256": "4861e64c88133580da302309997868a5f28de19f2935eb2bef3ccd7cfeae4a67"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/unguarded-shadows-guarded.json",
+      "sha256": "6638b86c111db047f27a43130e55e99e8406fea22e0e38e16fa1c9df04054bca"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/unreachable-state.json",
+      "sha256": "f5af53da71ce4d6c1658d0f1204f5c41c8c108bfb3612e19e4794d802e1f8ce2"
+    },
+    {
+      "path": "evals/fixtures/interaction/invalid/unused-event.json",
+      "sha256": "f0033c0ebef28725cb2c397c0234af86f72e7ca12441d5a49fded3bb429f16ed"
+    },
+    {
+      "path": "evals/fixtures/interaction/valid/async-product-flow.json",
+      "sha256": "aca137c5b2c2d2778871ca0ab4cf14d51b28a6c8b34e145085e4c4965e977d01"
+    },
+    {
+      "path": "evals/fixtures/interaction/valid/multi-step-form.json",
+      "sha256": "93ed65c1b28573ee20ed1065ca58f99f2ed6b2f03840279c57a34c6560474b01"
+    },
+    {
+      "path": "evals/fixtures/interaction/valid/simple-component.json",
+      "sha256": "2c02b93ecc97f3036c9d21f2563deb4d2a7eb9a419d1f0f2dc8d79678edaa9aa"
+    },
+    {
       "path": "evals/fixtures/lifecycle/artifact-broken.json",
       "sha256": "41b354f3badf8e085f2888589ce7d90e75fdaba75b87cfc1e59535fd0fa59da4"
     },
@@ -1548,7 +1668,7 @@
     },
     {
       "path": "evals/fixtures/manifest.json",
-      "sha256": "79e86769bddd23d7f992b87a47d48e85e8bb9b10678402270e8414194a5dfd28"
+      "sha256": "55d33eb5fcd6c728317ab7a17429dac8415d6537641d00e22dd45bd23a25a1a9"
     },
     {
       "path": "evals/fixtures/model-handoff/blocked-without-reason.json",
@@ -2060,7 +2180,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "ef17af27bca874ba8aa7affd2cdf4659aaa511bdd08b199c17badc7474782d8c"
+      "sha256": "c78d1e94434d50010dc094801815306994e711f339ef11693cc9ffad423d8174"
     },
     {
       "path": "policies/autonomy.md",
@@ -2280,7 +2400,7 @@
     },
     {
       "path": "qa/ux-judge.md",
-      "sha256": "c5d32fdeb99484fc446fceead9bbd774fea0df12b06bb79a5f3e3a745914d029"
+      "sha256": "6aed831d2215de28b9f20aa82b6c8a7592acf8961cc6600b88103df05b8e5482"
     },
     {
       "path": "qa/verification.md",
@@ -2563,6 +2683,10 @@
       "sha256": "f4d27e0bcbdc44633657c7d20e60da0ba925d076b967be327f6ee9f3ee44d572"
     },
     {
+      "path": "schemas/interaction-contract.schema.json",
+      "sha256": "8eb5e48baf996cbe42d9c348660e77f13cc04982085cee2ccb55e6e6e733cbb2"
+    },
+    {
       "path": "schemas/judge-result.schema.json",
       "sha256": "7abf2860bfb7ec7d6c02b7331b50c1f8846d0c1840a73628853adc3fbdec530d"
     },
@@ -2803,6 +2927,10 @@
       "sha256": "d63fbf00f67867568f1314a8e089db0fd30912148d6e41f82f8b7e446382ddaa"
     },
     {
+      "path": "scripts/validate-cp21-interaction-contracts.mjs",
+      "sha256": "8a3b74e6aa58de7226d64841859e5cf5fe9d60df08bd5874f88cfa03df4054be"
+    },
+    {
       "path": "scripts/validate-cp3-research-visual-knowledge.mjs",
       "sha256": "dfe72976da45a78607d674e6927478342ae5e9da75c3b5caac9a11f0db16fe1b"
     },
@@ -2856,7 +2984,7 @@
     },
     {
       "path": "scripts/validate-package.mjs",
-      "sha256": "ee707fbe6a22fe8436f9a5bb46e93e2e1e17dc4c1c6445882081bc29ca47fe3c"
+      "sha256": "6fbf7d8a0ff7b9697f3a447931a9c728b57be50ea2bed154aa71d6e06a516795"
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
@@ -2880,7 +3008,7 @@
     },
     {
       "path": "scripts/validate-schemas.mjs",
-      "sha256": "d2216ccbc5528bb4faa4d2870cd690af93c08af326a67f06c71031a97f416ede"
+      "sha256": "94a04a3abaf527bbae61a16a155d4d795624b35021d51c407acdef83825b870a"
     },
     {
       "path": "scripts/validate-skill.mjs",
@@ -3067,6 +3195,10 @@
       "sha256": "0a640a43f82bfbb272cfe08d1b06a2c3be85245676f3f0744e36eb6d9001367f"
     },
     {
+      "path": "templates/interaction-contract.json",
+      "sha256": "52048c72ed83b149f64d41eeebc2ebe654f5d06be8334e4357ca0d90098d032a"
+    },
+    {
       "path": "templates/judge-result.json",
       "sha256": "cee3748b73d1f20bc898adf2024ceda5b202cd2214cc02d59fa1266fbe5ee3a3"
     },
@@ -3152,7 +3284,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "03a23ad9c1898c204966de57a1b9983326b30026cb846a6f29af0b49e9dc47c8"
+      "sha256": "9dc085ae304165829cc1c37b1b53a3649a657176206ee249e85ccd9f663fd124"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

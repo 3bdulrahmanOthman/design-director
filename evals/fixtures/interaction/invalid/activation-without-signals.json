@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "interaction-fixture-disclosure",
+  "designProgramId": "design-fixture-001",
+  "subject": {
+    "kind": "COMPONENT",
+    "name": "Disclosure panel"
+  },
+  "activation": {
+    "signals": [],
+    "rationale": "The panel owns open and closed state that surrounding layout depends on."
+  },
+  "initialStateId": "collapsed",
+  "states": [
+    {
+      "id": "collapsed",
+      "label": "Collapsed",
+      "lifecycle": "INITIAL",
+      "owner": "COMPONENT",
+      "invariants": [
+        "Panel content is not exposed to assistive technology."
+      ]
+    },
+    {
+      "id": "expanded",
+      "label": "Expanded",
+      "lifecycle": "STEADY",
+      "owner": "COMPONENT",
+      "invariants": [
+        "Panel content is exposed and reachable."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "toggle",
+      "kind": "USER_INTENT",
+      "source": "USER",
+      "payload": []
+    }
+  ],
+  "guards": [],
+  "effects": [
+    {
+      "id": "reflect-state",
+      "kind": "FEEDBACK",
+      "description": "The trigger shows whether the panel is open or closed.",
+      "observable": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "open",
+      "from": "collapsed",
+      "event": "toggle",
+      "priority": 1,
+      "to": "expanded",
+      "effects": [
+        "reflect-state"
+      ],
+      "reversible": true,
+      "undoTransitionId": "close"
+    },
+    {
+      "id": "close",
+      "from": "expanded",
+      "event": "toggle",
+      "priority": 1,
+      "to": "collapsed",
+      "effects": [
+        "reflect-state"
+      ],
+      "reversible": true,
+      "undoTransitionId": "open"
+    }
+  ],
+  "motionRefs": [
+    {
+      "transitionId": "open",
+      "motionRef": "motion-disclosure-open"
+    },
+    {
+      "transitionId": "close",
+      "motionRef": "motion-disclosure-close"
+    }
+  ],
+  "assumptions": [
+    "Fixture data: not a real product component."
+  ],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "REVIEWED"
+}

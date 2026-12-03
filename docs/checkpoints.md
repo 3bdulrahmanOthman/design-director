@@ -53,3 +53,7 @@ CP19 — Coverage + Truth + Package Integrity
 ## CP20 — Site Review + Browser Evidence
 
 Optional evidence-bound review of existing websites across declared pages, desktop/mobile viewports, and safe user journeys. See `research/site-review.md` and `schemas/site-review.schema.json`. Deterministic contract validation and a local live browser fixture review pass at this head (live, screenshot-only, and static-source records with hash-verified evidence); production/target-host live review remains external and is not claimed.
+
+## CP21 — Interaction State, Event, and Transition Contracts
+
+Optional behavioral model of a component or flow: states, typed events, guards, effects, and transitions, kept separate from the visual Motion Contract. See `creative/interaction-contracts.md` and `schemas/interaction-contract.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.

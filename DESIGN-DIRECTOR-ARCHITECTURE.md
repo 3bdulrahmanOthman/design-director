@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP20 development head reconciled against the v2.0.1 release baseline; CP13–CP20 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP21 development head reconciled against the v2.0.1 release baseline; CP13–CP21 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2617,6 +2617,7 @@ design-director/
 │   ├── effects.md
 │   ├── illustration.md
 │   ├── image-direction.md
+│   ├── interaction-contracts.md
 │   ├── motion.md
 │   ├── medium-strategy.md
 │   ├── north-star-composition.md
@@ -2714,6 +2715,7 @@ design-director/
 │   ├── audit-coverage.schema.json
 │   ├── design-dials.schema.json
 │   ├── operation-intent.schema.json
+│   ├── interaction-contract.schema.json
 │   ├── site-review.schema.json
 │   ├── visual-metrics.schema.json
 │   └── visual-world.schema.json
@@ -3298,3 +3300,9 @@ The initial source-metrics collector is deliberately narrow and dependency-free:
 Reference Intake follows a strict precedence: accessible user/project references first; idea-only briefs are inferred and researched only when material uncertainty could change a decision; explicit research requests search directly; and users who decline research receive an original direction. The optional one-question prompt is used only for non-trivial work with materially unresolved direction. External research is never a prerequisite.
 
 Site Review is an optional, provider-neutral inspection workflow for existing websites and rendered previews. It composes existing `browser_recon`, `visual_inspection`, and `ux_qa` capabilities, and records page/viewport coverage, safe user journeys, evidence-backed findings, limitations, and disposition in `schemas/site-review.schema.json`. It distinguishes live browser inspection from supplied screenshots and static-source review. Responsive claims require observed desktop and mobile states for every declared page. It complements Whole-Page Review; it does not replace it, and it does not turn the skill into a crawler or runtime.
+
+## Interaction Contracts (CP21)
+
+Interaction Contracts are an optional, provider-neutral behavioral model for a component or flow. `schemas/interaction-contract.schema.json` records states with lifecycle, ownership, and invariants; typed events; guards that read declared payload fields; effects with observable feedback; and transitions with evaluation priority, reversibility, and interruption policy. Guidance is `creative/interaction-contracts.md`; the deterministic gate is `scripts/validate-cp21-interaction-contracts.mjs`.
+
+The contract is separate from the visual Motion Contract in `schemas/motion.schema.json`. Motion stays a presentation layer: a transition may reference a motion record, and a motion record never defines states, events, guards, or transitions. Activation is complexity-driven and requires at least one declared signal, so static artwork and simple graphics do not carry a contract, and it is not a mandatory lifecycle stage. The validator rejects duplicate or unreachable states, undefined events, invalid transition endpoints, contradictory transitions, dead ends, transient states without observable feedback, cancellable states without a cancel path, and reversible transitions without a matching undo. It checks declared records only and does not prove built behavior. UX Judge and Site Review keep ownership of post-hoc inspection.

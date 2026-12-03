@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "id": "interaction-fixture-multistep-form",
+  "designProgramId": "design-fixture-001",
+  "subject": {
+    "kind": "FLOW",
+    "name": "Three step request form"
+  },
+  "activation": {
+    "signals": [
+      "MULTI_STEP",
+      "ASYNC_OPERATION"
+    ],
+    "rationale": "Progress across steps and a final network submission must stay consistent."
+  },
+  "initialStateId": "step-details",
+  "states": [
+    {
+      "id": "step-details",
+      "label": "Details step",
+      "lifecycle": "INITIAL",
+      "owner": "COMPONENT",
+      "invariants": [
+        "Entered values are retained when moving between steps."
+      ]
+    },
+    {
+      "id": "step-address",
+      "label": "Address step",
+      "lifecycle": "STEADY",
+      "owner": "COMPONENT",
+      "invariants": [
+        "Entered values are retained when moving between steps."
+      ]
+    },
+    {
+      "id": "step-review",
+      "label": "Review step",
+      "lifecycle": "STEADY",
+      "owner": "COMPONENT",
+      "invariants": [
+        "Review shows exactly the values that will be submitted."
+      ]
+    },
+    {
+      "id": "submitting",
+      "label": "Submitting",
+      "lifecycle": "TRANSIENT",
+      "owner": "SERVER",
+      "invariants": [
+        "Submit controls are inert while the request is open."
+      ],
+      "interruption": "NOT_INTERRUPTIBLE"
+    },
+    {
+      "id": "submitted",
+      "label": "Submitted",
+      "lifecycle": "TERMINAL",
+      "owner": "SERVER",
+      "invariants": [
+        "The request is recorded exactly once."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "kind": "USER_INTENT",
+      "source": "USER",
+      "payload": [
+        {
+          "name": "fieldsValid",
+          "type": "BOOLEAN",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "kind": "USER_INTENT",
+      "source": "USER",
+      "payload": []
+    },
+    {
+      "id": "submit",
+      "kind": "USER_INTENT",
+      "source": "USER",
+      "payload": []
+    },
+    {
+      "id": "submit-ok",
+      "kind": "SUCCESS",
+      "source": "NETWORK",
+      "payload": []
+    },
+    {
+      "id": "submit-fail",
+      "kind": "FAILURE",
+      "source": "NETWORK",
+      "payload": []
+    }
+  ],
+  "guards": [
+    {
+      "id": "fields-valid",
+      "description": "All fields on the current step pass validation.",
+      "readsPayload": [
+        {
+          "eventId": "next",
+          "field": "fieldsValid"
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "show-field-errors",
+      "kind": "FEEDBACK",
+      "description": "Invalid fields are marked and the first one is announced.",
+      "observable": true
+    },
+    {
+      "id": "show-progress",
+      "kind": "FEEDBACK",
+      "description": "A progress indicator replaces the submit control.",
+      "observable": true
+    },
+    {
+      "id": "send-request",
+      "kind": "REQUEST",
+      "description": "The request is sent once with the reviewed values.",
+      "observable": false
+    },
+    {
+      "id": "show-failure",
+      "kind": "FEEDBACK",
+      "description": "A failure message explains that nothing was submitted.",
+      "observable": true
+    },
+    {
+      "id": "show-confirmation",
+      "kind": "FEEDBACK",
+      "description": "A confirmation shows the submitted request.",
+      "observable": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "details-next-ok",
+      "from": "step-details",
+      "event": "next",
+      "priority": 1,
+      "to": "step-address",
+      "effects": [],
+      "reversible": true,
+      "guard": "fields-valid",
+      "undoTransitionId": "address-back"
+    },
+    {
+      "id": "details-next-invalid",
+      "from": "step-details",
+      "event": "next",
+      "priority": 2,
+      "to": "step-details",
+      "effects": [
+        "show-field-errors"
+      ],
+      "reversible": false
+    },
+    {
+      "id": "address-back",
+      "from": "step-address",
+      "event": "back",
+      "priority": 1,
+      "to": "step-details",
+      "effects": [],
+      "reversible": false
+    },
+    {
+      "id": "address-next-ok",
+      "from": "step-address",
+      "event": "next",
+      "priority": 1,
+      "to": "step-review",
+      "effects": [],
+      "reversible": false,
+      "guard": "fields-valid"
+    },
+    {
+      "id": "address-next-invalid",
+      "from": "step-address",
+      "event": "next",
+      "priority": 2,
+      "to": "step-address",
+      "effects": [
+        "show-field-errors"
+      ],
+      "reversible": false
+    },
+    {
+      "id": "review-back",
+      "from": "step-review",
+      "event": "back",
+      "priority": 1,
+      "to": "step-address",
+      "effects": [],
+      "reversible": false
+    },
+    {
+      "id": "review-submit",
+      "from": "step-review",
+      "event": "submit",
+      "priority": 1,
+      "to": "submitting",
+      "effects": [
+        "show-progress",
+        "send-request"
+      ],
+      "reversible": false
+    },
+    {
+      "id": "submit-succeeds",
+      "from": "submitting",
+      "event": "submit-ok",
+      "priority": 1,
+      "to": "submitted",
+      "effects": [
+        "show-confirmation"
+      ],
+      "reversible": false
+    },
+    {
+      "id": "submit-fails",
+      "from": "submitting",
+      "event": "submit-fail",
+      "priority": 1,
+      "to": "step-review",
+      "effects": [
+        "show-failure"
+      ],
+      "reversible": false
+    }
+  ],
+  "assumptions": [
+    "Fixture data: not a real product flow."
+  ],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "REVIEWED"
+}

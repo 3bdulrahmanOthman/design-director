@@ -21,9 +21,9 @@ A push-triggered GitHub Actions CI run is attached to the inspected main-head co
 
 This proves only that the configured CI workflow completed successfully for that commit. It does not establish CP12 release acceptance or live provider/runtime quality.
 
-The existing release record still declares CP12 release acceptance as NOT_RUN, and its runtime evidence fields remain NOT_RUN. Earlier release records also describe a failed PR run #14. Preserve that failure as historical evidence; distinguish it from the successful push run attached to the later main-head commit.
+The existing release record still declares CP12 release acceptance as NOT_RUN, and its runtime evidence fields remain NOT_RUN. An earlier candidate record for PR #1 described a renderer-security failure as run #14. Preserve that as prior-candidate historical evidence; do not confuse the reused run number with later workflow runs on other commits or PRs.
 
-The following published package documents still describe run #14 as the latest hosted CI result and require a coordinated evidence correction:
+The first documentation pass identified six release-facing mirrors requiring reconciliation:
 - README.md
 - MANIFEST.md
 - evals/CHECKPOINT-LEDGER.md
@@ -31,7 +31,11 @@ The following published package documents still describe run #14 as the latest h
 - docs/release/RELEASE-RESULT.json
 - docs/release/RELEASE-CHECKLIST.md
 
-All six are covered by docs/release/RELEASE-MANIFEST.json. Any coordinated correction must regenerate the release manifest with the canonical builder and validate all resulting hashes. Do not update only one mirror or hand-edit manifest hashes.
+A final consistency review also found two CP12-specific records requiring the same correction:
+- evals/checkpoints/CP12.md
+- evals/checkpoints/CP12/RESULT.md
+
+All eight files are covered by docs/release/RELEASE-MANIFEST.json. Reconcile them as one change, regenerate the release manifest with the canonical builder, and validate all resulting hashes. Do not update only one mirror or hand-edit manifest hashes.
 
 The 1.2.8 feature-coverage and contract-reconciliation records are explicitly indexed in docs/README.md as historical v1.2.x/v2-migration evidence. Their version labels are historical context and should not be changed merely to make them look current.
 

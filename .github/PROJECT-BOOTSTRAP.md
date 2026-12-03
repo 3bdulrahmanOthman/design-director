@@ -30,6 +30,8 @@ REPO="$OWNER/design-director"
 The catalog is `.github/labels.yml`. The following command reads that repository-owned YAML shape and creates missing labels or updates matching labels. `--force` updates metadata without deleting unrelated labels.
 
 ```bash
+set -euo pipefail
+
 awk '
   /^  - name: / {
     if (name != "") printf "%s\t%s\t%s\n", name, color, description
@@ -71,8 +73,11 @@ Do not delete GitHub's default labels or unrelated pre-existing labels.
 Apply the type, priority, and area labels from the issue's verified triage. The comma-separated form is supported by `gh issue edit --add-label`. The cleanup loop removes the generic `enhancement` label only when it is actually present, making this step safe to rerun.
 
 ```bash
+set -euo pipefail
+
 for number in 3 4 5 6 7 8 12 13 14 15 16; do
-  if gh issue view "$number" --repo "$REPO" --json labels --jq '[.labels[].name] | index("enhancement") != null' | grep -qx true; then
+  labels_json="$(gh issue view "$number" --repo "$REPO" --json labels)"
+  if jq -e '.labels | any(.name == "enhancement")' <<< "$labels_json" >/dev/null; then
     gh issue edit "$number" --repo "$REPO" --remove-label enhancement
   fi
 done
@@ -108,12 +113,14 @@ The intended hierarchy is:
 Use the helper below. It reads the parent's existing native `subIssues` and adds only missing children, so rerunning it does not create duplicate relationships.
 
 ```bash
+set -euo pipefail
+
 ensure_subissues() {
   local parent="$1"
   shift
   local current desired missing
 
-  current="$(gh issue view "$parent" --repo "$REPO" --json subIssues --jq '[.subIssues[].number]')"
+  current="$(gh issue view "$parent" --repo "$REPO" --json subIssues --jq '[(.subIssues // [])[] | .number]')"
   desired="$(printf '%s\n' "$@" | jq -R 'tonumber' | jq -s '.')"
   missing="$(jq -nr --argjson current "$current" --argjson desired "$desired" '$desired - $current | map(tostring) | join(",")')"
 
@@ -159,7 +166,13 @@ Set the verified project number:
 PROJECT_NUMBER="<verified-project-number>"
 ```
 
-Link it to the repository if it is not already linked:
+Check whether the Project is already linked to the repository:
+
+```bash
+gh repo view "$REPO" --json projectsV2 --jq '.projectsV2[] | select(.title == "Design Director Roadmap") | {title, number, url}'
+```
+
+Link it only when it is not already linked:
 
 ```bash
 gh project link "$PROJECT_NUMBER" --owner "$OWNER" --repo "$REPO"
@@ -168,6 +181,7 @@ gh project link "$PROJECT_NUMBER" --owner "$OWNER" --repo "$REPO"
 Inspect existing fields before creating fields. Create a field only when it is absent; if a same-name field exists with a different data type or options, stop and reconcile it rather than creating a duplicate.
 
 ```bash
+set -euo pipefail
 gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --limit 100
 ```
 
@@ -194,6 +208,8 @@ Add the 13 active issues and the three PRs that implement this governance/reconc
 The helper checks the current Project item list before adding a URL.
 
 ```bash
+set -euo pipefail
+
 ensure_project_item() {
   local url="$1"
   local items
@@ -215,13 +231,15 @@ for number in 9 10 11; do
 done
 ```
 
-Expected membership after this bootstrap: **13 issues + PRs #9, #10, and #11 = 16 unique items**. If an issue or PR is already present, it must not be added twice. Issue #17 is excluded.
+Expected target membership after this bootstrap: **13 issues + PRs #9, #10, and #11 = 16 unique intended items**. If an issue or PR is already present, it must not be added twice. If an existing Project contains other unrelated items, preserve them and report them; do not delete or archive anything to force a count of 16. Issue #17 is excluded.
 
 ## 6. Populate Priority and Area fields
 
 The issue labels and triage descriptions are the source for these values. Apply the corresponding Project fields after the items have been added.
 
 ```bash
+set -euo pipefail
+
 set_issue_fields() {
   local number="$1" priority="$2" area="$3"
   local url="https://github.com/$REPO/issues/$number"
@@ -257,9 +275,34 @@ Open the existing Project in GitHub and:
 2. Configure the workflow options as `Backlog`, `Ready`, `In Progress`, `In Review`, `Done`, and `Blocked`, preserving a clear meaning for each.
 3. Create or configure a Board view grouped by Status.
 4. Keep a Table view for detailed triage, showing Status, Priority, Area, Assignees, Labels, and Repository.
-5. Set issue statuses to Backlog initially; set PR #9 to Done after confirming it is merged, and PRs #10/#11 to In Review while they remain open. If either PR is already merged, set it to Done instead.
+5. After configuring the options, populate Status values through the CLI:
 
-If the Project UI is unavailable, leave this sub-step explicitly blocked. Do not claim that Status options or the Board view were configured.
+```bash
+set -euo pipefail
+
+set_project_status() {
+  local url="$1" value="$2"
+  gh project item-edit "$PROJECT_NUMBER" --owner "$OWNER" --url "$url" --field "Status" --value "$value"
+}
+
+for number in 1 2 3 4 5 6 7 8 12 13 14 15 16; do
+  set_project_status "https://github.com/$REPO/issues/$number" "Backlog"
+done
+
+set_project_status "https://github.com/$REPO/pull/9" "Done"
+
+for number in 10 11; do
+  if [ "$(gh pr view "$number" --repo "$REPO" --json mergedAt --jq '.mergedAt // empty')" ]; then
+    set_project_status "https://github.com/$REPO/pull/$number" "Done"
+  else
+    set_project_status "https://github.com/$REPO/pull/$number" "In Review"
+  fi
+done
+```
+
+If a previously merged issue should no longer be Backlog, update its Status from the verified issue state rather than leaving stale workflow state.
+
+If the Project UI is unavailable, leave the Status-option and Board-view sub-steps explicitly blocked. Do not claim that they were configured or that the status commands ran.
 
 ## 8. Final verification
 

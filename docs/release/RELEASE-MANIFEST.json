@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 788,
+  "fileCount": 789,
   "files": [
     {
       "path": ".gitattributes",
@@ -24,7 +24,7 @@
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "d193b481a320833de6c63b0618278ad2d6bfbbb6fbf0317fc775fe8cc3ecf148"
+      "sha256": "07aa645b478f814b418a50e2291d81ff309ab58b587cb1c74748e8d126288f6e"
     },
     {
       "path": "LICENSE",
@@ -1619,6 +1619,10 @@
       "sha256": "938563539d2d233c5b44cf87619447a0f580d771788ed957659b7ccf6c809535"
     },
     {
+      "path": "evals/fixtures/package/cp19/systemization-cases.json",
+      "sha256": "e1fec64470ea16a1ae7d424ee6751de130f341900517582139d46efbcb1c5ef4"
+    },
+    {
       "path": "evals/fixtures/package/cp19/valid-package.json",
       "sha256": "ddb2b9224b019debc84993dfdbf78999dc614880f73f88935660fff6da752aa2"
     },
@@ -2248,7 +2252,7 @@
     },
     {
       "path": "qa/final-design-package.md",
-      "sha256": "bebd9e03bb029da3a286cb17f384aa95b3724baec5460394b446c68d711e3d7b"
+      "sha256": "0099859f29f4b649a381ad494a3a3ff152f2dbef011d833a97a409874fe81e28"
     },
     {
       "path": "qa/handoff-fidelity.md",
@@ -2504,7 +2508,7 @@
     },
     {
       "path": "schemas/design-package.schema.json",
-      "sha256": "e1e7d775cc0c547ffdaf7b8eff1da8977ea9725e0f457d1af050aebcf22a4b0b"
+      "sha256": "3ca70eba6d56cce9deb90369796333de70d3b8150f9fc4fbe48bf69f3098695b"
     },
     {
       "path": "schemas/design-program.schema.json",
@@ -2788,7 +2792,7 @@
     },
     {
       "path": "scripts/validate-cp19-package-integrity.mjs",
-      "sha256": "c73b745a96e20f5770890142dd700c044eadc04e66d520577f9de791dbc650fe"
+      "sha256": "534d45366dbc3125d85db813bb6572b7756fb7c30b7c77917d173b2556376292"
     },
     {
       "path": "scripts/validate-cp2-capability-layer.mjs",

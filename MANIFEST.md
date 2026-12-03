@@ -111,7 +111,7 @@ The appropriate deliverable is task-specific; not every task requires a Design S
 
 ## Checkpoints
 
-CP0–CP12 document the staged release lineage. CP13–CP20 record post-release contract/design-engine hardening. For the current integrated candidate, CP3 is recorded as `PASS (contract-level)`, CP17 as `PASS (contract + deterministic routing harness)`, CP20 as `PASS (contract + deterministic semantic validator + local fixture review)`, and CP12 release acceptance is `NOT_RUN` (see the checkpoint ledger and release result). The latest hosted CI run (#14) failed in `renderer-security`; no green hosted CI is claimed. CP10 live quality/resource/pairwise execution, CP11 target-runtime stress execution, and live provider/runtime evidence remain `NOT_RUN` until observed in a capable host runtime.
+CP0–CP12 document the staged release lineage. CP13–CP20 record post-release contract/design-engine hardening. For the current integrated candidate, CP3 is recorded as `PASS (contract-level)`, CP17 as `PASS (contract + deterministic routing harness)`, CP20 as `PASS (contract + deterministic semantic validator + local fixture review)`, and CP12 release acceptance is `NOT_RUN` (see the checkpoint ledger and release result). The inspected `main` commit `85f0bbac151b266543fdc6b4d51a1346670d6af0` passed push-triggered CI run #2 (run ID `46958939385`). Earlier PR run #14 failed in `renderer-security` and remains historical evidence; it is not the result for that main-head commit. CP10 live quality/resource/pairwise execution, CP11 target-runtime stress execution, and live provider/runtime evidence remain `NOT_RUN` until observed in a capable host runtime.
 
 ## Package integrity
 

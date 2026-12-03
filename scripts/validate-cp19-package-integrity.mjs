@@ -65,6 +65,58 @@ function sameSet(a, b) {
 }
 function uniq(a) { return [...new Set(a)]; }
 
+function systemizationErrors(pkg, label) {
+  const outputPolicy = outputs[pkg.outputClass]?.systemization;
+  const finalStatus = ['APPROVED', 'HANDOFF_READY'].includes(pkg.status);
+  const systemization = systemizationErrors(pkg, label);
+  for (const issue of systemization) fail(issue);
+  const systemizationOk = systemization.length === 0;
+  const out = [];
+  const failSystemization = (reason) => out.push(`${label}:systemization:${reason}`);
+  const hasRefs = (value) => Array.isArray(value) && value.length > 0 && value.every((x) => typeof x === 'string' && x.trim().length > 0);
+  const designSystem = pkg.designSystem;
+
+  if (!['REQUIRED', 'TASK_APPROPRIATE', 'NOT_REQUIRED'].includes(outputPolicy)) {
+    failSystemization(`unknown-policy:${outputPolicy ?? 'missing'}`);
+    return out;
+  }
+  if (!finalStatus || outputPolicy === 'NOT_REQUIRED') return out;
+
+  if (!designSystem || typeof designSystem !== 'object' || Array.isArray(designSystem)) {
+    failSystemization('missing-explicit-record');
+    return out;
+  }
+
+  if (outputPolicy === 'REQUIRED') {
+    if (designSystem.status !== 'APPROVED') failSystemization('required-status-must-be-APPROVED');
+    if (typeof designSystem.documentRef !== 'string' || !designSystem.documentRef.trim()) failSystemization('required-document-ref');
+    if (!hasRefs(designSystem.decisionRefs)) failSystemization('required-decision-refs');
+    if (!hasRefs(designSystem.evidenceRefs)) failSystemization('required-evidence-refs');
+    if (designSystem.status === 'NOT_APPLICABLE') failSystemization('required-cannot-be-NOT_APPLICABLE');
+    return out;
+  }
+
+  if (designSystem.status === 'NOT_APPLICABLE') {
+    if (typeof designSystem.applicabilityReason !== 'string' || !designSystem.applicabilityReason.trim()) {
+      failSystemization('task-appropriate-not-applicable-needs-reason');
+    }
+    if (!hasRefs(designSystem.applicabilityEvidenceRefs)) {
+      failSystemization('task-appropriate-not-applicable-needs-evidence');
+    }
+    return out;
+  }
+
+  if (!['COMPILED', 'APPROVED'].includes(designSystem.status)) {
+    failSystemization('task-appropriate-needs-COMPILED-or-APPROVED-or-evidenced-NOT_APPLICABLE');
+  }
+  if (typeof designSystem.documentRef !== 'string' || !designSystem.documentRef.trim()) {
+    failSystemization('task-appropriate-document-ref');
+  }
+  if (!hasRefs(designSystem.decisionRefs)) failSystemization('task-appropriate-decision-refs');
+  return out;
+}
+
+
 for (const f of [
   'schemas/design-package.schema.json','schemas/coverage-record.schema.json','schemas/claim.schema.json','schemas/package-integrity.schema.json',
   'registries/output-classes.json','registries/package-integrity.json','qa/design-coverage.md','qa/claim-integrity.md','qa/final-design-package.md',
@@ -104,6 +156,17 @@ for (const f of packageFiles) {
   try { p = json(f); } catch (e) { fail(`${f}:json:${e.message}`); continue; }
   for (const e of validateSchema(p, packageSchema)) fail(`${f}:schema:${e}`);
 }
+
+
+const systemizationFixtures = json('evals/fixtures/package/cp19/systemization-cases.json');
+for (const item of systemizationFixtures.cases) {
+  const actual = systemizationErrors(item.package, `systemization-fixture:${item.id}`);
+  const passed = actual.length === 0;
+  if (item.expected === 'PASS' && !passed) fail(`systemization-fixture:${item.id}:unexpected-block:${actual.join(',')}`);
+  if (item.expected === 'BLOCK' && passed) fail(`systemization-fixture:${item.id}:unexpected-pass`);
+  if (!['PASS', 'BLOCK'].includes(item.expected)) fail(`systemization-fixture:${item.id}:invalid-expectation`);
+}
+if (systemizationFixtures.cases.length < 8) fail('systemization-fixtures:insufficient-coverage');
 
 function recompute(pkg, label) {
   const cls = pkg.outputClass;
@@ -160,6 +223,7 @@ function recompute(pkg, label) {
 
   const recomputed = {
     requiredQa: qaOk,
+    systemization: systemizationOk,
     coverage: coverageOk,
     claims: claimsOk,
     artifacts: artifactsOk,

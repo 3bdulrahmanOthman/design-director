@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP21 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP22 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -140,6 +140,12 @@
       "name": "Interaction State, Event, and Transition Contracts",
       "phase": "interaction-contracts",
       "purpose": "optional provider-neutral behavioral model of components and flows (states, events, guards, transitions, effects) validated deterministically and kept separate from the visual motion contract"
+    },
+    {
+      "id": "CP22",
+      "name": "Interaction Resilience Contracts",
+      "phase": "interaction-resilience",
+      "purpose": "optional recovery, keyboard, focus, and accessibility subcontract that references Interaction Contract ids, validated deterministically without duplicating post-hoc review"
     }
   ],
   "cp6NewFiles": [
@@ -321,5 +327,17 @@
     "evals/checkpoints/CP21/EVAL.md",
     "evals/checkpoints/CP21/RESULT.md",
     "evals/checkpoints/CP21/DECISIONS.md"
+  ],
+  "cp22NewFiles": [
+    "schemas/interaction-resilience.schema.json",
+    "templates/interaction-resilience.json",
+    "scripts/validate-cp22-interaction-resilience.mjs",
+    "evals/fixtures/interaction-resilience/README.md",
+    "evals/fixtures/interaction-resilience/expectations.json",
+    "evals/checkpoints/CP22.md",
+    "evals/checkpoints/CP22/SPEC.md",
+    "evals/checkpoints/CP22/EVAL.md",
+    "evals/checkpoints/CP22/RESULT.md",
+    "evals/checkpoints/CP22/DECISIONS.md"
   ]
 }

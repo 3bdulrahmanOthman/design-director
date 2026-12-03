@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interaction Resilience Contract",
+  "description": "Recovery and accessibility subcontracts for one Interaction Contract. Refers to its states and transitions by stable id and never redefines them. Reduced-motion entries link to the Motion Contract and never carry motion values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "contractRef",
+    "applicability",
+    "recovery",
+    "accessibility",
+    "assumptions",
+    "limitations",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recovery",
+        "accessibility"
+      ],
+      "properties": {
+        "recovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applies",
+            "reason"
+          ],
+          "properties": {
+            "applies": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        },
+        "accessibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applies",
+            "reason"
+          ],
+          "properties": {
+            "applies": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stateCoverage",
+        "operations"
+      ],
+      "properties": {
+        "stateCoverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stateId",
+              "kind"
+            ],
+            "properties": {
+              "stateId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "LOADING",
+                  "EMPTY",
+                  "SUCCESS",
+                  "ERROR",
+                  "OFFLINE",
+                  "TIMEOUT",
+                  "PERMISSION"
+                ]
+              }
+            }
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "stateId",
+              "failureTransitionIds",
+              "recoveryPaths",
+              "idempotency"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"
+              },
+              "stateId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "failureTransitionIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "recoveryPaths": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "transitionId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "RETRY",
+                        "CANCEL",
+                        "EXIT"
+                      ]
+                    },
+                    "transitionId": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "idempotency": {
+                "enum": [
+                  "IDEMPOTENT",
+                  "KEYED",
+                  "NOT_IDEMPOTENT"
+                ]
+              },
+              "retryNotApplicableReason": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stateAccess",
+        "transitionAccess",
+        "reducedMotion"
+      ],
+      "properties": {
+        "stateAccess": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stateId",
+              "accessibleName",
+              "role"
+            ],
+            "properties": {
+              "stateId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accessibleName": {
+                "type": "string",
+                "minLength": 2
+              },
+              "role": {
+                "type": "string",
+                "minLength": 2
+              },
+              "exposedState": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        },
+        "transitionAccess": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "transitionId",
+              "focus",
+              "announcement"
+            ],
+            "properties": {
+              "transitionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "POINTER",
+                    "TOUCH",
+                    "KEYBOARD",
+                    "VOICE"
+                  ]
+                }
+              },
+              "keys": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "focus": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "behavior"
+                ],
+                "properties": {
+                  "behavior": {
+                    "enum": [
+                      "RETAIN",
+                      "MOVE",
+                      "RESTORE",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 2
+                  }
+                }
+              },
+              "announcement": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "NONE",
+                      "POLITE",
+                      "ASSERTIVE"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reducedMotion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "transitionId",
+              "motionRef",
+              "behavior"
+            ],
+            "properties": {
+              "transitionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "motionRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "behavior": {
+                "enum": [
+                  "SUBSTITUTE_STATIC",
+                  "REDUCE",
+                  "NONE_NEEDED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REVIEWED"
+      ]
+    }
+  }
+}

@@ -38,6 +38,18 @@ Contradiction is decided by order, not by guessing: for one `(from, event)` pair
 
 ## Limits
 
-The validator reasons over the declared record only. It does not prove that a built interface behaves as declared, that guards are logically exclusive, or that a runtime implements the contract. Behavior observed in a rendered artifact still belongs to UX Judge, accessibility review, and Site Review. Recovery coverage, keyboard, focus, and accessibility semantics are defined by a separate subcontract (issue #16) that references these state and transition ids.
+The validator reasons over the declared record only. It does not prove that a built interface behaves as declared, that guards are logically exclusive, or that a runtime implements the contract. Behavior observed in a rendered artifact still belongs to UX Judge, accessibility review, and Site Review. Recovery coverage, keyboard, focus, and accessibility semantics live in the separate resilience subcontract described below.
+
+## Resilience subcontract (recovery, keyboard, focus, accessibility)
+
+An Interaction Resilience record (`schemas/interaction-resilience.schema.json`, template `templates/interaction-resilience.json`, gate `scripts/validate-cp22-interaction-resilience.mjs`) refers to one Interaction Contract by id and adds what the happy path leaves out. It refers to states and transitions by stable id and never redefines them.
+
+Applicability is explicit. Recovery applies when the contract has an asynchronous operation, a transient state, or a failure event. Accessibility applies when a transition is driven by user intent. A section that does not apply carries a reason and no content, so static artwork and simple components never receive runtime states.
+
+- **Recovery**: state coverage (loading, empty, success, error, offline, timeout, permission) where it applies; for each asynchronous operation, its failure transitions, a retry, cancel, or exit path, and its idempotency expectation. A non-idempotent operation does not get a retry path.
+- **Accessibility**: an accessible name and role per state; keyboard keys, focus behavior (retain, move, restore), and an announcement per transition; announcements for loading, success, and failure changes; focus management for step changes in multi-step flows.
+- **Reduced motion**: a link to the Motion Contract id plus a behavior choice. The record carries no duration or easing and never replaces `schemas/motion.schema.json`.
+
+The gate rejects an unreachable error state, an operation with no retry or no cancel path, a pointer-only interaction, a silent failure or loading change, unmanaged focus in a multi-step flow, a missing reduced-motion link, and recovery content on a record that says it does not apply. It checks declared records only. UX Judge, accessibility review, and Site Review keep ownership of rendered keyboard, focus, and screen-reader inspection; this record is the authored intent they review against.
 
 Downstream implementation stays outside this skill. Do not turn a contract into framework code here.

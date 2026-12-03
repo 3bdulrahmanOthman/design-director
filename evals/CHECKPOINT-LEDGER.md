@@ -1,6 +1,6 @@
 # Checkpoint Ledger — design-director 2.1.0
 
-v2.1.0 release checkpoint lineage. The previous public v1.0.0 tree remains the historical baseline; CP0–CP12 document the staged v2 rewrite and release line; CP13–CP21 document the post-release contract/design-engine hardening line.
+v2.1.0 release checkpoint lineage. The previous public v1.0.0 tree remains the historical baseline; CP0–CP12 document the staged v2 rewrite and release line; CP13–CP22 document the post-release contract/design-engine hardening line.
 
 Canonical checkpoint identity: `evals/checkpoints/canonical-map.json` (validated by `scripts/run-checkpoints.mjs`).
 
@@ -28,6 +28,7 @@ Canonical checkpoint identity: `evals/checkpoints/canonical-map.json` (validated
 | CP19 | PASS (contract + deterministic package-integrity harness) | coverage + claim + package-integrity schemas + negative fixtures | final status is fail-closed on coverage, truth, QA, artifacts, gates, evaluation, and delivery |
 | CP20 | PASS (contract + deterministic semantic validator + local live fixture review) | Site Review schema + page/viewport/journey evidence contract + semantic validator | local live fixture review, screenshot-only review, static-source review, and negative invariants executed; production live review external |
 | CP21 | PASS (contract + deterministic semantic validator + fixtures) | Interaction Contract schema + state/event/guard/transition semantics + motion separation | three positive and nineteen negative fixtures executed; no built-interface behavior is claimed |
+| CP22 | PASS | Recovery, keyboard, focus, and accessibility subcontract referencing Interaction Contract ids | three positive and sixteen negative bundles executed; no built-interface behavior is claimed |
 
 Current candidate status at the inspected main-head baseline: CP3 = PASS (contract-level, maintainer-recorded); CP12 = NOT_RUN (current release acceptance not completed); CP17 = PASS (contract + deterministic routing harness, maintainer-recorded); CP20 = PASS (contract + deterministic semantic validator + local fixture review, maintainer-recorded). The prior CP12 `PASS` is historical baseline evidence, not current release approval.
 

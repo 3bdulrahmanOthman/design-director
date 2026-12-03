@@ -57,6 +57,10 @@
     "interaction": {
       "path": "interaction",
       "role": "phase-local validation fixtures for the CP21 Interaction Contract; never loaded during normal design"
+    },
+    "interaction-resilience": {
+      "path": "interaction-resilience",
+      "role": "phase-local validation fixtures for the CP22 Interaction Resilience contract; never loaded during normal design"
     }
   },
   "rules": [

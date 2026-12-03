@@ -1,0 +1,191 @@
+{
+  "contract": {
+    "schemaVersion": 1,
+    "id": "interaction-fixture-disclosure",
+    "designProgramId": "design-fixture-001",
+    "subject": {
+      "kind": "COMPONENT",
+      "name": "Disclosure panel"
+    },
+    "activation": {
+      "signals": [
+        "STATEFUL_COMPONENT"
+      ],
+      "rationale": "The panel owns open and closed state that surrounding layout depends on."
+    },
+    "initialStateId": "collapsed",
+    "states": [
+      {
+        "id": "collapsed",
+        "label": "Collapsed",
+        "lifecycle": "INITIAL",
+        "owner": "COMPONENT",
+        "invariants": [
+          "Panel content is not exposed to assistive technology."
+        ]
+      },
+      {
+        "id": "expanded",
+        "label": "Expanded",
+        "lifecycle": "STEADY",
+        "owner": "COMPONENT",
+        "invariants": [
+          "Panel content is exposed and reachable."
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "toggle",
+        "kind": "USER_INTENT",
+        "source": "USER",
+        "payload": []
+      }
+    ],
+    "guards": [],
+    "effects": [
+      {
+        "id": "reflect-state",
+        "kind": "FEEDBACK",
+        "description": "The trigger shows whether the panel is open or closed.",
+        "observable": true
+      }
+    ],
+    "transitions": [
+      {
+        "id": "open",
+        "from": "collapsed",
+        "event": "toggle",
+        "priority": 1,
+        "to": "expanded",
+        "effects": [
+          "reflect-state"
+        ],
+        "reversible": true,
+        "undoTransitionId": "close"
+      },
+      {
+        "id": "close",
+        "from": "expanded",
+        "event": "toggle",
+        "priority": 1,
+        "to": "collapsed",
+        "effects": [
+          "reflect-state"
+        ],
+        "reversible": true,
+        "undoTransitionId": "open"
+      }
+    ],
+    "motionRefs": [
+      {
+        "transitionId": "open",
+        "motionRef": "motion-disclosure-open"
+      },
+      {
+        "transitionId": "close",
+        "motionRef": "motion-disclosure-close"
+      }
+    ],
+    "assumptions": [
+      "Fixture data: not a real product component."
+    ],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "REVIEWED"
+  },
+  "record": {
+    "schemaVersion": 1,
+    "id": "resilience-fixture-disclosure",
+    "designProgramId": "design-fixture",
+    "contractRef": {
+      "id": "interaction-fixture-disclosure"
+    },
+    "applicability": {
+      "recovery": {
+        "applies": false,
+        "reason": "The disclosure toggles local state with no asynchronous or failure-prone operation."
+      },
+      "accessibility": {
+        "applies": true,
+        "reason": "The toggle is operated by user intent and must work without a pointer."
+      }
+    },
+    "assumptions": [
+      "Synthetic fixture; no real product behavior is claimed."
+    ],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT",
+    "recovery": {
+      "stateCoverage": [],
+      "operations": []
+    },
+    "accessibility": {
+      "stateAccess": [
+        {
+          "stateId": "collapsed",
+          "accessibleName": "Details",
+          "role": "button"
+        },
+        {
+          "stateId": "expanded",
+          "accessibleName": "Details",
+          "role": "button"
+        }
+      ],
+      "transitionAccess": [
+        {
+          "transitionId": "open",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        },
+        {
+          "transitionId": "close",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        }
+      ],
+      "reducedMotion": [
+        {
+          "transitionId": "open",
+          "motionRef": "motion-disclosure-open",
+          "behavior": "REDUCE"
+        },
+        {
+          "transitionId": "close",
+          "motionRef": "motion-disclosure-close",
+          "behavior": "REDUCE"
+        }
+      ]
+    }
+  }
+}

@@ -57,3 +57,7 @@ Optional evidence-bound review of existing websites across declared pages, deskt
 ## CP21 — Interaction State, Event, and Transition Contracts
 
 Optional behavioral model of a component or flow: states, typed events, guards, effects, and transitions, kept separate from the visual Motion Contract. See `creative/interaction-contracts.md` and `schemas/interaction-contract.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.
+
+## CP22 — Interaction Resilience Contracts
+
+Optional recovery, keyboard, focus, and accessibility subcontract that references Interaction Contract ids and links to, but does not replace, the Motion Contract. See `creative/interaction-contracts.md` and `schemas/interaction-resilience.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.

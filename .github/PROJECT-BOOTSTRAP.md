@@ -68,25 +68,31 @@ Do not delete GitHub's default labels or unrelated pre-existing labels.
 
 ## 2. Apply issue triage labels
 
-Apply the type, priority, and area labels from the issue's verified triage. The comma-separated form is supported by `gh issue edit --add-label`. Remove the generic `enhancement` label from items whose more precise type is `feature` or `epic`.
+Apply the type, priority, and area labels from the issue's verified triage. The comma-separated form is supported by `gh issue edit --add-label`. The cleanup loop removes the generic `enhancement` label only when it is actually present, making this step safe to rerun.
 
 ```bash
+for number in 3 4 5 6 7 8 12 13 14 15 16; do
+  if gh issue view "$number" --repo "$REPO" --json labels --jq '[.labels[].name] | index("enhancement") != null' | grep -qx true; then
+    gh issue edit "$number" --repo "$REPO" --remove-label enhancement
+  fi
+done
+
 gh issue edit 1 --repo "$REPO" --add-label "bug,priority:p0,area:qa"
 gh issue edit 2 --repo "$REPO" --add-label "documentation,priority:p0,area:release"
 
-gh issue edit 3 --repo "$REPO" --add-label "epic,priority:p1,area:system-intelligence" --remove-label enhancement
-gh issue edit 4 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence" --remove-label enhancement
-gh issue edit 5 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence" --remove-label enhancement
-gh issue edit 6 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence" --remove-label enhancement
+gh issue edit 3 --repo "$REPO" --add-label "epic,priority:p1,area:system-intelligence"
+gh issue edit 4 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence"
+gh issue edit 5 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence"
+gh issue edit 6 --repo "$REPO" --add-label "feature,priority:p1,area:system-intelligence"
 
-gh issue edit 7 --repo "$REPO" --add-label "epic,priority:p1,area:experience-architecture" --remove-label enhancement
-gh issue edit 8 --repo "$REPO" --add-label "epic,priority:p1,area:interaction" --remove-label enhancement
+gh issue edit 7 --repo "$REPO" --add-label "epic,priority:p1,area:experience-architecture"
+gh issue edit 8 --repo "$REPO" --add-label "epic,priority:p1,area:interaction"
 
-gh issue edit 12 --repo "$REPO" --add-label "feature,priority:p1,area:experience-architecture" --remove-label enhancement
-gh issue edit 13 --repo "$REPO" --add-label "feature,priority:p1,area:experience-architecture" --remove-label enhancement
-gh issue edit 14 --repo "$REPO" --add-label "feature,priority:p2,area:experience-architecture" --remove-label enhancement
-gh issue edit 15 --repo "$REPO" --add-label "feature,priority:p1,area:interaction" --remove-label enhancement
-gh issue edit 16 --repo "$REPO" --add-label "feature,priority:p1,area:interaction" --remove-label enhancement
+gh issue edit 12 --repo "$REPO" --add-label "feature,priority:p1,area:experience-architecture"
+gh issue edit 13 --repo "$REPO" --add-label "feature,priority:p1,area:experience-architecture"
+gh issue edit 14 --repo "$REPO" --add-label "feature,priority:p2,area:experience-architecture"
+gh issue edit 15 --repo "$REPO" --add-label "feature,priority:p1,area:interaction"
+gh issue edit 16 --repo "$REPO" --add-label "feature,priority:p1,area:interaction"
 ```
 
 Do not label closed duplicate Issue #17 as active work. It remains a duplicate of #16.

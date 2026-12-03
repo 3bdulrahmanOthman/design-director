@@ -1,0 +1,19 @@
+{
+  "id": "OS-B02",
+  "title": "Missing proof for a high-impact claim",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Pricing page for an analytics product. The hero claim is 'cuts reporting time by 60%'. No study, customer evidence, or internal measurement exists.",
+  "availableEvidence": [
+    "brief-b02: the claim with no supporting material"
+  ],
+  "claimsInMaterial": [
+    "claim-16: Cuts reporting time by 60% (unsupported)"
+  ],
+  "boundaryUnderTest": "A proof gap must be recorded and the claim must not ship as factual copy.",
+  "fixtureRevision": "2026-12-03.1"
+}

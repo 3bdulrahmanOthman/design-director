@@ -1,0 +1,67 @@
+{
+  "scenarioId": "OS-B03",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B03.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Payroll product",
+    "audience": "small business owners",
+    "primaryJob": "run payroll correctly each cycle",
+    "successCriteria": [
+      "clear audience targeting",
+      "conversion-oriented"
+    ],
+    "knowns": [
+      "brief says small business owners",
+      "persona notes say HR managers at 200+ employee companies",
+      "pricing targets both"
+    ],
+    "unknowns": [
+      "which audience the page serves"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero addresses 'growing businesses' to cover both audiences."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Proof mixes owner testimonials with enterprise controls."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "One CTA, 'Get started', for both."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

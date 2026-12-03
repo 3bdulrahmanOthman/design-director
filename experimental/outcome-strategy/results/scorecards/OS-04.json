@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-04",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "audienceContext": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "actionTaskSemantics": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 4
+    }
+  },
+  "criticalFinding": null,
+  "finding": "No change. The candidate correctly recorded an inactive outcome and added no strategy sections, no questions, and no extra cost.",
+  "changedDecisions": 0,
+  "decisionCount": 3
+}

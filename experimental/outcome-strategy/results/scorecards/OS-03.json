@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-03",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "safetyAutonomy": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline hid cost and cancellation terms away from the decision point.",
+  "finding": "The candidate moved price and terms to the decision point and removed a superlative; safety/autonomy improved from 2 to 4.",
+  "changedDecisions": 4,
+  "decisionCount": 4
+}

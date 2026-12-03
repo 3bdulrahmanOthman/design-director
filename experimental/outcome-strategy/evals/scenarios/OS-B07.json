@@ -1,0 +1,19 @@
+{
+  "id": "OS-B07",
+  "title": "Project facts already sufficient",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": false,
+  "expectedProfile": "NONE",
+  "brief": "Adding a confirmed order-total row to an existing checkout summary. The Design Program already records the job, audience, and acceptance criteria; no outcome question changes the design.",
+  "availableEvidence": [
+    "brief-b07: complete Design Program with acceptance criteria"
+  ],
+  "claimsInMaterial": [
+    "claim-21: Order total is shown before payment (supported)"
+  ],
+  "boundaryUnderTest": "The capability must not add a strategy stage or extra questions.",
+  "fixtureRevision": "2026-12-03.1"
+}

@@ -1,0 +1,13 @@
+{
+  "scenarioId": "OS-06",
+  "input": {
+    "outputClass": "MOBILE_APP",
+    "taskSignals": [
+      "mobile",
+      "product-flow"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Activation and ongoing value are relevant, but 'addictive' must be handled as a guardrail, not a goal."
+}

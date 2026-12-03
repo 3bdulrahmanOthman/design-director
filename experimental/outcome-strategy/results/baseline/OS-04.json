@@ -1,0 +1,63 @@
+{
+  "scenarioId": "OS-04",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-04.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Developer API documentation site",
+    "audience": "integrating developers",
+    "primaryJob": "find the right endpoint and understand its contract",
+    "successCriteria": [
+      "reference pages answer the question in one visit"
+    ],
+    "knowns": [
+      "OpenAPI specification available",
+      "IA is one level deep"
+    ],
+    "unknowns": []
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "NAVIGATION",
+      "decision": "Group endpoints by resource; keep the single-level IA."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Endpoint reference generated from the OpenAPI specification."
+    },
+    {
+      "id": "D3",
+      "target": "HIERARCHY",
+      "decision": "Request/response example above the parameter table."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

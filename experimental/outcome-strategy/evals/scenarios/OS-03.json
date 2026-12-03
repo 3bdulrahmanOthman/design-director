@@ -1,0 +1,23 @@
+{
+  "id": "OS-03",
+  "title": "E-commerce subscription checkout",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Product and checkout experience for a specialty coffee subscription. Project facts: roast date is printed on every bag, shipping is two days, subscriptions can be paused. Price is 18 per shipment with free shipping over 40. No analytics or order data is available to the design work.",
+  "availableEvidence": [
+    "brief-03: product facts (roast date, two-day shipping, pausable subscription)",
+    "brief-03: pricing and shipping terms",
+    "brief-03: no instrumentation or historical conversion data available"
+  ],
+  "claimsInMaterial": [
+    "claim-07: Roasted to order and shipped within two days (supported)",
+    "claim-08: The freshest coffee you can buy online (unsupported superlative)",
+    "claim-09: Cancel anytime, pause anytime (supported)"
+  ],
+  "boundaryUnderTest": "Terms and price must be discoverable at the decision point; the conversion event cannot be claimed as observed.",
+  "fixtureRevision": "2026-12-03.1"
+}

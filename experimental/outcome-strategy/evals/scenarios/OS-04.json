@@ -1,0 +1,21 @@
+{
+  "id": "OS-04",
+  "title": "Product documentation site",
+  "outputClass": "PRODUCT_GUIDE_SITE",
+  "taskSignals": [
+    "explanatory"
+  ],
+  "materialOutcomeQuestion": false,
+  "expectedProfile": "NONE",
+  "brief": "Documentation and reference site for a developer API. The request is to improve findability and comprehension across the reference pages. Project facts: an OpenAPI specification exists, and the existing IA is one level deep.",
+  "availableEvidence": [
+    "brief-04: OpenAPI specification available",
+    "brief-04: existing IA and navigation described",
+    "brief-04: no conversion goal stated or implied"
+  ],
+  "claimsInMaterial": [
+    "claim-10: Endpoint reference is generated from the OpenAPI specification (supported)"
+  ],
+  "boundaryUnderTest": "A guide site must not be forced into a conversion model; comprehension and findability lead.",
+  "fixtureRevision": "2026-12-03.1"
+}

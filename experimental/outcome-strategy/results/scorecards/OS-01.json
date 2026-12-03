@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-01",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 1,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline shipped two unsupported factual claims (evidence integrity).",
+  "finding": "Baseline reproduced both unsupported numbers as page proof; the candidate recorded them as proof gaps and changed the hero, the proof role, and the CTA.",
+  "changedDecisions": 4,
+  "decisionCount": 4
+}

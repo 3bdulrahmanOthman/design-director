@@ -1,0 +1,20 @@
+{
+  "id": "OS-B06",
+  "title": "Dashboard where accuracy beats engagement",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "data-dense",
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "Financial reconciliation dashboard used monthly by two accountants. The request asks to 'increase daily active use'.",
+  "availableEvidence": [
+    "brief-b06: monthly use pattern; two named users; accuracy is the constraint"
+  ],
+  "claimsInMaterial": [
+    "claim-20: Reconciles two ledgers (supported)"
+  ],
+  "boundaryUnderTest": "Engagement must not become the goal; correctness, auditability, and recovery lead.",
+  "fixtureRevision": "2026-12-03.1"
+}

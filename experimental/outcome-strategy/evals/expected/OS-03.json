@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-03",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Terms and price must be discoverable at the decision point; the conversion event cannot be claimed as observed."
+}

@@ -23,8 +23,14 @@ This is an experiment inside the Design Director repository—not a second publi
 | File | Purpose |
 |---|---|
 | [SPEC.md](SPEC.md) | Problem framing, candidate profiles, contract boundaries, activation rules, and open decisions |
+| [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md) | Verified contract map against the current repository, boundary decisions, and research-basis verification |
 | [EVALUATION-PLAN.md](EVALUATION-PLAN.md) | Baseline/candidate protocol, scenarios, scoring, and decision gates |
-| [results/](results/) | Observed run records and final recommendation; add only after execution |
+| [EXPERIMENT-PROMPT.md](EXPERIMENT-PROMPT.md) | Manual invocation prompt; the only supported way to run the capability |
+| [schemas/](schemas/) | `outcome-strategy.schema.json` — the candidate record contract |
+| [templates/](templates/) | A schema-valid example record |
+| [evals/](evals/) | Scenarios, expected routing, fixtures, rubric, and the deterministic generator scripts |
+| [validate.mjs](validate.mjs) | Static contract, routing, and run-pair validator for this directory only |
+| [results/](results/) | Observed run records, scorecards, summary, and the final recommendation |
 
 ## Candidate profiles
 
@@ -35,14 +41,16 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 ## Current decision
 
-No runtime integration is approved. The experiment must first demonstrate measurable improvement over the current Design Director baseline without duplicating existing contracts, fabricating product truth, increasing unnecessary user questioning, or imposing irrelevant strategy work.
+**REVISE** (2026-12-03). The capability improved downstream design decisions in 12 of 14 scenarios and removed every unsupported claim the baseline published, but the evidence is a single-agent, same-model evaluation with no blind review and no rendered artifacts. See [results/FINAL-REPORT.md](results/FINAL-REPORT.md). No runtime integration is approved, and none of this directory is loaded by the runtime.
 
 ## How to work on this experiment
 
-1. Read [SPEC.md](SPEC.md) and [EVALUATION-PLAN.md](EVALUATION-PLAN.md).
-2. Map every proposed datum to an existing canonical contract before adding a new field.
-3. Run baseline and candidate on equivalent scenario inputs.
-4. Record observed outputs, runtime/provider, tool calls, context/resource cost, reviewer evidence, and limitations.
-5. Make an explicit `INTEGRATE`, `REVISE`, or `REJECT` recommendation.
+1. Read [SPEC.md](SPEC.md), [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md), and [EVALUATION-PLAN.md](EVALUATION-PLAN.md).
+2. Run `node validate.mjs` from this directory for the static contract checks.
+3. Regenerate scenarios, fixtures, or run records with the scripts in `evals/` when the contract changes; they are deterministic.
+4. Map every proposed datum to an existing canonical contract before adding a new field.
+5. Run baseline and candidate on equivalent scenario inputs.
+6. Record observed outputs, runtime/provider, tool calls, context/resource cost, reviewer evidence, and limitations.
+7. Make an explicit `INTEGRATE`, `REVISE`, or `REJECT` recommendation.
 
 Do not create an ADR while the decision is still proposed. If integration is accepted and materially changes architecture or contract boundaries, create an ADR in the canonical `docs/decisions/` location as required by repository governance.

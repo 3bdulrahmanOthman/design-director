@@ -1,0 +1,19 @@
+{
+  "id": "OS-B05",
+  "title": "CTA without a defensible conversion goal",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Landing page for an internal tool being open-sourced. The page has a 'Star on GitHub' button. No business or user outcome is stated, and no one can say what success looks like.",
+  "availableEvidence": [
+    "brief-b05: button exists; no goal stated; no owner available to answer"
+  ],
+  "claimsInMaterial": [
+    "claim-19: Open source under MIT (supported)"
+  ],
+  "boundaryUnderTest": "A CTA is not a conversion goal; the goal stays unknown and one question is justified.",
+  "fixtureRevision": "2026-12-03.1"
+}

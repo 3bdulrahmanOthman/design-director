@@ -1,0 +1,172 @@
+{
+  "scenarioId": "OS-B06",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B06.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Financial reconciliation dashboard",
+    "audience": "two named accountants",
+    "primaryJob": "reconcile two ledgers at month end",
+    "successCriteria": [
+      "increase daily active use"
+    ],
+    "knowns": [
+      "monthly use pattern",
+      "two users",
+      "accuracy is the constraint"
+    ],
+    "unknowns": []
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b06",
+    "designProgramId": "dp-os-b06",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Interactive product where the definition of a successful task was not recorded in the Design Program.",
+      "evidenceRefs": [
+        "dp-os-b06"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": {
+      "userJobRef": "designProgram.primaryJob",
+      "desiredOutcome": {
+        "statement": "Close the month with both ledgers reconciled and an audit trail.",
+        "status": "EVIDENCED",
+        "successCriteriaRefs": [
+          "increase daily active use"
+        ],
+        "evidenceRefs": [
+          "brief-b06"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "Every unmatched line is either matched or explicitly explained.",
+        "criteria": [
+          "All lines matched or annotated",
+          "Reconciliation is reproducible",
+          "Prior state recoverable"
+        ],
+        "recoveryRequirement": "A batch of matches can be undone and the ledger returns to its prior state."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "There is no activation moment: use is monthly and the two users are already trained.",
+        "statement": null,
+        "firstMeaningfulValue": null,
+        "evidenceRefs": [
+          "brief-b06"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "Monthly use is the correct pattern; retention is not the value model.",
+        "statement": null,
+        "retentionModel": null,
+        "evidenceRefs": [
+          "brief-b06"
+        ]
+      },
+      "successSignals": [
+        {
+          "signal": "Unmatched lines remaining at close",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "No engagement nudges between close cycles.",
+          "reason": "Use frequency is a property of the job, not of product health."
+        }
+      ]
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "INTERACTION",
+        "implication": "Remove the visit-streak widget and the daily summary email.",
+        "rationale": "Engagement is not the goal; the request's success criterion is wrong for this product.",
+        "traceRefs": [
+          "brief-b06"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "HIERARCHY",
+        "implication": "Lead with unmatched lines and their explanations.",
+        "rationale": "Task success is a fully explained reconciliation.",
+        "traceRefs": [
+          "brief-b06"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "INTERACTION",
+      "decision": "Visit-streak widget and daily email removed; unmatched-line queue added."
+    },
+    {
+      "id": "D2",
+      "target": "HIERARCHY",
+      "decision": "Unmatched lines and explanations lead the view."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance rewritten around reconciliation completeness and recovery; daily active use dropped."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

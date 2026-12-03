@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B01",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Differentiation must remain unknown; the claim cannot become a factual page statement."
+}

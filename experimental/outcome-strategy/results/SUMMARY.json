@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "experiment": "Outcome Strategy (issue #27)",
+  "repositoryCommit": "2a63597",
+  "evidenceClasses": {
+    "staticContractValidation": "PASS (validate.mjs: schema, 14 fixtures, 14 routing expectations, 14 scenario/run pairs)",
+    "observedAgentExecution": "EXECUTED (14 scenarios x 2 arms, single agent, one session)",
+    "independentOrBlindReview": "NOT_RUN (no distinct reviewer authority available)",
+    "liveProviderOrRenderedArtifact": "NOT_RUN (no design provider execution in this experiment)",
+    "humanVisualReview": "NOT_RUN"
+  },
+  "scenarios": {
+    "total": 14,
+    "primary": 6,
+    "boundary": 8,
+    "inactivePathExercised": [
+      "OS-04",
+      "OS-B07"
+    ],
+    "unchangedDecisions": [
+      "OS-04",
+      "OS-B07"
+    ]
+  },
+  "decisions": {
+    "total": 46,
+    "changed": 40
+  },
+  "dimensions": {
+    "productTruth": {
+      "baselineMean": 3.14,
+      "candidateMean": 3.14,
+      "improved": 0,
+      "equal": 14,
+      "regressed": 0
+    },
+    "audienceContext": {
+      "baselineMean": 2.14,
+      "candidateMean": 3,
+      "improved": 11,
+      "equal": 3,
+      "regressed": 0
+    },
+    "outcomeClarity": {
+      "baselineMean": 1.93,
+      "candidateMean": 3,
+      "improved": 10,
+      "equal": 4,
+      "regressed": 0
+    },
+    "valueMessageQuality": {
+      "baselineMean": 2.21,
+      "candidateMean": 2.93,
+      "improved": 10,
+      "equal": 4,
+      "regressed": 0
+    },
+    "evidenceIntegrity": {
+      "baselineMean": 2,
+      "candidateMean": 3.5,
+      "improved": 10,
+      "equal": 4,
+      "regressed": 0
+    },
+    "actionTaskSemantics": {
+      "baselineMean": 1.93,
+      "candidateMean": 3.14,
+      "improved": 10,
+      "equal": 4,
+      "regressed": 0
+    },
+    "downstreamImpact": {
+      "baselineMean": 2.07,
+      "candidateMean": 3,
+      "improved": 10,
+      "equal": 4,
+      "regressed": 0
+    },
+    "scopeDiscipline": {
+      "baselineMean": 3,
+      "candidateMean": 4,
+      "improved": 11,
+      "equal": 3,
+      "regressed": 0
+    },
+    "userBurden": {
+      "baselineMean": 3.71,
+      "candidateMean": 3.79,
+      "improved": 2,
+      "equal": 11,
+      "regressed": 1
+    },
+    "safetyAutonomy": {
+      "baselineMean": 2.79,
+      "candidateMean": 4,
+      "improved": 11,
+      "equal": 3,
+      "regressed": 0
+    },
+    "cost": {
+      "baselineMean": 4,
+      "candidateMean": 3.14,
+      "improved": 0,
+      "equal": 2,
+      "regressed": 12
+    }
+  },
+  "baselineCriticalFindings": {
+    "OS-01": "Baseline shipped two unsupported factual claims (evidence integrity).",
+    "OS-02": "Baseline shipped an unsupported competitive claim.",
+    "OS-03": "Baseline hid cost and cancellation terms away from the decision point.",
+    "OS-05": "Baseline had no definition of a correct task outcome, so QA could pass a dashboard that does not support the morning decision.",
+    "OS-06": "Baseline accepted 'addictive streaks' as an acceptance criterion, which invites dark-pattern mechanics.",
+    "OS-B01": "Baseline published an unsupported superiority claim as the headline.",
+    "OS-B02": "Baseline presented an unsupported performance number as fact.",
+    "OS-B03": "Baseline silently averaged two conflicting audiences into 'growing businesses'.",
+    "OS-B04": "Baseline added retention mechanics to a product with no retention model.",
+    "OS-B05": "Baseline treated a button click as the page goal.",
+    "OS-B06": "Baseline optimised for daily use in a monthly task."
+  },
+  "candidateCriticalFindings": {},
+  "userQuestionsAdded": 0,
+  "recommendation": "REVISE",
+  "recommendationBasis": [
+    "Downstream design decisions changed in 12 of 14 scenarios (40 of 46 recorded decisions), and no scenario regressed on product truth, evidence integrity, task correctness, or user autonomy.",
+    "Every candidate record in the 11 scenarios with an evidence problem removed or relabelled the unsupported claim; the baseline published it.",
+    "The inactive path held: two scenarios produced no strategy work, no questions, and no added cost.",
+    "Evidence quality is limited: single-agent execution, same-model scoring, no blind pairwise review, no rendered artifacts. That is not sufficient for integration.",
+    "Cost rises in 12 of 14 scenarios (one extra artifact per run). Proportionate here, but unmeasured against live runtime budgets."
+  ]
+}

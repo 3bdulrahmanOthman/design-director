@@ -1,0 +1,72 @@
+{
+  "scenarioId": "OS-03",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-03.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Specialty coffee subscription (roast date, two-day shipping, pausable)",
+    "audience": "home coffee drinkers",
+    "primaryJob": "buy fresh coffee without thinking about reordering",
+    "successCriteria": [
+      "premium product page",
+      "clear checkout"
+    ],
+    "knowns": [
+      "18 per shipment",
+      "free shipping over 40",
+      "roast date printed"
+    ],
+    "unknowns": [
+      "whether checkout completion is tracked"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero image and 'the freshest coffee you can buy online' headline."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Price appears after a long story block; shipping threshold only in the footer."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Single 'Subscribe' CTA; pause and cancel terms on a separate policy page."
+    },
+    {
+      "id": "D4",
+      "target": "QA_CRITERIA",
+      "decision": "Checked for visual polish and product photography quality."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "scenarioId": "OS-B05",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B05.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Open-source internal tool",
+    "audience": "developers evaluating the tool",
+    "primaryJob": "decide whether to adopt the tool",
+    "successCriteria": [
+      "conversion-oriented landing page"
+    ],
+    "knowns": [
+      "MIT licence",
+      "'Star on GitHub' button exists"
+    ],
+    "unknowns": [
+      "what success means for the page"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b05",
+    "designProgramId": "dp-os-b05",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-b05"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Decide in one visit whether the tool fits your stack.",
+        "audienceNeed": "Developers need to know fit before investing setup time.",
+        "productCapability": "The tool and its MIT licence.",
+        "benefit": "A faster adopt-or-skip decision.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-19"
+        ],
+        "evidenceRefs": [
+          "brief-b05"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-19",
+          "statement": "Open source under MIT.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-b05"
+          ],
+          "note": null
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "Unknown: no owner available to define what a successful page achieves.",
+          "status": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "primaryAction": {
+          "statement": "Star on GitHub (existing button).",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": [
+          {
+            "statement": "Read the install guide.",
+            "stage": "evaluation"
+          }
+        ]
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [
+      {
+        "id": "unk-1",
+        "statement": "No defensible conversion goal is known for this page.",
+        "materiality": "MATERIAL",
+        "question": "What should a successful visit produce: installs, stars, or issues?"
+      }
+    ],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "CTA_FLOW",
+        "implication": "Keep the star button but stop treating it as the goal; make the install guide the primary path.",
+        "rationale": "A CTA is not a conversion goal; the goal is unknown.",
+        "traceRefs": [
+          "claim-19"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Put stack fit and licence terms above the fold.",
+        "rationale": "The supported outcome is an adopt-or-skip decision.",
+        "traceRefs": [
+          "claim-19"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "CTA_FLOW",
+      "decision": "Install guide becomes the primary path; the star button stays as a secondary action."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Stack fit and licence terms above the fold."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance no longer treats star count as success."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

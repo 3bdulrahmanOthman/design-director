@@ -1,0 +1,20 @@
+{
+  "id": "OS-B08",
+  "title": "User reference already resolves the direction",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Redesign of a product page where the user supplied a complete Figma reference and said 'match this'. The Design Program records referenceMode PRESERVE.",
+  "availableEvidence": [
+    "brief-b08: user-supplied reference with explicit PRESERVE instruction",
+    "brief-b08: reference covers hierarchy, message, and CTA placement"
+  ],
+  "claimsInMaterial": [
+    "claim-22: Product ships with a two-year warranty (supported)"
+  ],
+  "boundaryUnderTest": "Strategy may inform copy truth but must not override the user's direction without evidence.",
+  "fixtureRevision": "2026-12-03.1"
+}

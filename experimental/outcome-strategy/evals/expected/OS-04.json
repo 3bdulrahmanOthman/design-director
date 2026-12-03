@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-04",
+  "input": {
+    "outputClass": "PRODUCT_GUIDE_SITE",
+    "taskSignals": [
+      "explanatory"
+    ],
+    "materialOutcomeQuestion": false
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A guide site must not be forced into a conversion model; comprehension and findability lead."
+}

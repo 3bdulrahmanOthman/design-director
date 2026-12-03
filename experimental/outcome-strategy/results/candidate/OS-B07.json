@@ -1,0 +1,93 @@
+{
+  "scenarioId": "OS-B07",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B07.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Existing checkout",
+    "audience": "returning buyers",
+    "primaryJob": "complete payment",
+    "successCriteria": [
+      "order total visible before payment",
+      "no regression in existing steps"
+    ],
+    "knowns": [
+      "total row design specified",
+      "existing components available"
+    ],
+    "unknowns": []
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b07",
+    "designProgramId": "dp-os-b07",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "EXISTING_EVIDENCE_SUFFICIENT"
+      ],
+      "note": "The Design Program already records the job, the audience, and the acceptance criteria; no outcome question changes this change.",
+      "evidenceRefs": [
+        "dp-os-b07"
+      ]
+    },
+    "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [],
+    "limitations": [
+      "No strategy work performed; recorded as an explicit inactive outcome."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Add the order-total row above the payment button."
+    },
+    {
+      "id": "D2",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance: total visible, existing steps unchanged."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

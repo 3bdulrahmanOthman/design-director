@@ -1,0 +1,166 @@
+{
+  "scenarioId": "OS-B04",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B04.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "QR code generator (create, download, leave)",
+    "audience": "anyone needing a QR code",
+    "primaryJob": "create a QR code and download it",
+    "successCriteria": [
+      "better engagement"
+    ],
+    "knowns": [
+      "no account",
+      "no history"
+    ],
+    "unknowns": []
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b04",
+    "designProgramId": "dp-os-b04",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Interactive product where the definition of a successful task was not recorded in the Design Program.",
+      "evidenceRefs": [
+        "dp-os-b04"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": {
+      "userJobRef": "designProgram.primaryJob",
+      "desiredOutcome": {
+        "statement": "Get a working QR code in under a minute.",
+        "status": "EVIDENCED",
+        "successCriteriaRefs": [
+          "better engagement"
+        ],
+        "evidenceRefs": [
+          "brief-b04"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "A QR code that scans correctly and downloads in the expected format.",
+        "criteria": [
+          "Code scans on a phone",
+          "PNG downloads",
+          "Error case explains what to fix"
+        ],
+        "recoveryRequirement": "An invalid input explains the fix without losing the entered value."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "There is no onboarding: the first session is the whole product.",
+        "statement": null,
+        "firstMeaningfulValue": null,
+        "evidenceRefs": [
+          "brief-b04"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "One-off utility: users create one code and leave; no retention objective is defensible.",
+        "statement": null,
+        "retentionModel": null,
+        "evidenceRefs": [
+          "brief-b04"
+        ]
+      },
+      "successSignals": [
+        {
+          "signal": "Successful downloads per session",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        }
+      ],
+      "guardrails": []
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "JOURNEY",
+        "implication": "Remove the account prompt and the recent-codes shelf.",
+        "rationale": "Ongoing value is not applicable, so return-visit design is unjustified work.",
+        "traceRefs": [
+          "brief-b04"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "INTERACTION",
+        "implication": "Invest in the invalid-input state instead.",
+        "rationale": "Task success is the only outcome; the error path is where it fails.",
+        "traceRefs": [
+          "brief-b04"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "JOURNEY",
+      "decision": "Account prompt and recent-codes shelf removed; flow ends at download."
+    },
+    {
+      "id": "D2",
+      "target": "INTERACTION",
+      "decision": "Invalid-input state explains the fix and keeps the entered value."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance drops engagement; adds scan-correctness and error-state checks."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B02",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "A proof gap must be recorded and the claim must not ship as factual copy."
+}

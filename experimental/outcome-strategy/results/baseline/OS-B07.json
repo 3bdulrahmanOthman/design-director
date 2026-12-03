@@ -1,0 +1,59 @@
+{
+  "scenarioId": "OS-B07",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B07.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Existing checkout",
+    "audience": "returning buyers",
+    "primaryJob": "complete payment",
+    "successCriteria": [
+      "order total visible before payment",
+      "no regression in existing steps"
+    ],
+    "knowns": [
+      "total row design specified",
+      "existing components available"
+    ],
+    "unknowns": []
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Add the order-total row above the payment button."
+    },
+    {
+      "id": "D2",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance: total visible, existing steps unchanged."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

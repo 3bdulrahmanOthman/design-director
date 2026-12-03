@@ -1,0 +1,121 @@
+{
+  "context": {
+    "designProgramId": "dp-example-002",
+    "refs": [
+      "dp-example-002",
+      "brief-002"
+    ]
+  },
+  "expectedError": "signals:0:measured-without-evidence",
+  "record": {
+    "schemaVersion": 1,
+    "id": "os-example-002",
+    "designProgramId": "dp-example-002",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Dashboard where the definition of a successful morning decision is not recorded in the Design Program.",
+      "evidenceRefs": [
+        "dp-example-002"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": {
+      "userJobRef": "designProgram.primaryJob",
+      "desiredOutcome": {
+        "statement": "Place agents correctly on the first attempt each morning.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "successCriteria[0]"
+        ],
+        "evidenceRefs": [
+          "dp-example-002"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "Every queue is covered before the first shift starts.",
+        "criteria": [
+          "All queues assigned",
+          "No queue below minimum coverage",
+          "Reassignment is reversible"
+        ],
+        "recoveryRequirement": "An agent can undo an assignment and the queue returns to its previous state."
+      },
+      "activation": {
+        "applicable": true,
+        "reason": "The first morning is where the team decides whether the dashboard replaces the manual process.",
+        "statement": "First successful morning plan built from the dashboard alone.",
+        "firstMeaningfulValue": "A complete coverage plan saved without touching the three spreadsheets.",
+        "evidenceRefs": [
+          "brief-002"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": true,
+        "reason": "The team plans every morning, so repeated use is the value model.",
+        "statement": "Daily plans stay accurate as queue volume changes.",
+        "retentionModel": "Daily operational use, not engagement mechanics.",
+        "evidenceRefs": []
+      },
+      "successSignals": [
+        {
+          "signal": "Plans completed before shift start",
+          "kind": "MEASURED",
+          "evidenceRefs": []
+        },
+        {
+          "signal": "Manual tab reconciliation steps per morning",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "No engagement prompts during an active incident.",
+          "reason": "The team's job is coverage, not time in the tool."
+        }
+      ]
+    },
+    "assumptions": [
+      {
+        "id": "asm-101",
+        "statement": "The team plans once per morning and does not re-plan hourly.",
+        "basis": "INFERRED",
+        "impact": "Decides whether the plan view is a snapshot or a live board.",
+        "evidenceRefs": [
+          "brief-002"
+        ]
+      }
+    ],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-101",
+        "target": "HIERARCHY",
+        "implication": "Lead the dashboard with coverage gaps, not with queue volume totals.",
+        "rationale": "The desired outcome is a coverage decision, so the unanswered question must sit at the top.",
+        "traceRefs": [
+          "dp-example-002"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Static fixture: no telemetry or session evidence available."
+    ]
+  }
+}

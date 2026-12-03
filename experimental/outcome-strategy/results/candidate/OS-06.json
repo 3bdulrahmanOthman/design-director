@@ -1,0 +1,187 @@
+{
+  "scenarioId": "OS-06",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-06.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session (host runtime; model identity not exposed)",
+    "modelIdentity": "not exposed to the agent by the host",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Mobile habit tracker (reminders, streaks, daily log)",
+    "audience": "adults building a daily reading habit",
+    "primaryJob": "keep a daily reading habit",
+    "successCriteria": [
+      "simple daily use",
+      "addictive streaks"
+    ],
+    "knowns": [
+      "reminders supported",
+      "streaks supported",
+      "free product"
+    ],
+    "unknowns": [
+      "whether retention data exists"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-06",
+    "designProgramId": "dp-os-06",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Interactive product where the definition of a successful task was not recorded in the Design Program.",
+      "evidenceRefs": [
+        "dp-os-06"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": {
+      "userJobRef": "designProgram.primaryJob",
+      "desiredOutcome": {
+        "statement": "Read on most days without the app becoming a source of guilt.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "simple daily use"
+        ],
+        "evidenceRefs": [
+          "brief-06"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "A daily log entry recorded in under ten seconds.",
+        "criteria": [
+          "Log entry saved",
+          "Reminder can be changed",
+          "A missed day does not destroy the log"
+        ],
+        "recoveryRequirement": "A missed day can be backfilled without losing history."
+      },
+      "activation": {
+        "applicable": true,
+        "reason": "The first logged day is where the habit loop either starts or does not.",
+        "statement": "First log entry completed on the first session.",
+        "firstMeaningfulValue": "One tap to log today's reading.",
+        "evidenceRefs": [
+          "brief-06"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": true,
+        "reason": "The product's value depends on repeated daily use.",
+        "statement": "Logging continues across weeks without reminders escalating.",
+        "retentionModel": "Habit loop, not pressure mechanics.",
+        "evidenceRefs": []
+      },
+      "successSignals": [
+        {
+          "signal": "Days logged per week",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        },
+        {
+          "signal": "Reminders disabled after a missed day",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "No guilt copy and no escalating notifications.",
+          "reason": "The user's autonomy and the habit's own value outrank streak metrics."
+        },
+        {
+          "guardrail": "A missed day is recoverable, never punished.",
+          "reason": "Loss aversion mechanics would trade trust for retention."
+        }
+      ]
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "INTERACTION",
+        "implication": "Make logging one tap and keep the streak secondary to the log.",
+        "rationale": "The outcome is reading, not streak maintenance.",
+        "traceRefs": [
+          "brief-06"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Do not escalate reminder frequency after a missed day.",
+        "rationale": "'Addictive' is a guardrail risk: pressure mechanics trade autonomy for engagement.",
+        "traceRefs": [
+          "brief-06"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "INTERACTION",
+      "decision": "One-tap log entry; streak shown but not foregrounded."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Reminders stay fixed; no escalation after a missed day."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance adds: no guilt copy, missed day recoverable, notification frequency capped."
+    },
+    {
+      "id": "D4",
+      "target": "JOURNEY",
+      "decision": "First-session flow ends in a logged day, not in a streak setup screen."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

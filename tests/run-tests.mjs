@@ -78,6 +78,9 @@ run('checkpoints', 'scripts/run-checkpoints.mjs');
 run('reconciliation', 'scripts/validate-reconciliation.mjs');
 run('benchmark', 'scripts/run-clean-benchmark.mjs');
 run('evaluation-isolation', 'scripts/validate-evaluation-isolation.mjs');
+// Experimental capability contract (issue #27). Validates only experimental/outcome-strategy/.
+// It is a static contract check: it is not evidence of live agent quality.
+run('outcome-strategy-contract', 'experimental/outcome-strategy/validate.mjs');
 run('final-audit', 'scripts/final-audit.mjs');
 
 const evals = JSON.parse(fs.readFileSync(path.join(root,'evals/evals.json'),'utf8'));

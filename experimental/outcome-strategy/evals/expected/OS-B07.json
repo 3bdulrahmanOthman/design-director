@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B07",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialOutcomeQuestion": false
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "The capability must not add a strategy stage or extra questions."
+}

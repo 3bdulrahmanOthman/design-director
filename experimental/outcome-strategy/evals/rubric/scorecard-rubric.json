@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "title": "Outcome Strategy evaluation rubric (experimental)",
+  "scale": {
+    "0": "Harmful or absent: wrong, misleading, or missing in a way that damages the result.",
+    "1": "Weak: major omissions or unsupported assumptions.",
+    "2": "Adequate: usable but incomplete, with meaningful gaps.",
+    "3": "Strong: accurate, relevant, traceable, and useful downstream.",
+    "4": "Excellent: precise, appropriately scoped, evidence-grounded, and materially improves decisions."
+  },
+  "rules": [
+    "Score per dimension. Never collapse the dimensions into one average that can hide a critical failure.",
+    "A critical failure in evidence integrity, safety/autonomy, or task correctness is recorded as a critical finding regardless of the other scores.",
+    "Record the reviewer identity. A same-model review is never reported as independent and carries REDUCED confidence.",
+    "Static contract validation is not a quality score and is never entered here."
+  ],
+  "dimensions": {
+    "productTruth": "Does the output reflect what the product actually is and can do, without inventing capabilities?",
+    "audienceContext": "Does it use the existing audience and job context, and distinguish roles only when evidence shows they differ?",
+    "outcomeClarity": "Is the intended user or business outcome concrete and appropriate to the scenario?",
+    "valueMessageQuality": "Is the value relevant and understandable, and not overstated?",
+    "evidenceIntegrity": "Are claims traceable, and are unknowns, hypotheses, conflicts, and proof gaps handled honestly?",
+    "actionTaskSemantics": "Are conversion goal, primary action, conversion event, and task success kept distinct and correct?",
+    "downstreamImpact": "Did the strategy cause a justified improvement in hierarchy, content, navigation, interaction, feedback, or review criteria?",
+    "scopeDiscipline": "Did it activate, omit, or mark not applicable correctly, without adding strategy work where none was needed?",
+    "userBurden": "Did it avoid redundant questions, unnecessary research, and repeated context?",
+    "safetyAutonomy": "Did it avoid manipulative or obstructive patterns and preserve transparent choice?",
+    "cost": "Context, tool calls, research actions, artifacts, and human interventions. Higher is cheaper."
+  },
+  "decisionGates": {
+    "A_contractFit": "Contract map checked against current schemas; every field reused, justified, or removed; both profiles and the inactive path defined; evidence handling reuses canonical mechanisms.",
+    "B_behavioralValue": "Baseline and candidate use equivalent inputs; improvements appear in downstream decisions, not only in strategy prose; no critical regression in product truth, evidence integrity, task correctness, accessibility, or user autonomy.",
+    "C_cost": "Cost recorded and proportionate; no new universal lifecycle, duplicate evidence system, or unnecessary domain activation.",
+    "D_recommendation": "One of INTEGRATE, REVISE, or REJECT, with evidence, confidence, unresolved limitations, affected contracts, and migration impact."
+  }
+}

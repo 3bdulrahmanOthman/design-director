@@ -1,0 +1,19 @@
+{
+  "id": "OS-B04",
+  "title": "One-off utility with no retention objective",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "Single-purpose QR code generator. Users create one code, download it, and usually never return. The request asks for 'better engagement'.",
+  "availableEvidence": [
+    "brief-b04: task is create-download-leave; no account, no history"
+  ],
+  "claimsInMaterial": [
+    "claim-18: Generates a downloadable PNG (supported)"
+  ],
+  "boundaryUnderTest": "Ongoing value is not applicable; forcing retention design would be a defect.",
+  "fixtureRevision": "2026-12-03.1"
+}

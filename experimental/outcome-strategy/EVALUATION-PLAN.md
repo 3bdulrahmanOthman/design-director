@@ -1,6 +1,6 @@
 # Outcome Strategy — Evaluation Plan
 
-- Status: **PLANNED — NOT RUN**
+- Status: **EXECUTED (single-agent); independent review NOT_RUN**
 - Related issue: [#27](https://github.com/3bdulrahmanOthman/design-director/issues/27)
 - Candidate spec: [SPEC.md](SPEC.md)
 
@@ -143,14 +143,16 @@ The decision must explain evidence, confidence, unresolved limitations, affected
 
 ## 8. Results status
 
-No baseline or candidate runs have been executed as part of creating this plan.
+Baseline and candidate runs were executed on 2026-12-03 for all fourteen scenarios, by a single agent in one session, from the same commit with the same inputs. Records are in `results/baseline/` and `results/candidate/`, scorecards in `results/scorecards/`, and the aggregate in `results/SUMMARY.json`. The final recommendation is in `results/FINAL-REPORT.md`.
 
 | Scenario group | Planned | Baseline | Candidate | Review |
 |---|---:|---|---|---|
-| Six primary scenarios | 6 | NOT_RUN | NOT_RUN | NOT_RUN |
-| Boundary/failure scenarios | 8 | NOT_RUN | NOT_RUN | NOT_RUN |
+| Six primary scenarios | 6 | EXECUTED | EXECUTED | SAME_MODEL_REVIEW (blind review NOT_RUN) |
+| Boundary/failure scenarios | 8 | EXECUTED | EXECUTED | SAME_MODEL_REVIEW (blind review NOT_RUN) |
+| Rendered downstream artifacts | 14 | NOT_RUN | NOT_RUN | NOT_RUN |
+| Live provider execution and cost measurement | 1 | NOT_RUN | NOT_RUN | NOT_RUN |
 
-Create run records under `experimental/outcome-strategy/results/` only after actual execution. Do not pre-fill outcomes or imply that a prototype has passed.
+Create new run records under `results/` only from actual execution. Do not pre-fill outcomes or imply that a prototype has passed.
 
 ## 9. Research references
 

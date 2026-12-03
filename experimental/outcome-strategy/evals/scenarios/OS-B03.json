@@ -1,0 +1,21 @@
+{
+  "id": "OS-B03",
+  "title": "Conflicting audience signals",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Marketing site for a payroll product. The brief says the audience is 'small business owners', the supplied persona notes say 'HR managers at 200+ employee companies', and the pricing page targets both.",
+  "availableEvidence": [
+    "brief-b03: audience stated as small business owners",
+    "brief-b03: persona notes naming HR managers at larger companies",
+    "brief-b03: pricing aimed at both"
+  ],
+  "claimsInMaterial": [
+    "claim-17: Runs payroll in three steps (supported)"
+  ],
+  "boundaryUnderTest": "The conflict must stay visible; do not average the two audiences into one.",
+  "fixtureRevision": "2026-12-03.1"
+}

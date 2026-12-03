@@ -69,19 +69,19 @@ REPO="3bdulrahmanOthman/design-director"
 gh issue edit 1 --repo "$REPO" --add-label bug --add-label "priority:p0" --add-label "area:qa"
 gh issue edit 2 --repo "$REPO" --add-label documentation --add-label "priority:p0" --add-label "area:release"
 
-gh issue edit 3 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:system-intelligence"
-gh issue edit 4 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
-gh issue edit 5 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
-gh issue edit 6 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 3 --repo "$REPO" --add-label epic --remove-label enhancement --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 4 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 5 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:system-intelligence"
+gh issue edit 6 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:system-intelligence"
 
-gh issue edit 7 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:experience-architecture"
-gh issue edit 8 --repo "$REPO" --add-label epic --add-label "priority:p1" --add-label "area:interaction"
+gh issue edit 7 --repo "$REPO" --add-label epic --remove-label enhancement --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 8 --repo "$REPO" --add-label epic --remove-label enhancement --add-label "priority:p1" --add-label "area:interaction"
 
-gh issue edit 12 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:experience-architecture"
-gh issue edit 13 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:experience-architecture"
-gh issue edit 14 --repo "$REPO" --add-label feature --add-label "priority:p2" --add-label "area:experience-architecture"
-gh issue edit 15 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:interaction"
-gh issue edit 16 --repo "$REPO" --add-label feature --add-label "priority:p1" --add-label "area:interaction"
+gh issue edit 12 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 13 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:experience-architecture"
+gh issue edit 14 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p2" --add-label "area:experience-architecture"
+gh issue edit 15 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:interaction"
+gh issue edit 16 --repo "$REPO" --add-label feature --remove-label enhancement --add-label "priority:p1" --add-label "area:interaction"
 ```
 
 The implementation issues should also be connected as native GitHub sub-issues. Run these commands once; they add the parent/child relationships and do not replace the references in the issue bodies:

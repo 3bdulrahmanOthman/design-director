@@ -34,7 +34,7 @@ A previously committed maintainer note reports that `npm test`, CP3, CP12, CP17,
 
 The inspected `main` commit `85f0bbac151b266543fdc6b4d51a1346670d6af0` completed push-triggered GitHub Actions CI run #2 (run ID `46958939385`) successfully on 2026-12-02. The result applies to that exact commit and the workflow that ran on it. It does not certify later branches or changes.
 
-An earlier PR run (#14) failed after `npm ci` in `renderer-security` with `browser render failed (exit unknown)`. Preserve that failure as historical evidence; do not describe it as the result for the inspected main-head commit. The main-head push run above subsequently completed successfully with the Chrome-provisioning workflow.
+The earlier candidate record for PR #1 described a failed `renderer-security` attempt as run #14 after `npm ci`, with `browser render failed (exit unknown)`. Preserve that failure as historical evidence from the prior candidate record; it is not the result for the inspected main-head commit. The main-head push run above subsequently completed successfully with the Chrome-provisioning workflow.
 
 **Current CP12 release acceptance remains `NOT_RUN`.** Hosted CI passing does not by itself approve the release. The release gate remains separate from live provider/runtime evidence, model-quality comparisons, blind human review, resource measurements, target-host stress, RTL rendered review, and production Site Review; those remain `NOT_RUN` until observed in the target runtime.
 

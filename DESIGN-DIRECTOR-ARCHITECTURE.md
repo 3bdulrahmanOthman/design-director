@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP22 development head reconciled against the v2.0.1 release baseline; CP13–CP22 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP23 development head reconciled against the v2.0.1 release baseline; CP13–CP23 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2617,6 +2617,7 @@ design-director/
 │   ├── effects.md
 │   ├── illustration.md
 │   ├── image-direction.md
+│   ├── experience-architecture.md
 │   ├── interaction-contracts.md
 │   ├── motion.md
 │   ├── medium-strategy.md
@@ -2715,6 +2716,7 @@ design-director/
 │   ├── audit-coverage.schema.json
 │   ├── design-dials.schema.json
 │   ├── operation-intent.schema.json
+│   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
 │   ├── interaction-resilience.schema.json
 │   ├── site-review.schema.json
@@ -3313,3 +3315,9 @@ The contract is separate from the visual Motion Contract in `schemas/motion.sche
 Interaction Resilience is the optional recovery and accessibility subcontract of an Interaction Contract. `schemas/interaction-resilience.schema.json` refers to one contract by id and to its states and transitions by stable id. It records state coverage and per-operation failure, retry, cancel, exit, and idempotency expectations, plus accessible name and role per state, keyboard, focus, and announcement behavior per transition, and reduced-motion links to the Motion Contract. Guidance is in `creative/interaction-contracts.md`; the deterministic gate is `scripts/validate-cp22-interaction-resilience.mjs`.
 
 Applicability is explicit and derived from the contract, so static artwork and simple components carry no runtime states. The record never redefines behavior and never carries motion values. Rendered keyboard, focus, and screen-reader inspection stays with UX Judge, accessibility review, and Site Review.
+
+## Information Architecture and Navigation (CP23)
+
+Information Architecture and Navigation is the first record of the optional Experience Architecture capability. `schemas/information-architecture.schema.json` models a node hierarchy with stable ids, optional roles and audiences, navigation models, and cross links. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp23-information-architecture.mjs`.
+
+Activation is complexity-driven and checked against the declared structure, so single-screen and simple creative work carry no record, and it is not a mandatory lifecycle stage. The gate rejects duplicate ids, orphans, cycles, invalid nesting, navigation inconsistencies, role leaks, and destinations a role cannot reach. Pages carry a route id that the later Screen Map traces to. The record is authored pre-design intent. Observed findings stay with Site Review and UX Judge. Frontend implementation stays downstream.

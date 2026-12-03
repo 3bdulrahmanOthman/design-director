@@ -254,6 +254,13 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP23 Information Architecture and Navigation Contracts
+
+- added an optional, authored Information Architecture and Navigation record: node hierarchy with stable ids, roles, navigation models, and cross links
+- activation is complexity-driven and checked against the declared structure; single-screen work does not activate it
+- added deterministic validation for hierarchy, navigation consistency, role visibility, and per-role reachability, with three positive and twenty-one negative fixtures
+- kept authored intent separate from Site Review and UX Judge findings
+
 ### CP22 Interaction Resilience Contracts
 
 - added an optional recovery and accessibility subcontract that references Interaction Contract state and transition ids

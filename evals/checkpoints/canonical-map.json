@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP22 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP23 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -146,6 +146,12 @@
       "name": "Interaction Resilience Contracts",
       "phase": "interaction-resilience",
       "purpose": "optional recovery, keyboard, focus, and accessibility subcontract that references Interaction Contract ids, validated deterministically without duplicating post-hoc review"
+    },
+    {
+      "id": "CP23",
+      "name": "Information Architecture and Navigation Contracts",
+      "phase": "experience-architecture",
+      "purpose": "optional authored pre-design model of product structure and navigation with stable ids, roles, and deterministic reachability validation, kept separate from Site Review findings"
     }
   ],
   "cp6NewFiles": [
@@ -339,5 +345,18 @@
     "evals/checkpoints/CP22/EVAL.md",
     "evals/checkpoints/CP22/RESULT.md",
     "evals/checkpoints/CP22/DECISIONS.md"
+  ],
+  "cp23NewFiles": [
+    "creative/experience-architecture.md",
+    "schemas/information-architecture.schema.json",
+    "templates/information-architecture.json",
+    "scripts/validate-cp23-information-architecture.mjs",
+    "evals/fixtures/information-architecture/README.md",
+    "evals/fixtures/information-architecture/expectations.json",
+    "evals/checkpoints/CP23.md",
+    "evals/checkpoints/CP23/SPEC.md",
+    "evals/checkpoints/CP23/EVAL.md",
+    "evals/checkpoints/CP23/RESULT.md",
+    "evals/checkpoints/CP23/DECISIONS.md"
   ]
 }

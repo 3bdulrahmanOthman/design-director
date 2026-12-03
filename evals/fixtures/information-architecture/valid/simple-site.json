@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ia-fixture-simple-site",
+  "designProgramId": "design-fixture",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTI_SCREEN"
+    ],
+    "rationale": "A small marketing site with several pages that need a shared primary navigation."
+  },
+  "rootNodeId": "site",
+  "roles": [],
+  "nodes": [
+    {
+      "id": "site",
+      "label": "Site",
+      "kind": "ROOT",
+      "parentId": null
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-home"
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-work"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-about"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-contact"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "primary",
+      "kind": "GLOBAL",
+      "scopeNodeId": "site",
+      "activeLocation": "HIGHLIGHT_CURRENT",
+      "items": [
+        {
+          "nodeId": "home"
+        },
+        {
+          "nodeId": "work"
+        },
+        {
+          "nodeId": "about"
+        },
+        {
+          "nodeId": "contact"
+        }
+      ]
+    }
+  ],
+  "crossLinks": [],
+  "assumptions": [
+    "Synthetic fixture; no real product is described."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "DRAFT"
+}

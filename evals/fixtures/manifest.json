@@ -61,6 +61,10 @@
     "interaction-resilience": {
       "path": "interaction-resilience",
       "role": "phase-local validation fixtures for the CP22 Interaction Resilience contract; never loaded during normal design"
+    },
+    "information-architecture": {
+      "path": "information-architecture",
+      "role": "phase-local validation fixtures for the CP23 Information Architecture and Navigation contract; never loaded during normal design"
     }
   },
   "rules": [

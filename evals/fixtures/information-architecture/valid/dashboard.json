@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "ia-fixture-dashboard",
+  "designProgramId": "design-fixture",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTI_SCREEN"
+    ],
+    "rationale": "A multi-screen analytics dashboard with three areas and local navigation inside two of them."
+  },
+  "rootNodeId": "app",
+  "roles": [],
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App",
+      "kind": "ROOT",
+      "parentId": null
+    },
+    {
+      "id": "overview",
+      "label": "Overview",
+      "kind": "PAGE",
+      "parentId": "app",
+      "routeId": "route-overview"
+    },
+    {
+      "id": "reports",
+      "label": "Reports",
+      "kind": "AREA",
+      "parentId": "app"
+    },
+    {
+      "id": "reports-sales",
+      "label": "Sales",
+      "kind": "PAGE",
+      "parentId": "reports",
+      "routeId": "route-reports-sales"
+    },
+    {
+      "id": "reports-churn",
+      "label": "Churn",
+      "kind": "PAGE",
+      "parentId": "reports",
+      "routeId": "route-reports-churn"
+    },
+    {
+      "id": "reports-exports",
+      "label": "Exports",
+      "kind": "PAGE",
+      "parentId": "reports",
+      "routeId": "route-reports-exports"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "kind": "AREA",
+      "parentId": "app"
+    },
+    {
+      "id": "settings-profile",
+      "label": "Profile",
+      "kind": "PAGE",
+      "parentId": "settings",
+      "routeId": "route-settings-profile"
+    },
+    {
+      "id": "settings-billing",
+      "label": "Billing",
+      "kind": "PAGE",
+      "parentId": "settings",
+      "routeId": "route-settings-billing"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "primary",
+      "kind": "GLOBAL",
+      "scopeNodeId": "app",
+      "activeLocation": "HIGHLIGHT_CURRENT",
+      "items": [
+        {
+          "nodeId": "overview"
+        },
+        {
+          "nodeId": "reports"
+        },
+        {
+          "nodeId": "settings"
+        }
+      ]
+    },
+    {
+      "id": "reports-local",
+      "kind": "LOCAL",
+      "scopeNodeId": "reports",
+      "activeLocation": "BOTH",
+      "items": [
+        {
+          "nodeId": "reports-sales"
+        },
+        {
+          "nodeId": "reports-churn"
+        },
+        {
+          "nodeId": "reports-exports"
+        }
+      ]
+    },
+    {
+      "id": "settings-local",
+      "kind": "LOCAL",
+      "scopeNodeId": "settings",
+      "activeLocation": "BOTH",
+      "items": [
+        {
+          "nodeId": "settings-profile"
+        },
+        {
+          "nodeId": "settings-billing"
+        }
+      ]
+    }
+  ],
+  "crossLinks": [
+    {
+      "fromNodeId": "overview",
+      "toNodeId": "reports-sales",
+      "reason": "The overview headline metric links to its detailed report."
+    }
+  ],
+  "assumptions": [
+    "Synthetic fixture; no real product is described."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "DRAFT"
+}

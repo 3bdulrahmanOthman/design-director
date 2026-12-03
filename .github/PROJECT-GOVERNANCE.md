@@ -13,7 +13,7 @@ Use GitHub Issues for actionable work:
 Use parent issues for broad workstreams. Keep independently reviewable implementation units in separate issues when they have distinct acceptance criteria or dependencies. Reference related issues explicitly. Do not create duplicate issues for the same contract gap.
 
 Use GitHub Projects as the operational view of status and sequencing. Recommended fields:
-- Status: Backlog, Ready, In progress, In review, Done, Blocked.
+- Status: Backlog, Ready, In Progress, In Review, Done, Blocked.
 - Priority: P0, P1, P2, P3.
 - Area: Core, Creative Intelligence, System Intelligence, Experience Architecture, Interaction, QA, Providers, Release.
 

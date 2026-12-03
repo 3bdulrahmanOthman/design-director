@@ -91,6 +91,7 @@ const required = [
   'templates/system-proof.json',
   'templates/system-governance.json',
   'scripts/validate-cp28-system-proof-governance.mjs',
+  'scripts/validate-cp29-package-system-binding.mjs',
   'research/reference-board.md',
   'research/budget.md',
   'creative/art-direction.md',

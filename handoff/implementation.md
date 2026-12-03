@@ -30,3 +30,5 @@ implementation evidence
 ```
 
 Implementation may adapt code-level details required by the host stack without changing approved design intent.
+
+When the design system is under System Intelligence, the handoff states the system version and its proof state (proven, partial, or unproven) from the package `designSystem` binding, so the implementing agent knows which version and which verified scope it is implementing. Implementation of a partial or unproven scope is flagged, not assumed safe.

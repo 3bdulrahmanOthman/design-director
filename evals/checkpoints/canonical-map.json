@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP28 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP29 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -182,6 +182,12 @@
       "name": "System Proof and Governance Contracts",
       "phase": "system-intelligence",
       "purpose": "optional evidence-linked system proof reusing render attestation and existing review records, plus lifecycle governance for versions, compatibility, deprecation, migration, and drift, without a second drift engine"
+    },
+    {
+      "id": "CP29",
+      "name": "Package System Binding",
+      "phase": "system-intelligence",
+      "purpose": "optional system version, proof, and governance references in the Design Package, validated against proof and governance records without changing the CP19 package-integrity gate"
     }
   ],
   "cp6NewFiles": [
@@ -451,5 +457,15 @@
     "evals/checkpoints/CP28/EVAL.md",
     "evals/checkpoints/CP28/RESULT.md",
     "evals/checkpoints/CP28/DECISIONS.md"
+  ],
+  "cp29NewFiles": [
+    "scripts/validate-cp29-package-system-binding.mjs",
+    "evals/fixtures/system-package-binding/README.md",
+    "evals/fixtures/system-package-binding/expectations.json",
+    "evals/checkpoints/CP29.md",
+    "evals/checkpoints/CP29/SPEC.md",
+    "evals/checkpoints/CP29/EVAL.md",
+    "evals/checkpoints/CP29/RESULT.md",
+    "evals/checkpoints/CP29/DECISIONS.md"
   ]
 }

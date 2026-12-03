@@ -1,0 +1,33 @@
+{
+  "package": {
+    "status": "HANDOFF_READY",
+    "designSystem": {
+      "status": "NOT_APPLICABLE",
+      "applicabilityReason": "Poster.",
+      "applicabilityEvidenceRefs": [
+        "e"
+      ],
+      "systemVersion": "1.1.0"
+    }
+  },
+  "proof": {
+    "id": "proof-fixture",
+    "systemRef": {
+      "systemId": "system-fixture",
+      "version": "1.1.0"
+    },
+    "disposition": "PROVEN"
+  },
+  "governance": {
+    "id": "gov-fixture",
+    "version": {
+      "current": "1.1.0",
+      "status": "APPROVED"
+    },
+    "proofRef": {
+      "proofId": "proof-fixture",
+      "version": "1.1.0"
+    },
+    "disposition": "GOVERNED"
+  }
+}

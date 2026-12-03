@@ -254,6 +254,12 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP29 Package System Binding
+
+- added optional `systemVersion`, `systemProofRef`, and `systemGovernanceRef` to the Design Package `designSystem` record so package and handoff can identify the system version and proof state
+- validates reference resolution, version agreement, an approved system naming a proven proof for the same version, and no draft, deprecated, retired, or ungoverned system in a final package
+- omitting the fields keeps existing packages valid; the CP19 systemization gate is unchanged
+
 ### CP28 System Proof and Governance Contracts
 
 - added an optional System Proof record that links requirements for tokens, components, patterns, themes, and states to rendered evidence bound through render attestation and to existing Whole-Page Review, Craft Floor, Site Review, and package-integrity results

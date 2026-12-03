@@ -1,0 +1,15 @@
+{
+  "package": {
+    "status": "HANDOFF_READY",
+    "designSystem": {
+      "status": "APPROVED",
+      "documentRef": "DESIGN-SYSTEM.md",
+      "decisionRefs": [
+        "decision-system"
+      ],
+      "evidenceRefs": [
+        "proof-system"
+      ]
+    }
+  }
+}

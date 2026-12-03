@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP28 development head reconciled against the v2.0.1 release baseline; CP13–CP28 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP29 development head reconciled against the v2.0.1 release baseline; CP13–CP29 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -3358,3 +3358,9 @@ No new compiler is added. `schemas/design-system.schema.json` gains optional tok
 System Proof and Governance is the third and last record set of the optional System Intelligence capability. `schemas/system-proof.schema.json` links requirements to rendered evidence bound through `render-attestation` and to existing Whole-Page Review, Craft Floor, Site Review, and package-integrity results. `schemas/system-governance.schema.json` records version lifecycle, provenance, compatibility, deprecation, migration, consumer usage, and drift classification. Guidance is `qa/design-system.md` and `qa/drift.md`; the deterministic gate is `scripts/validate-cp28-system-proof-governance.mjs`.
 
 Schema validation alone is never system proof. Drift extends the four classes of `qa/drift.md` and adds no second drift engine. The Design Program binds the records through the optional `systemProofId` and `systemGovernanceId`.
+
+## Package System Binding (CP29)
+
+Package System Binding connects System Intelligence to the Design Package. `schemas/design-package.schema.json` gains optional `systemVersion`, `systemProofRef`, and `systemGovernanceRef` in its `designSystem` record, and `scripts/validate-cp29-package-system-binding.mjs` checks them against the proof and governance records. Guidance is `qa/final-design-package.md` and `handoff/implementation.md`.
+
+The binding does not replace the CP19 systemization policy or package-integrity gate. Packages without a bound system are unchanged.

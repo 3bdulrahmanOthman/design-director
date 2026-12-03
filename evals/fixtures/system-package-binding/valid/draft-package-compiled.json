@@ -1,0 +1,29 @@
+{
+  "package": {
+    "status": "REVIEW",
+    "designSystem": {
+      "status": "COMPILED",
+      "documentRef": "DESIGN-SYSTEM.md",
+      "decisionRefs": [
+        "decision-system"
+      ],
+      "evidenceRefs": [
+        "proof-system"
+      ],
+      "systemVersion": "1.1.0",
+      "systemGovernanceRef": "gov-fixture"
+    }
+  },
+  "governance": {
+    "id": "gov-fixture",
+    "version": {
+      "current": "1.1.0",
+      "status": "DRAFT"
+    },
+    "proofRef": {
+      "proofId": "proof-fixture",
+      "version": "1.1.0"
+    },
+    "disposition": "ATTENTION"
+  }
+}

@@ -6,6 +6,8 @@ The final package is a verified delivery boundary, not a summary document. Befor
 
 The canonical integrity record is `schemas/package-integrity.schema.json`. The deterministic CP19 validator recomputes these conditions from the package instead of trusting `integrity.status`.
 
+The CP19 final-state check also applies the output-class `systemization` policy from `registries/output-classes.json`: `REQUIRED` needs an approved, evidenced system record; `TASK_APPROPRIATE` needs either a compiled/approved system or a reasoned and evidenced `NOT_APPLICABLE` decision; `NOT_REQUIRED` does not force a system. This check applies to `APPROVED` and `HANDOFF_READY`, not draft/review packages.
+
 `APPROVED` means design acceptance is complete. `HANDOFF_READY` additionally requires a ready handoff and final-deliverable eligibility. A degraded or specification-only medium remains blocked unless the medium strategy explicitly permits final delivery.
 
 For page-scale subjects, final approval additionally consumes the canonical whole-page review (`schemas/whole-page-review.schema.json`, guidance `qa/whole-page-review.md`): before `APPROVED` or `HANDOFF_READY`, the page must carry a whole-page review whose `finishDisposition` is `FINAL_ELIGIBLE`, and the package's design QA record — one of the `requiredQa` records the CP19 package-integrity gate enforces — may only claim page-level design acceptance on top of it. A page may not be approved solely because every section individually passed.

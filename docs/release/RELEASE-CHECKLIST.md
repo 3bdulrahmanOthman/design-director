@@ -8,7 +8,7 @@ This checklist distinguishes contract/package evidence from release approval and
 | Canonical architecture and capability boundaries | REPORTED PASS (contract-level) | Maintainer checkpoint records and the architecture review; not independently rerun in this review. |
 | Research, creative synthesis, generation, critique, recovery, and handoff contracts | REPORTED PASS (contract-level) | CP0–CP11 and CP13–CP20 checkpoint lineage; this does not prove live provider execution. |
 | Evaluation isolation | REPORTED PASS | Fixture isolation policy and validators are present; fixtures are evaluation-only. |
-| Release payload inventory | REBUILT IN BRANCH; FINAL CHECK NOT_RUN | `RELEASE-MANIFEST.json` must be validated against the exact final tree. The prior candidate inventory listed 787 payload files (788 packaged including the manifest). |
+| Release payload inventory | REBUILT IN BRANCH; FINAL CHECK NOT_RUN | The current branch inventory contains 789 payload files (790 packaged including the manifest). `RELEASE-MANIFEST.json` must be validated against the exact final tree. |
 | Full package / CP12 validator | NOT_RUN | Current CP12 acceptance is not approved until rerun against the final candidate. |
 | Hosted CI | FAIL — run #14 | `npm ci` passed; `renderer-security` failed with `browser render failed (exit unknown)`. Root cause is not established. Retry is deferred while Actions quota is exhausted. |
 | Live runtime/provider evidence | NOT_RUN | Requires actual target-host/provider execution and recorded evidence. |

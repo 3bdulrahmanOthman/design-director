@@ -28,8 +28,8 @@
   "guidanceModulesLoaded": 121,
   "architectureSections": 62,
   "checkpoints": 21,
-  "manifestPayloadFiles": 788,
-  "manifestPackagedEntries": 789,
+  "manifestPayloadFiles": 789,
+  "manifestPackagedEntries": 790,
   "previousRelease": {
     "version": "2.0.1",
     "tag": null,

@@ -3274,6 +3274,14 @@ A lens may be `NOT_APPLICABLE` only when the output-class registry does not requ
 
 CP19 closes the final-package semantic boundary left after multi-lens evaluation. `registries/package-integrity.json` maps every output class to required QA records and a required surface profile. `schemas/coverage-record.schema.json` requires durable artifact/evidence representation for every required surface. `schemas/claim.schema.json` makes factual, illustrative, placeholder, and reference assertions explicit; factual-looking numbers/claims without provenance are blocked. `schemas/package-integrity.schema.json` binds QA, coverage, claims, artifact validity, approval gates, evaluation/calibration, and delivery eligibility into one final integrity record. `scripts/validate-cp19-package-integrity.mjs` recomputes these conditions and rejects `APPROVED`/`HANDOFF_READY` when any required condition is missing.
 
+Output-class systemization is also enforced against `registries/output-classes.json` at the final-package boundary:
+- `REQUIRED` demands an `APPROVED` system record, a document reference, decision references, and evidence references.
+- `TASK_APPROPRIATE` accepts a compiled/approved system, or an explicit `NOT_APPLICABLE` decision with a reason and evidence references.
+- `NOT_REQUIRED` never forces a design system.
+- Draft and review packages remain able to carry incomplete systemization work; the final-state policy is applied only to `APPROVED` and `HANDOFF_READY`.
+
+The package schema constrains the shape of this record. The CP19 validator applies the registry-driven policy so policy is not duplicated as a hard-coded class list in the schema. Positive and negative systemization fixtures are run through the same policy function used for real package validation.
+
 
 ## Optional Design Dials and Objective Visual Metrics
 

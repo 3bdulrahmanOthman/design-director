@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "description": "Focused positive and negative cases for output-class systemization enforcement. These are validator inputs, not complete Design Packages.",
+  "cases": [
+    {
+      "id": "required-approved",
+      "expected": "PASS",
+      "package": {
+        "outputClass": "BRAND_SYSTEM",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "APPROVED",
+          "documentRef": "BRAND-SYSTEM.md",
+          "decisionRefs": [
+            "decision-brand-system"
+          ],
+          "evidenceRefs": [
+            "proof-brand-system"
+          ]
+        }
+      }
+    },
+    {
+      "id": "required-missing",
+      "expected": "BLOCK",
+      "package": {
+        "outputClass": "BRAND_SYSTEM",
+        "status": "HANDOFF_READY"
+      }
+    },
+    {
+      "id": "required-not-applicable",
+      "expected": "BLOCK",
+      "package": {
+        "outputClass": "BRAND_SYSTEM",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "NOT_APPLICABLE",
+          "applicabilityReason": "Not needed",
+          "applicabilityEvidenceRefs": [
+            "proof-not-needed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "task-appropriate-approved",
+      "expected": "PASS",
+      "package": {
+        "outputClass": "PRODUCT_UI",
+        "status": "APPROVED",
+        "designSystem": {
+          "status": "APPROVED",
+          "documentRef": "DESIGN.md",
+          "decisionRefs": [
+            "decision-product-ui"
+          ]
+        }
+      }
+    },
+    {
+      "id": "task-appropriate-not-applicable-with-evidence",
+      "expected": "PASS",
+      "package": {
+        "outputClass": "PRODUCT_UI",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "NOT_APPLICABLE",
+          "applicabilityReason": "Single-screen utility with no reusable design-system scope",
+          "applicabilityEvidenceRefs": [
+            "scope-review-product-ui"
+          ]
+        }
+      }
+    },
+    {
+      "id": "task-appropriate-not-applicable-without-evidence",
+      "expected": "BLOCK",
+      "package": {
+        "outputClass": "PRODUCT_UI",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "NOT_APPLICABLE",
+          "applicabilityReason": "No system needed",
+          "applicabilityEvidenceRefs": []
+        }
+      }
+    },
+    {
+      "id": "task-appropriate-draft-at-final",
+      "expected": "BLOCK",
+      "package": {
+        "outputClass": "PRODUCT_UI",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "DRAFT",
+          "documentRef": "DESIGN.md",
+          "decisionRefs": [
+            "decision-draft"
+          ]
+        }
+      }
+    },
+    {
+      "id": "not-required-no-system",
+      "expected": "PASS",
+      "package": {
+        "outputClass": "POSTER",
+        "status": "HANDOFF_READY"
+      }
+    },
+    {
+      "id": "not-required-not-applicable",
+      "expected": "PASS",
+      "package": {
+        "outputClass": "POSTER",
+        "status": "HANDOFF_READY",
+        "designSystem": {
+          "status": "NOT_APPLICABLE"
+        }
+      }
+    }
+  ]
+}

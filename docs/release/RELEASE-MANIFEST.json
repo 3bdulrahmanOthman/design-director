@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 851,
+  "fileCount": 886,
   "files": [
     {
       "path": ".gitattributes",
@@ -20,11 +20,11 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "32f8da70de232864262d029e6a40c64a72fbb54c8d909a8c86fb7ba87dbc9773"
+      "sha256": "0f9f3fdfa8ef3c75287acc65bfbd30d5f001d0fd8c41afe4b55952df15039e8c"
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "b14dae1187f420da8058535cd9b712564b6552f2af488d9663099180a92bebb7"
+      "sha256": "8a8f1eb9c073f7edb7af1114bee6104f48fb72e91736e899095a422ab948f2dc"
     },
     {
       "path": "LICENSE",
@@ -44,7 +44,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "16789f6cbe00a7d3bdf0879dcd433dc233ff950afec33b0a90f4dee392eab240"
+      "sha256": "5eeb01362f1ed47029061ed7be21f99190c3235a5faf30938e9204f5fd867288"
     },
     {
       "path": "adapters/standalone.md",
@@ -251,6 +251,10 @@
       "sha256": "3d8649e90d71039682ae1f894d5a0d073f5e8d8dacc1840e082560be638f0042"
     },
     {
+      "path": "creative/experience-architecture.md",
+      "sha256": "2e7b784cd981d169649632f4810023f726cd28bb5afacf91eadcba8a79f12680"
+    },
+    {
       "path": "creative/generation-brief.md",
       "sha256": "b314d13c952032c102be24440455113980fa9df5ec46f4a89891f29dd88ae00a"
     },
@@ -356,7 +360,7 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "0e4825c167ee666d7bf74e6a68f7a4e7f8b11698fbeebc5efd9283f63fbd5187"
+      "sha256": "28a61c7efdc23d04b0d83cf5d1e0fe84f0a688e0b55a6b7d0abe9d588601cd5f"
     },
     {
       "path": "docs/assets/AI Design Director Architecture.png",
@@ -388,7 +392,7 @@
     },
     {
       "path": "docs/checkpoints.md",
-      "sha256": "57a5e3c1df028fd229ecc761c9e271f40b4a091e0b61d934e24715d566f0d822"
+      "sha256": "839cb68ff0a5b59b30267ae09cf9c225b01741f700412d09ab68898c017ab6ce"
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
@@ -408,7 +412,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "1ba6bffe753787ce919ecb9fcc2e8820949864333fd8b3b296b113558d226a2a"
+      "sha256": "94bcd25510cc58bf1b6fcb78e6b1daadd12cbed79df9fbdd2a902ccef67fa965"
     },
     {
       "path": "evals/README.md",
@@ -755,6 +759,26 @@
       "sha256": "df8d19efaf83f533fdbdf5dffa60e30a8443d3da30347ebef0c390538a9602fd"
     },
     {
+      "path": "evals/checkpoints/CP23.md",
+      "sha256": "45b69735b3020fe7efe30c3541a969cfd5bb226f811883245c2ce333bbb1a0e9"
+    },
+    {
+      "path": "evals/checkpoints/CP23/DECISIONS.md",
+      "sha256": "97a27c90574e4adf1d30afe61dfe66f35775cce9ed92b422748d8af7c29b8743"
+    },
+    {
+      "path": "evals/checkpoints/CP23/EVAL.md",
+      "sha256": "f59d3e761a169e27cf0938a4ff36af2e130c9622623c848819aab77bb7eded12"
+    },
+    {
+      "path": "evals/checkpoints/CP23/RESULT.md",
+      "sha256": "7d3172764c9b9f46b345a18da067608dd3869550a34ef89699247d2b974f2837"
+    },
+    {
+      "path": "evals/checkpoints/CP23/SPEC.md",
+      "sha256": "572b6019b12e301df5ffbd6cbf28ea79fa75fa4d8f508b0776224eb4d83647ce"
+    },
+    {
       "path": "evals/checkpoints/CP3.md",
       "sha256": "44e81a267fca93b22155b5f4206945b1d4162100ee0d6b71162b95c6db402c02"
     },
@@ -896,7 +920,7 @@
     },
     {
       "path": "evals/checkpoints/canonical-map.json",
-      "sha256": "d985c59ea4128f03484f50fb0a7aa748987a0956e8d4e75cb0e729a331976a98"
+      "sha256": "ed4544ef93cea5ce35118e567661808590446bcc98e75ed311a1527b23fd4b54"
     },
     {
       "path": "evals/evals.json",
@@ -1539,6 +1563,110 @@
       "sha256": "f0217ff3d647ab89f5bea70e5289f81db7b4100a3ae8312a3993704d9ccc41f2"
     },
     {
+      "path": "evals/fixtures/information-architecture/README.md",
+      "sha256": "410567ded201e33b531511694945c30dc5c1e4507a527f7848d9dfb632bdf136"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/expectations.json",
+      "sha256": "5d981dd6fcfc86ea47b33e8be8aba1955bbc8125cf83bf9bf02d2ed86d752f71"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/activation-without-signals.json",
+      "sha256": "106c2bf24135d7fce03fddc7fe86dd897c5533e61c87b78251acd7d9fb8edb50"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/child-wider-than-parent.json",
+      "sha256": "d47cc4b606d40918f718e61a08b9890a62a1a1ad6f8216dd989d69488020a9ca"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/duplicate-node-id.json",
+      "sha256": "80b11a96b89dbbf8728be0bb3588d1fce8c14857ef12990e8ce869cc474b3e76"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/duplicate-route-id.json",
+      "sha256": "b0e84a59bdf874a208e9aeb4295303ee4a4909fdf18ced9d1a9ad4514391be32"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/duplicate-sibling-label.json",
+      "sha256": "f0bb9afce4c595a84c2dfb8a38c2ce25fba06f6bde979d910c34d5bc71bbf19d"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/global-item-not-top-level.json",
+      "sha256": "64f6bcc507ab79398e7bf14849ab9c7c5f4671a15fe676f5fdf3cc842e2fccb7"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/hierarchy-cycle.json",
+      "sha256": "6f53331d39ed333140510f7630bad60bae30dae97a061856d2e65ad7e12a3002"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/label-used-as-id.json",
+      "sha256": "b49dcad68fa825cdb422d43ad5c70b956ccd2c83624320ccf1b0745e4222c817"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/local-item-outside-scope.json",
+      "sha256": "8108df78856c54db65a5dc5c259266f9cdded792b35add33ef349348d1fb7cf2"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/missing-active-location.json",
+      "sha256": "f22604ec81b4abf2155fcec6a9dffffa4b1cee594fbe50764d473c44b90b8373"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/nav-item-unknown-node.json",
+      "sha256": "005d477ca9995f398577d90d0cfbfc519342ed0c7ac6a76071ae8581c5a7bebb"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/nav-visible-beyond-node.json",
+      "sha256": "9fda020511ae94d303558d8afedb800f560160f0a2f9870b4243d4d51f9ff0b8"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/orphan-node.json",
+      "sha256": "8e80046ac5e7d68fce6c0bd8c0cc670db86e74964e9593561700852d372ddd5d"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/page-with-children.json",
+      "sha256": "a3f1a4dace5007fd38788d0075685d78c57f97672869fbcb851843978b1ccd66"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/page-without-route.json",
+      "sha256": "56569e51b4b8391104251adb6059eee92fea4ec49144821e62de9da98846db85"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/role-sees-nothing.json",
+      "sha256": "fa5fdbbc50bc13c89da212e31d9f38b7131d2ef2eab5043cf3ec748d0fc0a402"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/single-screen-activation.json",
+      "sha256": "590006e1b09abe4ecabfd553a4694fe32ffa6b2472e0e35a4f8e97f2e912064a"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/two-roots.json",
+      "sha256": "2e7374f077a7cf9f97772371273c1c73ad8e6e4b56db8e7a8d6d1c4096aa2da4"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/unknown-crosslink-node.json",
+      "sha256": "3288c08523c966fc84ebefff87961949e64099ce7394e34efe39974bfa467556"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/unknown-role.json",
+      "sha256": "c392d8ec3b7aae86c48de61aa64a087ea8393ab81bc790fd43dd45f5e7df2c32"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/invalid/unreachable-destination.json",
+      "sha256": "9f4e1f25613cafab6fb06e2568a4c3bd51ce82f0d631c513679eeecf3ca4cc89"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/valid/dashboard.json",
+      "sha256": "1e2fc457173a8eca4f2052f5565c03cd63b09bbb7876935740bb0ba78d85fc1f"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/valid/role-dependent-navigation.json",
+      "sha256": "207af7890682b42c644a3755435eafe54ab487c52cc29672a4c62f348d7b2e0b"
+    },
+    {
+      "path": "evals/fixtures/information-architecture/valid/simple-site.json",
+      "sha256": "778c00107f5e5efea276c3bd362ba27f2344d2478baabf6aeaf865d5275dc8b7"
+    },
+    {
       "path": "evals/fixtures/interaction-resilience/README.md",
       "sha256": "50b2b3559dd048984285284a8ad52dcb2006ac132270b8beec9969c07238da31"
     },
@@ -1772,7 +1900,7 @@
     },
     {
       "path": "evals/fixtures/manifest.json",
-      "sha256": "0071b5ab70630e512ac05669cd053d1b2a0b0a463f6d86dff1ae2419d555a1f0"
+      "sha256": "4d2faca39ccce33a46748a8b1a6d6e3fef0eebf42a2f86c852b9557ea16390d3"
     },
     {
       "path": "evals/fixtures/model-handoff/blocked-without-reason.json",
@@ -2284,7 +2412,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "13d26fa2f1c3be6da585cbb9728a0237cf5bdd3de3e17d83446f99bde40a341c"
+      "sha256": "1083697f5daf43317225089c7dd8827c30e056c29361577fc0a1b6fd8d7a932d"
     },
     {
       "path": "policies/autonomy.md",
@@ -2504,7 +2632,7 @@
     },
     {
       "path": "qa/ux-judge.md",
-      "sha256": "50ce2fc9c8067ab1c2b7342088b099f4d6cb9adc0c725199680b5ac92d28a9ef"
+      "sha256": "769d30d8da3de87322c30669280129aa2f33808e80101dc908bd5b08ed83c005"
     },
     {
       "path": "qa/verification.md",
@@ -2787,6 +2915,10 @@
       "sha256": "f4d27e0bcbdc44633657c7d20e60da0ba925d076b967be327f6ee9f3ee44d572"
     },
     {
+      "path": "schemas/information-architecture.schema.json",
+      "sha256": "a2b9bcb8fc95a1a4e57300daec9da24fed713b188d681de51c4a31e7078d0d3c"
+    },
+    {
       "path": "schemas/interaction-contract.schema.json",
       "sha256": "8eb5e48baf996cbe42d9c348660e77f13cc04982085cee2ccb55e6e6e733cbb2"
     },
@@ -3043,6 +3175,10 @@
       "sha256": "391f2e411f63b602cb476757647877273edb1de3d06cb85ddd458a9b16a519e6"
     },
     {
+      "path": "scripts/validate-cp23-information-architecture.mjs",
+      "sha256": "8a3246846ce91345898c92a2dfbb3424f28191ef11e6a175f779abe9342f8aee"
+    },
+    {
       "path": "scripts/validate-cp3-research-visual-knowledge.mjs",
       "sha256": "dfe72976da45a78607d674e6927478342ae5e9da75c3b5caac9a11f0db16fe1b"
     },
@@ -3096,7 +3232,7 @@
     },
     {
       "path": "scripts/validate-package.mjs",
-      "sha256": "8e88da65b74e507c8eb89a588ece2f396a88f0e0c59ee54735ef639a454116da"
+      "sha256": "d6faa066c447b19858cd224e423c48e0689dae7a47106765396d62bd70cdc746"
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
@@ -3120,7 +3256,7 @@
     },
     {
       "path": "scripts/validate-schemas.mjs",
-      "sha256": "ca0134cfe8fc75c44e43ded2b4efadee1eef39e1de93f382f6457831c61bb8bd"
+      "sha256": "7e6feb8495e10d2f426c6afaa4d8309fe64034a366f527c556de704049e63efd"
     },
     {
       "path": "scripts/validate-skill.mjs",
@@ -3307,6 +3443,10 @@
       "sha256": "0a640a43f82bfbb272cfe08d1b06a2c3be85245676f3f0744e36eb6d9001367f"
     },
     {
+      "path": "templates/information-architecture.json",
+      "sha256": "1a5d23c3f200192efd85f542815f0c440c45fa7b7c64b0d1ae4ac795e5cccde5"
+    },
+    {
       "path": "templates/interaction-contract.json",
       "sha256": "52048c72ed83b149f64d41eeebc2ebe654f5d06be8334e4357ca0d90098d032a"
     },
@@ -3400,7 +3540,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "468b5e88ef38ab8adfcefd267ddfcd3ae98f0168712e07a47d5c7f836bd1235c"
+      "sha256": "284d4388b9e96834a07a8eaa1511ed33fd96156b784e107b43e4ad8ff4b167c1"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

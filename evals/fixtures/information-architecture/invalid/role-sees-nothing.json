@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "ia-fixture-role-navigation",
+  "designProgramId": "design-fixture",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTIPLE_ROLES",
+      "MULTI_SCREEN"
+    ],
+    "rationale": "Admins and members see different navigation inside one workspace product."
+  },
+  "rootNodeId": "app",
+  "roles": [
+    {
+      "id": "admin",
+      "label": "Admin"
+    },
+    {
+      "id": "member",
+      "label": "Member"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App",
+      "kind": "ROOT",
+      "parentId": null
+    },
+    {
+      "id": "tasks",
+      "label": "Tasks",
+      "kind": "PAGE",
+      "parentId": "app",
+      "routeId": "route-tasks",
+      "visibleTo": [
+        "admin"
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "kind": "PAGE",
+      "parentId": "app",
+      "routeId": "route-profile",
+      "visibleTo": [
+        "admin"
+      ]
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "kind": "AREA",
+      "parentId": "app",
+      "visibleTo": [
+        "admin"
+      ]
+    },
+    {
+      "id": "team-members",
+      "label": "Members",
+      "kind": "PAGE",
+      "parentId": "team",
+      "routeId": "route-team-members",
+      "visibleTo": [
+        "admin"
+      ]
+    },
+    {
+      "id": "team-invites",
+      "label": "Invites",
+      "kind": "PAGE",
+      "parentId": "team",
+      "routeId": "route-team-invites",
+      "visibleTo": [
+        "admin"
+      ]
+    },
+    {
+      "id": "billing",
+      "label": "Billing",
+      "kind": "PAGE",
+      "parentId": "app",
+      "routeId": "route-billing",
+      "visibleTo": [
+        "admin"
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "id": "primary",
+      "kind": "GLOBAL",
+      "scopeNodeId": "app",
+      "activeLocation": "HIGHLIGHT_CURRENT",
+      "items": [
+        {
+          "nodeId": "tasks",
+          "visibleTo": [
+            "admin"
+          ]
+        },
+        {
+          "nodeId": "profile",
+          "visibleTo": [
+            "admin"
+          ]
+        },
+        {
+          "nodeId": "team",
+          "visibleTo": [
+            "admin"
+          ]
+        },
+        {
+          "nodeId": "billing",
+          "visibleTo": [
+            "admin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-local",
+      "kind": "LOCAL",
+      "scopeNodeId": "team",
+      "activeLocation": "BOTH",
+      "items": [
+        {
+          "nodeId": "team-members",
+          "visibleTo": [
+            "admin"
+          ]
+        },
+        {
+          "nodeId": "team-invites",
+          "visibleTo": [
+            "admin"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossLinks": [],
+  "assumptions": [
+    "Synthetic fixture; no real product is described."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "DRAFT"
+}

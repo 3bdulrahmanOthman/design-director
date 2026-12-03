@@ -65,7 +65,8 @@ const requiredSchemaFiles = [
   'schemas/package-integrity.schema.json',
   'schemas/site-review.schema.json',
   'schemas/interaction-contract.schema.json',
-  'schemas/interaction-resilience.schema.json'
+  'schemas/interaction-resilience.schema.json',
+  'schemas/information-architecture.schema.json'
 ];
 for (const file of requiredSchemaFiles) {
   let schema;
@@ -121,7 +122,8 @@ const templatePairs = [
   ['templates/package-integrity.json', 'package-integrity'],
   ['templates/site-review.json', 'site-review'],
   ['templates/interaction-contract.json', 'interaction-contract'],
-  ['templates/interaction-resilience.json', 'interaction-resilience']
+  ['templates/interaction-resilience.json', 'interaction-resilience'],
+  ['templates/information-architecture.json', 'information-architecture']
 ];
 const requiredFields = {
   'design-intent': ['product','audience','primaryJob','surface','platform','constraints','unknowns','successCriteria'],
@@ -160,7 +162,8 @@ const requiredFields = {
   'package-integrity': ['schemaVersion','id','packageId','outputClass','status','requiredQa','coverage','claims','artifacts','gates','evaluation','delivery'],
   'site-review': ['schemaVersion','id','designProgramId','target','inspectionMode','scope','pages','viewports','observations','journeys','findings','evidenceRefs','limitations','disposition'],
   'interaction-contract': ['schemaVersion','id','designProgramId','subject','activation','initialStateId','states','events','guards','effects','transitions','assumptions','limitations','status'],
-  'interaction-resilience': ['schemaVersion','id','designProgramId','contractRef','applicability','recovery','accessibility','assumptions','limitations','status']
+  'interaction-resilience': ['schemaVersion','id','designProgramId','contractRef','applicability','recovery','accessibility','assumptions','limitations','status'],
+  'information-architecture': ['schemaVersion','id','designProgramId','basis','activation','rootNodeId','roles','nodes','navigation','crossLinks','assumptions','openDecisions','limitations','status']
 };
 for (const [file, kind] of templatePairs) {
   let value;

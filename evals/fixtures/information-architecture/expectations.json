@@ -1,0 +1,26 @@
+{
+  "description": "Each negative fixture carries one targeted defect and must raise a finding starting with the listed code.",
+  "invalid": {
+    "duplicate-node-id.json": "nodes:duplicate-id",
+    "orphan-node.json": "hierarchy:orphan-node",
+    "hierarchy-cycle.json": "hierarchy:cycle",
+    "two-roots.json": "hierarchy:exactly-one-root-required",
+    "page-with-children.json": "hierarchy:page-has-children",
+    "unreachable-destination.json": "nav:unreachable-destination",
+    "nav-item-unknown-node.json": "nav:unknown-node",
+    "global-item-not-top-level.json": "nav:global-item-not-top-level",
+    "local-item-outside-scope.json": "nav:local-item-outside-scope",
+    "nav-visible-beyond-node.json": "nav:item-visible-beyond-node",
+    "missing-active-location.json": "nav:active-location-required",
+    "unknown-role.json": "roles:unknown-role",
+    "child-wider-than-parent.json": "roles:child-wider-than-parent",
+    "role-sees-nothing.json": "roles:role-sees-nothing",
+    "duplicate-route-id.json": "nodes:duplicate-route-id",
+    "duplicate-sibling-label.json": "nodes:duplicate-sibling-label",
+    "page-without-route.json": "node:route-required",
+    "single-screen-activation.json": "activation:signal-unsupported",
+    "unknown-crosslink-node.json": "crosslink:unknown-node",
+    "activation-without-signals.json": "schema.activation.signals:minItems",
+    "label-used-as-id.json": "schema.nodes[1].id:pattern"
+  }
+}

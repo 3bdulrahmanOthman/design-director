@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "ia-fixture-dashboard",
+  "designProgramId": "design-fixture",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTI_SCREEN"
+    ],
+    "rationale": "A multi-screen analytics dashboard with three areas and local navigation inside two of them."
+  },
+  "rootNodeId": "app",
+  "roles": [],
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App",
+      "kind": "ROOT",
+      "parentId": null
+    },
+    {
+      "id": "overview",
+      "label": "Overview",
+      "kind": "PAGE",
+      "parentId": "app",
+      "routeId": "route-overview"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "primary",
+      "kind": "GLOBAL",
+      "scopeNodeId": "app",
+      "activeLocation": "NONE",
+      "items": [
+        {
+          "nodeId": "overview"
+        }
+      ]
+    }
+  ],
+  "crossLinks": [],
+  "assumptions": [
+    "Synthetic fixture; no real product is described."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Evaluation fixture only."
+  ],
+  "status": "DRAFT"
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ia-001",
+  "designProgramId": "design-001",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTI_SCREEN"
+    ],
+    "rationale": "Example only: several pages share one primary navigation."
+  },
+  "rootNodeId": "site",
+  "roles": [],
+  "nodes": [
+    {
+      "id": "site",
+      "label": "Site",
+      "kind": "ROOT",
+      "parentId": null
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-home"
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-work"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-about"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "kind": "PAGE",
+      "parentId": "site",
+      "routeId": "route-contact"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "primary",
+      "kind": "GLOBAL",
+      "scopeNodeId": "site",
+      "activeLocation": "HIGHLIGHT_CURRENT",
+      "items": [
+        {
+          "nodeId": "home"
+        },
+        {
+          "nodeId": "work"
+        },
+        {
+          "nodeId": "about"
+        },
+        {
+          "nodeId": "contact"
+        }
+      ]
+    }
+  ],
+  "crossLinks": [],
+  "assumptions": [
+    "Example only: replace with the actual structure of the target product."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Template record; not evidence of any real product."
+  ],
+  "status": "DRAFT"
+}

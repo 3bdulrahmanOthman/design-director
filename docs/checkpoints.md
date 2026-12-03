@@ -61,3 +61,7 @@ Optional behavioral model of a component or flow: states, typed events, guards, 
 ## CP22 — Interaction Resilience Contracts
 
 Optional recovery, keyboard, focus, and accessibility subcontract that references Interaction Contract ids and links to, but does not replace, the Motion Contract. See `creative/interaction-contracts.md` and `schemas/interaction-resilience.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.
+
+## CP23 — Information Architecture and Navigation Contracts
+
+Optional authored pre-design model of product structure and navigation, with stable ids, roles, and per-role reachability validation. See `creative/experience-architecture.md` and `schemas/information-architecture.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.

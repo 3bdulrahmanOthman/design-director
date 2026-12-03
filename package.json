@@ -45,7 +45,8 @@
     "audit:coverage": "node scripts/validate-audit-coverage.mjs",
     "visual:metrics": "node scripts/validate-visual-metrics.mjs",
     "visual:measure-source": "node scripts/measure-ui-source.mjs",
-    "cp20:audit": "node scripts/validate-cp20-site-review.mjs"
+    "cp20:audit": "node scripts/validate-cp20-site-review.mjs",
+  "cp21:audit": "node scripts/validate-cp21-interaction-contracts.mjs"
   },
   "license": "MIT"
 }

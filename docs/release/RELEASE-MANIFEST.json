@@ -20,11 +20,11 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9084a053c93b0850db4ef36399924458cda764ca725f9b4073ac382889f89e47"
+      "sha256": "a062fa3691f0c2fa4d4d4a7163e63cb5a167fa031dd1f188a6f71e942ff9f554"
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "07aa645b478f814b418a50e2291d81ff309ab58b587cb1c74748e8d126288f6e"
+      "sha256": "1924510772135fbe6cdeb77966c2c131f60a2ff221448abd00a1b4cf4b4c6168"
     },
     {
       "path": "LICENSE",
@@ -44,7 +44,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "cff43f6e84936ed49c52ad0db9bccb9e7f20eb07a7bd3c04026035d3917723d7"
+      "sha256": "16789f6cbe00a7d3bdf0879dcd433dc233ff950afec33b0a90f4dee392eab240"
     },
     {
       "path": "adapters/standalone.md",
@@ -352,7 +352,7 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "05f0cccd3c7c35ab3b27dd3ade33dbf9367fe68e68429d492cc66bc1027d4100"
+      "sha256": "57ff4a2a50f1d879f17e5d728e9e562ae39c5cc8bd632702075f048c843e3447"
     },
     {
       "path": "docs/assets/AI Design Director Architecture.png",
@@ -384,7 +384,7 @@
     },
     {
       "path": "docs/checkpoints.md",
-      "sha256": "cfa7dc46683d90bd52aeace97b9fa92b67bf2d6a5fa46953c96ac1ea5d7867df"
+      "sha256": "2bb64e656966058834c371a21aa22b6a89daec4c8ae08b76c707a6a76a1a2457"
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
@@ -404,7 +404,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "67ce3a78f3501aebd5a3591559d1a5045f39c309896b8e03faa18c42113f36b3"
+      "sha256": "3758692ab395c86be15924a38c0eef2169548c3dd18eeeb0b6c6d78954198ae0"
     },
     {
       "path": "evals/README.md",
@@ -852,7 +852,7 @@
     },
     {
       "path": "evals/checkpoints/canonical-map.json",
-      "sha256": "1e13ca4abc787bcc2724d00ac873f1feb15a0b5750fdd96c20ceff519c77c2b5"
+      "sha256": "4dc94c8ef5466b8a59474bad8091e4f0e2b2f6db7ebf424530da50c0b335914d"
     },
     {
       "path": "evals/evals.json",
@@ -1548,7 +1548,7 @@
     },
     {
       "path": "evals/fixtures/manifest.json",
-      "sha256": "79e86769bddd23d7f992b87a47d48e85e8bb9b10678402270e8414194a5dfd28"
+      "sha256": "55d33eb5fcd6c728317ab7a17429dac8415d6537641d00e22dd45bd23a25a1a9"
     },
     {
       "path": "evals/fixtures/model-handoff/blocked-without-reason.json",
@@ -2060,7 +2060,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "ef17af27bca874ba8aa7affd2cdf4659aaa511bdd08b199c17badc7474782d8c"
+      "sha256": "c78d1e94434d50010dc094801815306994e711f339ef11693cc9ffad423d8174"
     },
     {
       "path": "policies/autonomy.md",
@@ -2280,7 +2280,7 @@
     },
     {
       "path": "qa/ux-judge.md",
-      "sha256": "c5d32fdeb99484fc446fceead9bbd774fea0df12b06bb79a5f3e3a745914d029"
+      "sha256": "6aed831d2215de28b9f20aa82b6c8a7592acf8961cc6600b88103df05b8e5482"
     },
     {
       "path": "qa/verification.md",
@@ -2856,7 +2856,7 @@
     },
     {
       "path": "scripts/validate-package.mjs",
-      "sha256": "ee707fbe6a22fe8436f9a5bb46e93e2e1e17dc4c1c6445882081bc29ca47fe3c"
+      "sha256": "6fbf7d8a0ff7b9697f3a447931a9c728b57be50ea2bed154aa71d6e06a516795"
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
@@ -2880,7 +2880,7 @@
     },
     {
       "path": "scripts/validate-schemas.mjs",
-      "sha256": "d2216ccbc5528bb4faa4d2870cd690af93c08af326a67f06c71031a97f416ede"
+      "sha256": "94a04a3abaf527bbae61a16a155d4d795624b35021d51c407acdef83825b870a"
     },
     {
       "path": "scripts/validate-skill.mjs",
@@ -3152,7 +3152,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "03a23ad9c1898c204966de57a1b9983326b30026cb846a6f29af0b49e9dc47c8"
+      "sha256": "9dc085ae304165829cc1c37b1b53a3649a657176206ee249e85ccd9f663fd124"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

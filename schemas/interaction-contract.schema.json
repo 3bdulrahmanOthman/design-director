@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interaction Contract",
+  "description": "Behavioral model of a component or flow: states, events, guards, transitions, effects. Separate from the visual Motion Contract (schemas/motion.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "designProgramId", "subject", "activation", "initialStateId", "states", "events", "guards", "effects", "transitions", "assumptions", "limitations", "status"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": {"enum": ["COMPONENT", "FLOW"]},
+        "name": {"type": "string", "minLength": 3}
+      }
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signals", "rationale"],
+      "properties": {
+        "signals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["STATEFUL_COMPONENT", "MULTI_STEP", "ASYNC_OPERATION", "ROLE_OR_PERMISSION_GATED", "IRREVERSIBLE_OR_DESTRUCTIVE"]}},
+        "rationale": {"type": "string", "minLength": 10}
+      }
+    },
+    "initialStateId": {"type": "string", "minLength": 1},
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "lifecycle", "owner", "invariants"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"},
+          "label": {"type": "string", "minLength": 2},
+          "lifecycle": {"enum": ["INITIAL", "STEADY", "TRANSIENT", "TERMINAL"]},
+          "owner": {"enum": ["COMPONENT", "PARENT", "SERVER", "USER_SESSION"]},
+          "invariants": {"type": "array", "items": {"type": "string", "minLength": 5}},
+          "interruption": {"enum": ["CANCELLABLE", "QUEUE", "IGNORE", "NOT_INTERRUPTIBLE"]}
+        },
+        "allOf": [
+          {"if": {"properties": {"lifecycle": {"const": "TRANSIENT"}}, "required": ["lifecycle"]}, "then": {"required": ["interruption"]}}
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "source", "payload"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"},
+          "kind": {"enum": ["USER_INTENT", "SYSTEM", "TIMER", "SUCCESS", "FAILURE", "CANCEL"]},
+          "source": {"enum": ["USER", "SYSTEM", "TIMER", "NETWORK", "PARENT"]},
+          "payload": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type", "required"],
+              "properties": {
+                "name": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+                "type": {"enum": ["STRING", "NUMBER", "BOOLEAN", "ENUM", "REFERENCE"]},
+                "required": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "guards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "readsPayload"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"},
+          "description": {"type": "string", "minLength": 8},
+          "readsPayload": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["eventId", "field"],
+              "properties": {
+                "eventId": {"type": "string", "minLength": 1},
+                "field": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "description", "observable"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"},
+          "kind": {"enum": ["FEEDBACK", "REQUEST", "STATE_WRITE", "NAVIGATION", "ANNOUNCEMENT"]},
+          "description": {"type": "string", "minLength": 8},
+          "observable": {"type": "boolean"}
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from", "event", "priority", "to", "effects", "reversible"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"},
+          "from": {"type": "string", "minLength": 1},
+          "event": {"type": "string", "minLength": 1},
+          "guard": {"type": "string", "minLength": 1},
+          "priority": {"type": "integer", "minimum": 1},
+          "to": {"type": "string", "minLength": 1},
+          "effects": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "reversible": {"type": "boolean"},
+          "undoTransitionId": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "motionRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["transitionId", "motionRef"],
+        "properties": {
+          "transitionId": {"type": "string", "minLength": 1},
+          "motionRef": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "assumptions": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "status": {"enum": ["DRAFT", "REVIEWED"]}
+  }
+}

@@ -42,7 +42,7 @@ When changing files covered by docs/release/RELEASE-MANIFEST.json, regenerate th
 
 ## Labels
 
-The proposed label catalog lives in labels.yml. Type, priority, and area labels are orthogonal. Apply or update labels through GitHub repository settings or GitHub CLI; this catalog alone does not create labels. Do not delete unrelated or pre-existing labels during synchronization.
+The proposed label catalog lives in labels.yml. Type, priority, and area labels are orthogonal. Apply or update labels through GitHub repository settings or GitHub CLI; this catalog alone does not create labels. The one-time [GitHub Project Bootstrap](PROJECT-BOOTSTRAP.md) guide synchronizes labels, creates/links the Project, adds custom fields, and populates active issues/PRs. Do not delete unrelated or pre-existing labels during synchronization.
 
 ## Repository changes
 

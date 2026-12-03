@@ -6,12 +6,11 @@ Current candidate status: NOT_RUN. CP12 release acceptance has not been complete
 
 Hosted CI evidence:
 
-- GitHub Actions run #14 completed `npm ci`.
-- The `renderer-security` suite failed with `browser render failed (exit unknown)`.
-- Available logs do not identify a definitive root cause.
-- A rerun is deferred because the GitHub Actions usage limit has been reached.
+- Main commit `85f0bbac151b266543fdc6b4d51a1346670d6af0`: push-triggered run #2 (ID `46958939385`) completed with `success` on 2026-12-02.
+- Earlier PR run #14 completed `npm ci`, then failed in `renderer-security` with `browser render failed (exit unknown)`. Available logs do not identify a definitive root cause. This is a historical PR failure, not the result for the inspected main-head commit.
+- Documentation PR head `4b4908907db1c29f17dd9307d72a66c659c1b720`: hosted run #8 (ID `47001301127`) completed with `success`, including the CP12 validator, CP19 package-integrity validator, and final audit.
 
-The maintainer-reported local validation is evidence of a local run only; it does not turn the hosted CI failure into a pass or complete the current release gate.
+The later PR validation is scoped to that PR head. It does not approve the release, substitute for the required maintainer release decision, or establish live provider/runtime evidence. CP12 release acceptance therefore remains `NOT_RUN`.
 
 ## Baseline contract checks
 

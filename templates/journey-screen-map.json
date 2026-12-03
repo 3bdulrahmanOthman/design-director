@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "journey-001",
+  "designProgramId": "design-001",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTI_SCREEN"
+    ],
+    "rationale": "Example only: one task spans two screens."
+  },
+  "roles": [
+    {
+      "id": "visitor",
+      "label": "Visitor",
+      "jobs": [
+        {
+          "id": "job-find-info",
+          "statement": "Example only: find the information I came for."
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "list",
+      "label": "List",
+      "purpose": "List screen for the synthetic fixture.",
+      "primaryTask": "Pick an item"
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "purpose": "Detail screen for the synthetic fixture.",
+      "primaryTask": "Read the item"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "find-info",
+      "label": "Find information",
+      "kind": "CRITICAL",
+      "roleId": "visitor",
+      "jobId": "job-find-info",
+      "entryStepId": "open-list",
+      "steps": [
+        {
+          "id": "open-list",
+          "label": "Open the list",
+          "screenId": "list"
+        },
+        {
+          "id": "open-detail",
+          "label": "Open an item",
+          "screenId": "detail"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "open-list",
+          "to": "open-detail",
+          "kind": "NEXT"
+        }
+      ],
+      "endings": [
+        {
+          "stepId": "open-detail",
+          "outcome": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "Example only: replace with the actual journeys of the target product."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Template record; not evidence of any real product."
+  ],
+  "status": "DRAFT"
+}

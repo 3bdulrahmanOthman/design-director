@@ -1,0 +1,25 @@
+{
+  "description": "Each negative fixture is a bundle of an optional Information Architecture record and a journey record with one targeted defect. It must raise a finding starting with the listed code.",
+  "invalid": {
+    "unresolved-endpoint.json": "journey:unresolved-endpoint",
+    "orphan-step.json": "journey:orphan-step",
+    "dead-end-step.json": "journey:dead-end-step",
+    "missing-failure-path.json": "journey:failure-path-missing",
+    "no-reachable-success.json": "journey:no-reachable-success",
+    "job-role-mismatch.json": "journey:job-role-mismatch",
+    "recovery-target-unknown.json": "journey:recovery-target-unknown",
+    "step-unknown-screen.json": "step:unknown-screen",
+    "orphan-screen.json": "screen:orphan",
+    "screen-parent-cycle.json": "screen:parent-cycle",
+    "job-without-critical-journey.json": "trace:job-without-critical-journey",
+    "critical-screen-uncovered.json": "coverage:critical-screen-uncovered",
+    "missing-recovery-journey.json": "coverage:recovery-journey-missing",
+    "single-screen-activation.json": "activation:signal-unsupported",
+    "route-unknown-in-ia.json": "ia:route-unknown",
+    "ia-page-without-screen.json": "ia:page-without-screen",
+    "screen-not-visible-to-role.json": "ia:screen-not-visible-to-role",
+    "duplicate-journey-id.json": "journeys:duplicate-id",
+    "duplicate-screen-id.json": "screens:duplicate-id",
+    "activation-without-signals.json": "schema.activation.signals:minItems"
+  }
+}

@@ -254,6 +254,13 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP24 User Journey, Task Flow, and Screen Map Contracts
+
+- added an optional, authored journey and Screen Map record: roles and jobs, journeys with branch, failure, and recovery paths, and screens
+- validates unresolved endpoints, orphan steps and screens, missing critical coverage, missing recovery coverage, and broken job-to-screen traceability
+- optional link to the Information Architecture record keeps route ids and role visibility consistent; single-screen work does not activate it
+- kept authored journey intent separate from post-hoc Site Review evidence
+
 ### CP23 Information Architecture and Navigation Contracts
 
 - added an optional, authored Information Architecture and Navigation record: node hierarchy with stable ids, roles, navigation models, and cross links

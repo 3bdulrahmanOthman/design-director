@@ -1,0 +1,434 @@
+{
+  "architecture": {
+    "schemaVersion": 1,
+    "id": "ia-fixture-dashboard",
+    "designProgramId": "design-fixture",
+    "basis": "AUTHORED_PRE_DESIGN",
+    "activation": {
+      "signals": [
+        "MULTI_SCREEN"
+      ],
+      "rationale": "A multi-screen analytics dashboard with three areas and local navigation inside two of them."
+    },
+    "rootNodeId": "app",
+    "roles": [],
+    "nodes": [
+      {
+        "id": "app",
+        "label": "App",
+        "kind": "ROOT",
+        "parentId": null
+      },
+      {
+        "id": "overview",
+        "label": "Overview",
+        "kind": "PAGE",
+        "parentId": "app",
+        "routeId": "route-overview"
+      },
+      {
+        "id": "reports",
+        "label": "Reports",
+        "kind": "AREA",
+        "parentId": "app"
+      },
+      {
+        "id": "reports-sales",
+        "label": "Sales",
+        "kind": "PAGE",
+        "parentId": "reports",
+        "routeId": "route-reports-sales"
+      },
+      {
+        "id": "reports-churn",
+        "label": "Churn",
+        "kind": "PAGE",
+        "parentId": "reports",
+        "routeId": "route-reports-churn"
+      },
+      {
+        "id": "reports-exports",
+        "label": "Exports",
+        "kind": "PAGE",
+        "parentId": "reports",
+        "routeId": "route-reports-exports"
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "kind": "AREA",
+        "parentId": "app"
+      },
+      {
+        "id": "settings-profile",
+        "label": "Profile",
+        "kind": "PAGE",
+        "parentId": "settings",
+        "routeId": "route-settings-profile"
+      },
+      {
+        "id": "settings-billing",
+        "label": "Billing",
+        "kind": "PAGE",
+        "parentId": "settings",
+        "routeId": "route-settings-billing"
+      }
+    ],
+    "navigation": [
+      {
+        "id": "primary",
+        "kind": "GLOBAL",
+        "scopeNodeId": "app",
+        "activeLocation": "HIGHLIGHT_CURRENT",
+        "items": [
+          {
+            "nodeId": "overview"
+          },
+          {
+            "nodeId": "reports"
+          },
+          {
+            "nodeId": "settings"
+          }
+        ]
+      },
+      {
+        "id": "reports-local",
+        "kind": "LOCAL",
+        "scopeNodeId": "reports",
+        "activeLocation": "BOTH",
+        "items": [
+          {
+            "nodeId": "reports-sales"
+          },
+          {
+            "nodeId": "reports-churn"
+          },
+          {
+            "nodeId": "reports-exports"
+          }
+        ]
+      },
+      {
+        "id": "settings-local",
+        "kind": "LOCAL",
+        "scopeNodeId": "settings",
+        "activeLocation": "BOTH",
+        "items": [
+          {
+            "nodeId": "settings-profile"
+          },
+          {
+            "nodeId": "settings-billing"
+          }
+        ]
+      }
+    ],
+    "crossLinks": [
+      {
+        "fromNodeId": "overview",
+        "toNodeId": "reports-sales",
+        "reason": "The overview headline metric links to its detailed report."
+      }
+    ],
+    "assumptions": [
+      "Synthetic fixture; no real product is described."
+    ],
+    "openDecisions": [],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT"
+  },
+  "record": {
+    "schemaVersion": 1,
+    "id": "journey-fixture-dashboard",
+    "designProgramId": "design-fixture",
+    "informationArchitectureRef": {
+      "id": "ia-fixture-dashboard"
+    },
+    "basis": "AUTHORED_PRE_DESIGN",
+    "activation": {
+      "signals": [
+        "MULTI_SCREEN",
+        "RECOVERY_CRITICAL"
+      ],
+      "rationale": "A multi-screen dashboard whose report export can fail and needs a recovery path."
+    },
+    "roles": [
+      {
+        "id": "analyst",
+        "label": "Analyst",
+        "jobs": [
+          {
+            "id": "job-see-performance",
+            "statement": "See how the business performed this week."
+          },
+          {
+            "id": "job-export-report",
+            "statement": "Export a report to share with the team."
+          },
+          {
+            "id": "job-update-profile",
+            "statement": "Keep my profile details current."
+          },
+          {
+            "id": "job-manage-billing",
+            "statement": "Review and update billing details."
+          }
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "id": "overview",
+        "label": "Overview",
+        "purpose": "Overview screen for the synthetic fixture.",
+        "primaryTask": "Scan headline metrics",
+        "routeId": "route-overview",
+        "critical": true
+      },
+      {
+        "id": "sales",
+        "label": "Sales report",
+        "purpose": "Sales report screen for the synthetic fixture.",
+        "primaryTask": "Read sales detail",
+        "routeId": "route-reports-sales",
+        "critical": true,
+        "relatedScreenIds": [
+          "churn"
+        ]
+      },
+      {
+        "id": "churn",
+        "label": "Churn report",
+        "purpose": "Churn report screen for the synthetic fixture.",
+        "primaryTask": "Compare churn",
+        "routeId": "route-reports-churn",
+        "relatedScreenIds": [
+          "sales"
+        ]
+      },
+      {
+        "id": "exports",
+        "label": "Exports",
+        "purpose": "Exports screen for the synthetic fixture.",
+        "primaryTask": "Request and download an export",
+        "routeId": "route-reports-exports",
+        "critical": true
+      },
+      {
+        "id": "profile",
+        "label": "Profile",
+        "purpose": "Profile screen for the synthetic fixture.",
+        "primaryTask": "Edit profile details",
+        "routeId": "route-settings-profile"
+      },
+      {
+        "id": "billing",
+        "label": "Billing",
+        "purpose": "Billing screen for the synthetic fixture.",
+        "primaryTask": "Review billing",
+        "routeId": "route-settings-billing"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "see-performance",
+        "label": "See performance",
+        "kind": "CRITICAL",
+        "roleId": "analyst",
+        "jobId": "job-see-performance",
+        "entryStepId": "open-overview",
+        "steps": [
+          {
+            "id": "open-overview",
+            "label": "Open overview",
+            "screenId": "overview"
+          },
+          {
+            "id": "review-sales",
+            "label": "Review sales",
+            "screenId": "sales"
+          },
+          {
+            "id": "compare-churn",
+            "label": "Compare churn",
+            "screenId": "churn"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "open-overview",
+            "to": "review-sales",
+            "kind": "NEXT"
+          },
+          {
+            "from": "review-sales",
+            "to": "compare-churn",
+            "kind": "BRANCH",
+            "condition": "The analyst wants a churn comparison."
+          }
+        ],
+        "endings": [
+          {
+            "stepId": "review-sales",
+            "outcome": "SUCCESS"
+          },
+          {
+            "stepId": "compare-churn",
+            "outcome": "SUCCESS"
+          }
+        ]
+      },
+      {
+        "id": "export-report",
+        "label": "Export a report",
+        "kind": "CRITICAL",
+        "roleId": "analyst",
+        "jobId": "job-export-report",
+        "entryStepId": "open-exports",
+        "steps": [
+          {
+            "id": "open-exports",
+            "label": "Open exports",
+            "screenId": "exports"
+          },
+          {
+            "id": "request-export",
+            "label": "Request export",
+            "screenId": "exports",
+            "failureProne": true
+          },
+          {
+            "id": "export-ready",
+            "label": "Download export",
+            "screenId": "exports"
+          },
+          {
+            "id": "export-failed",
+            "label": "Export failed",
+            "screenId": "exports"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "open-exports",
+            "to": "request-export",
+            "kind": "NEXT"
+          },
+          {
+            "from": "request-export",
+            "to": "export-ready",
+            "kind": "NEXT"
+          },
+          {
+            "from": "request-export",
+            "to": "export-failed",
+            "kind": "FAILURE",
+            "condition": "The export request fails or times out."
+          },
+          {
+            "from": "export-failed",
+            "to": "request-export",
+            "kind": "RETURN",
+            "condition": "The analyst retries the export."
+          }
+        ],
+        "endings": [
+          {
+            "stepId": "export-ready",
+            "outcome": "SUCCESS"
+          }
+        ]
+      },
+      {
+        "id": "export-fallback",
+        "label": "Export fallback",
+        "kind": "RECOVERY",
+        "roleId": "analyst",
+        "jobId": "job-export-report",
+        "entryStepId": "ask-support",
+        "steps": [
+          {
+            "id": "ask-support",
+            "label": "Ask for a manual export",
+            "screenId": "exports"
+          }
+        ],
+        "transitions": [],
+        "endings": [
+          {
+            "stepId": "ask-support",
+            "outcome": "HANDOFF"
+          }
+        ],
+        "recoversJourneyId": "export-report",
+        "entryCondition": "Retrying the export keeps failing."
+      },
+      {
+        "id": "update-profile",
+        "label": "Update profile",
+        "kind": "CRITICAL",
+        "roleId": "analyst",
+        "jobId": "job-update-profile",
+        "entryStepId": "edit-profile",
+        "steps": [
+          {
+            "id": "edit-profile",
+            "label": "Edit profile",
+            "screenId": "profile"
+          },
+          {
+            "id": "save-profile",
+            "label": "Save profile",
+            "screenId": "profile"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "edit-profile",
+            "to": "save-profile",
+            "kind": "NEXT"
+          }
+        ],
+        "endings": [
+          {
+            "stepId": "save-profile",
+            "outcome": "SUCCESS"
+          }
+        ]
+      },
+      {
+        "id": "manage-billing",
+        "label": "Manage billing",
+        "kind": "ALTERNATE",
+        "roleId": "analyst",
+        "jobId": "job-manage-billing",
+        "entryStepId": "open-billing",
+        "steps": [
+          {
+            "id": "open-billing",
+            "label": "Open billing",
+            "screenId": "billing"
+          }
+        ],
+        "transitions": [],
+        "endings": [
+          {
+            "stepId": "open-billing",
+            "outcome": "SUCCESS"
+          }
+        ]
+      }
+    ],
+    "assumptions": [
+      "Synthetic fixture; no real product is described."
+    ],
+    "openDecisions": [],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT"
+  }
+}

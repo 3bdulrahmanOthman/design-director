@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User Journey, Task Flow, and Screen Map Contract",
+  "description": "Authored pre-design model of who does what and on which screens: roles and jobs, journeys with steps, branches, failure and recovery paths, and a Screen Map. Traces job to journey to step to screen. It holds no observed findings; those belong to Site Review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "designProgramId", "basis", "activation", "roles", "screens", "journeys", "assumptions", "openDecisions", "limitations", "status"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "designProgramId": {"type": "string", "minLength": 1},
+    "informationArchitectureRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {"id": {"type": "string", "minLength": 1}}
+    },
+    "basis": {"enum": ["AUTHORED_PRE_DESIGN", "INFERRED_FROM_BRIEF", "INFERRED_FROM_REFERENCE"]},
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signals", "rationale"],
+      "properties": {
+        "signals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["MULTI_SCREEN", "MULTIPLE_ROLES", "RECOVERY_CRITICAL"]}},
+        "rationale": {"type": "string", "minLength": 10}
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "jobs"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "label": {"type": "string", "minLength": 2},
+          "jobs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "statement"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+                "statement": {"type": "string", "minLength": 10}
+              }
+            }
+          }
+        }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "purpose", "primaryTask"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "label": {"type": "string", "minLength": 2},
+          "purpose": {"type": "string", "minLength": 5},
+          "primaryTask": {"type": "string", "minLength": 5},
+          "routeId": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "critical": {"type": "boolean"},
+          "parentScreenId": {"type": "string", "minLength": 1},
+          "relatedScreenIds": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "journeys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "kind", "roleId", "jobId", "entryStepId", "steps", "transitions", "endings"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "label": {"type": "string", "minLength": 2},
+          "kind": {"enum": ["CRITICAL", "ALTERNATE", "RECOVERY"]},
+          "roleId": {"type": "string", "minLength": 1},
+          "jobId": {"type": "string", "minLength": 1},
+          "entryCondition": {"type": "string", "minLength": 5},
+          "recoversJourneyId": {"type": "string", "minLength": 1},
+          "entryStepId": {"type": "string", "minLength": 1},
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "screenId"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+                "label": {"type": "string", "minLength": 2},
+                "screenId": {"type": "string", "minLength": 1},
+                "failureProne": {"type": "boolean"}
+              }
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to", "kind"],
+              "properties": {
+                "from": {"type": "string", "minLength": 1},
+                "to": {"type": "string", "minLength": 1},
+                "kind": {"enum": ["NEXT", "BRANCH", "FAILURE", "RETURN"]},
+                "condition": {"type": "string", "minLength": 5}
+              }
+            }
+          },
+          "endings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["stepId", "outcome"],
+              "properties": {
+                "stepId": {"type": "string", "minLength": 1},
+                "outcome": {"enum": ["SUCCESS", "ABANDON", "FAILURE_EXIT", "HANDOFF"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidenceRefs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "assumptions": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "openDecisions": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "status": {"enum": ["DRAFT", "REVIEWED"]}
+  }
+}

@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP23 development head reconciled against the v2.0.1 release baseline; CP13–CP23 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP24 development head reconciled against the v2.0.1 release baseline; CP13–CP24 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2718,6 +2718,7 @@ design-director/
 │   ├── operation-intent.schema.json
 │   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
+│   ├── journey-screen-map.schema.json
 │   ├── interaction-resilience.schema.json
 │   ├── site-review.schema.json
 │   ├── visual-metrics.schema.json
@@ -3321,3 +3322,9 @@ Applicability is explicit and derived from the contract, so static artwork and s
 Information Architecture and Navigation is the first record of the optional Experience Architecture capability. `schemas/information-architecture.schema.json` models a node hierarchy with stable ids, optional roles and audiences, navigation models, and cross links. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp23-information-architecture.mjs`.
 
 Activation is complexity-driven and checked against the declared structure, so single-screen and simple creative work carry no record, and it is not a mandatory lifecycle stage. The gate rejects duplicate ids, orphans, cycles, invalid nesting, navigation inconsistencies, role leaks, and destinations a role cannot reach. Pages carry a route id that the later Screen Map traces to. The record is authored pre-design intent. Observed findings stay with Site Review and UX Judge. Frontend implementation stays downstream.
+
+## Journeys, Task Flows, and Screen Map (CP24)
+
+Journeys, Task Flows, and Screen Map is the second record of the optional Experience Architecture capability. `schemas/journey-screen-map.schema.json` consolidates roles and jobs, journeys with branches, failure, and recovery paths, and a Screen Map, so the chain job, journey, step, and screen resolves inside one record. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp24-journey-screen-map.mjs`.
+
+Activation is complexity-driven and checked against the declared model, so single-screen and simple creative work carry no record. The optional link to the Information Architecture record keeps route ids and role visibility consistent. The record is authored intent; post-hoc evidence stays with Site Review and UX Judge.

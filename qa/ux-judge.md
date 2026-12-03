@@ -25,6 +25,10 @@ When an interaction or flow is complex enough to carry an authored behavioral mo
 
 When a product carries an authored Information Architecture and Navigation record (`schemas/information-architecture.schema.json`, guidance `creative/experience-architecture.md`), the judge reviews navigation and structure against it. The record is authored intent. Observed navigation findings stay in UX Judge and Site Review output and are not written back into it.
 
+## Journeys and screens
+
+When a product carries an authored journey and Screen Map record (`schemas/journey-screen-map.schema.json`), the judge reviews task flow and screen coverage against it. The record is authored intent. Observed journey evidence stays in Site Review and UX Judge output and is not written back into it.
+
 ## Principle
 
 A polished visual artifact is not automatically a good UX artifact. UX findings are recorded separately from visual findings so one cannot mask the other.

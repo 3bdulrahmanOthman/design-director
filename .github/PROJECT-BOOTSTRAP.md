@@ -105,7 +105,7 @@ gh project field-create "$PROJECT_NUMBER" \
   --single-select-options "Core,Creative Intelligence,System Intelligence,Experience Architecture,Interaction,QA,Providers,Release"
 ```
 
-Use the Status field for workflow state (Backlog, Ready, In progress, In review, Done, Blocked). Use Priority and Area as project fields for sorting and filtering; keep labels for issue classification and discoverability.
+Use the Status field for workflow state. In the Project UI, configure its options as Backlog, Ready, In progress, In review, Done, and Blocked; then set the Board view to use Status as its column field. Use Priority and Area as project fields for sorting and filtering; keep labels for issue classification and discoverability. GitHub's built-in issue status may also be synced with the Project Status field, so enable that workflow only if you want issue status and Project status to stay coupled.
 
 ## 3. Add the active work items
 

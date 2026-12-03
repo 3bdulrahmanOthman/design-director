@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP25 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP26 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -164,6 +164,12 @@
       "name": "Content and Entity Model Contracts",
       "phase": "experience-architecture",
       "purpose": "optional semantic model of content entities, relationships, views, and references, validated deterministically without duplicating a database schema or CMS configuration"
+    },
+    {
+      "id": "CP26",
+      "name": "System Source Intake Contracts",
+      "phase": "system-intelligence",
+      "purpose": "optional semantic record of the sources of an existing design system, with inspection status, freshness, per-category authority, and conflicts, validated deterministically without duplicating Reference Intelligence"
     }
   ],
   "cp6NewFiles": [
@@ -394,5 +400,18 @@
     "evals/checkpoints/CP25/EVAL.md",
     "evals/checkpoints/CP25/RESULT.md",
     "evals/checkpoints/CP25/DECISIONS.md"
+  ],
+  "cp26NewFiles": [
+    "schemas/system-source-intake.schema.json",
+    "templates/system-source-intake.json",
+    "scripts/validate-cp26-system-source-intake.mjs",
+    "research/system-source-intake.md",
+    "evals/fixtures/system-source-intake/README.md",
+    "evals/fixtures/system-source-intake/expectations.json",
+    "evals/checkpoints/CP26.md",
+    "evals/checkpoints/CP26/SPEC.md",
+    "evals/checkpoints/CP26/EVAL.md",
+    "evals/checkpoints/CP26/RESULT.md",
+    "evals/checkpoints/CP26/DECISIONS.md"
   ]
 }

@@ -150,6 +150,13 @@
       ],
       "minLength": 1
     },
+    "systemSourceIntakeId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
     "researchPlanId": {
       "type": [
         "string",

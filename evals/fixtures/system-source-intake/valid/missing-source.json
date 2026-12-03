@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "intake-fixture-missing-source",
+  "designProgramId": "design-fixture",
+  "activation": {
+    "signals": [
+      "SYSTEM_IN_PROJECT_FILES",
+      "SYSTEM_IN_DESIGN_FILE"
+    ],
+    "expectedSourceTypes": [
+      "REPOSITORY",
+      "DESIGN_FILE"
+    ],
+    "rationale": "The design file is referenced but could not be opened, so only the repository was inspected."
+  },
+  "sources": [
+    {
+      "id": "repo",
+      "type": "REPOSITORY",
+      "locator": "synthetic://repo",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_IMPLEMENTATION",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18",
+      "revision": "rev-synthetic-1"
+    },
+    {
+      "id": "design",
+      "type": "DESIGN_FILE",
+      "locator": "synthetic://design",
+      "status": "PERMISSION_DENIED",
+      "stance": "INTENDED_DESIGN",
+      "unavailableReason": "The design file requires access the user has not granted."
+    }
+  ],
+  "authorityMap": [
+    {
+      "category": "TOKEN_VALUE",
+      "order": [
+        "REPOSITORY",
+        "DESIGN_FILE"
+      ],
+      "rationale": "Synthetic ranking for TOKEN_VALUE facts in this fixture."
+    }
+  ],
+  "facts": [
+    {
+      "id": "radius-base",
+      "category": "TOKEN_VALUE",
+      "subject": "radius.base",
+      "basis": "OBSERVED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "6px",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/6px"
+        }
+      ],
+      "resolvedValue": "6px"
+    }
+  ],
+  "conflicts": [],
+  "unresolvedQuestions": [
+    {
+      "id": "q-design-intent",
+      "question": "The design file was not inspected. What visual intent does it hold for radius and color?",
+      "blocking": false,
+      "sourceIds": [
+        "design"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture; no real system was inspected."
+  ],
+  "status": "DRAFT"
+}

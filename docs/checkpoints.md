@@ -73,3 +73,7 @@ Optional authored model of roles, jobs, journeys, failure and recovery paths, an
 ## CP25 — Content and Entity Model Contracts
 
 Optional semantic model of content entities, relationships, views, and references from screens, journeys, and patterns. See `creative/experience-architecture.md` and `schemas/content-entity-model.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.
+
+## CP26 — System Source Intake Contracts
+
+Optional record of the sources of an existing design system, with inspection status, stance, freshness, per-category authority, and conflicts. See `research/system-source-intake.md` and `schemas/system-source-intake.schema.json`. Deterministic contract validation and fixtures pass at this head; no real system is inspected.

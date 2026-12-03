@@ -70,6 +70,10 @@
       "path": "journey-screen-map",
       "role": "phase-local validation fixtures for the CP24 User Journey, Task Flow, and Screen Map contract; never loaded during normal design"
     },
+    "system-source-intake": {
+      "path": "system-source-intake",
+      "role": "phase-local validation fixtures for the CP26 System Source Intake contract; never loaded during normal design"
+    },
     "content-entity-model": {
       "path": "content-entity-model",
       "role": "phase-local validation fixtures for the CP25 Content and Entity Model contract; never loaded during normal design"

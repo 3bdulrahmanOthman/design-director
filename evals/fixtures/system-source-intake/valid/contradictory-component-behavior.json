@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "intake-fixture-contradictory-behavior",
+  "designProgramId": "design-fixture",
+  "activation": {
+    "signals": [
+      "SYSTEM_IN_PROJECT_FILES",
+      "SYSTEM_DOCUMENTED"
+    ],
+    "expectedSourceTypes": [
+      "REPOSITORY",
+      "COMPONENT_WORKBENCH",
+      "DOCUMENTATION"
+    ],
+    "rationale": "Three sources describe how a dialog closes, and they contradict each other."
+  },
+  "sources": [
+    {
+      "id": "repo",
+      "type": "REPOSITORY",
+      "locator": "synthetic://repo",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_IMPLEMENTATION",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18",
+      "revision": "rev-synthetic-1"
+    },
+    {
+      "id": "bench",
+      "type": "COMPONENT_WORKBENCH",
+      "locator": "synthetic://bench",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_RENDERED",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18"
+    },
+    {
+      "id": "docs",
+      "type": "DOCUMENTATION",
+      "locator": "synthetic://docs",
+      "status": "INSPECTED",
+      "stance": "DOCUMENTED_CLAIM",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-19"
+    }
+  ],
+  "authorityMap": [
+    {
+      "category": "COMPONENT_BEHAVIOR",
+      "order": [
+        "COMPONENT_WORKBENCH",
+        "REPOSITORY",
+        "DOCUMENTATION"
+      ],
+      "rationale": "Synthetic ranking for COMPONENT_BEHAVIOR facts in this fixture."
+    },
+    {
+      "category": "TOKEN_VALUE",
+      "order": [
+        "REPOSITORY",
+        "DOCUMENTATION"
+      ],
+      "rationale": "Synthetic ranking for TOKEN_VALUE facts in this fixture."
+    }
+  ],
+  "facts": [
+    {
+      "id": "dialog-escape",
+      "category": "COMPONENT_BEHAVIOR",
+      "subject": "Dialog Escape key",
+      "basis": "MIXED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "Escape ignored while the form is dirty",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/Escapeignore"
+        },
+        {
+          "sourceId": "bench",
+          "value": "Escape always closes the dialog",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://bench/Escapealways"
+        },
+        {
+          "sourceId": "docs",
+          "value": "Escape closes the dialog",
+          "confidence": "MEDIUM",
+          "evidenceRef": "evidence://docs/Escapecloses"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "dialog-escape-conflict",
+      "factId": "dialog-escape",
+      "status": "OPEN"
+    }
+  ],
+  "unresolvedQuestions": [
+    {
+      "id": "q-dialog-escape",
+      "question": "Does Escape close a dialog with unsaved changes? The code and the rendered behavior disagree.",
+      "blocking": true,
+      "factIds": [
+        "dialog-escape"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture; no real system was inspected."
+  ],
+  "status": "DRAFT"
+}

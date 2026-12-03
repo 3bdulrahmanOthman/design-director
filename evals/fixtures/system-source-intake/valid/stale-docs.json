@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "intake-fixture-stale-docs",
+  "designProgramId": "design-fixture",
+  "activation": {
+    "signals": [
+      "SYSTEM_IN_PROJECT_FILES",
+      "SYSTEM_DOCUMENTED"
+    ],
+    "expectedSourceTypes": [
+      "REPOSITORY",
+      "DOCUMENTATION"
+    ],
+    "rationale": "The system is documented, but the documentation predates recent implementation changes."
+  },
+  "sources": [
+    {
+      "id": "repo",
+      "type": "REPOSITORY",
+      "locator": "synthetic://repo",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_IMPLEMENTATION",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18",
+      "revision": "rev-synthetic-1"
+    },
+    {
+      "id": "docs",
+      "type": "DOCUMENTATION",
+      "locator": "synthetic://docs",
+      "status": "INSPECTED",
+      "stance": "DOCUMENTED_CLAIM",
+      "inspectedAt": "2026-11-20",
+      "freshness": "STALE",
+      "lastChangedAt": "2026-06-02"
+    }
+  ],
+  "authorityMap": [
+    {
+      "category": "COMPONENT_API",
+      "order": [
+        "REPOSITORY",
+        "COMPONENT_WORKBENCH",
+        "DOCUMENTATION"
+      ],
+      "rationale": "Synthetic ranking for COMPONENT_API facts in this fixture."
+    },
+    {
+      "category": "USAGE_RULE",
+      "order": [
+        "DOCUMENTATION",
+        "REPOSITORY"
+      ],
+      "rationale": "Synthetic ranking for USAGE_RULE facts in this fixture."
+    }
+  ],
+  "facts": [
+    {
+      "id": "button-sizes",
+      "category": "COMPONENT_API",
+      "subject": "Button size prop",
+      "basis": "MIXED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "sm|md|lg",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/smmdlg"
+        },
+        {
+          "sourceId": "docs",
+          "value": "small|large",
+          "confidence": "MEDIUM",
+          "evidenceRef": "evidence://docs/smalllarge"
+        }
+      ],
+      "resolvedValue": "sm|md|lg"
+    },
+    {
+      "id": "button-usage",
+      "category": "USAGE_RULE",
+      "subject": "Button usage",
+      "basis": "DOCUMENTED",
+      "observations": [
+        {
+          "sourceId": "docs",
+          "value": "One primary button per view",
+          "confidence": "MEDIUM",
+          "evidenceRef": "evidence://docs/Oneprimarybu"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "button-sizes-conflict",
+      "factId": "button-sizes",
+      "status": "ADJUDICATED",
+      "adjudication": {
+        "authoritativeSourceId": "repo",
+        "rationale": "The documentation is stale, and the implementation exports the size values."
+      }
+    }
+  ],
+  "unresolvedQuestions": [
+    {
+      "id": "q-usage-current",
+      "question": "Is the documented one-primary-button rule still current, given the documentation is stale?",
+      "blocking": false,
+      "factIds": [
+        "button-usage"
+      ],
+      "sourceIds": [
+        "docs"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture; no real system was inspected."
+  ],
+  "status": "DRAFT"
+}

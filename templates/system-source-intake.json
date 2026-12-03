@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "intake-001",
+  "designProgramId": "design-001",
+  "activation": {
+    "signals": [
+      "SYSTEM_IN_PROJECT_FILES"
+    ],
+    "expectedSourceTypes": [
+      "REPOSITORY"
+    ],
+    "rationale": "Example only: the project ships an existing token set that must be understood first."
+  },
+  "sources": [
+    {
+      "id": "repo",
+      "type": "REPOSITORY",
+      "locator": "repo://example/path",
+      "status": "INSPECTED",
+      "stance": "OBSERVED_IMPLEMENTATION",
+      "inspectedAt": "2026-11-20",
+      "freshness": "FRESH",
+      "lastChangedAt": "2026-11-18",
+      "revision": "rev-synthetic-1"
+    }
+  ],
+  "authorityMap": [
+    {
+      "category": "TOKEN_VALUE",
+      "order": [
+        "REPOSITORY",
+        "DOCUMENTATION"
+      ],
+      "rationale": "Synthetic ranking for TOKEN_VALUE facts in this fixture."
+    }
+  ],
+  "facts": [
+    {
+      "id": "example-token",
+      "category": "TOKEN_VALUE",
+      "subject": "color.example",
+      "basis": "OBSERVED",
+      "observations": [
+        {
+          "sourceId": "repo",
+          "value": "#000000",
+          "confidence": "HIGH",
+          "evidenceRef": "evidence://repo/000000"
+        }
+      ],
+      "resolvedValue": "#000000"
+    }
+  ],
+  "conflicts": [],
+  "unresolvedQuestions": [],
+  "limitations": [
+    "Template record; not evidence of any real system."
+  ],
+  "status": "DRAFT"
+}

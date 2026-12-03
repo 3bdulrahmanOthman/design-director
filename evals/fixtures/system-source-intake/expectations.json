@@ -1,0 +1,26 @@
+{
+  "description": "Each negative fixture carries one targeted defect and must raise a finding starting with the listed code.",
+  "invalid": {
+    "observation-from-unavailable-source.json": "source:uninspected-with-observations",
+    "unavailable-reason-missing.json": "source:unavailable-reason-required",
+    "unavailable-not-bounded.json": "source:unavailable-not-bounded",
+    "expected-source-missing.json": "coverage:expected-source-missing",
+    "conflict-unrecorded.json": "fact:conflict-unrecorded",
+    "conflict-without-disagreement.json": "conflict:no-disagreement",
+    "resolved-with-open-conflict.json": "fact:resolved-with-open-conflict",
+    "resolved-not-from-authority.json": "fact:resolved-not-from-authority",
+    "adjudication-authority-not-an-observer.json": "conflict:authority-not-an-observer",
+    "adjudication-violates-authority-map.json": "conflict:authority-rule-violated",
+    "open-conflict-not-surfaced.json": "conflict:open-not-surfaced",
+    "universal-hierarchy.json": "authority:universal-hierarchy",
+    "intent-above-observed.json": "authority:intent-above-observed",
+    "category-rule-missing.json": "authority:category-rule-missing",
+    "stale-docs-not-marked.json": "source:stale-not-marked",
+    "fact-basis-mismatch.json": "fact:basis-mismatch",
+    "stance-type-mismatch.json": "source:stance-type-mismatch",
+    "duplicate-source-id.json": "sources:duplicate-id",
+    "observation-unknown-source.json": "observation:unknown-source",
+    "activation-without-signals.json": "schema.activation.signals:minItems",
+    "provider-specific-field.json": "schema.sources[0]:unknown:figmaFileKey"
+  }
+}

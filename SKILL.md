@@ -370,6 +370,7 @@ research/budget.md
 research/quality.md
 research/source-registry.md
 research/reference-intake.md
+research/system-source-intake.md
 research/site-review.md
 
 creative/art-direction.md

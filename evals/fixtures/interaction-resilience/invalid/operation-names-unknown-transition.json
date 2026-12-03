@@ -1,0 +1,641 @@
+{
+  "contract": {
+    "schemaVersion": 1,
+    "id": "interaction-fixture-async-save",
+    "designProgramId": "design-fixture-001",
+    "subject": {
+      "kind": "FLOW",
+      "name": "Draft autosave and publish"
+    },
+    "activation": {
+      "signals": [
+        "ASYNC_OPERATION",
+        "IRREVERSIBLE_OR_DESTRUCTIVE",
+        "STATEFUL_COMPONENT"
+      ],
+      "rationale": "Saving is asynchronous and can fail, and publishing or discarding cannot be undone."
+    },
+    "initialStateId": "idle",
+    "states": [
+      {
+        "id": "idle",
+        "label": "Idle",
+        "lifecycle": "INITIAL",
+        "owner": "COMPONENT",
+        "invariants": [
+          "No unsaved changes exist."
+        ]
+      },
+      {
+        "id": "dirty",
+        "label": "Unsaved changes",
+        "lifecycle": "STEADY",
+        "owner": "COMPONENT",
+        "invariants": [
+          "Local changes exist that the server has not confirmed."
+        ]
+      },
+      {
+        "id": "saving",
+        "label": "Saving",
+        "lifecycle": "TRANSIENT",
+        "owner": "SERVER",
+        "invariants": [
+          "At most one save request is open."
+        ],
+        "interruption": "CANCELLABLE"
+      },
+      {
+        "id": "saved",
+        "label": "Saved",
+        "lifecycle": "STEADY",
+        "owner": "SERVER",
+        "invariants": [
+          "The server confirmed the current revision."
+        ]
+      },
+      {
+        "id": "failed",
+        "label": "Save failed",
+        "lifecycle": "STEADY",
+        "owner": "SERVER",
+        "invariants": [
+          "Local changes are kept and not lost."
+        ]
+      },
+      {
+        "id": "published",
+        "label": "Published",
+        "lifecycle": "TERMINAL",
+        "owner": "SERVER",
+        "invariants": [
+          "The published revision is immutable."
+        ]
+      },
+      {
+        "id": "discarded",
+        "label": "Discarded",
+        "lifecycle": "TERMINAL",
+        "owner": "SERVER",
+        "invariants": [
+          "Local changes are gone."
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "edit",
+        "kind": "USER_INTENT",
+        "source": "USER",
+        "payload": []
+      },
+      {
+        "id": "save",
+        "kind": "TIMER",
+        "source": "TIMER",
+        "payload": []
+      },
+      {
+        "id": "save-ok",
+        "kind": "SUCCESS",
+        "source": "NETWORK",
+        "payload": [
+          {
+            "name": "revision",
+            "type": "STRING",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "save-fail",
+        "kind": "FAILURE",
+        "source": "NETWORK",
+        "payload": [
+          {
+            "name": "retryable",
+            "type": "BOOLEAN",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "cancel",
+        "kind": "CANCEL",
+        "source": "USER",
+        "payload": []
+      },
+      {
+        "id": "retry",
+        "kind": "USER_INTENT",
+        "source": "USER",
+        "payload": []
+      },
+      {
+        "id": "discard",
+        "kind": "USER_INTENT",
+        "source": "USER",
+        "payload": []
+      },
+      {
+        "id": "publish",
+        "kind": "USER_INTENT",
+        "source": "USER",
+        "payload": []
+      }
+    ],
+    "guards": [
+      {
+        "id": "is-retryable",
+        "description": "The failure reports that a retry may succeed.",
+        "readsPayload": [
+          {
+            "eventId": "save-fail",
+            "field": "retryable"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "id": "mark-dirty",
+        "kind": "STATE_WRITE",
+        "description": "Record that local changes are unsaved.",
+        "observable": false
+      },
+      {
+        "id": "start-save",
+        "kind": "REQUEST",
+        "description": "Send the current revision to the server.",
+        "observable": false
+      },
+      {
+        "id": "show-saving",
+        "kind": "FEEDBACK",
+        "description": "The status line reads Saving.",
+        "observable": true
+      },
+      {
+        "id": "show-saved",
+        "kind": "FEEDBACK",
+        "description": "The status line reads Saved with the revision time.",
+        "observable": true
+      },
+      {
+        "id": "show-cancelled",
+        "kind": "FEEDBACK",
+        "description": "The status line reads Not saved.",
+        "observable": true
+      },
+      {
+        "id": "offer-retry",
+        "kind": "FEEDBACK",
+        "description": "The status line offers a retry and keeps local changes.",
+        "observable": true
+      },
+      {
+        "id": "show-failure",
+        "kind": "FEEDBACK",
+        "description": "The status line states that saving failed.",
+        "observable": true
+      },
+      {
+        "id": "open-published",
+        "kind": "NAVIGATION",
+        "description": "Move to the published view.",
+        "observable": true
+      }
+    ],
+    "transitions": [
+      {
+        "id": "first-edit",
+        "from": "idle",
+        "event": "edit",
+        "priority": 1,
+        "to": "dirty",
+        "effects": [
+          "mark-dirty"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "keep-editing",
+        "from": "dirty",
+        "event": "edit",
+        "priority": 1,
+        "to": "dirty",
+        "effects": [
+          "mark-dirty"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "begin-save",
+        "from": "dirty",
+        "event": "save",
+        "priority": 1,
+        "to": "saving",
+        "effects": [
+          "start-save",
+          "show-saving"
+        ],
+        "reversible": true,
+        "undoTransitionId": "cancel-save"
+      },
+      {
+        "id": "cancel-save",
+        "from": "saving",
+        "event": "cancel",
+        "priority": 1,
+        "to": "dirty",
+        "effects": [
+          "show-cancelled"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "save-succeeds",
+        "from": "saving",
+        "event": "save-ok",
+        "priority": 1,
+        "to": "saved",
+        "effects": [
+          "show-saved"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "save-fails-retryable",
+        "from": "saving",
+        "event": "save-fail",
+        "priority": 1,
+        "to": "failed",
+        "effects": [
+          "offer-retry"
+        ],
+        "reversible": false,
+        "guard": "is-retryable"
+      },
+      {
+        "id": "save-fails-final",
+        "from": "saving",
+        "event": "save-fail",
+        "priority": 2,
+        "to": "failed",
+        "effects": [
+          "show-failure"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "edit-after-save",
+        "from": "saved",
+        "event": "edit",
+        "priority": 1,
+        "to": "dirty",
+        "effects": [
+          "mark-dirty"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "retry-save",
+        "from": "failed",
+        "event": "retry",
+        "priority": 1,
+        "to": "saving",
+        "effects": [
+          "start-save",
+          "show-saving"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "discard-draft",
+        "from": "failed",
+        "event": "discard",
+        "priority": 1,
+        "to": "discarded",
+        "effects": [],
+        "reversible": false
+      },
+      {
+        "id": "publish-draft",
+        "from": "saved",
+        "event": "publish",
+        "priority": 1,
+        "to": "published",
+        "effects": [
+          "open-published"
+        ],
+        "reversible": false
+      }
+    ],
+    "assumptions": [
+      "Fixture data: not a real product flow."
+    ],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "REVIEWED"
+  },
+  "record": {
+    "schemaVersion": 1,
+    "id": "resilience-fixture-async-save",
+    "designProgramId": "design-fixture",
+    "contractRef": {
+      "id": "interaction-fixture-async-save"
+    },
+    "applicability": {
+      "recovery": {
+        "applies": true,
+        "reason": "The flow saves asynchronously and the request can fail."
+      },
+      "accessibility": {
+        "applies": true,
+        "reason": "The flow is operated by user intent and reports status changes."
+      }
+    },
+    "assumptions": [
+      "Synthetic fixture; no real product behavior is claimed."
+    ],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT",
+    "recovery": {
+      "stateCoverage": [
+        {
+          "stateId": "saving",
+          "kind": "LOADING"
+        },
+        {
+          "stateId": "saved",
+          "kind": "SUCCESS"
+        },
+        {
+          "stateId": "failed",
+          "kind": "ERROR"
+        }
+      ],
+      "operations": [
+        {
+          "id": "save-operation",
+          "stateId": "saving",
+          "failureTransitionIds": [
+            "save-fails-retryable",
+            "save-fails-final"
+          ],
+          "recoveryPaths": [
+            {
+              "kind": "RETRY",
+              "transitionId": "no-such-transition"
+            },
+            {
+              "kind": "CANCEL",
+              "transitionId": "cancel-save"
+            },
+            {
+              "kind": "EXIT",
+              "transitionId": "discard-draft"
+            }
+          ],
+          "idempotency": "KEYED"
+        }
+      ]
+    },
+    "accessibility": {
+      "stateAccess": [
+        {
+          "stateId": "idle",
+          "accessibleName": "Draft editor",
+          "role": "region"
+        },
+        {
+          "stateId": "dirty",
+          "accessibleName": "Draft editor with unsaved changes",
+          "role": "region"
+        },
+        {
+          "stateId": "saving",
+          "accessibleName": "Saving status",
+          "role": "status"
+        },
+        {
+          "stateId": "saved",
+          "accessibleName": "Saved status",
+          "role": "status"
+        },
+        {
+          "stateId": "failed",
+          "accessibleName": "Save failed alert",
+          "role": "alert"
+        },
+        {
+          "stateId": "published",
+          "accessibleName": "Published confirmation",
+          "role": "status"
+        },
+        {
+          "stateId": "discarded",
+          "accessibleName": "Discarded confirmation",
+          "role": "status"
+        }
+      ],
+      "transitionAccess": [
+        {
+          "transitionId": "first-edit",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        },
+        {
+          "transitionId": "keep-editing",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        },
+        {
+          "transitionId": "begin-save",
+          "inputs": [
+            "KEYBOARD"
+          ],
+          "keys": [],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "POLITE",
+            "text": "Saving"
+          }
+        },
+        {
+          "transitionId": "cancel-save",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Escape"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "POLITE",
+            "text": "Save cancelled"
+          }
+        },
+        {
+          "transitionId": "save-succeeds",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "POLITE",
+            "text": "Saved"
+          }
+        },
+        {
+          "transitionId": "save-fails-retryable",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "MOVE",
+            "target": "Retry button"
+          },
+          "announcement": {
+            "mode": "ASSERTIVE",
+            "text": "Save failed. Retry is available"
+          }
+        },
+        {
+          "transitionId": "save-fails-final",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "MOVE",
+            "target": "Discard button"
+          },
+          "announcement": {
+            "mode": "ASSERTIVE",
+            "text": "Save failed"
+          }
+        },
+        {
+          "transitionId": "edit-after-save",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        },
+        {
+          "transitionId": "retry-save",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "POLITE",
+            "text": "Saving again"
+          }
+        },
+        {
+          "transitionId": "discard-draft",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        },
+        {
+          "transitionId": "publish-draft",
+          "inputs": [
+            "KEYBOARD",
+            "POINTER",
+            "TOUCH"
+          ],
+          "keys": [
+            "Enter"
+          ],
+          "focus": {
+            "behavior": "RETAIN"
+          },
+          "announcement": {
+            "mode": "NONE"
+          }
+        }
+      ],
+      "reducedMotion": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "interaction-resilience-001",
+  "designProgramId": "design-001",
+  "contractRef": {"id": "interaction-001"},
+  "applicability": {
+    "recovery": {"applies": false, "reason": "Example only: the disclosure panel has no asynchronous or failure-prone operation."},
+    "accessibility": {"applies": true, "reason": "Example only: the panel is operated by user intent and must work without a pointer."}
+  },
+  "recovery": {"stateCoverage": [], "operations": []},
+  "accessibility": {
+    "stateAccess": [
+      {"stateId": "collapsed", "accessibleName": "Details", "role": "button", "exposedState": "expanded=false"},
+      {"stateId": "expanded", "accessibleName": "Details", "role": "button", "exposedState": "expanded=true"}
+    ],
+    "transitionAccess": [
+      {"transitionId": "open", "inputs": ["POINTER", "TOUCH", "KEYBOARD"], "keys": ["Enter", "Space"], "focus": {"behavior": "RETAIN"}, "announcement": {"mode": "NONE"}},
+      {"transitionId": "close", "inputs": ["POINTER", "TOUCH", "KEYBOARD"], "keys": ["Enter", "Space"], "focus": {"behavior": "RETAIN"}, "announcement": {"mode": "NONE"}}
+    ],
+    "reducedMotion": []
+  },
+  "assumptions": ["Example only: replace with the actual access behavior of the target component."],
+  "limitations": ["Template record; not evidence of any real component."],
+  "status": "DRAFT"
+}

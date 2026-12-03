@@ -254,6 +254,13 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP22 Interaction Resilience Contracts
+
+- added an optional recovery and accessibility subcontract that references Interaction Contract state and transition ids
+- recovery: state coverage, failure transitions, retry, cancel, exit, and idempotency expectations for asynchronous operations
+- accessibility: accessible name and role, keyboard, focus, and announcement behavior, with reduced-motion links to the Motion Contract
+- added deterministic validation and three positive and sixteen negative fixtures; no new SKILL.md disclosure line
+
 ### CP21 Interaction State, Event, and Transition Contracts
 
 - added an optional Interaction Contract for component and flow behavior: states, typed events, guards, effects, and transitions

@@ -1,0 +1,21 @@
+{
+  "description": "Each negative fixture is a bundle of an Interaction Contract and a resilience record with one targeted defect. It must raise a finding starting with the listed code.",
+  "invalid": {
+    "unreachable-error-state.json": "recovery:unreachable-error-state",
+    "missing-retry.json": "operation:retry-required",
+    "missing-cancel.json": "operation:cancel-required",
+    "pointer-only-interaction.json": "a11y:pointer-only",
+    "silent-failure-state-change.json": "a11y:announcement-required",
+    "multistep-focus-not-managed.json": "a11y:focus-required",
+    "missing-reduced-motion-link.json": "a11y:reduced-motion-missing",
+    "async-flow-declares-recovery-not-applicable.json": "applicability:recovery-required",
+    "static-claim-with-recovery-content.json": "applicability:content-when-not-applicable:recovery",
+    "transient-state-without-operation.json": "recovery:operation-missing",
+    "state-without-accessible-name.json": "a11y:state-access-missing",
+    "operation-names-unknown-transition.json": "operation:unknown-transition",
+    "contract-reference-mismatch.json": "contract:ref-mismatch",
+    "reduced-motion-carries-duration.json": "schema.accessibility.reducedMotion[0]:unknown:duration",
+    "retry-on-non-idempotent-operation.json": "operation:retry-not-idempotent",
+    "retry-path-wrong-direction.json": "operation:retry-mismatch"
+  }
+}

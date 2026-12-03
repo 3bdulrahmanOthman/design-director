@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 822,
+  "fileCount": 851,
   "files": [
     {
       "path": ".gitattributes",
@@ -20,11 +20,11 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "a062fa3691f0c2fa4d4d4a7163e63cb5a167fa031dd1f188a6f71e942ff9f554"
+      "sha256": "32f8da70de232864262d029e6a40c64a72fbb54c8d909a8c86fb7ba87dbc9773"
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "1924510772135fbe6cdeb77966c2c131f60a2ff221448abd00a1b4cf4b4c6168"
+      "sha256": "b14dae1187f420da8058535cd9b712564b6552f2af488d9663099180a92bebb7"
     },
     {
       "path": "LICENSE",
@@ -264,7 +264,7 @@
     },
     {
       "path": "creative/interaction-contracts.md",
-      "sha256": "2c53fe4623f31ec175a5e61407a1b4a53fc704156336ffa2b78bc56ea036bce4"
+      "sha256": "14175a478f7d6c1fc45ea6ee352965e25f30f6eea6c531c5c30713ea6fe0df04"
     },
     {
       "path": "creative/medium-strategy.md",
@@ -356,7 +356,7 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "57ff4a2a50f1d879f17e5d728e9e562ae39c5cc8bd632702075f048c843e3447"
+      "sha256": "0e4825c167ee666d7bf74e6a68f7a4e7f8b11698fbeebc5efd9283f63fbd5187"
     },
     {
       "path": "docs/assets/AI Design Director Architecture.png",
@@ -388,7 +388,7 @@
     },
     {
       "path": "docs/checkpoints.md",
-      "sha256": "2bb64e656966058834c371a21aa22b6a89daec4c8ae08b76c707a6a76a1a2457"
+      "sha256": "57a5e3c1df028fd229ecc761c9e271f40b4a091e0b61d934e24715d566f0d822"
     },
     {
       "path": "docs/release/RELEASE-CHECKLIST.md",
@@ -408,7 +408,7 @@
     },
     {
       "path": "evals/CHECKPOINT-LEDGER.md",
-      "sha256": "3758692ab395c86be15924a38c0eef2169548c3dd18eeeb0b6c6d78954198ae0"
+      "sha256": "1ba6bffe753787ce919ecb9fcc2e8820949864333fd8b3b296b113558d226a2a"
     },
     {
       "path": "evals/README.md",
@@ -735,6 +735,26 @@
       "sha256": "330e0cb50df932351acc15324e5bdf4c0cd540f3e0a6e4a90b27ef31c9d0c9e7"
     },
     {
+      "path": "evals/checkpoints/CP22.md",
+      "sha256": "e7fbda51b5c46a70ec592acc0ff4c374007bbe5fd067fa05d4116baecd8e7222"
+    },
+    {
+      "path": "evals/checkpoints/CP22/DECISIONS.md",
+      "sha256": "eda77280bf11ed63824103db4209db68019ed9f96aa93918d95d51e45c79fadd"
+    },
+    {
+      "path": "evals/checkpoints/CP22/EVAL.md",
+      "sha256": "c32534663af64b98251835d7bba61dc5e022aa392ce38952193c3b0aaf9652ce"
+    },
+    {
+      "path": "evals/checkpoints/CP22/RESULT.md",
+      "sha256": "9e22bbb91a934fd94dec2865fbfdd9870a365debd02b3ab604f5497a153adae0"
+    },
+    {
+      "path": "evals/checkpoints/CP22/SPEC.md",
+      "sha256": "df8d19efaf83f533fdbdf5dffa60e30a8443d3da30347ebef0c390538a9602fd"
+    },
+    {
       "path": "evals/checkpoints/CP3.md",
       "sha256": "44e81a267fca93b22155b5f4206945b1d4162100ee0d6b71162b95c6db402c02"
     },
@@ -876,7 +896,7 @@
     },
     {
       "path": "evals/checkpoints/canonical-map.json",
-      "sha256": "4dc94c8ef5466b8a59474bad8091e4f0e2b2f6db7ebf424530da50c0b335914d"
+      "sha256": "d985c59ea4128f03484f50fb0a7aa748987a0956e8d4e75cb0e729a331976a98"
     },
     {
       "path": "evals/evals.json",
@@ -1519,6 +1539,90 @@
       "sha256": "f0217ff3d647ab89f5bea70e5289f81db7b4100a3ae8312a3993704d9ccc41f2"
     },
     {
+      "path": "evals/fixtures/interaction-resilience/README.md",
+      "sha256": "50b2b3559dd048984285284a8ad52dcb2006ac132270b8beec9969c07238da31"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/expectations.json",
+      "sha256": "2ff441b95368bb4959b288049da2c18257a9d7905c8787b13f686ba8429e3361"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/async-flow-declares-recovery-not-applicable.json",
+      "sha256": "36b217750670d236e6a81de86c84111a4400574b1d8b269212abe4bdbf34b4c3"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/contract-reference-mismatch.json",
+      "sha256": "829f08fad6e424d790590eb045db4fd1419e9baaf6e8fc4c01cbce423c60214a"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/missing-cancel.json",
+      "sha256": "7de8fb3db20305d084ae2626bc632dd318746fd09391399eca415614d96d87cc"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/missing-reduced-motion-link.json",
+      "sha256": "0df8f4d11108c31c0e54f3f31ff5eba44b86c8ddddeccfb23e4bfa7797b8d2c6"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/missing-retry.json",
+      "sha256": "c95d6a3a6921658d641a5ee2404be2cee90d6f88a1a8a73c73628419ef576f9f"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/multistep-focus-not-managed.json",
+      "sha256": "44f7c94d38308cd94a61ac6d52e7d4892f6f4595ebbb6b683faa426d920cb671"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/operation-names-unknown-transition.json",
+      "sha256": "0e1aeb7b0ae253836717c079eb4e645b2981d7b9fbfc8a019d18c9ac2ba2be9f"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/pointer-only-interaction.json",
+      "sha256": "74e12c25424d91392d83613df89864562b3a5e229b3c5f61eeb6d6b2a419b8fd"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/reduced-motion-carries-duration.json",
+      "sha256": "c0cfad02c2f9a7e91550fb723aa7a4caa0f5133e8b5fbed9d97c1c99fedd71c7"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/retry-on-non-idempotent-operation.json",
+      "sha256": "d7def1311638130b9a22b0c8d48b431b912dfe4a8c01174d3dca51916f92d39b"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/retry-path-wrong-direction.json",
+      "sha256": "e9b309a1536af3091ecaea796a77f5e8f1a871499b04398d3902a79061c3bb1e"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/silent-failure-state-change.json",
+      "sha256": "b87cabd804fbe1cdf3e49d5acb286026ba4158245d97b55fb424e84cf9791903"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/state-without-accessible-name.json",
+      "sha256": "5fe5e9004e689fcadfd072248c2c42fc2cc3d7021d621654435fb6eae713b357"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/static-claim-with-recovery-content.json",
+      "sha256": "aefb2ba46919078a31ad4c7bd5bda7c43e220198989deb6394fcdc7487c83775"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/transient-state-without-operation.json",
+      "sha256": "eb4ada90e0cac943c62547aef37f739c9c1a566e7fde1f4bd4107c32a4ce6e35"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/invalid/unreachable-error-state.json",
+      "sha256": "d7526ad64198fc9a1e4bff29ecb64e24d2ce8ff69f06818cdf22f6303f58dce9"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/valid/async-save-flow.json",
+      "sha256": "c9de2bd34ed33fa1839c81b9881d6b1ffc536eace37bc83501b50796de7e5573"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/valid/multi-step-form.json",
+      "sha256": "dacf7078d3855f499d764121ac80f1cee83245babec19dbf89057ec1f7dd50a6"
+    },
+    {
+      "path": "evals/fixtures/interaction-resilience/valid/simple-component.json",
+      "sha256": "1f12527a1d8ee1314ac41db5cc57b7710711fc2172dd8f2cd77d9ce9209d94e7"
+    },
+    {
       "path": "evals/fixtures/interaction/README.md",
       "sha256": "a22b3a9cfd9b3ebcc6a700b234a8403872c073d6c6c303a2abe1f796658a592f"
     },
@@ -1668,7 +1772,7 @@
     },
     {
       "path": "evals/fixtures/manifest.json",
-      "sha256": "55d33eb5fcd6c728317ab7a17429dac8415d6537641d00e22dd45bd23a25a1a9"
+      "sha256": "0071b5ab70630e512ac05669cd053d1b2a0b0a463f6d86dff1ae2419d555a1f0"
     },
     {
       "path": "evals/fixtures/model-handoff/blocked-without-reason.json",
@@ -2180,7 +2284,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "c78d1e94434d50010dc094801815306994e711f339ef11693cc9ffad423d8174"
+      "sha256": "13d26fa2f1c3be6da585cbb9728a0237cf5bdd3de3e17d83446f99bde40a341c"
     },
     {
       "path": "policies/autonomy.md",
@@ -2400,7 +2504,7 @@
     },
     {
       "path": "qa/ux-judge.md",
-      "sha256": "6aed831d2215de28b9f20aa82b6c8a7592acf8961cc6600b88103df05b8e5482"
+      "sha256": "50ce2fc9c8067ab1c2b7342088b099f4d6cb9adc0c725199680b5ac92d28a9ef"
     },
     {
       "path": "qa/verification.md",
@@ -2687,6 +2791,10 @@
       "sha256": "8eb5e48baf996cbe42d9c348660e77f13cc04982085cee2ccb55e6e6e733cbb2"
     },
     {
+      "path": "schemas/interaction-resilience.schema.json",
+      "sha256": "8dcf790298bd7624d44ccfb7db6db4b99d0d0fcaf7172dbdcf276632aa6ad592"
+    },
+    {
       "path": "schemas/judge-result.schema.json",
       "sha256": "7abf2860bfb7ec7d6c02b7331b50c1f8846d0c1840a73628853adc3fbdec530d"
     },
@@ -2931,6 +3039,10 @@
       "sha256": "8a3b74e6aa58de7226d64841859e5cf5fe9d60df08bd5874f88cfa03df4054be"
     },
     {
+      "path": "scripts/validate-cp22-interaction-resilience.mjs",
+      "sha256": "391f2e411f63b602cb476757647877273edb1de3d06cb85ddd458a9b16a519e6"
+    },
+    {
       "path": "scripts/validate-cp3-research-visual-knowledge.mjs",
       "sha256": "dfe72976da45a78607d674e6927478342ae5e9da75c3b5caac9a11f0db16fe1b"
     },
@@ -2984,7 +3096,7 @@
     },
     {
       "path": "scripts/validate-package.mjs",
-      "sha256": "6fbf7d8a0ff7b9697f3a447931a9c728b57be50ea2bed154aa71d6e06a516795"
+      "sha256": "8e88da65b74e507c8eb89a588ece2f396a88f0e0c59ee54735ef639a454116da"
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
@@ -3008,7 +3120,7 @@
     },
     {
       "path": "scripts/validate-schemas.mjs",
-      "sha256": "94a04a3abaf527bbae61a16a155d4d795624b35021d51c407acdef83825b870a"
+      "sha256": "ca0134cfe8fc75c44e43ded2b4efadee1eef39e1de93f382f6457831c61bb8bd"
     },
     {
       "path": "scripts/validate-skill.mjs",
@@ -3199,6 +3311,10 @@
       "sha256": "52048c72ed83b149f64d41eeebc2ebe654f5d06be8334e4357ca0d90098d032a"
     },
     {
+      "path": "templates/interaction-resilience.json",
+      "sha256": "7c517f3fa6fcba765502568c34210da782e061424e447954fafa1e22f6eb05e5"
+    },
+    {
       "path": "templates/judge-result.json",
       "sha256": "cee3748b73d1f20bc898adf2024ceda5b202cd2214cc02d59fa1266fbe5ee3a3"
     },
@@ -3284,7 +3400,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "9dc085ae304165829cc1c37b1b53a3649a657176206ee249e85ccd9f663fd124"
+      "sha256": "468b5e88ef38ab8adfcefd267ddfcd3ae98f0168712e07a47d5c7f836bd1235c"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

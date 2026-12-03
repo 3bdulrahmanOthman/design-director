@@ -44,6 +44,17 @@ When changing files covered by docs/release/RELEASE-MANIFEST.json, regenerate th
 
 The proposed label catalog lives in labels.yml. Type, priority, and area labels are orthogonal. Apply or update labels through GitHub repository settings or GitHub CLI; this catalog alone does not create labels. The one-time [GitHub Project Bootstrap](PROJECT-BOOTSTRAP.md) guide synchronizes labels, creates/links the Project, adds custom fields, and populates active issues/PRs. Do not delete unrelated or pre-existing labels during synchronization.
 
+## Experimental capability surface
+
+`experimental/` is the repository's experimental-capability surface. It holds isolated experiments that are not runtime-active: nothing under it is loaded by `SKILL.md`, preflight, capability routing, runtime registries, or release manifests, and an experiment may only become a native capability through an explicit accepted decision.
+
+The category is declared here so the enforcement points stay in lockstep and no experiment can enter a release by existing:
+
+- `scripts/build-release-manifest.mjs` and `scripts/validate-cp12-release.mjs` exclude `experimental/` from the release payload. Experimental content is never installable skill content, so it is not a payload entry and does not change payload counts.
+- `scripts/validate-reconciliation.mjs` excludes the `experimental/` root from the canonical architecture tree contract, because the architecture document describes runtime architecture and an isolated experiment is not part of it.
+
+Decision: recorded 2026-12-03 with the Outcome Strategy experiment ([Issue #27](https://github.com/3bdulrahmanOthman/design-director/issues/27)). Do not extend these sets with ad-hoc names; a new boundary category needs its own recorded decision.
+
 ## Repository changes
 
 - Work on focused branches; do not commit project-management or architecture changes directly to main.

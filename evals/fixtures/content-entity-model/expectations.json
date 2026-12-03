@@ -1,0 +1,26 @@
+{
+  "description": "Each negative fixture carries one targeted defect and must raise a finding starting with the listed code.",
+  "invalid": {
+    "duplicate-entity-id.json": "entities:duplicate-id",
+    "relationship-unknown-entity.json": "relationship:unknown-entity",
+    "orphan-entity.json": "entity:orphan",
+    "no-required-attribute.json": "entity:no-required-attribute",
+    "identity-attribute-unknown.json": "entity:identity-attribute-unknown",
+    "identity-attribute-not-required.json": "entity:identity-attribute-not-required",
+    "enum-without-values.json": "attribute:enum-values-required",
+    "reference-attribute-bad-relationship.json": "attribute:bad-reference",
+    "duplicate-attribute-id.json": "attributes:duplicate-id",
+    "lifecycle-initial-unknown.json": "lifecycle:initial-unknown",
+    "lifecycle-without-signal.json": "applicability:lifecycle-signal-missing",
+    "localization-without-signal.json": "applicability:localization-signal-missing",
+    "collection-without-detail.json": "view:detail-required",
+    "detail-view-entity-mismatch.json": "view:detail-entity-mismatch",
+    "hierarchy-not-self-relationship.json": "view:hierarchy-not-self-relationship",
+    "duplicate-view-id.json": "views:duplicate-id",
+    "reference-unknown-entity.json": "ref:unknown-entity",
+    "reference-unknown-target.json": "ref:unknown-target",
+    "single-entity-activation.json": "activation:signal-unsupported",
+    "implementation-field.json": "schema.entities[0].attributes[0]:unknown:foreignKey",
+    "activation-without-signals.json": "schema.activation.signals:minItems"
+  }
+}

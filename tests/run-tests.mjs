@@ -65,6 +65,7 @@ run('cp21-interaction-contracts', 'scripts/validate-cp21-interaction-contracts.m
 run('cp22-interaction-resilience', 'scripts/validate-cp22-interaction-resilience.mjs');
 run('cp23-information-architecture', 'scripts/validate-cp23-information-architecture.mjs');
 run('cp24-journey-screen-map', 'scripts/validate-cp24-journey-screen-map.mjs');
+run('cp25-content-entity-model', 'scripts/validate-cp25-content-entity-model.mjs');
 run('runtime-artifact-gate', 'scripts/validate-runtime-artifact.mjs', ['--harness']);
 run('rendered-evidence-gate', 'scripts/validate-rendered-evidence.mjs', ['--harness']);
 run('architecture-coverage', 'scripts/validate-architecture-coverage.mjs');

@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP24 development head reconciled against the v2.0.1 release baseline; CP13–CP24 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP25 development head reconciled against the v2.0.1 release baseline; CP13–CP25 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2716,6 +2716,7 @@ design-director/
 │   ├── audit-coverage.schema.json
 │   ├── design-dials.schema.json
 │   ├── operation-intent.schema.json
+│   ├── content-entity-model.schema.json
 │   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
 │   ├── journey-screen-map.schema.json
@@ -3328,3 +3329,9 @@ Activation is complexity-driven and checked against the declared structure, so s
 Journeys, Task Flows, and Screen Map is the second record of the optional Experience Architecture capability. `schemas/journey-screen-map.schema.json` consolidates roles and jobs, journeys with branches, failure, and recovery paths, and a Screen Map, so the chain job, journey, step, and screen resolves inside one record. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp24-journey-screen-map.mjs`.
 
 Activation is complexity-driven and checked against the declared model, so single-screen and simple creative work carry no record. The optional link to the Information Architecture record keeps route ids and role visibility consistent. The record is authored intent; post-hoc evidence stays with Site Review and UX Judge.
+
+## Content and Entity Model (CP25)
+
+The Content and Entity Model is the third and last record of the optional Experience Architecture capability. `schemas/content-entity-model.schema.json` models entities, attributes of semantic types, relationships with cardinality, collection and detail views, and references from screens, journeys, and patterns. Guidance is `creative/experience-architecture.md`; the deterministic gate is `scripts/validate-cp25-content-entity-model.mjs`.
+
+Activation is complexity-driven and checked against the declared model, so a single-entity product carries no record. Lifecycle and localization appear only when relevant. The model is semantic: it does not duplicate a database schema or CMS configuration and carries no visual presentation. The gate also rejects such vocabulary in the schema.

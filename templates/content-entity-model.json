@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "content-001",
+  "designProgramId": "design-fixture",
+  "basis": "AUTHORED_PRE_DESIGN",
+  "activation": {
+    "signals": [
+      "MULTIPLE_ENTITIES",
+      "ENTITY_RELATIONSHIPS"
+    ],
+    "rationale": "Example only: two related kinds of content shape the experience."
+  },
+  "entities": [
+    {
+      "id": "item",
+      "label": "Item",
+      "purpose": "Item content in the synthetic fixture.",
+      "identityAttributeId": "name",
+      "attributes": [
+        {
+          "id": "name",
+          "label": "Name",
+          "type": "TEXT",
+          "required": true
+        },
+        {
+          "id": "group",
+          "label": "Group",
+          "type": "REFERENCE",
+          "required": true,
+          "relationshipId": "item-group"
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "label": "Group",
+      "purpose": "Group content in the synthetic fixture.",
+      "identityAttributeId": "name",
+      "attributes": [
+        {
+          "id": "name",
+          "label": "Name",
+          "type": "TEXT",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "item-group",
+      "fromEntityId": "item",
+      "toEntityId": "group",
+      "cardinality": "MANY_TO_ONE",
+      "required": true
+    }
+  ],
+  "views": [],
+  "references": [
+    {
+      "kind": "PATTERN",
+      "refId": "item-card",
+      "entityIds": [
+        "item",
+        "group"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Example only: replace with the actual content of the target product."
+  ],
+  "openDecisions": [],
+  "limitations": [
+    "Template record; not evidence of any real product."
+  ],
+  "status": "DRAFT"
+}

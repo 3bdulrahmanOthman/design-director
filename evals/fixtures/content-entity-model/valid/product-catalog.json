@@ -1,0 +1,104 @@
+{
+  "record": {
+    "schemaVersion": 1,
+    "id": "content-fixture-catalog",
+    "designProgramId": "design-fixture",
+    "basis": "AUTHORED_PRE_DESIGN",
+    "activation": {
+      "signals": [
+        "MULTIPLE_ENTITIES",
+        "ENTITY_RELATIONSHIPS"
+      ],
+      "rationale": "A small product catalog where products belong to brands and shoppers browse a list then a detail."
+    },
+    "entities": [
+      {
+        "id": "product",
+        "label": "Product",
+        "purpose": "Product content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": true
+          },
+          {
+            "id": "price",
+            "label": "Price",
+            "type": "NUMBER",
+            "required": true
+          },
+          {
+            "id": "brand",
+            "label": "Brand",
+            "type": "REFERENCE",
+            "required": true,
+            "relationshipId": "product-brand"
+          },
+          {
+            "id": "photo",
+            "label": "Photo",
+            "type": "MEDIA",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "brand",
+        "label": "Brand",
+        "purpose": "Brand content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "product-brand",
+        "fromEntityId": "product",
+        "toEntityId": "brand",
+        "cardinality": "MANY_TO_ONE",
+        "required": true
+      }
+    ],
+    "views": [
+      {
+        "id": "product-list",
+        "entityId": "product",
+        "kind": "COLLECTION",
+        "detailViewId": "product-detail"
+      },
+      {
+        "id": "product-detail",
+        "entityId": "product",
+        "kind": "DETAIL"
+      }
+    ],
+    "references": [
+      {
+        "kind": "PATTERN",
+        "refId": "product-card",
+        "entityIds": [
+          "product",
+          "brand"
+        ]
+      }
+    ],
+    "assumptions": [
+      "Synthetic fixture; no real product is described."
+    ],
+    "openDecisions": [],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT"
+  }
+}

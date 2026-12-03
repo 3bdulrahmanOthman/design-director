@@ -1,0 +1,238 @@
+{
+  "journeyMap": {
+    "screens": [
+      {
+        "id": "article-list"
+      },
+      {
+        "id": "article-detail"
+      },
+      {
+        "id": "author-profile"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "read-article"
+      }
+    ]
+  },
+  "record": {
+    "schemaVersion": 1,
+    "id": "content-fixture-site",
+    "designProgramId": "design-fixture",
+    "basis": "AUTHORED_PRE_DESIGN",
+    "activation": {
+      "signals": [
+        "MULTIPLE_ENTITIES",
+        "ENTITY_RELATIONSHIPS",
+        "LIFECYCLE",
+        "LOCALIZATION"
+      ],
+      "rationale": "A content-heavy publication with articles, authors, and categories, a publishing lifecycle, and localized text."
+    },
+    "entities": [
+      {
+        "id": "article",
+        "label": "Article",
+        "purpose": "Article content in the synthetic fixture.",
+        "identityAttributeId": "title",
+        "attributes": [
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "TEXT",
+            "required": true,
+            "localized": true
+          },
+          {
+            "id": "body",
+            "label": "Body",
+            "type": "RICH_TEXT",
+            "required": true,
+            "localized": true
+          },
+          {
+            "id": "published-on",
+            "label": "Published on",
+            "type": "DATE",
+            "required": false
+          },
+          {
+            "id": "hero",
+            "label": "Hero image",
+            "type": "MEDIA",
+            "required": false
+          },
+          {
+            "id": "author",
+            "label": "Author",
+            "type": "REFERENCE",
+            "required": true,
+            "relationshipId": "article-author"
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "type": "ENUM",
+            "required": false,
+            "values": [
+              "news",
+              "feature",
+              "opinion"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "states": [
+            "draft",
+            "in-review",
+            "published",
+            "archived"
+          ],
+          "initial": "draft"
+        }
+      },
+      {
+        "id": "author",
+        "label": "Author",
+        "purpose": "Author content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": false
+          },
+          {
+            "id": "bio",
+            "label": "Bio",
+            "type": "RICH_TEXT",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "category",
+        "label": "Category",
+        "purpose": "Category content in the synthetic fixture.",
+        "identityAttributeId": "name",
+        "attributes": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "TEXT",
+            "required": true,
+            "localized": true
+          },
+          {
+            "id": "parent",
+            "label": "Parent category",
+            "type": "REFERENCE",
+            "required": false,
+            "relationshipId": "category-parent"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "article-author",
+        "fromEntityId": "article",
+        "toEntityId": "author",
+        "cardinality": "MANY_TO_ONE",
+        "required": true,
+        "meaning": "Each article has one author; an author has many articles."
+      },
+      {
+        "id": "article-category",
+        "fromEntityId": "article",
+        "toEntityId": "category",
+        "cardinality": "MANY_TO_MANY",
+        "required": false,
+        "meaning": "Articles can belong to several categories."
+      },
+      {
+        "id": "category-parent",
+        "fromEntityId": "category",
+        "toEntityId": "category",
+        "cardinality": "MANY_TO_ONE",
+        "required": false,
+        "meaning": "Categories nest one level at a time."
+      }
+    ],
+    "views": [
+      {
+        "id": "article-list",
+        "entityId": "article",
+        "kind": "COLLECTION",
+        "detailViewId": "article-detail"
+      },
+      {
+        "id": "article-detail",
+        "entityId": "article",
+        "kind": "DETAIL"
+      },
+      {
+        "id": "category-tree",
+        "entityId": "category",
+        "kind": "COLLECTION",
+        "detailViewId": "category-detail",
+        "hierarchyRelationshipId": "category-parent"
+      },
+      {
+        "id": "category-detail",
+        "entityId": "category",
+        "kind": "DETAIL"
+      }
+    ],
+    "references": [
+      {
+        "kind": "SCREEN",
+        "refId": "article-list",
+        "entityIds": [
+          "article",
+          "category"
+        ]
+      },
+      {
+        "kind": "SCREEN",
+        "refId": "article-detail",
+        "entityIds": [
+          "article",
+          "author"
+        ]
+      },
+      {
+        "kind": "SCREEN",
+        "refId": "author-profile",
+        "entityIds": [
+          "author"
+        ]
+      },
+      {
+        "kind": "JOURNEY",
+        "refId": "read-article",
+        "entityIds": [
+          "article"
+        ]
+      },
+      {
+        "kind": "PATTERN",
+        "refId": "byline-card",
+        "entityIds": [
+          "author"
+        ]
+      }
+    ],
+    "assumptions": [
+      "Synthetic fixture; no real product is described."
+    ],
+    "openDecisions": [],
+    "limitations": [
+      "Evaluation fixture only."
+    ],
+    "status": "DRAFT"
+  }
+}

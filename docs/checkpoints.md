@@ -69,3 +69,7 @@ Optional authored pre-design model of product structure and navigation, with sta
 ## CP24 — User Journey, Task Flow, and Screen Map Contracts
 
 Optional authored model of roles, jobs, journeys, failure and recovery paths, and screens, with traceability validation. See `creative/experience-architecture.md` and `schemas/journey-screen-map.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.
+
+## CP25 — Content and Entity Model Contracts
+
+Optional semantic model of content entities, relationships, views, and references from screens, journeys, and patterns. See `creative/experience-architecture.md` and `schemas/content-entity-model.schema.json`. Deterministic contract validation and fixtures pass at this head; no built-interface behavior is claimed.

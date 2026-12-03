@@ -254,6 +254,12 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP25 Content and Entity Model Contracts
+
+- added an optional, semantic Content and Entity Model: entities, attributes, relationships with cardinality, collection and detail views, and references from screens, journeys, and patterns
+- validates broken relationships, missing required attributes, orphaned entities, and unsupported activation; lifecycle and localization appear only when relevant
+- does not duplicate a database schema or CMS configuration; a simple single-entity product fixture intentionally omits activation
+
 ### CP24 User Journey, Task Flow, and Screen Map Contracts
 
 - added an optional, authored journey and Screen Map record: roles and jobs, journeys with branch, failure, and recovery paths, and screens

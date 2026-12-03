@@ -1,6 +1,6 @@
 # Checkpoint Ledger — design-director 2.1.0
 
-v2.1.0 release checkpoint lineage. The previous public v1.0.0 tree remains the historical baseline; CP0–CP12 document the staged v2 rewrite and release line; CP13–CP27 document the post-release contract/design-engine hardening line.
+v2.1.0 release checkpoint lineage. The previous public v1.0.0 tree remains the historical baseline; CP0–CP12 document the staged v2 rewrite and release line; CP13–CP28 document the post-release contract/design-engine hardening line.
 
 Canonical checkpoint identity: `evals/checkpoints/canonical-map.json` (validated by `scripts/run-checkpoints.mjs`).
 
@@ -34,6 +34,7 @@ Canonical checkpoint identity: `evals/checkpoints/canonical-map.json` (validated
 | CP25 | PASS | Content and Entity Model: entities, relationships, views, references, semantic only | two positive, one omitted-activation, and twenty-one negative fixtures executed; no built-interface behavior is claimed |
 | CP26 | PASS | System Source Intake: semantic sources, inspection status, per-category authority, conflicts, freshness | four positive and twenty-one negative fixtures executed; no inspection of a real system is claimed |
 | CP27 | PASS | System Relationship modes with strengthened token, component, pattern, and compatibility contracts | seven positive and thirty-four negative bundles executed; no real system is evaluated |
+| CP28 | PASS | System Proof and Governance: rendered-evidence-linked proof coverage, version lifecycle, deprecation, migration, drift classification | four positive and thirty-five negative bundles executed; no real render or system is evaluated |
 
 Current candidate status at the inspected main-head baseline: CP3 = PASS (contract-level, maintainer-recorded); CP12 = NOT_RUN (current release acceptance not completed); CP17 = PASS (contract + deterministic routing harness, maintainer-recorded); CP20 = PASS (contract + deterministic semantic validator + local fixture review, maintainer-recorded). The prior CP12 `PASS` is historical baseline evidence, not current release approval.
 

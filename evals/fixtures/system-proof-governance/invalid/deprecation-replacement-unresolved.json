@@ -1,0 +1,321 @@
+{
+  "designSystem": {
+    "identity": {
+      "concept": "Synthetic",
+      "emotionalTarget": "Calm",
+      "visualLanguage": "Plain"
+    },
+    "tokens": {},
+    "typography": {},
+    "motion": {
+      "level": "MICRO"
+    },
+    "components": {},
+    "usageRules": [],
+    "antiPatterns": [],
+    "relationshipId": null,
+    "version": {
+      "current": "1.1.0",
+      "previous": "1.0.0",
+      "change": "ADDITIVE",
+      "removedIds": [],
+      "breakingChanges": [],
+      "deprecations": []
+    },
+    "tokenContract": {
+      "axes": {
+        "theme": [
+          "light",
+          "dark"
+        ],
+        "brand": [],
+        "density": [],
+        "platform": []
+      },
+      "tokens": [
+        {
+          "id": "blue-600",
+          "layer": "PRIMITIVE",
+          "category": "COLOR",
+          "value": "#1F4FD8",
+          "aliasOf": null,
+          "purpose": "Raw blue.",
+          "variants": []
+        },
+        {
+          "id": "space-8",
+          "layer": "PRIMITIVE",
+          "category": "SPACING",
+          "value": "8px",
+          "aliasOf": null,
+          "purpose": "Raw step.",
+          "variants": []
+        },
+        {
+          "id": "space-4",
+          "layer": "PRIMITIVE",
+          "category": "SPACING",
+          "value": "4px",
+          "aliasOf": null,
+          "purpose": "Raw small step.",
+          "variants": []
+        },
+        {
+          "id": "color-action",
+          "layer": "SEMANTIC",
+          "category": "COLOR",
+          "value": null,
+          "aliasOf": "blue-600",
+          "purpose": "Primary action fill.",
+          "variants": []
+        },
+        {
+          "id": "space-inset",
+          "layer": "SEMANTIC",
+          "category": "SPACING",
+          "value": null,
+          "aliasOf": "space-8",
+          "purpose": "Default padding.",
+          "variants": []
+        }
+      ]
+    },
+    "componentContracts": [
+      {
+        "id": "button",
+        "purpose": "Triggers an action.",
+        "anatomy": [
+          {
+            "part": "label",
+            "required": true
+          }
+        ],
+        "variants": [
+          "primary"
+        ],
+        "properties": [],
+        "states": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ],
+        "defaultState": "default",
+        "tokens": [
+          "color-action",
+          "space-inset"
+        ],
+        "interactionRef": null,
+        "accessibility": {
+          "role": "button",
+          "keyboard": [
+            "Enter activates"
+          ],
+          "nameSource": "CONTENT"
+        },
+        "responsive": [
+          {
+            "breakpoint": "narrow",
+            "behavior": "Full width"
+          }
+        ],
+        "usage": [
+          "One per view"
+        ],
+        "antiUsage": [
+          "Not for navigation"
+        ]
+      },
+      {
+        "id": "field",
+        "purpose": "Captures a value.",
+        "anatomy": [
+          {
+            "part": "input",
+            "required": true
+          }
+        ],
+        "variants": [
+          "text"
+        ],
+        "properties": [],
+        "states": [
+          "default",
+          "error"
+        ],
+        "defaultState": "default",
+        "tokens": [
+          "space-inset"
+        ],
+        "interactionRef": null,
+        "accessibility": {
+          "role": "textbox",
+          "keyboard": [
+            "Tab focuses"
+          ],
+          "nameSource": "LABEL_PROP"
+        },
+        "responsive": [
+          {
+            "breakpoint": "narrow",
+            "behavior": "Stacked"
+          }
+        ],
+        "usage": [
+          "Always label"
+        ],
+        "antiUsage": [
+          "No placeholder labels"
+        ]
+      }
+    ],
+    "patternContracts": [
+      {
+        "id": "form-footer",
+        "purpose": "Ends a form.",
+        "composition": [
+          {
+            "ref": "button",
+            "refKind": "COMPONENT",
+            "role": "submit",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [],
+        "usage": [
+          "Forms"
+        ],
+        "antiUsage": [
+          "Dialogs"
+        ]
+      },
+      {
+        "id": "form",
+        "purpose": "A form.",
+        "composition": [
+          {
+            "ref": "field",
+            "refKind": "COMPONENT",
+            "role": "entry",
+            "min": 1,
+            "max": 20
+          },
+          {
+            "ref": "form-footer",
+            "refKind": "PATTERN",
+            "role": "footer",
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "rules": [],
+        "usage": [
+          "Entry"
+        ],
+        "antiUsage": [
+          "Search"
+        ]
+      }
+    ]
+  },
+  "governance": {
+    "schemaVersion": 1,
+    "id": "gov-fixture",
+    "designProgramId": "design-fixture",
+    "systemId": "system-fixture",
+    "version": {
+      "current": "1.1.0",
+      "status": "DRAFT"
+    },
+    "owner": {
+      "role": "Design system lead"
+    },
+    "provenance": {
+      "systemSourceIntakeId": null,
+      "systemRelationshipId": null,
+      "sources": [
+        "synthetic-source"
+      ]
+    },
+    "approval": {
+      "status": "NOT_REQUESTED",
+      "ref": null
+    },
+    "proofRef": {
+      "proofId": null,
+      "version": null
+    },
+    "changeHistory": [
+      {
+        "version": "1.0.0",
+        "change": "NONE",
+        "summary": "Initial release.",
+        "approvalRef": null
+      },
+      {
+        "version": "1.1.0",
+        "change": "ADDITIVE",
+        "summary": "Added field.",
+        "approvalRef": null
+      }
+    ],
+    "compatibility": [
+      {
+        "consumer": "app-web",
+        "kind": "PRODUCT",
+        "supportedFrom": "1.0.0",
+        "supportedThrough": null,
+        "status": "SUPPORTED"
+      }
+    ],
+    "deprecations": [
+      {
+        "id": "d1",
+        "targetKind": "TOKEN",
+        "targetId": "space-4",
+        "deprecatedIn": "1.1.0",
+        "removeIn": "2.0.0",
+        "replacementId": "ghost",
+        "consumerImpact": {
+          "severity": "HIGH",
+          "consumers": [
+            "app-web"
+          ]
+        },
+        "migrationId": "m1"
+      }
+    ],
+    "migrations": [
+      {
+        "id": "m1",
+        "sourceVersion": "1.1.0",
+        "targetVersion": "2.0.0",
+        "steps": [
+          "Swap space-4 for space-8",
+          "Verify layouts"
+        ],
+        "consumers": [
+          "app-web"
+        ],
+        "approval": {
+          "status": "APPROVED",
+          "ref": "decision-migration"
+        }
+      }
+    ],
+    "consumerUsages": [
+      {
+        "id": "u1",
+        "consumer": "app-web",
+        "targetId": "space-4",
+        "pinnedVersion": "1.1.0"
+      }
+    ],
+    "driftFindings": [],
+    "disposition": "GOVERNED",
+    "limitations": [
+      "Synthetic fixture."
+    ]
+  }
+}

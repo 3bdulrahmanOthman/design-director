@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2.1.0",
-  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP27 are the post-release hardening checkpoints in the same canonical ledger.",
+  "note": "Canonical checkpoint map for the staged v2 rewrite track. The previous public v1 checkpoint lineage remains historical; CP0–CP12 are the release-line checkpoints; CP13–CP28 are the post-release hardening checkpoints in the same canonical ledger.",
   "artifacts": [
     "SPEC.md",
     "EVAL.md",
@@ -176,6 +176,12 @@
       "name": "System Relationship Modes and Contract Strengthening",
       "phase": "system-intelligence",
       "purpose": "optional relationship modes for an existing system and strengthened token, component, pattern, and compatibility contracts in the existing design-system record, validated deterministically without a new compiler"
+    },
+    {
+      "id": "CP28",
+      "name": "System Proof and Governance Contracts",
+      "phase": "system-intelligence",
+      "purpose": "optional evidence-linked system proof reusing render attestation and existing review records, plus lifecycle governance for versions, compatibility, deprecation, migration, and drift, without a second drift engine"
     }
   ],
   "cp6NewFiles": [
@@ -431,5 +437,19 @@
     "evals/checkpoints/CP27/EVAL.md",
     "evals/checkpoints/CP27/RESULT.md",
     "evals/checkpoints/CP27/DECISIONS.md"
+  ],
+  "cp28NewFiles": [
+    "schemas/system-proof.schema.json",
+    "schemas/system-governance.schema.json",
+    "templates/system-proof.json",
+    "templates/system-governance.json",
+    "scripts/validate-cp28-system-proof-governance.mjs",
+    "evals/fixtures/system-proof-governance/README.md",
+    "evals/fixtures/system-proof-governance/expectations.json",
+    "evals/checkpoints/CP28.md",
+    "evals/checkpoints/CP28/SPEC.md",
+    "evals/checkpoints/CP28/EVAL.md",
+    "evals/checkpoints/CP28/RESULT.md",
+    "evals/checkpoints/CP28/DECISIONS.md"
   ]
 }

@@ -41,6 +41,10 @@ When a product carries an authored System Source Intake record (`schemas/system-
 
 When a product carries an authored System Relationship record (`schemas/system-relationship.schema.json`), the judge reads the mode and retained anchors as intent and does not score adherence from the record alone. Observed findings stay in UX Judge and Site Review output.
 
+## System proof
+
+When a product carries an authored System Proof record (`schemas/system-proof.schema.json`), the judge treats its rendered evidence as inputs to review, not as a verdict. Observed findings stay in UX Judge and Site Review output.
+
 ## Principle
 
 A polished visual artifact is not automatically a good UX artifact. UX findings are recorded separately from visual findings so one cannot mask the other.

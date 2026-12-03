@@ -18,7 +18,7 @@ The repository contains both user-facing documentation and deeper maintainer rec
 | [Architecture Review Result](../ARCHITECTURE-REVIEW-RESULT.md) | Maintainer static-review summary for the current preparation candidate; not a release approval or live-provider certification |
 | [Manifest](../MANIFEST.md) | Capability and package-scope summary |
 | [Research Basis](research-basis.md) | External research sources and the design principles derived from them |
-| [Implementation Checkpoints](checkpoints.md) | CP0–CP27 development and validation map |
+| [Implementation Checkpoints](checkpoints.md) | CP0–CP28 development and validation map |
 | [Maintenance Plan](build-plan.md) | How contracts, validators, tests, and documentation are maintained |
 
 ## Release and validation records

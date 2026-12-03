@@ -254,6 +254,13 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP28 System Proof and Governance Contracts
+
+- added an optional System Proof record that links requirements for tokens, components, patterns, themes, and states to rendered evidence bound through render attestation and to existing Whole-Page Review, Craft Floor, Site Review, and package-integrity results
+- added an optional System Governance record for version lifecycle, provenance, compatibility, deprecation, migration, consumer usage, and drift classification that extends `qa/drift.md`
+- schema validation alone is never proof; partial and unproven outcomes stay honest
+- no duplicate drift engine and no new SKILL.md disclosure
+
 ### CP27 System Relationship Modes and Contract Strengthening
 
 - added optional system relationship modes `ADOPT`, `EXTEND`, `EVOLVE`, `NEW_DIRECTION`, `REPLACE`, and `PARALLEL`; `MIGRATE` is a plan, not a mode

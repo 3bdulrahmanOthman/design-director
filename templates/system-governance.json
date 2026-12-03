@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "governance-001",
+  "designProgramId": "design-001",
+  "systemId": "system-001",
+  "version": {
+    "current": "0.1.0",
+    "status": "DRAFT"
+  },
+  "owner": {
+    "role": "Design system lead"
+  },
+  "provenance": {
+    "systemSourceIntakeId": null,
+    "systemRelationshipId": null,
+    "sources": [
+      "synthetic-source"
+    ]
+  },
+  "approval": {
+    "status": "NOT_REQUESTED",
+    "ref": null
+  },
+  "proofRef": {
+    "proofId": null,
+    "version": null
+  },
+  "changeHistory": [
+    {
+      "version": "0.1.0",
+      "change": "NONE",
+      "summary": "Initial draft.",
+      "approvalRef": null
+    }
+  ],
+  "compatibility": [],
+  "deprecations": [],
+  "migrations": [],
+  "consumerUsages": [],
+  "driftFindings": [],
+  "disposition": "GOVERNED",
+  "limitations": [
+    "Template record; not evidence of any real system."
+  ]
+}

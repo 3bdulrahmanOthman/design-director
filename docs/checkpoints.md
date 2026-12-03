@@ -81,3 +81,7 @@ Optional record of the sources of an existing design system, with inspection sta
 ## CP27 — System Relationship Modes and Contract Strengthening
 
 Optional relationship modes for an existing system, plus strengthened token, component, pattern, and compatibility contracts in the existing design-system record. See `creative/design-system.md` and `schemas/system-relationship.schema.json`. Deterministic contract validation and fixtures pass at this head; no real system is evaluated.
+
+## CP28 — System Proof and Governance Contracts
+
+Optional evidence-linked system proof and lifecycle governance records. See `qa/design-system.md`, `qa/drift.md`, `schemas/system-proof.schema.json`, and `schemas/system-governance.schema.json`. Deterministic contract validation and fixtures pass at this head; no real render or system is evaluated.

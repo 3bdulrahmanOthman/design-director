@@ -179,6 +179,20 @@
       ],
       "minLength": 1
     },
+    "systemProofId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "systemGovernanceId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
     "researchPlanId": {
       "type": [
         "string",

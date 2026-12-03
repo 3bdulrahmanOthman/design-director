@@ -37,6 +37,10 @@ When a product carries an authored Content and Entity Model (`schemas/content-en
 
 When a product carries an authored System Source Intake record (`schemas/system-source-intake.schema.json`), the judge reads its conflicts and open questions as known uncertainty and does not treat documented claims as observed behavior. The record is authored intent. Observed findings stay in UX Judge and Site Review output.
 
+## System relationship
+
+When a product carries an authored System Relationship record (`schemas/system-relationship.schema.json`), the judge reads the mode and retained anchors as intent and does not score adherence from the record alone. Observed findings stay in UX Judge and Site Review output.
+
 ## Principle
 
 A polished visual artifact is not automatically a good UX artifact. UX findings are recorded separately from visual findings so one cannot mask the other.

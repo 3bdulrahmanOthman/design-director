@@ -51,7 +51,8 @@
   "cp23:audit": "node scripts/validate-cp23-information-architecture.mjs",
   "cp24:audit": "node scripts/validate-cp24-journey-screen-map.mjs",
   "cp25:audit": "node scripts/validate-cp25-content-entity-model.mjs",
-  "cp26:audit": "node scripts/validate-cp26-system-source-intake.mjs"
+  "cp26:audit": "node scripts/validate-cp26-system-source-intake.mjs",
+  "cp27:audit": "node scripts/validate-cp27-system-relationship.mjs"
   },
   "license": "MIT"
 }

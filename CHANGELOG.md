@@ -254,6 +254,12 @@ First architecture-aligned implementation of `design-director`.
 - Added explicit live-stress `NOT_RUN` disclosure; no provider or runtime performance claims are inferred from offline fixtures.
 
 
+### CP27 System Relationship Modes and Contract Strengthening
+
+- added optional system relationship modes `ADOPT`, `EXTEND`, `EVOLVE`, `NEW_DIRECTION`, `REPLACE`, and `PARALLEL`; `MIGRATE` is a plan, not a mode
+- strengthened the existing design-system schema with optional token layers and alias lineage, component contracts, pattern contracts, and version and compatibility metadata, with negative compatibility fixtures
+- no new compiler; direction-first compilation and existing gates are preserved
+
 ### CP26 System Source Intake Contracts
 
 - added an optional, semantic System Source Intake record: source types, inspection status, stance and freshness, per-category authority, facts with observations, conflicts, and unresolved questions

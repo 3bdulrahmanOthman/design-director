@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "System Relationship",
+  "description": "Authored relationship between a design task and an existing system. Records intent and decision evidence, never findings or scores.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "systemSourceIntakeId",
+    "mode",
+    "status",
+    "anchors",
+    "constraints",
+    "decisionEvidence",
+    "changes",
+    "consumers",
+    "migration",
+    "isolation",
+    "directionApprovalRef",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "systemSourceIntakeId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "ADOPT",
+        "EXTEND",
+        "EVOLVE",
+        "NEW_DIRECTION",
+        "REPLACE",
+        "PARALLEL"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "DECIDED"
+      ]
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "disposition",
+          "rationale",
+          "targetId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "IDENTITY",
+              "ACCESSIBILITY",
+              "PLATFORM_CONVENTION",
+              "TOKEN_STRUCTURE",
+              "COMPONENT_BEHAVIOR",
+              "CONTENT_VOICE"
+            ]
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "RETAIN",
+              "MAY_EVOLVE",
+              "MUST_NOT_INHERIT"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "statement"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "COMPATIBILITY",
+              "BRAND_OR_LEGAL",
+              "TECHNICAL",
+              "TIMELINE"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "decisionEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "ref",
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "INTAKE_FACT",
+              "INTAKE_CONFLICT",
+              "DECISION",
+              "USER_STATEMENT"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetKind",
+          "targetId",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetKind": {
+            "type": "string",
+            "enum": [
+              "FOUNDATION",
+              "TOKEN",
+              "COMPONENT",
+              "PATTERN"
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ADD",
+              "MODIFY",
+              "REMOVE",
+              "DEPRECATE"
+            ]
+          }
+        }
+      }
+    },
+    "consumers": {
+      "type": "object",
+      "required": [
+        "affected",
+        "descriptions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "type": "boolean"
+        },
+        "descriptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "required": [
+        "required",
+        "steps",
+        "approval"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "approval": {
+          "type": "object",
+          "required": [
+            "status",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "NOT_REQUESTED",
+                "REQUESTED",
+                "APPROVED"
+              ]
+            },
+            "ref": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "required": [
+        "productionMutation",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "productionMutation": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SCOPED",
+            "SYSTEM_WIDE"
+          ]
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "directionApprovalRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

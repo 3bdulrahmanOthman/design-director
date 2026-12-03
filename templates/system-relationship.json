@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "relationship-001",
+  "designProgramId": "design-001",
+  "systemSourceIntakeId": "intake-001",
+  "mode": "EVOLVE",
+  "status": "DRAFT",
+  "anchors": [
+    {
+      "id": "anchor-identity",
+      "kind": "IDENTITY",
+      "disposition": "RETAIN",
+      "rationale": "Synthetic RETAIN rationale for anchor-identity.",
+      "targetId": null
+    },
+    {
+      "id": "anchor-spacing",
+      "kind": "TOKEN_STRUCTURE",
+      "disposition": "MAY_EVOLVE",
+      "rationale": "Synthetic MAY_EVOLVE rationale for anchor-spacing.",
+      "targetId": null
+    }
+  ],
+  "constraints": [
+    {
+      "id": "c1",
+      "kind": "COMPATIBILITY",
+      "statement": "Existing consumers keep working."
+    }
+  ],
+  "decisionEvidence": [
+    {
+      "id": "evidence-1",
+      "kind": "INTAKE_FACT",
+      "ref": "fact-id",
+      "note": "Synthetic evidence evidence-1."
+    }
+  ],
+  "changes": [
+    {
+      "id": "change-1",
+      "targetKind": "TOKEN",
+      "targetId": "token-id",
+      "kind": "MODIFY"
+    }
+  ],
+  "consumers": {
+    "affected": true,
+    "descriptions": [
+      "Example consumer"
+    ]
+  },
+  "migration": {
+    "required": true,
+    "steps": [
+      "Example step"
+    ],
+    "approval": {
+      "status": "REQUESTED",
+      "ref": null
+    }
+  },
+  "isolation": {
+    "productionMutation": "NONE",
+    "scope": null
+  },
+  "directionApprovalRef": null,
+  "limitations": [
+    "Template record; not evidence of any real system."
+  ]
+}

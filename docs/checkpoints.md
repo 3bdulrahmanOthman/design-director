@@ -77,3 +77,7 @@ Optional semantic model of content entities, relationships, views, and reference
 ## CP26 — System Source Intake Contracts
 
 Optional record of the sources of an existing design system, with inspection status, stance, freshness, per-category authority, and conflicts. See `research/system-source-intake.md` and `schemas/system-source-intake.schema.json`. Deterministic contract validation and fixtures pass at this head; no real system is inspected.
+
+## CP27 — System Relationship Modes and Contract Strengthening
+
+Optional relationship modes for an existing system, plus strengthened token, component, pattern, and compatibility contracts in the existing design-system record. See `creative/design-system.md` and `schemas/system-relationship.schema.json`. Deterministic contract validation and fixtures pass at this head; no real system is evaluated.

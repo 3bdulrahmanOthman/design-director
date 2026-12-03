@@ -67,6 +67,7 @@ run('cp23-information-architecture', 'scripts/validate-cp23-information-architec
 run('cp24-journey-screen-map', 'scripts/validate-cp24-journey-screen-map.mjs');
 run('cp25-content-entity-model', 'scripts/validate-cp25-content-entity-model.mjs');
 run('cp26-system-source-intake', 'scripts/validate-cp26-system-source-intake.mjs');
+run('cp27-system-relationship', 'scripts/validate-cp27-system-relationship.mjs');
 run('runtime-artifact-gate', 'scripts/validate-runtime-artifact.mjs', ['--harness']);
 run('rendered-evidence-gate', 'scripts/validate-rendered-evidence.mjs', ['--harness']);
 run('architecture-coverage', 'scripts/validate-architecture-coverage.mjs');

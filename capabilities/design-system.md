@@ -10,3 +10,5 @@ Operations:
 - validate drift
 
 Never invent a new visual identity during systemization without reopening the approved direction.
+
+When a system already exists, resolve the system relationship first (`ADOPT`, `EXTEND`, `EVOLVE`, `NEW_DIRECTION`, `REPLACE`, `PARALLEL`). See `creative/design-system.md`. Systemization never mutates an existing system under `ADOPT` or `PARALLEL`.

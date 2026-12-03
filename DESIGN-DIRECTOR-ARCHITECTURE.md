@@ -2,7 +2,7 @@
 
 **Project:** `design-director`
 **Architecture version:** `2.1.0`
-**Status:** CP26 development head reconciled against the v2.0.1 release baseline; CP13–CP26 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
+**Status:** CP27 development head reconciled against the v2.0.1 release baseline; CP13–CP27 are post-release hardening; v1 contracts remain regression baseline; live provider/runtime evidence is still host-specific and not fabricated
 **Scope:** Autonomous, adaptive design intelligence for product/UI/web/brand/creative/3D/motion experiences
 **Supersedes:** `aos-design-intelligence` v7 architecture as the implementation target; v7 remains regression/reference material.
 
@@ -2719,6 +2719,7 @@ design-director/
 │   ├── operation-intent.schema.json
 │   ├── content-entity-model.schema.json
 │   ├── system-source-intake.schema.json
+│   ├── system-relationship.schema.json
 │   ├── information-architecture.schema.json
 │   ├── interaction-contract.schema.json
 │   ├── journey-screen-map.schema.json
@@ -3343,3 +3344,9 @@ Activation is complexity-driven and checked against the declared model, so a sin
 System Source Intake is the first record of the optional System Intelligence capability. `schemas/system-source-intake.schema.json` records which semantic sources of an existing system were inspected, with stance, freshness, per-category authority, facts with observations, conflicts, and unresolved questions. Guidance is `research/system-source-intake.md`; the deterministic gate is `scripts/validate-cp26-system-source-intake.mjs`.
 
 Activation is signal-driven, so new products carry no record. Source types are semantic and providers stay optional. The record neither duplicates Reference Intelligence nor compiles or redesigns a system, and the Design Program binds it only through the optional `systemSourceIntakeId`.
+
+## System Relationship (CP27)
+
+System Relationship is the second record of the optional System Intelligence capability. `schemas/system-relationship.schema.json` records the relationship mode (`ADOPT`, `EXTEND`, `EVOLVE`, `NEW_DIRECTION`, `REPLACE`, `PARALLEL`), retained and uninherited anchors, decision evidence, changes, consumer impact, migration approval, and isolation. `MIGRATE` is a plan, not a mode. Guidance is `creative/design-system.md`; the deterministic gate is `scripts/validate-cp27-system-relationship.mjs`.
+
+No new compiler is added. `schemas/design-system.schema.json` gains optional token layers with alias lineage and variants, component contracts, pattern contracts, and version and compatibility metadata. The Design Program binds the record through the optional `systemRelationshipId` and `systemRelationshipMode`.

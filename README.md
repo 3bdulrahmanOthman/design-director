@@ -122,7 +122,9 @@ The architecture document is intentionally detailed and aimed at maintainers and
 
 The current `v2.1.0` tree is an **open-source preparation candidate**, not an approved stable release.
 
-The latest observed hosted GitHub Actions run (#14) passed `npm ci` but failed in `renderer-security` with a browser-render error. The workflow now provisions Chrome explicitly and the renderer reports more useful launch diagnostics, but those changes have not yet been verified by a new hosted run. Current CP12 release acceptance remains `NOT_RUN`.
+The inspected `main` commit, `85f0bbac151b266543fdc6b4d51a1346670d6af0`, completed its push-triggered GitHub Actions CI run (#2, run ID `46958939385`) successfully on 2026-12-02. This is a result for that exact commit and workflow run; it is not a claim about every later branch or run.
+
+An earlier PR run (#14) failed in `renderer-security` with a browser-render error. That failure remains historical evidence and must not be presented as the result for the inspected `main` head. Current CP12 release acceptance remains `NOT_RUN`.
 
 Live provider execution, model-quality comparisons, human pairwise review, and target-host stress measurements are not claimed. See the [release notes](docs/release/RELEASE-NOTES.md) and [release result](docs/release/RELEASE-RESULT.json) for the exact validation boundary.
 

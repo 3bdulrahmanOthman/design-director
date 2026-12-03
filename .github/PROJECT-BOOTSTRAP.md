@@ -285,9 +285,21 @@ set_project_status() {
   gh project item-edit "$PROJECT_NUMBER" --owner "$OWNER" --url "$url" --field "Status" --value "$value"
 }
 
-for number in 1 2 3 4 5 6 7 8 12 13 14 15 16; do
+for number in 3 4 5 6 7 8 12 13 14 15 16; do
   set_project_status "https://github.com/$REPO/issues/$number" "Backlog"
 done
+
+if [ "$(gh pr view 10 --repo "$REPO" --json mergedAt --jq '.mergedAt // empty')" ]; then
+  set_project_status "https://github.com/$REPO/issues/1" "Done"
+else
+  set_project_status "https://github.com/$REPO/issues/1" "In Review"
+fi
+
+if [ "$(gh pr view 11 --repo "$REPO" --json mergedAt --jq '.mergedAt // empty')" ]; then
+  set_project_status "https://github.com/$REPO/issues/2" "Done"
+else
+  set_project_status "https://github.com/$REPO/issues/2" "In Review"
+fi
 
 set_project_status "https://github.com/$REPO/pull/9" "Done"
 

@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 1116,
+  "fileCount": 1117,
   "files": [
     {
       "path": ".gitattributes",
@@ -3928,7 +3928,7 @@
     },
     {
       "path": "scripts/build-release-manifest.mjs",
-      "sha256": "758dd1c3cc974c5068bae929ff184fdedc91a373c026cb5c7dd4b566864581fd"
+      "sha256": "4a1d5e5f80ec2601b2d0396ab0f442708bc211e4590bac8bb0e3bc8ccf2968e3"
     },
     {
       "path": "scripts/context-audit.mjs",
@@ -4000,7 +4000,7 @@
     },
     {
       "path": "scripts/validate-cp12-release.mjs",
-      "sha256": "8e16005f5e3acf2d4bb773bad45be749f915fe98561dcbf32a67df41096f98ef"
+      "sha256": "12c21c0d84c3d67e4665810535c17a86170ddc1aaa319e5021d799e9240a5580"
     },
     {
       "path": "scripts/validate-cp13-contract-enforcement.mjs",
@@ -4132,7 +4132,7 @@
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
-      "sha256": "68c91760639f689fdc400fe9ed4e27542406656b2c0e16b46b232a320359ee48"
+      "sha256": "4ff09dd0ec8c99c9829c292950153acccc54e6a8df6200b4a6266b80faa2c35c"
     },
     {
       "path": "scripts/validate-rendered-evidence.mjs",
@@ -4451,6 +4451,10 @@
       "sha256": "50ec5b433d82c930f1e5dfaa8b7cd5aa6e01e83e4290ab57d6ad146ecaec1310"
     },
     {
+      "path": "tests/experimental-boundary.test.mjs",
+      "sha256": "eb2eb802725098240574e975d0924697d724ea18bf606e94400b4758627aa902"
+    },
+    {
       "path": "tests/operation-routing.test.mjs",
       "sha256": "fddb9ed46286635f47a7cf554c2cd604c3ae0b6245f2059a44e69d543b2d7b3f"
     },
@@ -4460,7 +4464,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "a4828b98e89d6c02ee8e4cf95c2094a71008ae133e4e7bf0a484d7dfab1128f3"
+      "sha256": "4c433181ba0dfba97ddedcaf6c5d87b695d850ecb8f92412d2e715b4e6597f24"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

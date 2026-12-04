@@ -167,11 +167,19 @@ const actualFiles=[];
 //   PRE-00 2026-10-06; DR-03 applies it to .zcode/): local tooling session state, never payload.
 //   Do not extend this set with ad-hoc names; new categories need a recorded decision.
 const HOST_SESSION_ARTIFACTS = new Set(['.mimosa', '.v2c', '.zcode', '.playwright-mcp']);
+// EXPERIMENTAL_SURFACES is the named experimental-capability category (issue #27 decision,
+// recorded in .github/PROJECT-GOVERNANCE.md): isolated experiment content that is not
+// runtime-active and never installable skill content. It is excluded from the release
+// payload so an experiment cannot enter a release by existing. Mirrored identically in
+// scripts/validate-cp12-release.mjs and scripts/validate-reconciliation.mjs.
+const EXPERIMENTAL_SURFACE = 'experimental/';
+const isExperimental = rel => rel === EXPERIMENTAL_SURFACE.slice(0, -1) || rel.startsWith(EXPERIMENTAL_SURFACE);
 function walk(dir, rel='') {
   for (const ent of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
     if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === '.github') continue;
     if (HOST_SESSION_ARTIFACTS.has(ent.name)) continue;
     const abs=path.join(dir,ent.name); const r=path.join(rel,ent.name).replaceAll('\\','/');
+    if (isExperimental(r)) continue;
     if (r === 'docs/release/RELEASE-MANIFEST.json' || r === 'docs/release/RELEASE-CONTRACT.json') continue;
     if (ent.isDirectory()) walk(abs,r); else actualFiles.push(r);
   }
@@ -182,6 +190,7 @@ const gitFiles = spawnSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'ut
 if (gitFiles.status === 0 && gitFiles.stdout) {
   for (const rel of gitFiles.stdout.split('\0').filter(Boolean)) {
     if (rel.startsWith('.github/')) continue;
+    if (isExperimental(rel)) continue;
     if (rel === 'docs/release/RELEASE-MANIFEST.json' || rel === 'docs/release/RELEASE-CONTRACT.json') continue;
     if (fs.existsSync(path.join(root, rel))) actualFiles.push(rel);
   }

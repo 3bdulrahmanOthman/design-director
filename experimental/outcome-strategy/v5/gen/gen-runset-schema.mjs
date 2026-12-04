@@ -14,9 +14,11 @@ const decision = { type: 'object' };
 
 const plannedRun = obj(['scenarioId', 'arm', 'runIndex', 'frozen'], { scenarioId: { type: 'string', pattern: '^OS5-[0-9]{2}$|^FX-[0-9]{2}$' }, arm, runIndex: { type: 'integer', minimum: 1, maximum: 2 }, frozen: { type: 'boolean' } });
 const freezePlan = {
-  ...obj(['schemaVersion', 'kind', 'scenarioId', 'rule', 'recordedAt', 'files', 'plannedRuns', 'frozenRun'], {
+  ...obj(['schemaVersion', 'kind', 'scenarioId', 'rule', 'recordedAt', 'files', 'sourcePaths', 'plannedRuns', 'frozenRun'], {
     schemaVersion: { const: 5 }, kind: { const: 'FREEZE_PLAN' }, scenarioId: { type: 'string', pattern: '^OS5-[0-9]{2}$|^FX-[0-9]{2}$' }, rule: { const: 'CANDIDATE_RUN_1' }, recordedAt: dt,
     files: obj(['input', 'partAPrompt', 'passBPrompt', 'passBSchema'], { input: hex, partAPrompt: hex, passBPrompt: hex, passBSchema: hex }),
+    // Repo-relative paths the declared hashes are bound to, resolved at the plan commit (never the working tree). Further path checks are in lib/plan-commit.mjs.
+    sourcePaths: obj(['input', 'partAPrompt', 'passBPrompt', 'passBSchema'], Object.fromEntries(['input', 'partAPrompt', 'passBPrompt', 'passBSchema'].map((k) => [k, { type: 'string', minLength: 1, maxLength: 200, pattern: '^[A-Za-z0-9_][A-Za-z0-9._/-]*$' }]))),
     plannedRuns: { type: 'array', minItems: 4, maxItems: 4, items: plannedRun },
     frozenRun: obj(['arm', 'runIndex'], { arm: { const: 'CANDIDATE' }, runIndex: { const: 1 } })
   }),

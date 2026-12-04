@@ -8,6 +8,7 @@ import { hashJson, sha256, verifyPartAArtifact, verifyPassBProvenance } from './
 import { validateSchema } from '../../../../scripts/validate-runtime-artifact.mjs';
 import { verifyPassB } from './verify-v5.mjs';
 import { applyChanges } from './apply-changes.mjs';
+import { validateRepoPath } from './plan-commit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FREEZE_SCHEMA = JSON.parse(fs.readFileSync(path.join(here, '..', 'schemas', 'freeze-plan.v5.schema.json'), 'utf8'));
@@ -70,10 +71,15 @@ export function verifyFreezePlan(plan) {
   if (fr.length !== 1) e(`planned-frozen-count:${fr.length}`);
   if (plan?.frozenRun?.arm !== 'CANDIDATE' || plan?.frozenRun?.runIndex !== 1) e('frozen-run-not-candidate-1');
   if (Number.isNaN(Date.parse(plan?.recordedAt))) e('bad-recordedAt');
+  for (const k of ['input', 'partAPrompt', 'passBPrompt', 'passBSchema']) { const pe = validateRepoPath(plan?.sourcePaths?.[k]); if (pe) e(`source-path-invalid:${k}:${pe}`); }
   return errors;
 }
 
+// Structured errors only. The catch is a backstop: the tests assert that malformed input is rejected by validation, never by this catch.
 export function verifyRunSet(rs, expected = {}) {
+  try { return verifyRunSetInner(rs, expected); } catch (x) { return [`runset:internal-error:${x?.message}`]; }
+}
+function verifyRunSetInner(rs, expected = {}) {
   const errors = [];
   const e = (c) => errors.push(`runset:${c}`);
   if (rs?.schemaVersion !== 5 || rs?.kind !== 'RUN_SET') e('wrong-kind');
@@ -114,11 +120,17 @@ export function verifyRunSet(rs, expected = {}) {
 
   // The freeze plan: a full file with a hash, naming every run. The run set references it by hash.
   const fp = rs.freezePlan;
-  if (!fp || fp.rule !== FREEZE_RULE || Number.isNaN(Date.parse(fp.recordedAt))) e('freeze-plan-missing');
+  const fpIsObject = fp && typeof fp === 'object' && !Array.isArray(fp);
+  if (!fpIsObject || fp.rule !== FREEZE_RULE || Number.isNaN(Date.parse(fp.recordedAt))) e('freeze-plan-missing');
   else {
-    for (const x of verifyFreezePlan(fp)) errors.push(`runset:${x}`);
+    // The plan is validated before anything reads plannedRuns. An invalid plan stops the plan-dependent checks.
+    const planErrs = verifyFreezePlan(fp);
+    for (const x of planErrs) errors.push(`runset:${x}`);
     if (fp.scenarioId !== rs.scenarioId) e('freeze-plan-scenario-mismatch');
     if (rs.freezePlanSha256 !== sha256(serialize(fp))) e('freeze-plan-hash-mismatch');
+    if (planErrs.length === 0) planDependentChecks(fp);
+  }
+  function planDependentChecks(fp) {
     const planned = new Set((fp.plannedRuns ?? []).map((r) => `${r.arm}#${r.runIndex}`));
     const have = new Set(runs.map((a) => `${a?.arm}#${a?.runIndex}`));
     for (const k of have) if (!planned.has(k)) e(`unplanned-run:${k}`);
@@ -143,6 +155,9 @@ export function verifyRunSet(rs, expected = {}) {
     const other = runs.find((a) => a?.arm === 'CANDIDATE' && !a.frozen && a.outputHash === rs.passB.partAOutputHash && (!fz || a.outputHash !== fz.outputHash));
     if (other) e(`passB-on-non-frozen-run:${other.arm}#${other.runIndex}`);
   }
+  // Apply and the read-back snapshot only exist as consequences of a Pass B record. Without Pass B they are orphans, whatever their hashes say.
+  if (!rs.passB && rs.apply !== undefined) e('apply-without-pass-b');
+  if (!rs.passB && rs.frozenPartAAfterPassB !== undefined) e('frozen-readback-without-pass-b');
   // Frozen means unchanged after Pass B and apply.
   if (fz && rs.apply) {
     if (rs.apply.appliedFromPartAHash !== fz.outputHash) e('apply-not-from-frozen-part-a');

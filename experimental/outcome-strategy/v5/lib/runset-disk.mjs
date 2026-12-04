@@ -18,9 +18,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sha256, hashJson } from './artifact.mjs';
-import { verifyRunSet, deriveFrozen, buildRunSet, serialize as ser, verifyPassBAndApply } from './runset.mjs';
+import { verifyRunSet, deriveFrozen, buildRunSet, serialize as ser, verifyPassBAndApply, verifyFreezePlan } from './runset.mjs';
 import { PART_A_KEYS, PASS_B_KEYS, sameFiles, partAReportRel, PASS_B_REPORT_REL } from './reports.mjs';
-import { verifyPlanCommitted } from './plan-commit.mjs';
+import { verifyPlanCommitted, verifySourceBlobs } from './plan-commit.mjs';
 
 export const LAYOUT = { layout: 'outcome-strategy-runset', version: 3 };
 const PART_A_RE = /^(BASELINE|CANDIDATE)-run-([0-9]+)\.json$/;
@@ -61,7 +61,11 @@ export function writeManifest(dir) {
 }
 
 // Reads a run set from disk. Returns {errors, runSet (as stored), derived (hashes and frozen re-derived)}.
+// Structured errors only. The catch is a backstop: the tests assert that malformed input is rejected by validation, never by this catch.
 export function readRunSet(dir, expected = {}, opts = {}) {
+  try { return readRunSetInner(dir, expected, opts); } catch (x) { return { errors: [`disk:internal-error:${x?.message}`], runSet: undefined, derived: undefined, planCommitVerified: false }; }
+}
+function readRunSetInner(dir, expected = {}, opts = {}) {
   const errors = [];
   const e = (c) => errors.push(`disk:${c}`);
   const readJ = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')); } catch { e(`unreadable-or-missing:${rel}`); return undefined; } };
@@ -158,7 +162,12 @@ export function readRunSet(dir, expected = {}, opts = {}) {
     }
     // Schema, verifier and Apply recomputed. The stored final list must equal the recomputed one.
     for (const x of verifyPassBAndApply({ input, frozen: fzD, passB, apply })) errors.push(`disk:${x}`);
-  } else if (present.includes(PASS_B_REPORT_REL)) e('pass-b-report-without-pass-b-record');
+  } else {
+    if (present.includes(PASS_B_REPORT_REL)) e('pass-b-report-without-pass-b-record');
+    // Apply and the read-back are consequences of a Pass B record. Without one they are orphans, whatever hashes and manifest say.
+    if (present.includes('apply.json')) e('apply-without-pass-b');
+    if (present.includes('frozen-readback.json')) e('frozen-readback-without-pass-b');
+  }
   // Git commitment of the plan. Mandatory unless the caller says in so many words that this is an uncommitted (synthetic) plan.
   const mustCommit = opts.allowUncommittedPlan !== true;
   let planCommitVerified = false;
@@ -167,8 +176,11 @@ export function readRunSet(dir, expected = {}, opts = {}) {
   if (commitRef && opts.repoDir && planHash && stored.length) {
     const first = Math.min(...stored.map((a) => Date.parse(a?.session?.spawnedAt)));
     const ce = verifyPlanCommitted({ repoDir: opts.repoDir, commit: commitRef.commit, relPath: commitRef.path, planSha256: planHash, firstSpawnAt: new Date(first).toISOString() });
+    // Every declared hash is bound to the actual blob at the plan commit, after the plan itself is known to be well formed.
+    const planOk = plan && typeof plan === 'object' && !Array.isArray(plan) && verifyFreezePlan(plan).length === 0;
+    if (planOk) for (const x of verifySourceBlobs({ repoDir: opts.repoDir, commit: commitRef.commit, files: plan.files, sourcePaths: plan.sourcePaths })) ce.push(x);
     for (const x of ce) errors.push(x);
-    planCommitVerified = ce.length === 0;
+    planCommitVerified = ce.length === 0 && planOk;
   }
   return { errors, runSet, derived: derivedSet, planCommitVerified };
 }

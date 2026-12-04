@@ -89,7 +89,7 @@ MANIFEST.json               sha256 of every other file
 
 Files are serialised with sorted keys, two-space indent and a final newline, so the same run set always gives the same bytes. File ingest (`readRunSet`) re-derives every output hash and every frozen flag and reports a stored value that differs. It rejects an unknown layout version, an unexpected file, a file name that differs from its content, a manifest that is missing an entry, lists a missing file or has a wrong hash, and a Part A file whose `freezePlanSha256` is not the hash of the freeze plan on disk. It checks that the freeze plan file is not newer than any Part A file, and (through `verifyRunSet`) that the plan's recorded time is not after the first Part A spawn. It then runs the same `verifyRunSet` as the in-memory path on the stored data, so disk and memory reject the same cases. The manifest and file times are tamper evidence, not authority: whoever controls the directory controls them.
 
-Version 3 adds the mandatory input bytes, the original reports and the recomputed Apply to version 2 (which added the full plan and the commit record). No real run used an earlier version.
+Version 3 (current) adds the mandatory input bytes, the original reports and the recomputed Apply to version 2 (which added the full plan and the commit record). No real run used an earlier version.
 
 ### What a re-read checks (`readRunSet`)
 - The input file exists and its exact bytes hash to the plan's `files.input`.
@@ -97,6 +97,18 @@ Version 3 adds the mandatory input bytes, the original reports and the recompute
 - The Pass B record passes `outcome-strategy.v5.schema.json` and `verifyPassB` against the frozen Part A and the stored input.
 - Apply is recomputed from the frozen Part A and the record's changes. The stored `final` must equal it exactly, and `finalHash` must be its hash.
 - The plan commit is verified by default, which needs a commit record and a repository. A missing record or a missing repository is an error. Skipping needs `allowUncommittedPlan: true` (synthetic data only), and the result reports whether the commit was verified.
+
+### Orphaned Apply artifacts
+`apply.json` and `frozen-readback.json` exist only as consequences of a Pass B record. A layout (or in-memory run set) that has either one without a Pass B record is rejected (`disk:apply-without-pass-b`, `disk:frozen-readback-without-pass-b`, `runset:apply-without-pass-b`, `runset:frozen-readback-without-pass-b`), whatever its hashes and manifest say. A valid Pass B record still needs a valid, recomputed Apply.
+
+### Malformed plans
+`verifyRunSet` and `readRunSet` validate the freeze plan before any plan-dependent check reads `plannedRuns`. An invalid plan returns structured `freezeplan:` and `schema:` errors and the plan-dependent checks stop. Both functions also catch unexpected exceptions and return an `internal-error` code. That catch is a backstop only: the tests assert that malformed plans are rejected by validation and never by the catch.
+
+### Declared hashes bound to committed source files
+The plan declares `sourcePaths` (repo-relative paths for the scenario input, the Part A prompt, the Pass B prompt and the Pass B schema) next to the hashes in `files`. Paths are validated (schema pattern plus `validateRepoPath`: no absolute path, no `..`, `.` or `.git` segment, no empty segment, no backslash, no leading dash). `verifySourceBlobs` resolves each path in the plan commit with `git ls-tree` (never the working tree), requires a regular blob (not a symlink or directory), and requires its sha256 to equal the declared hash. A plan whose declared hash and whose session reports agree on a value that differs from the committed file is rejected (`plancommit:source-hash-differs-from-declared:<key>`). This closes the gap between declared hashes and repository files. It does not prove what a model received at runtime.
+
+### Pre-session gate (`preflight.mjs`, `lib/preflight.mjs`)
+A runner calls `node experimental/outcome-strategy/v5/preflight.mjs --plan <file> --plan-path <repo path of the plan> --commit <sha> --repo <dir> --input <file> [--reports <dir>]` (or `preflight({...})`) before any Part A session. It exits 0 only if: the plan is canonical, schema-valid and names exactly two runs per arm with valid source paths; the commit exists, is an ancestor of HEAD, is not dated in the future and holds the plan file byte for byte; the plan's `recordedAt` is not after the commit; every declared hash equals the blob at the commit; tracked files have no uncommitted change and the working-tree source files equal the declared hashes; the input file equals the declared input hash; and no session report exists yet. It prints one JSON line. It cannot prove that a runner calls it, what a session receives at runtime, that the committer clock is honest, or that the tree stays clean after the call. Post-session ingest and `readRunSet` remain separate defenses and repeat the commit and blob checks on the recorded evidence.
 
 ### Standalone RunSet schema
 `schemas/run-set.v5.schema.json` (generated by `gen/gen-runset-schema.mjs`, with `additionalProperties: false` at every level) pins the whole run set: `freezePlan`, `freezePlanSha256`, optional `freezePlanCommit`, `partARuns` (the artifact schema embedded), `passB`, `apply` and `frozenPartAAfterPassB`. `verifyRunSet` validates it first, so both the in-memory and the file path reject unknown keys and wrong shapes. `schemas/freeze-plan.v5.schema.json` pins the plan alone.

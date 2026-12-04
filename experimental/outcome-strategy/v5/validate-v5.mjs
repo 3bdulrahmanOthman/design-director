@@ -11,6 +11,8 @@ import { verifyPartAArtifact, verifyPassBProvenance, hashJson } from './lib/arti
 import { ingestPartA, ingestPassB, buildRunSet, verifyRunSet, verifyFreezePlan, deriveFrozen } from './lib/runset.mjs';
 import { writeRunSet, readRunSet, writeManifest, serialize, partAFileName } from './lib/runset-disk.mjs';
 import { ingestFromFiles } from './lib/ingest-files.mjs';
+import { preflight } from './lib/preflight.mjs';
+import { validateRepoPath } from './lib/plan-commit.mjs';
 import { partAReportRel, PASS_B_REPORT_REL } from './lib/reports.mjs';
 import { noiseBound, improvementVerdicts, DIMENSIONS } from './lib/noise-floor.mjs';
 import { spawnSync } from 'node:child_process';
@@ -100,10 +102,15 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
 {
   const runSchema = J('schemas/part-a-artifact.v5.schema.json');
   const FXV = J('fixtures/valid/valid-active-with-pending-and-add.json');
-  const ih = sha(Buffer.from(serialize(FXV.input))), ph = 'b'.repeat(64);
+  // Synthetic source files. The plan declares their hashes and paths; the temp repositories commit exactly these bytes.
+  const SRC = { partAPrompt: 'synthetic part a prompt\n', passBPrompt: 'synthetic pass b prompt\n', passBSchema: '{"synthetic":"pass b schema"}\n' };
+  const SRC_PATHS = { input: 'inputs/FX-01.json', partAPrompt: 'prompts/part-a.md', passBPrompt: 'prompts/pass-b.md', passBSchema: 'schemas/pass-b.schema.json' };
+  const ih = sha(Buffer.from(serialize(FXV.input))), ph = sha(Buffer.from(SRC.partAPrompt));
+  const PBP = sha(Buffer.from(SRC.passBPrompt)), PBS = sha(Buffer.from(SRC.passBSchema));
+  const writeSources = (repo) => { for (const [k, rel] of Object.entries(SRC_PATHS)) { fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true }); fs.writeFileSync(path.join(repo, rel), k === 'input' ? serialize(FXV.input) : SRC[k]); } };
   const mkDecisions = (n) => { const d = clone(base.decisions); if (n > 1) d[0].decision += ` (sample ${n})`; return d; };
   const sess = (id, t0) => ({ agentId: id, spawnedAt: `2026-12-04T10:${t0}:00Z`, receivedAt: `2026-12-04T10:${t0}:30Z`, model: 'NOT_AVAILABLE' });
-  const mkPlan = (scenarioId, inputSha, promptSha, extra = {}) => ({ schemaVersion: 5, kind: 'FREEZE_PLAN', scenarioId, rule: 'CANDIDATE_RUN_1', recordedAt: '2026-12-04T09:59:00Z', files: { input: inputSha, partAPrompt: promptSha, passBPrompt: 'c'.repeat(64), passBSchema: 'd'.repeat(64) }, plannedRuns: ['BASELINE', 'CANDIDATE'].flatMap((arm) => [1, 2].map((runIndex) => ({ scenarioId, arm, runIndex, frozen: deriveFrozen(arm, runIndex) }))), frozenRun: { arm: 'CANDIDATE', runIndex: 1 }, ...extra });
+  const mkPlan = (scenarioId, inputSha, promptSha, extra = {}) => ({ schemaVersion: 5, kind: 'FREEZE_PLAN', scenarioId, rule: 'CANDIDATE_RUN_1', recordedAt: '2026-12-04T09:59:00Z', files: { input: inputSha, partAPrompt: promptSha, passBPrompt: PBP, passBSchema: PBS }, sourcePaths: SRC_PATHS, plannedRuns: ['BASELINE', 'CANDIDATE'].flatMap((arm) => [1, 2].map((runIndex) => ({ scenarioId, arm, runIndex, frozen: deriveFrozen(arm, runIndex) }))), frozenRun: { arm: 'CANDIDATE', runIndex: 1 }, ...extra });
   const mkSet = () => {
     const arts = [];
     let k = 10;
@@ -303,7 +310,7 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     const git = (args, date = '2026-12-04T09:58:30Z') => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', env: env(date) });
     git(['init', '-q']);
     const planText = serialize(good.freezePlan);
-    fs.writeFileSync(path.join(repo, 'freeze-plan.json'), planText);
+    fs.writeFileSync(path.join(repo, 'freeze-plan.json'), planText); writeSources(repo);
     git(['add', '.']); git(['commit', '-q', '-m', 'freeze plan FX-01']);
     const early = git(['rev-parse', 'HEAD']).stdout.trim();
     fs.writeFileSync(path.join(repo, 'later.txt'), 'x'); git(['add', '.']); git(['commit', '-q', '-m', 'later'], '2026-12-04T10:20:00Z');
@@ -330,7 +337,7 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     const wj = (p2, o) => { fs.mkdirSync(path.dirname(p2), { recursive: true }); fs.writeFileSync(p2, serialize(o)); };
     const inputObj = fixture.input;
     const inputSha = crypto.createHash('sha256').update(serialize(inputObj)).digest('hex');
-    const PSHA = 'b'.repeat(64);
+    const PSHA = ph;
     const plan = mkPlan('FX-01', inputSha, PSHA);
     const dec = (arm, n) => { const d = clone(fixture.partA.decisions); if (!(arm === 'CANDIDATE' && n === 1)) d[0].decision += ` (${arm} ${n})`; return d; };
     const rep = (arm, n, k) => ({ schemaVersion: 5, kind: 'PART_A_REPORT', scenarioId: 'FX-01', arm, runIndex: n, filesReceived: [{ role: 'input', sha256: inputSha }, { role: 'prompt', sha256: PSHA }], decisions: dec(arm, n), session: sess(`agent-fx-${arm}-${n}`, k), createdAt: '2026-12-04T10:30:00Z' });
@@ -343,7 +350,7 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       // stage 1: persist Part A; the session for Pass B is then given the stored frozen file and reports its hash
       ingestFromFiles({ planPath, reportsDir: inbox, outDir: out, inputPath, allowUncommittedPlan: true });
       const frozenSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'part-a/CANDIDATE-run-1.json'))).digest('hex');
-      wj(path.join(inbox, 'pass-b/B1.report.json'), { schemaVersion: 5, kind: 'PASS_B_REPORT', scenarioId: 'FX-01', filesReceived: [{ role: 'input', sha256: inputSha }, { role: 'part-a-artifact', sha256: frozenSha }, { role: 'prompt', sha256: 'c'.repeat(64) }, { role: 'schema', sha256: 'd'.repeat(64) }], record: fixture.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
+      wj(path.join(inbox, 'pass-b/B1.report.json'), { schemaVersion: 5, kind: 'PASS_B_REPORT', scenarioId: 'FX-01', filesReceived: [{ role: 'input', sha256: inputSha }, { role: 'part-a-artifact', sha256: frozenSha }, { role: 'prompt', sha256: PBP }, { role: 'schema', sha256: PBS }], record: fixture.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
       mutate?.({ root, inbox, out, planPath, inputPath, frozenSha });
       return { root, inbox, out, planPath, inputPath };
     };
@@ -453,7 +460,7 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       const repo = path.join(tmpRoot, 'repo-e2e'); fs.mkdirSync(repo);
       const genv = (date) => ({ ...process.env, GIT_AUTHOR_NAME: 'Abdulrahman Othman', GIT_AUTHOR_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_COMMITTER_NAME: 'Abdulrahman Othman', GIT_COMMITTER_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
       const g = (args, date = '2026-12-04T09:58:30Z') => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', env: genv(date) });
-      g(['init', '-q']); fs.writeFileSync(path.join(repo, 'freeze-plan.json'), serialize(plan)); g(['add', '.']); g(['commit', '-q', '-m', 'freeze plan FX-01']);
+      g(['init', '-q']); writeSources(repo); fs.writeFileSync(path.join(repo, 'freeze-plan.json'), serialize(plan)); g(['add', '.']); g(['commit', '-q', '-m', 'freeze plan FX-01']);
       const cid = g(['rev-parse', 'HEAD']).stdout.trim();
       const b = build();
       const r = ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: repo, commit: { id: cid, path: 'freeze-plan.json' } });
@@ -489,6 +496,152 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     checks++; if (JSON.stringify(r1.dimensions) !== JSON.stringify(D)) fail('rubric:RUBRIC-1', 'dimensions-differ-from-noise-floor-lib');
   }
 
+
+  // 3h. Review round 3: malformed plans through readRunSet, orphaned Apply, declared hashes bound to committed blobs, pre-session gate.
+  {
+    const wj = (p2, o) => fs.writeFileSync(p2, serialize(o));
+    const rj = (p2) => JSON.parse(fs.readFileSync(p2, 'utf8'));
+    const noInternal = (name, errs) => { checks++; if (errs.some((x) => /internal-error/.test(x))) fail(name, `rejected-by-the-catch-backstop-not-by-validation:${errs.find((x) => /internal-error/.test(x))}`); };
+    const rebindPlan = (d) => { const h = sha(fs.readFileSync(path.join(d, 'freeze-plan.json'))); for (const r of fs.readdirSync(path.join(d, 'part-a'))) { const w = rj(path.join(d, 'part-a', r)); w.freezePlanSha256 = h; wj(path.join(d, 'part-a', r), w); } writeManifest(d); };
+    const ra = (d, o = { allowUncommittedPlan: true }) => readRunSet(d, { inputHash: ih, promptHash: ph }, o).errors;
+
+    // P1-1. A malformed plan cannot crash read-back or run-set verification. The plan hash is rebound and the manifest rewritten, so only plan validation can object.
+    const planVariants = [
+      ['plannedRuns-string', (p0) => ({ ...p0, plannedRuns: 'x' })],
+      ['plannedRuns-null-items', (p0) => ({ ...p0, plannedRuns: [null, null, null, null] })],
+      ['plannedRuns-mixed-garbage', (p0) => ({ ...p0, plannedRuns: [1, 'x', {}, []] })],
+      ['plannedRuns-object', (p0) => ({ ...p0, plannedRuns: { a: 1 } })],
+      ['plannedRuns-missing', (p0) => { const q = { ...p0 }; delete q.plannedRuns; return q; }],
+      ['files-missing', (p0) => { const q = { ...p0 }; delete q.files; return q; }],
+      ['files-string', (p0) => ({ ...p0, files: 'x' })],
+      ['sourcePaths-missing', (p0) => { const q = { ...p0 }; delete q.sourcePaths; return q; }],
+      ['sourcePaths-traversal', (p0) => ({ ...p0, sourcePaths: { ...p0.sourcePaths, passBPrompt: '../outside.md' } })],
+      ['sourcePaths-absolute', (p0) => ({ ...p0, sourcePaths: { ...p0.sourcePaths, partAPrompt: '/etc/passwd' } })],
+      ['sourcePaths-dotgit', (p0) => ({ ...p0, sourcePaths: { ...p0.sourcePaths, passBSchema: 'a/.git/config' } })],
+      ['sourcePaths-dotdot-inside', (p0) => ({ ...p0, sourcePaths: { ...p0.sourcePaths, input: 'inputs/../../x.json' } })],
+      ['sourcePaths-double-slash', (p0) => ({ ...p0, sourcePaths: { ...p0.sourcePaths, input: 'inputs//x.json' } })]
+    ];
+    for (const [name, mk] of planVariants) {
+      const d = writeSet(fresh(), good);
+      wj(path.join(d, 'freeze-plan.json'), mk(rj(path.join(d, 'freeze-plan.json')))); rebindPlan(d);
+      let errs; try { errs = ra(d); } catch (x) { errs = [`threw:${x.message}`]; }
+      checks++; if (errs.some((x) => x.startsWith('threw:'))) fail(`readRunSet:malformed-plan:${name}`, errs[0]);
+      noInternal(`readRunSet:malformed-plan:${name}`, errs);
+      checks++; if (!errs.some((x) => x.startsWith('runset:freezeplan:') || x.startsWith('runset:schema:'))) fail(`readRunSet:malformed-plan:${name}`, `no-structured-plan-error got=${errs.slice(0, 3).join('|')}`);
+      // the same plan, in memory, through verifyRunSet
+      const rs = clone(good); rs.freezePlan = mk(clone(good.freezePlan)); rs.freezePlanSha256 = sha(Buffer.from(serialize(rs.freezePlan)));
+      let e2; try { e2 = verifyRunSet(rs, { inputHash: ih, promptHash: ph }); } catch (x) { e2 = [`threw:${x.message}`]; }
+      checks++; if (e2.some((x) => x.startsWith('threw:'))) fail(`verifyRunSet:malformed-plan:${name}`, e2[0]);
+      noInternal(`verifyRunSet:malformed-plan:${name}`, e2);
+      checks++; if (!e2.some((x) => x.startsWith('runset:freezeplan:') || x.startsWith('runset:schema:'))) fail(`verifyRunSet:malformed-plan:${name}`, `no-structured-plan-error got=${e2.slice(0, 3).join('|')}`);
+    }
+    for (const [name, raw] of [['json-null', 'null'], ['json-array', '[]'], ['json-string', '"x"'], ['json-number', '7'], ['not-json', '{nope']]) {
+      const d = writeSet(fresh(), good); fs.writeFileSync(path.join(d, 'freeze-plan.json'), raw); rebindPlan(d);
+      let errs; try { errs = ra(d); } catch (x) { errs = [`threw:${x.message}`]; }
+      checks++; if (errs.some((x) => x.startsWith('threw:')) || !errs.length) fail(`readRunSet:plan-file-${name}`, `threw-or-accepted:${errs[0]}`);
+      noInternal(`readRunSet:plan-file-${name}`, errs);
+    }
+    for (const [name, v] of [['null', null], ['string', 'x'], ['array', []]]) { const rs = clone(good); rs.freezePlan = v; let e2; try { e2 = verifyRunSet(rs, {}); } catch (x) { e2 = [`threw:${x.message}`]; } checks++; if (e2.some((x) => x.startsWith('threw:')) || !e2.length) fail(`verifyRunSet:freezePlan-${name}`, `threw-or-accepted`); noInternal(`verifyRunSet:freezePlan-${name}`, e2); }
+
+    // P1-2. An orphaned Apply cannot be made valid by matching hashes. Pass B record and report removed, Apply altered with its hash and the manifest recomputed.
+    const orphan = (name, code, f2) => { const d = writeSet(fresh(), good); expectClean(`orphan-base:${name}`, ra(d)); f2(d); writeManifest(d); expectFail(`orphan:${name}`, ra(d), code); noInternal(`orphan:${name}`, ra(d)); };
+    const dropPassB = (d) => { fs.rmSync(path.join(d, 'pass-b/B1.json')); fs.rmSync(path.join(d, 'reports/pass-b'), { recursive: true }); };
+    orphan('apply-altered-hash-recomputed', 'disk:apply-without-pass-b', (d) => { dropPassB(d); const a = rj(path.join(d, 'apply.json')); a.final[0].decision += ' (altered)'; a.finalHash = hashJson(a.final); wj(path.join(d, 'apply.json'), a); });
+    orphan('apply-replaced-by-unchanged-part-a', 'disk:apply-without-pass-b', (d) => { dropPassB(d); const fz = rj(path.join(d, 'part-a/CANDIDATE-run-1.json')).artifact; wj(path.join(d, 'apply.json'), { appliedFromPartAHash: fz.outputHash, finalHash: hashJson(fz.decisions), final: fz.decisions }); });
+    orphan('apply-kept-unaltered', 'disk:apply-without-pass-b', (d) => dropPassB(d));
+    orphan('readback-without-pass-b', 'disk:frozen-readback-without-pass-b', (d) => { dropPassB(d); fs.rmSync(path.join(d, 'apply.json')); });
+    orphan('pass-b-report-only', 'disk:pass-b-report-without-pass-b-record', (d) => fs.rmSync(path.join(d, 'pass-b/B1.json')));
+    { const rs = clone(good); delete rs.passB; expectFail('orphan:verifyRunSet-apply', verifyRunSet(rs, {}), 'runset:apply-without-pass-b'); expectFail('orphan:verifyRunSet-readback', verifyRunSet(rs, {}), 'runset:frozen-readback-without-pass-b'); }
+    // a valid Pass B still needs a valid Apply
+    orphan('passB-without-apply', 'disk:apply:missing', (d) => fs.rmSync(path.join(d, 'apply.json')));
+
+    // P1-3. Declared hashes are bound to the actual blobs at the plan commit.
+    const repo = path.join(tmpRoot, 'repo-src'); fs.mkdirSync(repo);
+    const genv = (date) => ({ ...process.env, GIT_AUTHOR_NAME: 'Abdulrahman Othman', GIT_AUTHOR_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_COMMITTER_NAME: 'Abdulrahman Othman', GIT_COMMITTER_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+    const mkg = (rp) => (args, date = '2026-12-04T09:58:30Z') => spawnSync('git', ['-C', rp, ...args], { encoding: 'utf8', env: genv(date) });
+    const g = mkg(repo);
+    g(['init', '-q', '-b', 'main']); writeSources(repo);
+    fs.mkdirSync(path.join(repo, 'prompts'), { recursive: true });
+    fs.symlinkSync('part-a.md', path.join(repo, 'prompts/link.md'));
+    fs.writeFileSync(path.join(repo, 'README.txt'), 'x'); g(['add', '.']); g(['commit', '-q', '-m', 'sources']);
+    let nPlan = 0;
+    const commitPlan = (plan, date = '2026-12-04T09:58:40Z') => { const rel = `plans/plan-${nPlan++}.json`; fs.mkdirSync(path.join(repo, 'plans'), { recursive: true }); fs.writeFileSync(path.join(repo, rel), serialize(plan)); g(['add', '.']); g(['commit', '-q', '-m', rel], date); return { commit: g(['rev-parse', 'HEAD']).stdout.trim(), path: rel }; };
+    // build a run set whose plan, artifacts, reports and session claims ALL carry the altered value, then commit that plan
+    const alter = (key, val) => { const rs = clone(good); rs.freezePlan.files[key] = val;
+      if (key === 'partAPrompt') for (const a of rs.partARuns) a.promptHash = val;
+      if (key === 'input') for (const a of rs.partARuns) a.inputHash = val, rs.passB.inputHash = val;
+      rs.freezePlanSha256 = sha(Buffer.from(serialize(rs.freezePlan))); return rs; };
+    for (const key of ['partAPrompt', 'passBPrompt', 'passBSchema', 'input']) {
+      const val = 'e'.repeat(64); const rs = alter(key, val); const c = commitPlan(rs.freezePlan);
+      const r2 = clone(rs); r2.freezePlanCommit = c; const d = writeSet(fresh(), r2);
+      const errs = readRunSet(d, {}, { repoDir: repo }).errors;
+      expectFail(`binding:declared-${key}-altered-consistently`, errs, `plancommit:source-hash-differs-from-declared:${key}`);
+      noInternal(`binding:${key}`, errs);
+      checks++; if (!/ok/.test(JSON.stringify(errs.filter((x) => /file-in-commit-differs|commit-not-found/.test(x)).length ? 'bad' : 'ok'))) fail(`binding:${key}`, 'plan-commit-itself-was-not-clean');
+    }
+    // control: the unaltered plan committed in the same repository is clean, so the failures above are due to the binding alone
+    { const c = commitPlan(good.freezePlan); const r2 = clone(good); r2.freezePlanCommit = c; expectClean('binding:control-unaltered', readRunSet(writeSet(fresh(), r2), { inputHash: ih, promptHash: ph }, { repoDir: repo }).errors); }
+    // missing path, symlink, directory, non-blob and unsafe paths
+    const withPaths = (patch, label) => { const rs = clone(good); Object.assign(rs.freezePlan.sourcePaths, patch); rs.freezePlanSha256 = sha(Buffer.from(serialize(rs.freezePlan))); return [rs, label]; };
+    { const [rs] = withPaths({ passBPrompt: 'prompts/does-not-exist.md' }); const c = commitPlan(rs.freezePlan); rs.freezePlanCommit = c; expectFail('binding:path-missing-in-commit', readRunSet(writeSet(fresh(), rs), {}, { repoDir: repo }).errors, 'plancommit:source-not-in-commit:passBPrompt'); }
+    { const [rs] = withPaths({ partAPrompt: 'prompts/link.md' }); const c = commitPlan(rs.freezePlan); rs.freezePlanCommit = c; expectFail('binding:path-is-symlink', readRunSet(writeSet(fresh(), rs), {}, { repoDir: repo }).errors, 'plancommit:source-not-a-regular-file:partAPrompt'); }
+    { const [rs] = withPaths({ passBSchema: 'prompts' }); const c = commitPlan(rs.freezePlan); rs.freezePlanCommit = c; expectFail('binding:path-is-directory', readRunSet(writeSet(fresh(), rs), {}, { repoDir: repo }).errors, 'plancommit:source-'); }
+    for (const [name, p2] of [['traversal', '../x.md'], ['absolute', '/etc/passwd'], ['dotgit', '.git/config'], ['inner-dotdot', 'prompts/../README.txt'], ['backslash', 'prompts\\part-a.md'], ['leading-dash', '-rf']]) {
+      checks++; if (verifyFreezePlan(withPaths({ input: p2 })[0].freezePlan).every((x) => !x.startsWith('freezeplan:source-path-invalid:input') && !x.startsWith('freezeplan:schema'))) fail(`binding:unsafe-path-${name}`, 'accepted');
+    }
+    // the working tree is not consulted by the binding: change the file after the commit and the committed blob still decides
+    { const c = commitPlan(good.freezePlan); const r2 = clone(good); r2.freezePlanCommit = c; fs.writeFileSync(path.join(repo, SRC_PATHS.partAPrompt), 'edited later\n');
+      expectClean('binding:worktree-edit-does-not-change-committed-binding', readRunSet(writeSet(fresh(), r2), { inputHash: ih, promptHash: ph }, { repoDir: repo }).errors);
+      fs.writeFileSync(path.join(repo, SRC_PATHS.partAPrompt), SRC.partAPrompt); }
+
+    for (const [p2, want] of [['', true], ['a\\b', true], ['a b', true], ['-x', true], ['/x', true], ['a\nb', true], ['a/../b', true], ['prompts/part-a.md', false], ['a/b-c_d.e/f', false]]) { checks++; if ((validateRepoPath(p2) !== null) !== want) fail('validateRepoPath', `wrong-for:${JSON.stringify(p2)}`); }
+    // P1-4. Pre-session gate: invalid, uncommitted and mis-bound plans are rejected before any session. Post-session verification stays a separate defense.
+    const pf = (o) => preflight({ repoDir: pfRepo.dir, ...o });
+    const mkRepo = (name) => { const dir = path.join(tmpRoot, name); fs.mkdirSync(dir); const gg = mkg(dir); gg(['init', '-q', '-b', 'main']); writeSources(dir); fs.writeFileSync(path.join(dir, 'README.txt'), 'x'); gg(['add', '.']); gg(['commit', '-q', '-m', 'sources'], '2026-12-04T09:50:00Z'); return { dir, g: gg }; };
+    const commitFile = (r2, rel, obj, date = '2026-12-04T09:59:30Z') => { fs.mkdirSync(path.dirname(path.join(r2.dir, rel)), { recursive: true }); fs.writeFileSync(path.join(r2.dir, rel), typeof obj === 'string' ? obj : serialize(obj)); r2.g(['add', '.']); r2.g(['commit', '-q', '-m', rel], date); return r2.g(['rev-parse', 'HEAD']).stdout.trim(); };
+    const pfRepo = mkRepo('pf-main');
+    const goodPlan = clone(good.freezePlan);
+    const cid = commitFile(pfRepo, 'plans/freeze-plan.json', goodPlan);
+    const base0 = { planPath: path.join(pfRepo.dir, 'plans/freeze-plan.json'), planRelPath: 'plans/freeze-plan.json', commit: cid, inputPath: path.join(pfRepo.dir, SRC_PATHS.input), now: '2026-12-04T10:00:00Z' };
+    const okR = pf(base0); expectClean('preflight:clean', okR.errors); checks++; if (!okR.ok || okR.checks.length < 6) fail('preflight:clean', `ok-false-or-too-few-checks:${okR.checks.length}`);
+    const pfFail = (name, code, o) => { const r = pf(o); checks++; if (r.ok) fail(`preflight:${name}`, 'accepted'); noInternal(`preflight:${name}`, r.errors); expectFail(`preflight:${name}`, r.errors, code); };
+    // invalid plans
+    { const p2 = path.join(tmpRoot, 'pf-noncanon.json'); fs.writeFileSync(p2, JSON.stringify(goodPlan)); pfFail('plan-not-canonical', 'preflight:plan-file-not-canonical', { ...base0, planPath: p2 }); }
+    { const p2 = path.join(tmpRoot, 'pf-3runs.json'); const q = clone(goodPlan); for (const arm of ['BASELINE', 'CANDIDATE']) q.plannedRuns.push({ scenarioId: 'FX-01', arm, runIndex: 3, frozen: false }); wj(p2, q); pfFail('plan-three-runs', 'preflight:freezeplan:more-than-two-planned-runs', { ...base0, planPath: p2 }); }
+    { const p2 = path.join(tmpRoot, 'pf-extra.json'); wj(p2, { ...clone(goodPlan), zzz: 1 }); pfFail('plan-schema-extra-key', 'preflight:freezeplan:schema', { ...base0, planPath: p2 }); }
+    { const p2 = path.join(tmpRoot, 'pf-trav.json'); const q = clone(goodPlan); q.sourcePaths.passBPrompt = '../x.md'; wj(p2, q); pfFail('plan-traversal-path', 'preflight:freezeplan:source-path-invalid:passBPrompt', { ...base0, planPath: p2 }); }
+    { const p2 = path.join(tmpRoot, 'pf-str.json'); fs.writeFileSync(p2, '"x"'); pfFail('plan-not-an-object', 'preflight:freezeplan:', { ...base0, planPath: p2 }); }
+    pfFail('plan-missing', 'preflight:plan-missing', { ...base0, planPath: path.join(tmpRoot, 'nope.json') });
+    // uncommitted or wrongly committed plans
+    { const rel = 'plans/uncommitted.json'; fs.writeFileSync(path.join(pfRepo.dir, rel), serialize(goodPlan)); pfFail('plan-uncommitted', 'preflight:plancommit:file-not-in-commit', { ...base0, planPath: path.join(pfRepo.dir, rel), planRelPath: rel }); fs.rmSync(path.join(pfRepo.dir, rel)); }
+    pfFail('commit-unknown', 'preflight:plancommit:commit-not-found', { ...base0, commit: 'e'.repeat(40) });
+    pfFail('commit-malformed', 'preflight:plancommit:bad-commit-id', { ...base0, commit: 'HEAD' });
+    pfFail('plan-rel-path-traversal', 'preflight:plan-rel-path-invalid', { ...base0, planRelPath: '../plans/freeze-plan.json' });
+    { const p2 = path.join(tmpRoot, 'pf-edited.json'); const q = clone(goodPlan); q.recordedAt = '2026-12-04T09:57:00Z'; wj(p2, q); pfFail('plan-edited-after-commit', 'preflight:plancommit:file-in-commit-differs-from-plan', { ...base0, planPath: p2 }); }
+    pfFail('repo-missing', 'preflight:repo-dir-missing-or-not-a-repository', { ...base0, repoDir: path.join(tmpRoot, 'no-such-repo') });
+    { const side = mkRepo('pf-side'); const c0 = side.g(['rev-parse', 'HEAD']).stdout.trim(); side.g(['checkout', '-q', '-b', 'side']); const c1 = commitFile(side, 'plans/freeze-plan.json', goodPlan); side.g(['checkout', '-q', 'main']);
+      pfFail('commit-not-in-history', 'preflight:plancommit:commit-not-in-history', { ...base0, repoDir: side.dir, commit: c1, planPath: (() => { const p3 = path.join(tmpRoot, 'pf-side-plan.json'); wj(p3, goodPlan); return p3; })() }); void c0; }
+    { const fut = mkRepo('pf-future'); const c = commitFile(fut, 'plans/freeze-plan.json', goodPlan, '2099-01-01T00:00:00Z'); pfFail('commit-in-the-future', 'preflight:commit-dated-in-the-future', { ...base0, repoDir: fut.dir, commit: c, planPath: path.join(fut.dir, 'plans/freeze-plan.json'), inputPath: path.join(fut.dir, SRC_PATHS.input) }); }
+    // mis-bound plans: declared hash differs from the committed file, plan itself committed and consistent
+    for (const key of ['partAPrompt', 'passBPrompt', 'passBSchema', 'input']) {
+      const r2 = mkRepo(`pf-bound-${key}`); const q = clone(goodPlan); q.files[key] = 'e'.repeat(64); const c = commitFile(r2, 'plans/freeze-plan.json', q);
+      pfFail(`mis-bound-${key}`, `preflight:plancommit:source-hash-differs-from-declared:${key}`, { ...base0, repoDir: r2.dir, commit: c, planPath: path.join(r2.dir, 'plans/freeze-plan.json'), inputPath: path.join(r2.dir, SRC_PATHS.input) });
+    }
+    { const r2 = mkRepo('pf-bound-missing'); const q = clone(goodPlan); q.sourcePaths.passBPrompt = 'prompts/none.md'; const c = commitFile(r2, 'plans/freeze-plan.json', q); pfFail('mis-bound-missing-file', 'preflight:plancommit:source-not-in-commit:passBPrompt', { ...base0, repoDir: r2.dir, commit: c, planPath: path.join(r2.dir, 'plans/freeze-plan.json'), inputPath: path.join(r2.dir, SRC_PATHS.input) }); }
+    // the files a runner would hand to a session must equal the declared hashes too
+    { const r2 = mkRepo('pf-dirty'); const c = commitFile(r2, 'plans/freeze-plan.json', goodPlan); fs.writeFileSync(path.join(r2.dir, SRC_PATHS.partAPrompt), 'edited after commit\n');
+      const o = { ...base0, repoDir: r2.dir, commit: c, planPath: path.join(r2.dir, 'plans/freeze-plan.json'), inputPath: path.join(r2.dir, SRC_PATHS.input) };
+      pfFail('worktree-source-edited', 'preflight:worktree-source-differs-from-declared:partAPrompt', o); pfFail('worktree-dirty', 'preflight:tracked-files-have-uncommitted-changes', o); }
+    { const o = { ...base0 }; const p2 = path.join(tmpRoot, 'pf-input-other.json'); fs.writeFileSync(p2, '{"other":1}\n'); pfFail('input-file-differs', 'preflight:input-file-differs-from-declared', { ...o, inputPath: p2 }); pfFail('input-missing', 'preflight:input-path-missing', { ...o, inputPath: undefined }); }
+    { const rep = path.join(tmpRoot, 'pf-reports'); fs.mkdirSync(path.join(rep, 'part-a'), { recursive: true }); expectClean('preflight:empty-reports-dir-ok', pf({ ...base0, reportsDir: rep }).errors); fs.writeFileSync(path.join(rep, 'part-a/BASELINE-run-1.report.json'), '{}'); pfFail('session-reports-already-exist', 'preflight:session-reports-already-exist', { ...base0, reportsDir: rep }); }
+    // the executable command: exit 0 and 1, one JSON line
+    { const cli = (o) => spawnSync('node', [path.join(here, 'preflight.mjs'), '--plan', o.planPath ?? '', '--plan-path', o.planRelPath ?? '', '--commit', o.commit ?? '', '--repo', o.repoDir ?? pfRepo.dir, '--input', o.inputPath ?? ''], { encoding: 'utf8' });
+      const a1 = cli(base0); checks++; if (a1.status !== 0 || JSON.parse(a1.stdout).ok !== true) fail('preflight:cli-clean', `status=${a1.status}`);
+      const a2 = cli({ ...base0, commit: 'e'.repeat(40) }); checks++; if (a2.status !== 1 || JSON.parse(a2.stdout).ok !== false) fail('preflight:cli-rejects', `status=${a2.status}`); }
+    // post-session verification is a separate defense: a plan that preflight would reject is still rejected by ingest and read-back on its own
+    { const r2 = clone(good); r2.freezePlan.files.passBPrompt = 'e'.repeat(64); r2.freezePlanSha256 = sha(Buffer.from(serialize(r2.freezePlan))); const c = commitPlan(r2.freezePlan); r2.freezePlanCommit = c;
+      expectFail('preflight-skipped:readRunSet-still-rejects', readRunSet(writeSet(fresh(), r2), {}, { repoDir: repo }).errors, 'plancommit:source-hash-differs-from-declared:passBPrompt'); }
+  }
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
 const pb = (mut) => { const p = { partAOutputHash: base.outputHash, inputHash: base.inputHash, session: { agentId: 'agent-fixture-b', spawnedAt: '2026-12-04T10:02:00Z', receivedAt: '2026-12-04T10:03:00Z' }, outcomeStrategyRecord: {} }; mut(p); return verifyPassBProvenance(p, base); };

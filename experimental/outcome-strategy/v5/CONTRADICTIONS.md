@@ -7,7 +7,7 @@ Frame from the owner: v5 is a simple, verifiable contract that shows whether the
 Each item names where the conflict is, why it matters, and what resolves it. Nothing here was resolved by editing v1-v4.
 
 ## C1. Run record, schema, ingest and on-disk layout for the three-stage flow (built, static only)
-- Built under v5/: `schemas/run-set.v5.schema.json` and `schemas/freeze-plan.v5.schema.json` (additionalProperties false throughout, validated inside `verifyRunSet`); `lib/runset.mjs`; `lib/runset-disk.mjs` (layout version 2); `lib/plan-commit.mjs`; `lib/ingest-files.mjs` (reads session report files, verifies, persists, re-reads). `frozen` is derived from the freeze rule, never taken from a session. The v4 run record, execution contract and ingest are untouched and not reused.
+- Built under v5/: `schemas/run-set.v5.schema.json` and `schemas/freeze-plan.v5.schema.json` (additionalProperties false throughout, validated inside `verifyRunSet`); `lib/runset.mjs`; `lib/runset-disk.mjs` (layout version 3); `lib/plan-commit.mjs`; `lib/ingest-files.mjs` (reads session report files, verifies, persists, re-reads). `frozen` is derived from the freeze rule, never taken from a session. The v4 run record, execution contract and ingest are untouched and not reused.
 - Everything is exercised on synthetic data (FX ids, the 39 fixtures as files, synthetic reports). That proves the contract. It does not prove the ingestion of a real run, and fixture data is not evidence of value.
 - What this does NOT establish (all remain NOT_ESTABLISHED):
   - That a real session received only what the protocol says. A report's `filesReceived` is the session's own claim. Hashes prove content, not exposure.
@@ -15,12 +15,12 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
   - That the read-back after Pass B is honest. Ingest takes it from the stored file, so the check shows consistency with the stored artifact, not that nothing outside the harness changed it.
   - Reviewer independence (confidence REDUCED). Model identity and host usage are NOT_AVAILABLE unless a session reports them.
   - Manifest hashes and file times are tamper evidence only. Whoever controls the directory controls them.
-  - That the git commit exists in the repository a reviewer can reach: `lib/plan-commit.mjs` runs only when the caller passes the repository.
+  - That the git commit is reachable by a reviewer. Verification of the commit and of the source blobs is mandatory for a real run (read-back and the pre-session gate reject a missing record or repository), but it only proves the plan and source files match a commit in the repository supplied to the check.
 
 ## C2. v4 documents describe v4 only, and are pinned (decided: v5 stays in v5/, README pointer only)
 - Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.
 - Conflict: v5 preserves every file outside `v5/`, `validate.mjs` and `README.md` by hash (479 files). So v5 cannot add a section to those documents without breaking its own preservation check. The v5 plan lives in `v5/PROTOCOL.md` and the README points to it.
-- Decision for the owner: keep v5 documents inside `v5/` (current), or allow a scoped unpin of the v4 plan documents.
+- Decision (owner, made): keep v5 documents inside `v5/`. The v4 plan documents stay pinned by hash. The only link from the v4 documents is the README pointer. Nothing is open here.
 
 ## C3. The v4 template record is READY with an open MATERIAL unknown
 - Where: `templates/outcome-strategy.json` (status READY, unknown unk-001 MATERIAL, userQuestions without ids).
@@ -37,7 +37,7 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 - Both arms use this one file, so the prompts are identical by construction, and the validator checks the prompt has no strategy wording. What no file can prove is what a session actually received. Session provenance records the files sent and their hashes, taken from the session's own report, and independence stays NOT_ESTABLISHED.
 
 ## C6. Noise floor (decided by the owner, built)
-- Decision: Part A runs at least twice per scenario per arm (`PROTOCOL.md` section 7). Candidate run 1 is the frozen Part A by index.
+- Decision: Part A runs exactly twice per scenario per arm (`PROTOCOL.md` section 7): four samples, no third run in v5, because the formula is defined on exactly four. Candidate run 1 is the frozen Part A by index. More runs would be a new version with its own formula.
 - Built: the exact formula (`lib/noise-floor.mjs`, RUBRIC-1): per dimension, bound = largest difference among the four Part A samples; an improvement counts only when the effect is strictly greater; no averaging or pooling. runIndex and the frozen flag are carried by the artifact schema, the RunSet schema, the run set, the disk layout and the file ingest (see C1).
 - Still true: with two runs per arm this is an approximate bound for comparison, not a variance or significance estimate.
 

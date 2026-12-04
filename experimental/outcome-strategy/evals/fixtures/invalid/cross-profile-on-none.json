@@ -1,0 +1,55 @@
+{
+  "context": {
+    "designProgramId": "dp-example-003",
+    "refs": [
+      "dp-example-003"
+    ]
+  },
+  "expectedError": "crossProfile:not-allowed-for-none",
+  "record": {
+    "schemaVersion": 2,
+    "id": "os-example-003",
+    "designProgramId": "dp-example-003",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "Guide site: the Design Program already records the job and the acceptance criteria; no outcome question changes the design.",
+      "evidenceRefs": [
+        "dp-example-003"
+      ]
+    },
+    "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [],
+    "limitations": [
+      "No strategy work performed; recorded as an explicit inactive outcome."
+    ],
+    "crossProfileConstraints": [
+      {
+        "id": "xp-001",
+        "from": "PRODUCT_EXPERIENCE",
+        "constraint": "The promised close-cycle benefit has to be delivered at the first in-product moment, so the page may not promise a benefit the product does not produce on day one.",
+        "rationale": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
+        "traceRefs": [
+          "claim-001",
+          "brief-003"
+        ]
+      }
+    ]
+  }
+}

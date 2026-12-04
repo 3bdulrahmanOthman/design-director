@@ -14,7 +14,7 @@
   },
   "expectedError": "unknown-ref:brief-999",
   "record": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "os-example-001",
     "designProgramId": "dp-example-001",
     "domainSelectionId": "ds-example-001",
@@ -77,20 +77,18 @@
       },
       "claims": [
         {
-          "claimId": "claim-001",
-          "statement": "Reconciles connected accounts automatically.",
+          "claimRef": "claim-001",
           "proofStatus": "SUPPORTED",
           "proofRefs": [
             "brief-001"
           ],
-          "note": null
+          "analysis": null
         },
         {
-          "claimId": "claim-002",
-          "statement": "Cuts the close cycle by 70%.",
+          "claimRef": "claim-002",
           "proofStatus": "MISSING",
           "proofRefs": [],
-          "note": "No measurement or customer evidence supplied."
+          "analysis": "The 70% figure has no source in the material. Additional analysis: what proof would settle it is a before-and-after close-cycle measurement from two customers, which the brief does not contain."
         }
       ],
       "objections": [
@@ -194,6 +192,14 @@
     ],
     "limitations": [
       "Static template: no live instrumentation evidence is available for the conversion event."
-    ]
+    ],
+    "direction": {
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": true,
+      "constraint": null,
+      "note": "No visual direction was supplied with the request."
+    }
   }
 }

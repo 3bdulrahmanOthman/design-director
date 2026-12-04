@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Outcome Strategy (experimental)",
-  "description": "Task-scoped experimental record. It references the Design Program, Domain Selection, claim, evidence, and experience-architecture records by id and never restates them. It is not a Design Program field (that schema is closed) and it is never loaded by the runtime workflow. Statement status maps to the canonical claim vocabulary: EVIDENCED -> claim.provenance.mode EVIDENCE|SOURCE|USER; INFERRED and HYPOTHESIS -> GENERATED with an explicit label; UNKNOWN -> EXPLICIT_NONE.",
+  "description": "Task-scoped experimental record, version 2. It references the Design Program, Domain Selection, the claim registry, and experience-architecture records by id and never restates them. Not a Design Program field (that schema is closed) and never loaded by the runtime workflow. Statement status maps to the canonical claim vocabulary: EVIDENCED -> claim.provenance.mode EVIDENCE|SOURCE|USER; INFERRED and HYPOTHESIS -> GENERATED with an explicit label; UNKNOWN -> EXPLICIT_NONE. Version 2 changes: canonical claims are referenced by id with only additional analysis recorded; audience context is required for active profiles and must reuse the canonical audience reference; an unknown conversion goal may be recorded without an invented statement; direction preservation is a separate concern from outcome applicability; and one bounded cross-profile constraint section replaces a second profile.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,7 @@
     "limitations"
   ],
   "properties": {
-    "schemaVersion": { "type": "integer", "const": 1 },
+    "schemaVersion": { "type": "integer", "const": 2 },
     "id": { "type": "string", "minLength": 1 },
     "designProgramId": { "type": "string", "minLength": 1 },
     "domainSelectionId": { "type": ["string", "null"], "minLength": 1 },
@@ -61,7 +61,11 @@
       "additionalProperties": false,
       "required": ["audienceRef", "decisionRoles"],
       "properties": {
-        "audienceRef": { "type": "string", "minLength": 1 },
+        "audienceRef": {
+          "type": "string",
+          "pattern": "^(designProgram\\.[A-Za-z0-9_.\\[\\]-]+|aud-[A-Za-z0-9-]+)$",
+          "description": "A reference to the canonical audience, never a copy of it. designProgram.<path> points into the Design Program; aud-<id> points at a canonical audience record."
+        },
         "decisionRoles": {
           "type": "array",
           "items": {
@@ -76,6 +80,47 @@
               "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
             }
           }
+        }
+      }
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preservesUserDirection", "authorityToChange", "outcomeAnalysisStillApplies"],
+      "description": "Visual direction preservation, kept separate from outcome applicability. Preserving a direction constrains visual changes; it is never by itself a reason to record no outcome question.",
+      "properties": {
+        "preservesUserDirection": { "type": "boolean" },
+        "preservedRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The user-provided direction or reference that must be preserved. Required when preservesUserDirection is true."
+        },
+        "authorityToChange": {
+          "enum": ["USER_DIRECTION_AUTHORITATIVE", "AGENT_MAY_PROPOSE_CHANGES", "NOT_APPLICABLE"],
+          "description": "USER_DIRECTION_AUTHORITATIVE means the supplied direction stands and the work adapts to it. AGENT_MAY_PROPOSE_CHANGES means the agent may propose a change but the user decides. NOT_APPLICABLE only when nothing is being preserved."
+        },
+        "outcomeAnalysisStillApplies": {
+          "type": "boolean",
+          "description": "Whether an outcome question still changes the design despite the preserved direction. This is the field that keeps preservation from silently disabling outcome work."
+        },
+        "constraint": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "crossProfileConstraints": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "Bounded secondary-domain constraints on a single primary profile. This is not a second analysis: no second value proposition, conversion goal, or success-signal set. Each entry records only what the other domain constrains in this record, and each must be used by a downstream implication or it is decoration.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from", "constraint", "rationale", "traceRefs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "from": { "enum": ["MARKET_COMMUNICATION", "PRODUCT_EXPERIENCE"] },
+          "constraint": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "traceRefs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
         }
       }
     },
@@ -112,16 +157,19 @@
         },
         "claims": {
           "type": "array",
+          "description": "References into the canonical claim registry with this record's proof judgment. The claim statement itself is never copied: the registry stays authoritative.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["claimId", "statement", "proofStatus"],
+            "required": ["claimRef", "proofStatus"],
             "properties": {
-              "claimId": { "type": "string", "minLength": 1 },
-              "statement": { "type": "string", "minLength": 1 },
+              "claimRef": { "type": "string", "pattern": "^claim-[A-Za-z0-9-]+$" },
               "proofStatus": { "enum": ["SUPPORTED", "PARTIAL", "MISSING", "NOT_NEEDED"] },
               "proofRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-              "note": { "type": ["string", "null"] }
+              "analysis": {
+                "type": ["string", "null"],
+                "description": "Genuinely additional analysis that cannot be derived from the canonical claim, such as what the missing proof would have to show."
+              }
             }
           }
         },
@@ -147,9 +195,13 @@
             "conversionGoal": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["statement", "status"],
+              "required": ["status"],
               "properties": {
-                "statement": { "type": "string", "minLength": 1 },
+                "statement": {
+                  "type": ["string", "null"],
+                  "minLength": 1,
+                  "description": "Null when the goal is genuinely unknown. An invented goal is worse than a recorded unknown."
+                },
                 "status": { "enum": ["EVIDENCED", "INFERRED", "HYPOTHESIS", "UNKNOWN"] },
                 "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
               }
@@ -170,9 +222,7 @@
               "required": ["observability"],
               "properties": {
                 "statement": { "type": ["string", "null"] },
-                "observability": {
-                  "enum": ["OBSERVED", "INSTRUMENTED", "NOT_OBSERVABLE", "UNKNOWN"]
-                },
+                "observability": { "enum": ["OBSERVED", "INSTRUMENTED", "NOT_OBSERVABLE", "UNKNOWN"] },
                 "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
               }
             },
@@ -213,11 +263,7 @@
           "properties": {
             "statement": { "type": "string", "minLength": 1 },
             "status": { "enum": ["EVIDENCED", "INFERRED", "HYPOTHESIS", "UNKNOWN"] },
-            "successCriteriaRefs": {
-              "type": "array",
-              "minItems": 1,
-              "items": { "type": "string", "minLength": 1 }
-            },
+            "successCriteriaRefs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
             "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
           }
         },
@@ -385,5 +431,37 @@
       "minItems": 1,
       "items": { "type": "string", "minLength": 1 }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "profile": { "const": "MARKET_COMMUNICATION" } } },
+      "then": { "required": ["marketCommunication"] }
+    },
+    {
+      "if": { "properties": { "profile": { "const": "PRODUCT_EXPERIENCE" } } },
+      "then": { "required": ["productExperience"] }
+    },
+    {
+      "if": {
+        "properties": { "profile": { "const": "MARKET_COMMUNICATION" } },
+        "required": ["marketCommunication"]
+      },
+      "then": {
+        "properties": {
+          "marketCommunication": {
+            "properties": {
+              "conversion": {
+                "properties": {
+                  "conversionGoal": {
+                    "if": { "properties": { "status": { "enum": ["EVIDENCED", "INFERRED", "HYPOTHESIS"] } } },
+                    "then": { "required": ["statement"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

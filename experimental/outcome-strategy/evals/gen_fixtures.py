@@ -29,7 +29,7 @@ CONTEXT = {
 }
 
 PROD = {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "os-example-002",
     "designProgramId": "dp-example-002",
     "domainSelectionId": None,
@@ -106,7 +106,7 @@ PROD = {
 }
 
 NONE_RECORD = {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "os-example-003",
     "designProgramId": "dp-example-003",
     "domainSelectionId": None,
@@ -254,6 +254,134 @@ INVALID["unknown-ref.json"] = {
     "context": CONTEXT,
     "expectedError": "unknown-ref:brief-999",
     "record": mut(MKT, lambda r: r["marketCommunication"]["valueProposition"].update({"evidenceRefs": ["brief-999"]})),
+}
+
+DIRECTION = {
+    "preservesUserDirection": True,
+    "preservedRefs": ["brief-003"],
+    "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+    "outcomeAnalysisStillApplies": True,
+    "constraint": "Typography, palette, and grid are fixed by the supplied direction.",
+    "note": "The user supplied a direction and expects it kept; the outcome question is unaffected.",
+}
+
+MIXED = mut(
+    MKT,
+    lambda r: r.update(
+        {
+            "direction": copy.deepcopy(DIRECTION),
+            "crossProfileConstraints": [
+                {
+                    "id": "xp-001",
+                    "from": "PRODUCT_EXPERIENCE",
+                    "constraint": "The promised close-cycle benefit has to be delivered at the first in-product moment, so the page may not promise a benefit the product does not produce on day one.",
+                    "rationale": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
+                    "traceRefs": ["claim-001", "brief-003"],
+                }
+            ],
+        }
+    ),
+)
+MIXED["downstreamImplications"].append(
+    {
+        "id": "di-003",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Keep the close-cycle outcome above the feature list and inside the preserved direction.",
+        "rationale": "The cross-profile constraint ties the page promise to what the product delivers first.",
+        "traceRefs": ["xp-001"],
+        "basis": "INFERENCE",
+    }
+)
+
+VALID["market-communication-mixed.json"] = {"context": CONTEXT, "record": MIXED}
+
+VALID["market-communication-unknown-goal.json"] = {
+    "context": CONTEXT,
+    "record": mut(
+        MKT,
+        lambda r: r["marketCommunication"]["conversion"]["conversionGoal"].update(
+            {"statement": None, "status": "UNKNOWN", "evidenceRefs": []}
+        ),
+    ),
+}
+
+INVALID["preserved-direction-disables-outcomes.json"] = {
+    "context": CONTEXT,
+    "expectedError": "direction:preserved-but-outcome-analysis-dropped",
+    "record": mut(MIXED, lambda r: r["activation"].update({"decision": "INACTIVE"})),
+}
+
+INVALID["visual-direction-ignores-preservation.json"] = {
+    "context": CONTEXT,
+    "expectedError": "implications:3:visual-ignores-preserved-direction",
+    "record": mut(
+        MIXED,
+        lambda r: r["downstreamImplications"].append(
+            {
+                "id": "di-004",
+                "target": "VISUAL_DIRECTION",
+                "implication": "Move to a dark editorial palette with a display serif.",
+                "rationale": "A different palette would test better.",
+                "traceRefs": ["claim-001"],
+                "basis": "INFERENCE",
+            }
+        ),
+    ),
+}
+
+INVALID["preserved-direction-without-refs.json"] = {
+    "context": CONTEXT,
+    "expectedError": "direction:preserved-without-refs",
+    "record": mut(MIXED, lambda r: r["direction"].update({"preservedRefs": []})),
+}
+
+INVALID["cross-profile-on-none.json"] = {
+    "context": CONTEXT_NONE,
+    "expectedError": "crossProfile:not-allowed-for-none",
+    "record": mut(
+        NONE_RECORD,
+        lambda r: r.update({"crossProfileConstraints": copy.deepcopy(MIXED["crossProfileConstraints"])}),
+    ),
+}
+
+INVALID["cross-profile-unreferenced.json"] = {
+    "context": CONTEXT,
+    "expectedError": "crossProfile:0:unreferenced",
+    "record": mut(MIXED, lambda r: r.update({"downstreamImplications": [r["downstreamImplications"][0]]})),
+}
+
+INVALID["claim-statement-copied.json"] = {
+    "context": CONTEXT,
+    "expectedError": "schema:$.marketCommunication.claims[0]:unknown:statement",
+    "record": mut(
+        MKT,
+        lambda r: r["marketCommunication"]["claims"][0].update(
+            {"statement": "Reconciles connected accounts automatically."}
+        ),
+    ),
+}
+
+INVALID["unknown-goal-invented.json"] = {
+    "context": CONTEXT,
+    "expectedError": "conversion:unknown-goal-statement-without-evidence",
+    "record": mut(
+        MKT,
+        lambda r: r["marketCommunication"]["conversion"]["conversionGoal"].update(
+            {"statement": "Increase trial signups.", "status": "UNKNOWN", "evidenceRefs": []}
+        ),
+    ),
+}
+
+INVALID["assumption-inferred-without-evidence.json"] = {
+    "context": CONTEXT,
+    "expectedError": "assumptions:0:inferred-without-evidence",
+    "record": mut(MKT, lambda r: r["assumptions"][0].update({"evidenceRefs": []})),
+}
+
+INVALID["active-without-audience.json"] = {
+    "context": CONTEXT,
+    "expectedError": "audience:missing-for-active",
+    "record": mut(MKT, lambda r: r.pop("audienceContext", None)),
 }
 
 for kind, payload in (("valid", VALID), ("invalid", INVALID)):

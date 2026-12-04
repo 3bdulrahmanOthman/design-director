@@ -8,7 +8,7 @@
   },
   "expectedError": "unknowns:blocking-but-status-not-blocked",
   "record": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "os-example-002",
     "designProgramId": "dp-example-002",
     "domainSelectionId": null,

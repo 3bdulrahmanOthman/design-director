@@ -46,123 +46,205 @@ function checkRefs(where, list, context) {
 }
 
 function checkSemantics(where, record, context) {
-  const { profile, activation, marketCommunication: mkt, productExperience: prod } = record;
+  const { profile, activation, marketCommunication: mkt, productExperience: prod, direction } = record;
+  const active = activation?.decision === 'ACTIVE';
+  const implications = record.downstreamImplications ?? [];
+  // Record-local ids (implications, constraints, gaps) are legal trace targets; everything
+  // else must resolve in the canonical reference index for the scenario.
+  const localIds = new Set([
+    record.id,
+    ...(record.assumptions ?? []).map((x) => x.id),
+    ...(record.unknowns ?? []).map((x) => x.id),
+    ...(record.conflicts ?? []).map((x) => x.id),
+    ...(record.proofGaps ?? []).map((x) => x.id),
+    ...(record.downstreamImplications ?? []).map((x) => x.id),
+    ...(record.crossProfileConstraints ?? []).map((x) => x.id)
+  ]);
+  const known = (r) => !context || !Array.isArray(context.refs) || context.refs.includes(r) || localIds.has(r);
 
-  // R1-R3: profile and section consistency, and the inactive path.
+  // R1: profile and section consistency.
   if (profile === 'MARKET_COMMUNICATION') {
     if (!mkt) fail(where, 'profile:market-section-missing');
     if (prod) fail(where, 'profile:product-section-not-allowed');
-    if (activation?.decision !== 'ACTIVE') fail(where, 'activation:must-be-active');
-    if (record.inactiveReason) fail(where, 'activation:inactive-reason-not-allowed');
   } else if (profile === 'PRODUCT_EXPERIENCE') {
     if (!prod) fail(where, 'profile:product-section-missing');
     if (mkt) fail(where, 'profile:market-section-not-allowed');
-    if (activation?.decision !== 'ACTIVE') fail(where, 'activation:must-be-active');
+  } else if (mkt || prod) {
+    fail(where, 'profile:none-carrying-section');
+  }
+
+  // R2: activation. A chosen profile is active; NONE is inactive and must say why.
+  if (active) {
+    if (profile === 'NONE') fail(where, 'activation:none-must-be-inactive');
     if (record.inactiveReason) fail(where, 'activation:inactive-reason-not-allowed');
+    // R3: an active profile needs audience context, and it must be a reference, not a copy.
+    if (!record.audienceContext) fail(where, 'audience:missing-for-active');
+    const basis = refs(activation?.evidenceRefs);
+    if (basis.length === 0 && !refs(activation?.reasonCodes).includes('EXPLICIT_USER_INTENT')) {
+      fail(where, 'activation:active-without-basis');
+    }
   } else {
-    if (mkt || prod) fail(where, 'profile:none-carrying-section');
-    if (activation?.decision !== 'INACTIVE') fail(where, 'activation:none-must-be-inactive');
+    if (profile !== 'NONE') fail(where, 'activation:profile-must-be-active');
     if (!record.inactiveReason) fail(where, 'activation:none-needs-inactive-reason');
   }
 
-  // R5: an EVIDENCED statement must cite evidence.
-  const evidenced = [];
+  // R4: one evidence rule, applied everywhere. Anything asserted beyond UNKNOWN cites evidence.
+  const asserted = [];
   if (mkt) {
-    evidenced.push(['valueProposition', mkt.valueProposition?.status, refs(mkt.valueProposition?.evidenceRefs)]);
-    evidenced.push(['positioning', mkt.positioning?.status, refs(mkt.positioning?.evidenceRefs)]);
-    evidenced.push(['conversionGoal', mkt.conversion?.conversionGoal?.status, refs(mkt.conversion?.conversionGoal?.evidenceRefs)]);
+    asserted.push(['valueProposition', mkt.valueProposition]);
+    asserted.push(['positioning', mkt.positioning]);
+    asserted.push(['conversionGoal', mkt.conversion?.conversionGoal]);
   }
   if (prod) {
-    evidenced.push(['desiredOutcome', prod.desiredOutcome?.status, refs(prod.desiredOutcome?.evidenceRefs)]);
+    asserted.push(['desiredOutcome', prod.desiredOutcome]);
+    asserted.push(['productActivation', prod.activation]);
+    asserted.push(['ongoingValue', prod.ongoingValue]);
   }
-  for (const [name, status, evidence] of evidenced) {
-    if (status === 'EVIDENCED' && evidence.length === 0) fail(where, `evidence:${name}-evidenced-without-refs`);
-    checkRefs(`${where}:${name}`, evidence, context);
+  for (const [name, node] of asserted) {
+    if (!node) continue;
+    const status = node.status;
+    const evidence = refs(node.evidenceRefs);
+    if (status && status !== 'UNKNOWN' && evidence.length === 0) fail(where, `evidence:${name}-without-refs`);
+    for (const r of evidence) if (!known(r)) fail(where, `unknown-ref:${r}`);
+    for (const r of refs(node.claimRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
   }
 
-  // R6: a measured signal needs evidence; R12: a proposed signal must not carry an
-  // invented percentage, because a number presented as a target is indistinguishable
-  // from a fabricated metric without instrumentation evidence.
+  // R5: a genuinely unknown conversion goal may be recorded as unknown. An invented
+  // statement is not evidence, so a statement recorded as UNKNOWN must cite something.
+  const goal = mkt?.conversion?.conversionGoal;
+  if (goal && goal.status === 'UNKNOWN' && isNonEmptyString(goal.statement) && refs(goal.evidenceRefs).length === 0) {
+    fail(where, 'conversion:unknown-goal-statement-without-evidence');
+  }
+
+  // R6: claims are references into the canonical registry. Only the proof judgment and
+  // additional analysis belong here.
+  const claimIds = new Set((mkt?.claims ?? []).map((c) => c.claimRef));
+  for (const [i, c] of (mkt?.claims ?? []).entries()) {
+    if (!known(c.claimRef)) fail(where, `unknown-ref:${c.claimRef}`);
+    if (['SUPPORTED', 'PARTIAL'].includes(c.proofStatus) && refs(c.proofRefs).length === 0) {
+      fail(where, `claims:${i}:proof-status-without-proof`);
+    }
+    if (c.proofStatus === 'MISSING' && refs(c.proofRefs).length > 0) fail(where, `claims:${i}:missing-with-proof-refs`);
+    for (const r of refs(c.proofRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
+  }
+  for (const [i, g] of (record.proofGaps ?? []).entries()) {
+    if (!claimIds.has(g.claimRef)) fail(where, `proofGaps:${i}:unknown-claim:${g.claimRef}`);
+  }
+  for (const c of mkt?.claims ?? []) {
+    if (c.proofStatus === 'MISSING' && !(record.proofGaps ?? []).some((g) => g.claimRef === c.claimRef)) {
+      fail(where, `claims:${c.claimRef}:missing-proof-not-recorded`);
+    }
+  }
+
+  // R7: a measured signal needs evidence; a proposed one must not carry an invented
+  // percentage, because a number presented as a target is indistinguishable from a
+  // fabricated metric without instrumentation evidence.
   for (const [i, s] of (prod?.successSignals ?? []).entries()) {
     if (s.kind === 'MEASURED') {
       if (refs(s.evidenceRefs).length === 0) fail(where, `signals:${i}:measured-without-evidence`);
-      checkRefs(`${where}:signals:${i}`, s.evidenceRefs, context);
+      for (const r of refs(s.evidenceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
     }
     if (s.kind === 'PROPOSED' && /\d\s*%|\d+(\.\d+)?\s*percent/i.test(s.signal)) {
       fail(where, `signals:${i}:proposed-numeric-target`);
     }
   }
 
-  // R7: an observed or instrumented conversion event needs a statement and evidence.
+  // R8: an observed or instrumented conversion event needs a statement and evidence.
   const ev = mkt?.conversion?.conversionEvent;
   if (ev) {
     if (['OBSERVED', 'INSTRUMENTED'].includes(ev.observability)) {
       if (!isNonEmptyString(ev.statement)) fail(where, 'conversion:event-statement-missing');
       if (refs(ev.evidenceRefs).length === 0) fail(where, 'conversion:event-without-evidence');
-      checkRefs(`${where}:conversionEvent`, ev.evidenceRefs, context);
     }
     if (ev.observability === 'NOT_OBSERVABLE' && isNonEmptyString(ev.statement) && refs(ev.evidenceRefs).length === 0) {
       fail(where, 'conversion:not-observable-claim-without-evidence');
     }
+    for (const r of refs(ev.evidenceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
   }
 
-  // R8-R9: a missing proof status must be recorded as a proof gap, and every gap must
-  // point at a real claim in this record. Proof gaps are a view; they never replace claims.
-  const claimIds = new Set((mkt?.claims ?? []).map((c) => c.claimId));
-  for (const [i, c] of (mkt?.claims ?? []).entries()) {
-    if (c.proofStatus === 'MISSING' && refs(c.proofRefs).length > 0) fail(where, `claims:${i}:missing-with-proof-refs`);
-    if (c.proofStatus === 'SUPPORTED' && refs(c.proofRefs).length === 0) fail(where, `claims:${i}:supported-without-proof`);
-    checkRefs(`${where}:claims:${i}`, c.proofRefs, context);
-  }
-  for (const [i, g] of (record.proofGaps ?? []).entries()) {
-    if (!claimIds.has(g.claimRef)) fail(where, `proofGaps:${i}:unknown-claim:${g.claimRef}`);
-  }
-  for (const c of mkt?.claims ?? []) {
-    if (c.proofStatus === 'MISSING' && !(record.proofGaps ?? []).some((g) => g.claimRef === c.claimId)) {
-      fail(where, `claims:${c.claimId}:missing-proof-not-recorded`);
-    }
-  }
-
-  // R10: a resolved conflict needs a resolution and evidence.
+  // R9: a resolved conflict needs a resolution and evidence.
   for (const [i, c] of (record.conflicts ?? []).entries()) {
     if (isNonEmptyString(c.resolution) && refs(c.evidenceRefs).length === 0) {
       fail(where, `conflicts:${i}:resolved-without-evidence`);
     }
-    checkRefs(`${where}:conflicts:${i}`, c.evidenceRefs, context);
+    for (const r of refs(c.evidenceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
   }
 
-  // R4: a blocking unknown blocks the record.
+  // R10: a blocking unknown blocks the record.
   const blocking = (record.unknowns ?? []).filter((u) => u.materiality === 'BLOCKING');
   if (blocking.length > 0 && record.status !== 'BLOCKED') fail(where, 'unknowns:blocking-but-status-not-blocked');
   if (record.status === 'BLOCKED' && blocking.length === 0) fail(where, 'status:blocked-without-blocking-unknown');
 
   // R11: an evidence-based implication must trace to something; inference must say why.
-  for (const [i, d] of (record.downstreamImplications ?? []).entries()) {
+  for (const [i, d] of implications.entries()) {
     if (refs(d.traceRefs).length === 0) fail(where, `implications:${i}:no-trace`);
     if (d.basis === 'EVIDENCE' && !isNonEmptyString(d.rationale)) fail(where, `implications:${i}:evidence-without-rationale`);
-    checkRefs(`${where}:implications:${i}`, d.traceRefs, context);
+    for (const r of refs(d.traceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
   }
 
-  // R14: ids are unique across the record's own lists.
+  // R12: an INFERRED assumption rests on something; a HYPOTHESIS is allowed to rest on nothing.
+  for (const [i, a] of (record.assumptions ?? []).entries()) {
+    if (a.basis === 'INFERRED' && refs(a.evidenceRefs).length === 0) fail(where, `assumptions:${i}:inferred-without-evidence`);
+    for (const r of refs(a.evidenceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
+  }
+
+  // R13: direction preservation is not an outcome decision. Preserving a direction
+  // constrains visual changes; it never by itself turns outcome analysis off, and a
+  // visual implication that overrides an authoritative direction is a defect.
+  if (direction) {
+    const preserved = refs(direction.preservedRefs);
+    if (direction.preservesUserDirection) {
+      if (preserved.length === 0) fail(where, 'direction:preserved-without-refs');
+      for (const r of preserved) if (!known(r)) fail(where, `unknown-ref:${r}`);
+      if (direction.authorityToChange === 'NOT_APPLICABLE') fail(where, 'direction:preserved-without-authority');
+      if (!active && direction.outcomeAnalysisStillApplies) fail(where, 'direction:preserved-but-outcome-analysis-dropped');
+      if (!active && refs(activation?.evidenceRefs).length === 0) fail(where, 'direction:inactive-without-outcome-evidence');
+      if (direction.authorityToChange === 'USER_DIRECTION_AUTHORITATIVE') {
+        for (const [i, d] of implications.entries()) {
+          if (d.target === 'VISUAL_DIRECTION' && !refs(d.traceRefs).some((r) => preserved.includes(r))) {
+            fail(where, `implications:${i}:visual-ignores-preserved-direction`);
+          }
+        }
+      }
+    } else if (direction.authorityToChange !== 'NOT_APPLICABLE') {
+      fail(where, 'direction:authority-without-preservation');
+    }
+  }
+
+  // R14: at most one bounded secondary-domain section, never a second analysis, and
+  // never decoration: a constraint nothing downstream uses is not a constraint.
+  const cross = record.crossProfileConstraints ?? [];
+  if (cross.length > 0) {
+    if (profile === 'NONE') fail(where, 'crossProfile:not-allowed-for-none');
+    if (!active) fail(where, 'crossProfile:not-allowed-when-inactive');
+    for (const [i, c] of cross.entries()) {
+      if (c.from === profile) fail(where, `crossProfile:${i}:from-is-primary`);
+      for (const r of refs(c.traceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
+      if (!implications.some((d) => refs(d.traceRefs).includes(c.id))) fail(where, `crossProfile:${i}:unreferenced`);
+    }
+  }
+
+  // R15: ids are unique across the record's own lists.
   const ids = [
     ...(record.assumptions ?? []).map((x) => x.id),
     ...(record.unknowns ?? []).map((x) => x.id),
     ...(record.conflicts ?? []).map((x) => x.id),
     ...(record.proofGaps ?? []).map((x) => x.id),
-    ...(record.downstreamImplications ?? []).map((x) => x.id)
+    ...(record.downstreamImplications ?? []).map((x) => x.id),
+    ...cross.map((x) => x.id)
   ];
   if (new Set(ids).size !== ids.length) fail(where, 'ids:duplicate');
 
-  // R15: a role distinction needs evidence; without evidence the audience stays single.
+  // R16: a role distinction needs evidence; without evidence the audience stays single.
   const roles = record.audienceContext?.decisionRoles ?? [];
   if (roles.length > 1) {
     for (const [i, r] of roles.entries()) {
       if (refs(r.evidenceRefs).length === 0) fail(where, `roles:${i}:role-without-evidence`);
-      checkRefs(`${where}:roles:${i}`, r.evidenceRefs, context);
+      for (const ref of refs(r.evidenceRefs)) if (!known(ref)) fail(where, `unknown-ref:${ref}`);
     }
   }
 
-  // R16: the record must reference a Design Program, and must not restate product truth.
+  // R17: the record references a Design Program and never restates product truth.
   if (!isNonEmptyString(record.designProgramId)) fail(where, 'designProgramId:missing');
   for (const forbidden of ['product', 'audience', 'primaryJob', 'knowns', 'unknownsCount']) {
     if (Object.prototype.hasOwnProperty.call(record, forbidden)) fail(where, `duplicate-truth:${forbidden}`);
@@ -177,7 +259,7 @@ function validateRecord(where, record, context) {
 
 // 1) Template must be schema-valid and semantically valid.
 const template = readJson(path.join(root, 'templates/outcome-strategy.json'));
-validateRecord('template', template, { refs: ['dp-example-001', 'ds-example-001', 'brief-001', 'claim-001'] });
+validateRecord('template', template, { refs: ['dp-example-001', 'ds-example-001', 'brief-001', 'claim-001', 'claim-002'] });
 
 // 2) Fixtures: each file is { context?, record } or { context?, record, expectedError }.
 const fixtureDir = path.join(root, 'evals/fixtures');

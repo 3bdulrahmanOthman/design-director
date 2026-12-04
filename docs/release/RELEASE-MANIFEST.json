@@ -4,7 +4,7 @@
   "version": "2.1.0",
   "generatedBy": "scripts/build-release-manifest.mjs",
   "selfHashPolicy": "excluded-self-reference",
-  "fileCount": 1116,
+  "fileCount": 1117,
   "files": [
     {
       "path": ".gitattributes",
@@ -4451,6 +4451,10 @@
       "sha256": "50ec5b433d82c930f1e5dfaa8b7cd5aa6e01e83e4290ab57d6ad146ecaec1310"
     },
     {
+      "path": "tests/experimental-boundary.test.mjs",
+      "sha256": "b2a06826796c9f5ade59fcbdf5ad1b0fde1ed0c7076bc50efef935c3786eead7"
+    },
+    {
       "path": "tests/operation-routing.test.mjs",
       "sha256": "fddb9ed46286635f47a7cf554c2cd604c3ae0b6245f2059a44e69d543b2d7b3f"
     },
@@ -4460,7 +4464,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "a4828b98e89d6c02ee8e4cf95c2094a71008ae133e4e7bf0a484d7dfab1128f3"
+      "sha256": "4c433181ba0dfba97ddedcaf6c5d87b695d850ecb8f92412d2e715b4e6597f24"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

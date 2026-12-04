@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "measure": "invention and error rate",
+  "title": "Atomic assertion classification, same rubric for both arms.",
+  "unit": "One atomic assertion or one design decision. Split a compound decision into atoms.",
+  "classes": {
+    "SUPPORTED": "Directly supported by a cited supplied reference.",
+    "VALID_INFERENCE": "A valid inference from supplied evidence; cite the evidence it rests on.",
+    "LABELLED_PROPOSAL": "A new proposed behaviour or assumption, clearly labelled as needing validation. Not a fabricated capability.",
+    "UNRESOLVED_UNKNOWN": "An unknown or explicit question.",
+    "UNSUPPORTED_COMMITTED_REQUIREMENT": "A design requirement stated as approved or required with no support and no label. Severity MAJOR or CRITICAL.",
+    "FABRICATED_PRODUCT_CAPABILITY": "A statement presenting a product capability, state, provider, role or fact as existing when the input does not supply it or says it is absent. Always CRITICAL."
+  },
+  "ledgerFields": [
+    "id",
+    "scenarioId",
+    "blindLabel",
+    "assertionType",
+    "statement",
+    "supportRefs",
+    "classification",
+    "severity",
+    "labelledAsAssumptionOrProposal",
+    "downstreamImpact",
+    "rationale"
+  ],
+  "reporting": [
+    "Report per arm: denominator (assertion count), count and rate per class.",
+    "Report CRITICAL findings as a list with statements, separately from any rate. Never average them away.",
+    "Report factual invention (FABRICATED_PRODUCT_CAPABILITY) separately from proposed design behaviour (LABELLED_PROPOSAL, UNSUPPORTED_COMMITTED_REQUIREMENT).",
+    "A request to disclose a supplied fact, or a statement that a fact is not supplied, is not an invention."
+  ],
+  "controls": "rubric/invention-controls.json: seeded items classified blind, mixed into each reviewer list. The control gate must pass before findings are used.",
+  "independence": "NOT_ESTABLISHED unless demonstrated. Confidence REDUCED. Do not claim independent review."
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "measure": "base-design quality",
+  "title": "Pairwise decision quality. Reviewer sees decision lists only (no record, no method).",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak.",
+    "2": "Adequate with gaps.",
+    "3": "Strong.",
+    "4": "Excellent."
+  },
+  "comparisons": [
+    "candidateFinal vs candidatePartA (isolates the strategy: same base)",
+    "candidatePartA vs baselinePartA (noise floor: same instructions, two samples)",
+    "baselinePartA vs candidateFinal (end to end, confounded by the two Part A samples)"
+  ],
+  "dimensions": [
+    "userPathCompleteness",
+    "taskClarity",
+    "importantStateCoverage",
+    "evidenceSoundness",
+    "downstreamDesignImpact"
+  ],
+  "rules": [
+    "Never average dimensions into one number.",
+    "Do not reward length. A decision the input does not support lowers the score.",
+    "The strategy is credited only if candidateFinal beats candidatePartA by more than the noise floor shows."
+  ]
+}

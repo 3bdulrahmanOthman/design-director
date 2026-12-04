@@ -12,6 +12,7 @@ import { validateSchema } from '../../scripts/validate-runtime-artifact.mjs';
 import { loadExecutionState, checkExecution, executionNegativeFixtures } from './lib/execution-contract.mjs';
 import { runExecutionSelfTest } from './evals/execution-selftest/selftest.mjs';
 import { checkDecisionBoundary } from './lib/decision-boundary.mjs';
+import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const repoRoot = path.resolve(root, '..', '..');
@@ -556,11 +557,19 @@ for (const c of executionNegativeFixtures(execState, execDeps)) {
   }
 }
 
+// The v5 contract is a separate evaluation with its own validator (v5/validate-v5.mjs). It runs here so one
+// gate covers both, and its result stays its own line: a v5 pass says nothing about v1-v4 evidence.
+const v5 = spawnSync(process.execPath, [path.join(root, 'v5/validate-v5.mjs')], { encoding: 'utf8' });
+const v5Line = (v5.stdout || '').trim().split('\n').pop();
+if (v5.status !== 0) {
+  fail('v5', `validate-v5-failed:${(v5.stderr || v5.stdout || '').trim().split('\n').slice(0, 4).join('|')}`);
+}
+
 if (errors.length) {
   console.error('OUTCOME_STRATEGY_CONTRACT_FAIL');
   for (const e of errors) console.error(e);
   process.exit(2);
 }
 console.log(
-  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} boundary=${boundaryCount} routing=${routingCount} scenarios=${scenarioCount} execution=${execState.runs.length + execState.notRuns.length + execState.scorecards.length} negative=${negativeCount}`
+  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} boundary=${boundaryCount} routing=${routingCount} scenarios=${scenarioCount} execution=${execState.runs.length + execState.notRuns.length + execState.scorecards.length} negative=${negativeCount} v5="${v5Line}"`
 );

@@ -65,3 +65,6 @@ Do not create an ADR while the decision is still proposed. If integration is acc
 
 ### v4 results (evaluation 3)
 Tracks A (decisions only), B (records only) and C (downstream plans) are separate results in `results/FINAL-REPORT.md` (Evaluation 3). Per-scenario scorecards are in `results/scorecards-v4/`, the computed summary in `results/SUMMARY-v4.json` (built by `measure/gen-scorecards-v4.py`), and the raw reviewer and execution outputs, A/B mappings and packs as sent in `results/review-v4/`. Recommendation: REVISE, confidence REDUCED. CI ran and passed on this branch (runs #65, #66).
+
+### v5 (contract and design only, nothing run)
+v5 is a separate evaluation in `v5/`: Part A and Part B as separate fresh sessions, a deterministic apply step, required change provenance, null statements for UNKNOWN, a direct invention track and a redesigned downstream test. Read `v5/PROTOCOL.md` and `v5/CONTRADICTIONS.md`; run `node v5/validate-v5.mjs` (also run by `validate.mjs`). v1-v4 files, results and the REVISE decision are unchanged. The static validator checks that the v5 files agree with each other; it is not evidence about the strategy. No v5 session has run.

@@ -1,0 +1,32 @@
+{
+  "scenarioId": "OS5-09",
+  "inputRevision": "2026-12-04.v5",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow",
+    "preserve-direction"
+  ],
+  "designProgram": {
+    "id": "dp-309",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "Refund request flow for an expense app. The user supplies the approved design system and says to keep the visual direction unchanged. It is not known whether a refund can be partial, and the flow today ends with no confirmation of what happens to a rejected receipt.",
+  "projectTruth": [
+    "The visual direction is approved and unchanged.",
+    "A refund needs a receipt upload.",
+    "The flow ends after submit with no status.",
+    "Whether partial refunds are supported is not stated."
+  ],
+  "availableEvidence": [
+    "brief-01: approved design system, keep unchanged",
+    "brief-02: refund needs a receipt upload",
+    "brief-03: flow ends after submit with no status"
+  ],
+  "referenceIndex": [
+    "dp-309",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ]
+}

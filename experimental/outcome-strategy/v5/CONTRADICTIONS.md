@@ -1,0 +1,58 @@
+# v5 remaining contradictions
+
+Status: static review only. No session has run. `node v5/validate-v5.mjs` passing means the v5 files agree with each other. It says nothing about whether the strategy adds value.
+
+Frame from the owner: v5 is a simple, verifiable contract that shows whether the strategy adds real value. If v5 ends with limited value and cost above benefit, the recommendation is to reject the capability.
+
+Each item names where the conflict is, why it matters, and what resolves it. Nothing here was resolved by editing v1-v4.
+
+## C1. v4 run records and ingest model one session per arm
+- Where: `schemas/run-record.schema.json` (isolation enum, one `execution` block per arm), `lib/execution-contract.mjs`, `measure/ingest-sessions-v4.py`, `EVALUATION-PLAN.md` ("one pass per arm").
+- Conflict: v5 has three stages (Pass A, Pass B, apply) and a Part A artifact with its own hashes and session. No v5 run record, ingest script or contract checker exists.
+- Impact: v5 sessions could not be recorded by the current tooling.
+- Resolution needed before any session: add a v5 run record and ingest under `v5/`, validated by `validate-v5.mjs`. Not built.
+
+## C2. v4 documents describe v4 only, and are pinned
+- Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.
+- Conflict: v5 preserves every file outside `v5/`, `validate.mjs` and `README.md` by hash (479 files). So v5 cannot add a section to those documents without breaking its own preservation check. The v5 plan lives in `v5/PROTOCOL.md` and the README points to it.
+- Decision for the owner: keep v5 documents inside `v5/` (current), or allow a scoped unpin of the v4 plan documents.
+
+## C3. The v4 template record is READY with an open MATERIAL unknown
+- Where: `templates/outcome-strategy.json` (status READY, unknown unk-001 MATERIAL, userQuestions without ids).
+- Conflict: v5 readiness semantics reject this shape (every MATERIAL or BLOCKING unknown needs a linked question and the decision it blocks, or a non-blocking reason). The v4 template is a v4 artifact and stays unchanged. The v5 template is the fixtures in `v5/fixtures/valid`.
+- Impact: anyone reading the v4 template as a model gets the pattern v5 rejects.
+
+## C4. v4 schema and prompt are bound by hash to v4 run records
+- Where: `schemas/outcome-strategy.schema.json`, `EXPERIMENT-PROMPT.md`, `results/runs/`.
+- Conflict: v5 needs a changed schema (`schemaVersion` 5, `supportRefs`, `implicationRef`, question ids, null statements). The canonical v4 schema cannot change without invalidating v4 evidence, and the owner has not authorised a canonical schema change. v5 therefore carries its own schema copy.
+- Impact: two schemas now exist. If the capability were ever integrated, one would have to be chosen and the other retired. Not authorised here.
+
+## C5. "Same prompt" for baseline and candidate Part A is an assertion, not a measurement
+- Where: `v5/prompts/PASS-A-BASE-DESIGN.prompt.txt`.
+- Both arms use this one file, so the prompts are identical by construction, and the validator checks the prompt has no strategy wording. What no file can prove is what a session actually received. Session provenance records the files sent and their hashes, taken from the session's own report, and independence stays NOT_ESTABLISHED.
+
+## C6. Noise floor needs more than one Part A sample
+- Where: `v5/rubric/RUBRIC-1-BASE-DESIGN.json`.
+- The baseline-vs-candidate Part A comparison is the noise floor, since both are the same procedure. With one sample per arm per scenario, the floor is one pair. The protocol asks for three executions only in the downstream track. Decide whether Part A also runs more than once per arm.
+
+## C7. Pass B cannot see which decisions are good, only which exist
+- Where: `v5/lib/apply-changes.mjs`, `v5/lib/verify-v5.mjs`.
+- Apply is deterministic and proves the final list equals Part A plus validated changes. It does not prove a MODIFY is correct. Change quality is scored by RUBRIC-3 with a blind reviewer, so it inherits the reduced-confidence limit. A "valid" change set is not a good one.
+
+## C8. Readiness is checked structurally, not semantically
+- Where: `v5/lib/verify-v5.mjs`.
+- The validator checks a MATERIAL unknown is linked or reasoned. It cannot check that the stated nonBlockingReason is true, or that an unknown the record did not list was not material. The expectations for OS5-01, 04, 05 and 08 test the known v4 failures only.
+
+## C9. Invention controls are small
+- Where: `v5/rubric/invention-controls.json`: one control scenario (9 items: 4 positive, 5 negative).
+- Rates over nine items are not a measured detection rate. Treat controls as a sanity check on the reviewer, not a calibration. More controls are needed before any rate is quoted.
+
+## C10. Cost and latency are computed from text only
+- Host usage is NOT_AVAILABLE. Cost is "this text at reference price X" (chars/4, $2 input / $10 output per MTok, Claude Sonnet 5.5, read 2026-12-04), not a bill. Latency is spawn-to-report and includes queueing.
+
+## C11. Gate scope
+- `validate.mjs` now runs `validate-v5.mjs` and prints its line. A v5 failure fails the v4 gate. That is deliberate (one gate), but a v5 problem will block pushes on the experiment branch.
+
+## Not contradictions, but open
+- Whether v5 contract commits are pushed before the owner has read this list. Nothing is pushed.
+- Scenario OS5-13 (solo notes app, Teams absent, expected NONE) is new in v5. It has no v4 counterpart.

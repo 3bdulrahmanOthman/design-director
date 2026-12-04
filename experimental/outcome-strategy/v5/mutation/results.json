@@ -13,7 +13,8 @@
     "rule": "P1-1 catch backstop in verifyRunSet",
     "status": "SURVIVED",
     "caught_by": "",
-    "failures": 0
+    "failures": 0,
+    "classification": "survived-equivalence-not-established"
   },
   {
     "id": "M03",
@@ -21,7 +22,8 @@
     "rule": "P1-1 catch backstop in readRunSet",
     "status": "SURVIVED",
     "caught_by": "",
-    "failures": 0
+    "failures": 0,
+    "classification": "survived-equivalence-not-established"
   },
   {
     "id": "M04",
@@ -101,7 +103,8 @@
     "rule": "P1-3 ls-tree single-entry check",
     "status": "SURVIVED",
     "caught_by": "",
-    "failures": 0
+    "failures": 0,
+    "classification": "equivalent"
   },
   {
     "id": "M14",
@@ -237,6 +240,7 @@
     "rule": "Round 4 exactly two runs per arm in verifyRunSet (upper bound)",
     "status": "KILLED",
     "caught_by": "disk:third-run-file:rule-did-not-fire:runset:more-than-two-runs:CANDIDATE got=[runset:schema:$.partARuns:maxItems|runset:schema:$.partARuns[4].runIndex:maximum|runset:unp",
-    "failures": 1
+    "failures": 1,
+    "classification": "killed-only-through-schema-constraint"
   }
 ]

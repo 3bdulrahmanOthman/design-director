@@ -125,8 +125,8 @@
         "level": "STRUCTURAL",
         "bundle": "valid/ve-10-existing-system-new-direction.json",
         "expect": "VALID",
-        "covers": "Page-level ledger entry records keeping the system and why; basis ids resolve",
-        "doesNotCover": "Whether identity anchors are respected in the render. The plan has no system-relationship field"
+        "covers": "The plan references the existing system-relationship record by id, which must resolve, and a page-level ledger entry records keeping the system and why",
+        "doesNotCover": "Whether identity anchors are respected in the render, and whether the referenced relationship's contents were honored. The plan copies none of its data"
       },
       "rendered": "NOT_RUN",
       "live": "NOT_RUN"

@@ -31,6 +31,10 @@
     "empty-responsive.json": "schema.sections[1].responsive:minLength",
     "explicit-request-not-recorded.json": "board:explicit-request-not-recorded",
     "explicit-request-unsupported.json": "board:explicit-request-unsupported",
+    "handoff-acceptance-not-carried.json": "handoff:acceptance-not-carried",
+    "handoff-criterion-without-prefix.json": "handoff:criterion-without-prefix",
+    "handoff-section-mismatch.json": "handoff:section-mismatch",
+    "handoff-unknown-acceptance.json": "handoff:unknown-acceptance",
     "inconsistent-icon-family.json": "iconography:inconsistent-interface-family",
     "inspection-on-unbuilt-board.json": "board:inspection-on-unbuilt-board",
     "inspection-unresolved.json": "board:inspection-unresolved",
@@ -60,6 +64,7 @@
     "unresolved-asset-ref.json": "ref:unresolved-asset",
     "unresolved-interaction-ref.json": "ref:unresolved-interaction",
     "unresolved-motion-ref.json": "ref:unresolved-motion",
-    "unresolved-source-ref.json": "ref:unresolved-source"
+    "unresolved-source-ref.json": "ref:unresolved-source",
+    "unresolved-system-relationship.json": "basis:unresolved:systemRelationshipId"
   }
 }

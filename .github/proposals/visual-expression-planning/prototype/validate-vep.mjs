@@ -48,8 +48,11 @@ const has = (v) => typeof v === 'string' && v.trim().length > 0;
 const dupes = (list) => list.filter((x, i) => list.indexOf(x) !== i);
 
 // context shape (declared records only; the validator never reads anything else):
-//   records:    { visualWorldIds, creativeBriefIds, visualConceptIds, referenceAnalysisIds, screenMapIds, assetPlanIds, mediumStrategyIds }
-//   sourceIds, assetIds, interactionIds, motionFamilies, evidenceIds, inspectionUnitIds: string[]
+//   records:    { visualWorldIds, creativeBriefIds, visualConceptIds, referenceAnalysisIds, systemRelationshipIds, screenMapIds, assetPlanIds, mediumStrategyIds }
+//   sourceIds, assetIds, interactionIds, motionRefNames, evidenceIds, inspectionUnitIds: string[]
+//   motionRefNames: the motionRef strings of the interaction contracts bound to this program. LIMIT: a motionRef is a name. The motion schema
+//     has no id, so a matching name does not prove the name reaches a real motion record. This check is not complete.
+//   handoffCriteria (optional): the handoff acceptanceCriteria strings, each written "SEC-x / ACC-y: criterion". Checked when present.
 //   artifacts:  [{ id, retrieved }]   retrieved = a real artifact was returned by the workbench operation
 //   taskComplexity: SIMPLE | STANDARD | COMPLEX
 //   explicitBoardRequest: boolean     the user already asked for an editable board, Figma, a design library or a showcase
@@ -75,7 +78,7 @@ export function validatePlan(bundle) {
   // Basis ids must resolve to declared upstream records.
   const basisMap = [
     ['visualWorldId', 'visualWorldIds'], ['creativeBriefId', 'creativeBriefIds'], ['visualConceptId', 'visualConceptIds'],
-    ['referenceAnalysisId', 'referenceAnalysisIds'], ['screenMapRef', 'screenMapIds'], ['assetPlanId', 'assetPlanIds'], ['mediumStrategyId', 'mediumStrategyIds']
+    ['referenceAnalysisId', 'referenceAnalysisIds'], ['systemRelationshipId', 'systemRelationshipIds'], ['screenMapRef', 'screenMapIds'], ['assetPlanId', 'assetPlanIds'], ['mediumStrategyId', 'mediumStrategyIds']
   ];
   for (const [field, key] of basisMap) {
     const v = plan.basis[field];
@@ -103,7 +106,7 @@ export function validatePlan(bundle) {
     checkRefs(s, 'sourceRefs', list('sourceIds'), 'ref:unresolved-source');
     checkRefs(s, 'assetRefs', list('assetIds'), 'ref:unresolved-asset');
     checkRefs(s, 'interactionRefs', list('interactionIds'), 'ref:unresolved-interaction');
-    checkRefs(s, 'motionRefs', list('motionFamilies'), 'ref:unresolved-motion');
+    checkRefs(s, 'motionRefs', list('motionRefNames'), 'ref:unresolved-motion');
     if (s.materiality === 'MATERIAL') {
       for (const f of ['purpose', 'dominantIdea', 'compositionPattern', 'focalAnchor', 'readingPath', 'textVisualBalance', 'responsive', 'accessibility']) {
         if (!has(s[f])) out.push(`section:missing-expression:${s.id}:${f}`);
@@ -145,6 +148,21 @@ export function validatePlan(bundle) {
   for (const l of plan.ledger) {
     if (l.sectionId !== 'PAGE' && !sectionIds.has(l.sectionId)) out.push(`ledger:unknown-section:${l.id}`);
     for (const e of l.evidenceRefs) if (!list('evidenceIds').includes(e)) out.push(`ledger:unresolved-evidence:${l.id}`);
+  }
+
+  // Handoff acceptance convention (no schema change): criteria are plain strings, so a prefix carries the ids.
+  // Form: "SEC-<id> / ACC-<id>: criterion". Checked only when the context supplies handoffCriteria.
+  if (Array.isArray(ctx.handoffCriteria) && !skipped) {
+    const accById = new Map(sections.flatMap(s => (s.acceptance ?? []).map(a => [a.id, s.id])));
+    const carried = new Set();
+    for (const c of ctx.handoffCriteria) {
+      const m = /^(SEC-[a-z0-9-]+) \/ (ACC-[a-z0-9-]+): \S/.exec(c);
+      if (!m) { out.push(`handoff:criterion-without-prefix:${String(c).slice(0, 24)}`); continue; }
+      if (!accById.has(m[2])) out.push(`handoff:unknown-acceptance:${m[2]}`);
+      else if (accById.get(m[2]) !== m[1]) out.push(`handoff:section-mismatch:${m[2]}`);
+      carried.add(m[2]);
+    }
+    for (const s of sections) if (s.materiality === 'MATERIAL') for (const a of s.acceptance ?? []) if (!carried.has(a.id)) out.push(`handoff:acceptance-not-carried:${a.id}`);
   }
 
   // Board lifecycle: internal by default, one question at most, no board claimed without a retrieved artifact.

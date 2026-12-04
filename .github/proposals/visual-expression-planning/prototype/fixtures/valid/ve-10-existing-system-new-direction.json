@@ -13,7 +13,8 @@
       "creativeBriefId": "CB-fieldnote",
       "visualConceptId": "VC-fieldnote-b",
       "assetPlanId": "AP-fieldnote",
-      "screenMapRef": "JSM-fieldnote"
+      "screenMapRef": "JSM-fieldnote",
+      "systemRelationshipId": "SR-fieldnote"
     },
     "ambition": {
       "class": "EXPRESSIVE",
@@ -276,6 +277,9 @@
         "VC-fieldnote-b"
       ],
       "referenceAnalysisIds": [],
+      "systemRelationshipIds": [
+        "SR-fieldnote"
+      ],
       "screenMapIds": [
         "JSM-fieldnote"
       ],
@@ -298,7 +302,7 @@
     "interactionIds": [
       "IX-schedule-drag"
     ],
-    "motionFamilies": [
+    "motionRefNames": [
       "route-draw"
     ],
     "evidenceIds": [

@@ -57,6 +57,9 @@
         "VC-fieldnote-b"
       ],
       "referenceAnalysisIds": [],
+      "systemRelationshipIds": [
+        "SR-fieldnote"
+      ],
       "screenMapIds": [
         "JSM-fieldnote"
       ],
@@ -79,7 +82,7 @@
     "interactionIds": [
       "IX-schedule-drag"
     ],
-    "motionFamilies": [
+    "motionRefNames": [
       "route-draw"
     ],
     "evidenceIds": [

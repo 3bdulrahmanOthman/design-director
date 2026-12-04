@@ -4,6 +4,7 @@
 - Scope: proposal stage only. No PR for #29, no payload, schema, SKILL.md, registry or manifest change.
 - Base checked: main a26c20e, plus branch head at the time of writing.
 - Related: RFC.md section 9, CONTRACT-MAP.md, EVALUATION-PLAN.md.
+- Outcome (Dec 4): the maintainer decided all five as option A with limits, and three further items. They are recorded in RFC.md section 9 and guidance/review-and-handoff-conventions.md. This brief stays as the record of the options considered.
 
 ## 0. Source of truth and mockups
 

@@ -10,6 +10,7 @@ These drafts show what guidance an integrated Visual Expression Plan would carry
 | [composition-vocabulary.md](composition-vocabulary.md) | `creative/section-contract.md` | `sections[].compositionPattern`, `page.rhythm`, `page.antiGenericMoves` |
 | [effects-and-material-grammar.md](effects-and-material-grammar.md) | `creative/effects.md` | `sections[].effects[]` |
 | [iconography-taxonomy.md](iconography-taxonomy.md) | `creative/illustration.md` | `sections[].iconography[]` |
+| [review-and-handoff-conventions.md](review-and-handoff-conventions.md) | `qa/whole-page-review.md`, `handoff/design-package.md`, `creative/generation-brief.md` (conventions only) | `motionRefs`, `basis.systemRelationshipId`, handoff criteria |
 | [veb-lifecycle.md](veb-lifecycle.md) | `capabilities/visual-workbench.md` only if an operation is missing | `board`, `ledger` |
 
 Rules for every draft:

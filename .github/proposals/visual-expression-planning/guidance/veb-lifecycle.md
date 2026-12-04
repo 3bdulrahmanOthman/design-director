@@ -55,7 +55,9 @@ Not production code, not a Storybook, not a React component library. Those are s
 `plan.ledger` keeps selected decisions and material rejections only: `selected`, `rejected[]` with reasons, `rationale`, `evidenceRefs`. It is not a log of every attempt. Each entry names a section id (`ledger:unknown-section`) and its evidence resolves (`ledger:unresolved-evidence`). Compare candidates on product fit, clarity, composition, distinctiveness, accessibility, performance and feasibility. No single aggregate score decides.
 
 ## Boundaries
-Board lineage uses existing fields (`generation-result.lineage`, `visual-inspection-session.units[]`, `design-package.artifacts[]`). No lineage field is proposed until VEP-4 evidence needs one (RFC decision 6).
+Board lineage uses existing fields (`generation-result.lineage`, `visual-inspection-session.units[]`, `design-package.artifacts[]`). No lineage field is added (RFC decision 6). A selected variant is told from a not-selected one by package artifact status (SELECTED against SUPERSEDED or CANDIDATE); there is no REJECTED status, and rejection reasons stay in the ledger. `prototype/validate-bindings.mjs` shows this for two boards in one workspace. Passing does not prove lineage works uniformly across providers.
+
+Contents and order of a board: see `../VEB-CONTENTS-OUTLINE.md`. It is an outline, not a design.
 
 ## Honest evidence
 A board is claimed only from a retrieved artifact. A provider call without a retrieved artifact is not completion (`board:claimed-without-artifact`, `board:artifact-unretrieved`). Rendered and live provider runs are NOT_RUN for this proposal.

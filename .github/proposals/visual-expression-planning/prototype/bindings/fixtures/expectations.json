@@ -1,0 +1,25 @@
+{
+  "lineage": {
+    "board-artifact-crosses-boards.json": "board:artifact-outside-lineage",
+    "artifact-in-two-boards.json": "board:artifact-in-two-boards",
+    "two-selected-siblings.json": "selection:multiple-selected",
+    "unknown-base.json": "lineage:unknown-base",
+    "lineage-cycle.json": "lineage:cycle",
+    "ambiguous-locator.json": "lineage:ambiguous-locator",
+    "base-with-parent.json": "lineage:base-with-parent",
+    "variant-without-parent.json": "lineage:missing-parent",
+    "board-root-not-base.json": "board:root-not-base",
+    "selected-not-on-a-board.json": "selection:selected-not-on-a-board",
+    "package-artifact-unknown.json": "selection:package-artifact-unknown",
+    "duplicate-artifact.json": "lineage:duplicate-artifact",
+    "board-unknown-root.json": "board:unknown-root",
+    "board-unknown-artifact.json": "board:unknown-artifact"
+  },
+  "review": {
+    "refine-note-without-section-id.json": "review:section-note-without-id",
+    "note-names-unknown-section.json": "review:unknown-section-id",
+    "section-id-stored-in-evidence.json": "review:section-id-in-evidence",
+    "acceptance-id-stored-in-evidence.json": "review:section-id-in-evidence",
+    "evidence-not-a-real-reference.json": "review:evidence-unresolved"
+  }
+}

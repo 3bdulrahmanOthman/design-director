@@ -65,10 +65,10 @@ def base():
                "artifactRefs": ["ART-board-1"], "inspectionRefs": ["UNIT-hero-1440"], "limitation": None},
      "limitations": ["Rendered evidence is not attached; all acceptance items are PLANNED"]}
     ctx = {"records": {"visualWorldIds": ["VW-fieldnote"], "creativeBriefIds": ["CB-fieldnote"], "visualConceptIds": ["VC-fieldnote-b"],
-                       "referenceAnalysisIds": [], "screenMapIds": ["JSM-fieldnote"], "assetPlanIds": ["AP-fieldnote"], "mediumStrategyIds": []},
+                       "referenceAnalysisIds": [], "systemRelationshipIds": ["SR-fieldnote"], "screenMapIds": ["JSM-fieldnote"], "assetPlanIds": ["AP-fieldnote"], "mediumStrategyIds": []},
            "sourceIds": ["SCR-home", "SCR-how", "SCR-integrations", "SCR-pricing"],
            "assetIds": ["ASSET-hero-ui", "ASSET-route-line", "ASSET-integration-map"],
-           "interactionIds": ["IX-schedule-drag"], "motionFamilies": ["route-draw"],
+           "interactionIds": ["IX-schedule-drag"], "motionRefNames": ["route-draw"],
            "evidenceIds": ["EV-styleframe-hero", "EV-render-hero-1440"], "inspectionUnitIds": ["UNIT-hero-1440"],
            "artifacts": [{"id": "ART-board-1", "retrieved": True}],
            "taskComplexity": "COMPLEX", "explicitBoardRequest": False, "priorBoardQuestions": 0}
@@ -271,6 +271,7 @@ def ve10(b):
     p["ledger"].append({"id": "DEC-system", "sectionId": "PAGE", "selected": "Keep the existing component set and change composition and imagery",
                         "rejected": [{"option": "Replace the component set", "reason": "The identity anchor in the brief requires the existing system"}],
                         "rationale": "New direction lives in composition and assets, not in new components", "evidenceRefs": []})
+    p["basis"]["systemRelationshipId"] = "SR-fieldnote"
 valid["ve-10-existing-system-new-direction"] = mk(ve10)
 def ve11(b):
     ic = icon("hero-rtl", name="Next job"); ic["rtlBehavior"] = "Arrow mirrors in RTL; calendar glyph does not"
@@ -289,6 +290,22 @@ def empty_resp(b): sec(b, 1)["responsive"] = ""
 add("empty-responsive", "schema.sections[1].responsive:minLength", empty_resp)
 def empty_a11y(b): sec(b, 1)["accessibility"] = ""
 add("empty-accessibility", "schema.sections[1].accessibility:minLength", empty_a11y)
+
+# ---- maintainer-approved additions (Dec 4): system relationship reference and handoff acceptance prefix convention
+def criteria(b):
+    return [f"{s['id']} / {a['id']}: {a['criterion']}" for s in b["plan"]["sections"] for a in s["acceptance"]]
+def handoff_ok(b): b["context"]["handoffCriteria"] = criteria(b)
+valid["handoff-criteria-carried"] = mk(handoff_ok)
+def bad_sr(b): b["plan"]["basis"]["systemRelationshipId"] = "SR-missing"
+add("unresolved-system-relationship", "basis:unresolved:systemRelationshipId", bad_sr)
+def h_missing(b): handoff_ok(b); b["context"]["handoffCriteria"].pop()
+add("handoff-acceptance-not-carried", "handoff:acceptance-not-carried", h_missing)
+def h_noprefix(b): handoff_ok(b); b["context"]["handoffCriteria"][0] = "The hero section shows its dominant idea at 375px and 1440px"
+add("handoff-criterion-without-prefix", "handoff:criterion-without-prefix", h_noprefix)
+def h_unknown(b): handoff_ok(b); b["context"]["handoffCriteria"].append("SEC-hero / ACC-hero-9: A criterion the plan never declared")
+add("handoff-unknown-acceptance", "handoff:unknown-acceptance", h_unknown)
+def h_mismatch(b): handoff_ok(b); b["context"]["handoffCriteria"][0] = b["context"]["handoffCriteria"][0].replace("SEC-hero /", "SEC-how /")
+add("handoff-section-mismatch", "handoff:section-mismatch", h_mismatch)
 
 root = "fixtures"
 for d in ("valid", "invalid"):

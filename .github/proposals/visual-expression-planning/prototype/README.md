@@ -17,4 +17,8 @@ Scope: deterministic structure only (references resolve, ids are unique, evidenc
 
 Each negative fixture targets a rule the schema does not already enforce, so the validator code is what fires.
 
+- `validate-bindings.mjs`, `make-bindings-fixtures.py`, `bindings/fixtures/`: static lineage fixture (two boards in one workspace, selected against superseded variant) and the whole-page review convention check. Run `node validate-bindings.mjs`.
+- Context key `motionRefNames` holds the `motionRef` strings of the interaction contracts. A matching name does not prove a real motion record exists, because the motion schema has no id.
+- `basis.systemRelationshipId` references an existing system-relationship record (experimental schema only). `context.handoffCriteria` checks the `SEC-x / ACC-y:` prefix convention.
+
 Scenario pack: see `../scenarios/` (VEP-4).

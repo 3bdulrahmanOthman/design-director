@@ -95,6 +95,11 @@
         "mediumStrategyId": {
           "type": "string",
           "minLength": 1
+        },
+        "systemRelationshipId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional id of an existing system-relationship record. The plan references it and never copies its data."
         }
       }
     },

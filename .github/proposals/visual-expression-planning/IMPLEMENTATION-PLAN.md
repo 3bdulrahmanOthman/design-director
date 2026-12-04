@@ -97,6 +97,8 @@ Tasks:
 - Keep Design Director's implementation boundary unchanged.
 - Verify that selected distinctive moves appear in rendered evidence before marking them absorbed/implemented.
 
+Requirement recorded Dec 4 (maintainer): a reference from the Generation Request to the plan is not enough. The generation path must read the plan and translate its decisions into the actual output, and rendered evidence must show it. The canonical Generation Request schema is not changed during the proposal stage.
+
 Exit: approved visual decisions survive generation and downstream implementation handoff.
 
 ## CP7 — Visual quality evaluation

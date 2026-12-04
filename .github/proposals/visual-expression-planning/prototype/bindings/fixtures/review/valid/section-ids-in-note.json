@@ -1,0 +1,41 @@
+{
+  "sectionIds": [
+    "SEC-hero",
+    "SEC-how",
+    "SEC-integrations",
+    "SEC-pricing"
+  ],
+  "evidenceIds": [
+    "EV-render-hero-1440",
+    "EV-render-int-1440",
+    "EV-render-page-1440"
+  ],
+  "review": {
+    "scales": [
+      {
+        "scale": "COMPONENT",
+        "status": "PASS",
+        "note": "Components hold their states with real content.",
+        "evidenceRefs": [
+          "EV-render-hero-1440"
+        ]
+      },
+      {
+        "scale": "SECTION",
+        "status": "REFINE",
+        "note": "SEC-integrations: node labels collide at 375px. SEC-pricing passes.",
+        "evidenceRefs": [
+          "EV-render-int-1440"
+        ]
+      },
+      {
+        "scale": "WHOLE_PAGE",
+        "status": "PASS",
+        "note": "Rhythm varies and the signature moment is visible.",
+        "evidenceRefs": [
+          "EV-render-page-1440"
+        ]
+      }
+    ]
+  }
+}

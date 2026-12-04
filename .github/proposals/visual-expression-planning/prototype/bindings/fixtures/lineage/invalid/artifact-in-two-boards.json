@@ -1,0 +1,118 @@
+{
+  "workspaceNote": "One workspace id is not a field. Both boards sit in the same workspace and differ by lineage root.",
+  "results": [
+    {
+      "artifact": {
+        "artifactId": "ART-b1-root",
+        "locator": "ws:fieldnote/b1/root"
+      },
+      "lineage": {
+        "baseArtifactId": null,
+        "relation": "base"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b1-root"
+      }
+    },
+    {
+      "artifact": {
+        "artifactId": "ART-b1-v1",
+        "locator": "ws:fieldnote/b1/hero-v1"
+      },
+      "lineage": {
+        "baseArtifactId": "ART-b1-root",
+        "relation": "variant"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b1-v1"
+      }
+    },
+    {
+      "artifact": {
+        "artifactId": "ART-b1-v2",
+        "locator": "ws:fieldnote/b1/hero-v2"
+      },
+      "lineage": {
+        "baseArtifactId": "ART-b1-root",
+        "relation": "variant"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b1-v2"
+      }
+    },
+    {
+      "artifact": {
+        "artifactId": "ART-b1-v2e",
+        "locator": "ws:fieldnote/b1/hero-v2-edit"
+      },
+      "lineage": {
+        "baseArtifactId": "ART-b1-v2",
+        "relation": "edit"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b1-v2e"
+      }
+    },
+    {
+      "artifact": {
+        "artifactId": "ART-b2-root",
+        "locator": "ws:fieldnote/b2/root"
+      },
+      "lineage": {
+        "baseArtifactId": null,
+        "relation": "base"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b2-root"
+      }
+    },
+    {
+      "artifact": {
+        "artifactId": "ART-b2-v1",
+        "locator": "ws:fieldnote/b2/type-v1"
+      },
+      "lineage": {
+        "baseArtifactId": "ART-b2-root",
+        "relation": "variant"
+      },
+      "provenance": {
+        "providerEvidenceRef": "PE-ART-b2-v1"
+      }
+    }
+  ],
+  "packageArtifacts": [
+    {
+      "id": "ART-b1-v1",
+      "status": "SUPERSEDED"
+    },
+    {
+      "id": "ART-b1-v2",
+      "status": "SELECTED"
+    },
+    {
+      "id": "ART-b2-v1",
+      "status": "CANDIDATE"
+    }
+  ],
+  "boards": [
+    {
+      "id": "BRD-1",
+      "rootArtifactId": "ART-b1-root",
+      "artifactRefs": [
+        "ART-b1-root",
+        "ART-b1-v1",
+        "ART-b1-v2",
+        "ART-b1-v2e"
+      ]
+    },
+    {
+      "id": "BRD-2",
+      "rootArtifactId": "ART-b1-root",
+      "artifactRefs": [
+        "ART-b2-root",
+        "ART-b2-v1",
+        "ART-b1-v2"
+      ]
+    }
+  ]
+}

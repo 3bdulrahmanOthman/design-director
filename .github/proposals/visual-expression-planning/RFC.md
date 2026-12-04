@@ -35,7 +35,7 @@ Add one optional record, the Visual Expression Plan (VEP). It holds page-level e
 |---|---|---|---|
 | `id`, `designProgramId`, `status` | identity, program binding, DRAFT / APPROVED / SUPERSEDED | Director | all gates |
 | `activation` `{status: PLANNED, SKIPPED or NOT_APPLICABLE, reason}` | simple tasks record a skip with a reason, not a plan | Director | validator, QA |
-| `basis` `{visualWorldId, creativeBriefId, visualConceptId, referenceAnalysisId?, screenMapRef?, assetPlanId?, mediumStrategyId?}` | upstream ids, never copied text | Director | validator (resolves each declared id) |
+| `basis` `{visualWorldId, creativeBriefId, visualConceptId, referenceAnalysisId?, systemRelationshipId?, screenMapRef?, assetPlanId?, mediumStrategyId?}` | upstream ids, never copied text | Director | validator (resolves each declared id) |
 | `ambition` `{class: EXPRESSIVE, FUNCTIONAL or MIXED, rationale}` | Visual Ambition Calibration result with its reason | Director | QA, evaluation |
 | `page` `{narrative, focalSequence, rhythm{repeatedGrammar, justification}, antiGenericMoves[]}` | page narrative and cross-section rhythm | Director | whole-page review |
 | `sections[]` | one entry per material section | Director | below |
@@ -67,10 +67,10 @@ Existing records that would need a narrow change if integrated (none now):
 
 | Record | Gap | Smallest change |
 |---|---|---|
-| `generation-request.inputRefs` | closed key set, no plan reference | one optional key, or pass section decisions through CDIR |
-| `whole-page-review` | one status per scale, no section id | optional per-section entries or an optional plan reference |
+| `generation-request.inputRefs` | closed key set, no plan reference | decision 8: direction is one optional key; not changed now. The generation path must also read the plan |
+| `whole-page-review` | one status per scale, no section id | decision 7: no schema change; section ids in the SECTION note. The validator forbids a repeated scale, so repeated SECTION entries are not an option |
 | `handoff-record` and `design-package.handoff` | acceptance criteria are strings | optional structured criterion that carries a section id and acceptance id |
-| `motion` | no `id`, so it cannot be referenced | see decision 5 |
+| `motion` | no `id`, so it cannot be referenced | decision 5: no change; reference `motionRef` names (limit: not complete) |
 | `design-package.artifacts` | none needed | list the plan and any retained board as artifacts |
 | workbench evidence | no workspace or branch id field | see decision 6 |
 
@@ -85,7 +85,7 @@ These are facts about the current release gates, listed so the cost is visible. 
 - `docs/release/RELEASE-MANIFEST.json` must be regenerated with `scripts/build-release-manifest.mjs`, never by hand.
 - A CP29-style pack is the precedent: schema, template, validator, valid and invalid fixtures, `package.json` script, `tests/run-tests.mjs` and `validate-package.mjs` wiring, `evals/checkpoints/CPn/` pack, `canonical-map.json`, ledger row, fixtures manifest. CP29 touched 41 files.
 - Open PR #28 (Outcome Strategy) edits `tests/run-tests.mjs`, `scripts/build-release-manifest.mjs`, `scripts/validate-cp12-release.mjs`, `scripts/validate-reconciliation.mjs` and `.github/PROJECT-GOVERNANCE.md`. Integration must follow it or rebase over it. This proposal stage touches none of those files.
-- Accepting the design shape may warrant an ADR (`.github/ADR-TEMPLATE.md`; `docs/decisions/` does not exist yet).
+- Accepting the design shape warrants an ADR (`.github/ADR-TEMPLATE.md`; `docs/decisions/` does not exist yet). Decision 9: it is created with the integration changes, not before.
 
 ## 7. Risks
 
@@ -108,17 +108,26 @@ These are facts about the current release gates, listed so the cost is visible. 
 | 5 | Which dimensions are deterministic? | Structure, resolution of refs, uniqueness, repetition justification, board-claim consistency, skip semantics. Not distinctiveness, rendered fidelity or visual quality | section 4 |
 | 6 | Minimal VEB per task class and a valid no-board path | No board for simple tasks, internal board when exploration changes a decision, deliverable only on user choice or explicit request. Contents scale from style tile plus one styleframe up to the full set in SPEC section 10 | SPEC sections 10, 14, 18 |
 
-## 9. Decisions that remain with the maintainer
+## 9. Maintainer decisions
 
 Previously agreed and applied here: proposal stage only; prototype schema and fixtures in this directory; nested sections; no board schema; ledger nested; guidance-only vocabulary; extend whole-page review instead of adding a review type; VEP-n naming with a repo CP only at integration; no SKILL.md change now.
 
-Still open (numbering continues the audit's list):
+Decided on Dec 4 after DECISION-REVIEW-BRIEF.md. All five are option A, with the limits below. None changes a canonical schema.
 
-5. Motion references. Add an `id` to the motion contract, reference a motion family by name through an interaction contract or CDIR, or accept sections that carry motion intent in prose with a limitation. Recommendation: reference by name through the interaction contract's existing `motionRef` convention at first, and add an `id` only if the evaluation shows the weak reference fails.
-6. Board lineage fields. Whether `generation-result.provenance.providerEvidenceRef` plus `artifact.locator` is enough for workspace and branch identity, or whether a small optional field is justified. Recommendation: decide after VEP-4 shows a real provider run or a deterministic fixture that needs it. Until then no field.
-7. Whole-page review shape. Optional per-section entries versus an optional plan reference. Recommendation: per-section entries only if a section id is genuinely missing in review output.
-8. Generation Brief intake. One optional `inputRefs` key versus CDIR pass-through. Recommendation: the optional key, because pass-through loses section structure.
-9. ADR. Whether acceptance should be recorded as an ADR. Recommendation: yes if the plan becomes a canonical contract, since it adds a contract and touches the lifecycle.
+| # | Decision | Taken | Limit that must stay attached |
+|---|---|---|---|
+| 5 | Motion references | A. Reference the Interaction Contract's `motionRef` strings. The Motion Schema is not modified. | A `motionRef` does not prove it reaches a real Motion Record, because the Motion Schema carries no id. The check is not complete. |
+| 6 | Board lineage | A. No new fields. Static fixture built: two boards in one workspace, a selected variant told from a superseded one (`prototype/validate-bindings.mjs`). | Passing does not prove lineage works uniformly across providers. There is no REJECTED status, only SUPERSEDED or CANDIDATE. |
+| 7 | Whole-page review | A, provisionally. Section ids go in the SECTION note. | `evidenceRefs` stay references to actual visual evidence and never hold section ids. An additive field (option B) stays a later possibility, only if rendered evaluation shows notes are not enough. |
+| 8 | Generation Brief intake | A, as a direction only. The canonical Generation Request schema is not changed now. | Future requirement: adding the reference is not enough. The generation path must read the plan and translate its decisions into actual output. |
+| 9 | ADR | Deferred to the integration decision. | Decisions stay in this RFC and in issue #29. The ADR is created with the real integration changes. |
+
+Three further items, also decided on Dec 4:
+- Handoff acceptance: an id prefix inside the criterion string (`SEC-hero / ACC-hero-1: ...`). No schema change.
+- System relationship: the plan references the existing system-relationship record by id, in the experimental schema only. It never copies its data.
+- Board delivery format: no approved mockups. Start from issue #29 and the current design system. Before any final delivery format is approved, the board contents and ordering are laid out in VEB-CONTENTS-OUTLINE.md.
+
+Still open: design mocks (none exist), and what the rendered evaluation must prove before it runs.
 
 ## 10. Next phases (this stage)
 

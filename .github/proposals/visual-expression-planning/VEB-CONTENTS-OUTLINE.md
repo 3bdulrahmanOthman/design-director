@@ -33,12 +33,12 @@ Composition (part 3) comes before components (part 4). That follows the principl
 | Task class | Parts included | Notes |
 |---|---|---|
 | Simple, one section, no material uncertainty | none | No board. Plan activation is SKIPPED. Scenario VE-07 and VE-N16. |
-| One high-impact uncertainty | 0, 1, plus only the parts that explore that uncertainty | The set depends on the uncertainty. Examples: a composition uncertainty needs part 3 (composition options), not just a styleframe; an iconography uncertainty needs part 6 (treatments); a foundations uncertainty needs part 2. No fixed set applies. |
-| Public marketing or launch page | 0, 1, plus the parts its uncertainties need. Typical starting point: 2, 3, 6, 7, 8 | A starting profile, not a fixed set. Components and patterns only if the design system lacks them. |
-| Product UI with new components | 0, 1, plus the parts its uncertainties need. Typical starting point: 0 to 9 | A starting profile, not a fixed set. Components limited to those the task needs. |
+| One high-impact uncertainty | 0, plus only the parts that explore that uncertainty (and 1 if delivered, or if useful) | The set depends on the uncertainty. Examples: a composition uncertainty needs part 3 (composition options), not just a styleframe; an iconography uncertainty needs part 6 (treatments); a foundations uncertainty needs part 2. No fixed set applies. |
+| Public marketing or launch page | 0, plus the parts its uncertainties need (and 1 if delivered, or if useful). Typical starting point: 2, 3, 6, 7, 8 | A starting profile, not a fixed set. Components and patterns only if the design system lacks them. |
+| Product UI with new components | 0, plus the parts its uncertainties need (and 1 if delivered, or if useful). Typical starting point: 0 to 9 | A starting profile, not a fixed set. Components limited to those the task needs. |
 | Broad direction change | all, when the uncertainties span them | The full set is the upper bound, not a default. |
 
-Rule for every row: Include the minimum decision-relevant set of board parts required to explore the actual uncertainty. Do not assume every high-impact uncertainty requires the same fixed set of parts. Parts 0 and 1 are always present when a board exists, because they carry the decision and its reasons.
+Rule for every row: Include the minimum decision-relevant set of board parts required to explore the actual uncertainty. Do not assume every high-impact uncertainty requires the same fixed set of parts. Part 0 is mandatory whenever a board exists, because it carries the decision. Part 1 (the decision ledger) is mandatory for a delivered board and optional for an internal board where it is useful. When part 1 is included it follows part 0 directly. The canonical ledger always stays in the Visual Expression Plan (maintainer decision, Dec 4).
 
 Part 9 is its own part, not notes on other parts. It is included whenever the plan states a content or locale risk, not only for product UI.
 
@@ -48,7 +48,8 @@ Part 9 is its own part, not notes on other parts. It is included whenever the pl
 |---|---|---|
 | Purpose | Settle decisions | Settle decisions and be reviewed or edited by the user |
 | Contents | Parts the task needs | The same, trimmed to selected explorations and material alternatives |
-| Decision ledger (part 1) | Optional | A derived short version. The approved original stays in the Visual Expression Plan and the Design Package. The board is never a second source of decisions |
+| Cover and decision summary (part 0) | Mandatory | Mandatory |
+| Decision ledger (part 1) | Optional, included where useful, directly after part 0 | Mandatory, directly after part 0. A derived short version. The approved original stays in the Visual Expression Plan and the Design Package. The board is never a second source of decisions |
 | Discarded variants | Not kept | Not kept. Only material rejections, in the ledger |
 | Goes into the design package | Selected decisions and evidence | Selected decisions, evidence and the retrieved board artifact |
 | Board status in the plan | INTERNAL | DELIVERABLE |

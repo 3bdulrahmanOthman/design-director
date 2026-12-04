@@ -18,7 +18,7 @@ Include the minimum decision-relevant set of board parts required to explore the
 
 | Task | Typical starting profile |
 |---|---|
-| One high-impact uncertainty | only the parts that explore it, with the cover, summary and ledger |
+| One high-impact uncertainty | only the parts that explore it, with the cover and summary (and the ledger if delivered, or if useful) |
 | Marketing or launch page | usually style tile, composition options for the hero and one defining section, selected styleframes, when those are what is uncertain |
 | Product UI | the above plus only the components and states the task needs |
 | Broad direction change | the full set only where the uncertainties span it: foundations, component gallery, pattern gallery, treatment explorations, styleframes, page assembly preview |
@@ -60,7 +60,7 @@ A rendered HTML prototype is such an alternative, never the default substitute.
 Not production code, not a Storybook, not a React component library. Those are separate downstream scopes that need their own request and validation. Do not describe a board as one (scenario VE-N17).
 
 ## Ledger
-The approved original is `plan.ledger`, inside the plan and the design package. A delivered board carries a derived short version only, directly after the cover and summary. It is never a second source of decisions.
+The approved original is `plan.ledger`, inside the plan and the design package. The ledger part is mandatory for a delivered board and optional for an internal board where it is useful. Where present it is a derived short version only, directly after the cover and summary. It is never a second source of decisions.
 
 `plan.ledger` keeps selected decisions and material rejections only: `selected`, `rejected[]` with reasons, `rationale`, `evidenceRefs`. It is not a log of every attempt. Each entry names a section id (`ledger:unknown-section`) and its evidence resolves (`ledger:unresolved-evidence`). Compare candidates on product fit, clarity, composition, distinctiveness, accessibility, performance and feasibility. No single aggregate score decides.
 

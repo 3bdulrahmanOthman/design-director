@@ -28,11 +28,11 @@ This is the primary entry point for the current state and decision of the experi
 
 ## 4. Tracks A, B and C
 
-**Track A, decisions only** (one reviewer, independence NOT_ESTABLISHED, confidence REDUCED): 12 scenarios. Baseline preferred 9, candidate preferred 0, no clear difference 3. Candidate critical findings 4, baseline critical findings 0.
+**Track A, decisions only** (one reviewer, independence NOT_ESTABLISHED, confidence REDUCED): 12 scenarios. Baseline preferred 9, candidate preferred 0, no clear difference 3. Candidate critical findings 4, baseline critical findings 0. The four critical findings are all on the candidate side and all of the form "invents a capability or step the input does not support": OS4-01, OS4-03, OS4-05, OS4-08. The OS4-01 one (provider names) is overstated: the decision assumes two providers exist and names none.
 
 **Track B, records only** (one reviewer, not blind to the method, independence not established): activation judged correct in 11 of 12; OS4-08 was marginal. The five NONE records were clean. 15 critical findings across seven active records.
 
-**Track C, downstream plans** (two execution sessions, one scorer): record side better 1, no-record side better 2, no clear difference 6. Three plan texts leaked record wording. No demonstrated general downstream benefit.
+**Track C, downstream plans** (two execution sessions, one scorer): record side better 1, no-record side better 2, no clear difference 6. Three plan texts leaked record wording. No demonstrated general downstream benefit. Scope: 9 of the 12 scenarios (the 7 with an active record plus controls OS4-10 and OS4-12); OS4-06, OS4-07 and OS4-11 were not part of Track C.
 
 **Cost** (COMPUTED_FROM_TEXT at a reference price, not actual billing or host telemetry): baseline $0.0623, candidate $0.2746, about 4.4x.
 
@@ -43,7 +43,7 @@ This is the primary entry point for the current state and decision of the experi
 - The four layers are produced in one model pass. This does not prove Part A was written independently of, or before, the strategy analysis.
 - Reviewer independence is not established for any track.
 - No host-reported token or billing data. No rendered artifacts. No repeat evaluation sufficient to establish robust results.
-- Discrimination (the owner's hard gate) was met only on one easy control and one pass.
+- Discrimination (the owner's hard gate: stay NONE when the strategy is immaterial, activate when it is material) was judged met, but on thin evidence. One control (OS4-12, a real but immaterial server-side sync failure) stayed NONE with the base list intact, and OS4-04 activated on a grounded material question. It is one pass, and OS4-04 changed both input and prompt relative to OS3-04, so this does not show reliable discrimination.
 - The Evaluation 3 "Verification" paragraph in `FINAL-REPORT.md` describes PR #30 as Draft. That paragraph is a historical record from the time it was written. PR #30 has since been merged into main (merge commit `caf37bd`), and the current release counts are 1117 payload files and 1118 packaged entries, with `experimental/` excluded from the payload.
 
 ## 6. v5 has not been executed

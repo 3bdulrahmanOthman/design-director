@@ -1,6 +1,6 @@
 # v5 readiness review
 
-Status: documentation review of the v5 package at branch head `0e66706` (PR #28, Draft). Static review only. No v5 session has run and no model output exists. This file changes no protocol, schema, fixture, check or evidence. It does not cross the owner-review gate. Recommendation stays REVISE, confidence REDUCED, reviewer independence NOT_ESTABLISHED.
+Status: documentation review of the v5 package, unchanged since branch head `0e66706` (PR #28, Draft). This file and `results/CURRENT-REPORT.md` are documentation added on top of that head. Static review only. No v5 session has run and no model output exists. This file changes no protocol, schema, fixture, check or evidence. It does not cross the owner-review gate. Recommendation stays REVISE, confidence REDUCED, reviewer independence NOT_ESTABLISHED.
 
 Evidence classes used below: STATIC_VALIDATION (validator, fixtures, mutation exercise), NOT_RUN (not executed), NOT_AVAILABLE (host does not provide it), NOT_ESTABLISHED (existing evidence cannot establish it). Nothing here is OBSERVED capability evidence.
 

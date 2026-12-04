@@ -8,7 +8,7 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 
 ## C1. Run record, schema, ingest and on-disk layout for the three-stage flow (built, static only)
 - Built under v5/: `schemas/run-set.v5.schema.json` and `schemas/freeze-plan.v5.schema.json` (additionalProperties false throughout, validated inside `verifyRunSet`); `lib/runset.mjs`; `lib/runset-disk.mjs` (layout version 3); `lib/plan-commit.mjs`; `lib/ingest-files.mjs` (reads session report files, verifies, persists, re-reads). `frozen` is derived from the freeze rule, never taken from a session. The v4 run record, execution contract and ingest are untouched and not reused.
-- Everything is exercised on synthetic data (FX ids, the 39 fixtures as files, synthetic reports). That proves the contract. It does not prove the ingestion of a real run, and fixture data is not evidence of value.
+- Everything is exercised on synthetic data (FX ids, the 70 fixtures as files, synthetic reports). That proves the contract. It does not prove the ingestion of a real run, and fixture data is not evidence of value.
 - What this does NOT establish (all remain NOT_ESTABLISHED):
   - That a real session received only what the protocol says. A report's `filesReceived` is the session's own claim. Hashes prove content, not exposure.
   - That the freeze plan was fixed before outputs were read. It is a hashed file committed to git, and its commit date is checked against the first spawn, but the commit date, the spawn times and the file times all come from the coordinator's side. The plan does not independently prove what any agent saw.

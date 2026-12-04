@@ -3,6 +3,11 @@
 import { applyChanges, checkChangesAgainstPartA, checkSuppliedFinal } from './apply-changes.mjs';
 
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+// Reference-bearing field names in the v5 record schema. validate-v5.mjs checks that every schema property named
+// *Ref or *Refs is either listed here or handled by a dedicated rule (see HANDLED_ELSEWHERE), so a new reference
+// field cannot be added to the schema without the verifier being extended.
+export const RESOLVED_REF_FIELDS = ['evidenceRefs', 'proofRefs', 'successCriteriaRefs', 'preservedRefs', 'claimRefs', 'claimRef', 'userJobRef', 'audienceRef', 'traceRefs'];
+export const HANDLED_ELSEWHERE = ['supportRefs', 'implicationRef']; // decisionChanges rules, lines under "Changes against Part A"
 const PLACEHOLDER = /^\s*(unknown|n\/a|none|tbd|not (stated|given|supplied|provided))\b/i;
 
 export function verifyPassB({ input, partA, record, suppliedFinal }) {
@@ -34,8 +39,51 @@ export function verifyPassB({ input, partA, record, suppliedFinal }) {
   }
   for (const i of record.downstreamImplications ?? []) {
     // EVIDENCE must rest on supplied material; otherwise it is INFERENCE.
+    // (Every traceRefs element must also resolve, for EVIDENCE and INFERENCE: see walkRefs.)
     if (i.basis === 'EVIDENCE' && !(i.traceRefs ?? []).some((r) => refIndex.has(r))) errors.push(`implication:evidence-without-supplied-ref:${i.id}`);
   }
+
+  // Every element of every reference field must resolve. External refs (evidence, proof, claim, criteria, preserved
+  // direction) resolve against the scenario referenceIndex only. traceRefs may also name record-local ids.
+  // designProgram.<path> resolves to the supplied Design Program (the record's designProgramId must be in the index and
+  // equal input.designProgram.id when the input carries one); the path text itself is not checkable because the input
+  // carries only the Design Program id, class and note.
+  const localTrace = new Set([mqId, ...questions.keys(), ...(record.assumptions ?? []).map((a) => a.id), ...(record.unknowns ?? []).map((u) => u.id),
+    ...(record.conflicts ?? []).map((c) => c.id), ...(record.proofGaps ?? []).map((g) => g.id), ...(record.crossProfileConstraints ?? []).map((c) => c.id)].filter(nonEmpty));
+  const dpOk = refIndex.has(record.designProgramId) && (input.designProgram?.id === undefined || input.designProgram.id === record.designProgramId);
+  if (record.designProgramId !== undefined && !dpOk) errors.push(`ref:designProgramId:unresolved:${record.designProgramId}`);
+  const resolveRefs = (refs, path, allowLocal, skipSelf) => {
+    for (const r of refs) {
+      if (!nonEmpty(r)) { errors.push(`ref:${path}:empty`); continue; }
+      if (refIndex.has(r) || (allowLocal && r !== skipSelf && localTrace.has(r))) continue;
+      errors.push(`ref:${path}:unresolved:${r}`);
+    }
+  };
+  const resolveDp = (r, path) => {
+    if (!nonEmpty(r)) return errors.push(`ref:${path}:empty`);
+    if (/^designProgram\./.test(r)) { if (!dpOk) errors.push(`ref:${path}:design-program-unresolved:${r}`); }
+    else if (!refIndex.has(r)) errors.push(`ref:${path}:unresolved:${r}`);
+  };
+  const walkRefs = (o, path, parent) => {
+    if (Array.isArray(o)) return o.forEach((v, i) => walkRefs(v, `${path}[${i}]`, parent));
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      const here = path ? `${path}.${k}` : k;
+      if (k === 'decisionChanges') continue; // supportRefs, claimRefs, implicationRef: rules above
+      if (k === 'downstreamImplications') {
+        for (const [n, i] of (v ?? []).entries()) resolveRefs(i.traceRefs ?? [], `downstreamImplications[${n}].traceRefs`, true, i.id);
+        continue;
+      }
+      if (k === 'audienceRef' || k === 'userJobRef') { if (v !== undefined) resolveDp(v, here); continue; }
+      if (k === 'claimRef') { if (typeof v === 'string') resolveRefs([v], here, false); continue; }
+      if (k === 'traceRefs' && Array.isArray(v)) { resolveRefs(v, here, true); continue; }
+      const coveredByWalk = k === 'evidenceRefs' && o.statement !== undefined && ['EVIDENCED', 'INFERRED', 'HYPOTHESIS', 'UNKNOWN'].includes(o.status);
+      if (['evidenceRefs', 'proofRefs', 'successCriteriaRefs', 'preservedRefs', 'claimRefs'].includes(k) && Array.isArray(v)) { if (!coveredByWalk) resolveRefs(v, here, false); continue; }
+      walkRefs(v, here, o);
+    }
+  };
+  walkRefs(record, '', null);
+  for (const [n, c] of (record.crossProfileConstraints ?? []).entries()) for (const x of c.impactImplicationIds ?? []) if (!impl.has(x)) errors.push(`ref:crossProfileConstraints[${n}].impactImplicationIds:unresolved:${x}`);
 
   // Roles, statements and placeholders.
   for (const [n, r] of (record.audienceContext?.decisionRoles ?? []).entries()) {

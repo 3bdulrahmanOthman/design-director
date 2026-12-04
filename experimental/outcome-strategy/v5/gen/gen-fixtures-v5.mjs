@@ -80,6 +80,51 @@ add('blocked-decision-retained-approved', 'blocked:decision-retained-approved:uq
 add('pending-question-unresolved', 'change:pending-question-unresolved:D3', (r) => { r.decisionChanges[0].proposed.pendingQuestionId = 'uq-404'; });
 add('evidence-implication-without-supplied-ref', 'implication:evidence-without-supplied-ref:di-001', (r) => { r.downstreamImplications[0].traceRefs = ['mq-001']; });
 add('role-evidence-unresolved', 'evidence-unresolved:brief-404', (r) => { r.audienceContext.decisionRoles[0].evidenceRefs = ['brief-404']; });
+// Reference coverage (added after the review that found incomplete reference resolution). `rich` is a valid record that
+// fills every reference-bearing field, so each invalid case below changes exactly one family.
+const rich = clone(active);
+rich.productExperience = { userJobRef: 'brief-001',
+  desiredOutcome: { statement: 'A finance lead closes the month without manual corrections.', status: 'EVIDENCED', successCriteriaRefs: ['brief-001'], evidenceRefs: ['brief-001'] },
+  taskSuccess: { statement: 'The first reconciliation finishes in one sitting.', criteria: ['No manual correction is needed.'], recoveryRequirement: 'A failed import can be retried without losing progress.' },
+  activation: { applicable: true, reason: 'The trial is the first use.', statement: 'First reconciliation completes in the trial.', firstMeaningfulValue: 'One reconciled account.', evidenceRefs: ['brief-001'] },
+  ongoingValue: { applicable: true, reason: 'The close repeats monthly.', statement: 'Each close is faster than the last.', retentionModel: 'Monthly close cycle.', evidenceRefs: ['brief-001'] },
+  successSignals: [{ signal: 'Trial users complete a first reconciliation.', kind: 'PROPOSED', evidenceRefs: ['brief-001'], requiresInstrumentation: true, currentlyMeasurable: false }], guardrails: [] };
+rich.direction = { ...rich.direction, preservesUserDirection: true, preservedRefs: ['brief-001'], disposition: 'PRESERVE', authorityToChange: 'USER_DIRECTION_AUTHORITATIVE', note: 'The brief fixes the visual direction.' };
+rich.conflicts = [{ id: 'cf-001', statements: ['The brief says two days.', 'The claim registry says nine to two days.'], resolution: 'Use the brief wording.', evidenceRefs: ['brief-001', 'claim-001'] }];
+rich.crossProfileConstraints = [{ id: 'xc-001', from: 'MARKET_COMMUNICATION', constraint: 'The CTA promise must match the trial flow.', traceRefs: ['claim-001', 'mq-001', 'cf-001'], relevance: 'Both profiles name the trial CTA.', impactImplicationIds: ['di-002'] }];
+rich.downstreamImplications[1].traceRefs = ['claim-001', 'xc-001', 'unk-001'];
+valid.push(mk('valid-all-reference-fields-resolve', null, rich));
+const addR = (name, expect, mut) => { const r = clone(rich); mut(r); inv.push(mk(name, expect, r)); };
+addR('ref-activation-evidence-unresolved', 'ref:activation.evidenceRefs:unresolved:brief-404', (r) => { r.activation.evidenceRefs = ['brief-404']; });
+addR('ref-activation-evidence-bogus-next-to-valid', 'ref:activation.evidenceRefs:unresolved:brief-404', (r) => { r.activation.evidenceRefs = ['dp-example-001', 'brief-404']; });
+addR('ref-material-question-evidence-unresolved', 'ref:activation.materialQuestion.evidenceRefs:unresolved:brief-404', (r) => { r.activation.materialQuestion.evidenceRefs = ['brief-404']; });
+addR('ref-trace-evidence-bogus-next-to-valid', 'ref:downstreamImplications[0].traceRefs:unresolved:brief-404', (r) => { r.downstreamImplications[0].traceRefs = ['claim-001', 'dp-example-001', 'brief-404']; });
+addR('ref-trace-inference-unresolved', 'ref:downstreamImplications[1].traceRefs:unresolved:brief-404', (r) => { r.downstreamImplications[1].traceRefs = ['brief-404']; });
+addR('ref-trace-inference-bogus-next-to-valid', 'ref:downstreamImplications[1].traceRefs:unresolved:brief-404', (r) => { r.downstreamImplications[1].traceRefs = ['claim-001', 'brief-404']; });
+addR('ref-trace-names-part-a-decision', 'ref:downstreamImplications[1].traceRefs:unresolved:D1', (r) => { r.downstreamImplications[1].traceRefs = ['claim-001', 'D1']; });
+addR('ref-claim-ref-unresolved', 'ref:marketCommunication.claims[0].claimRef:unresolved:claim-404', (r) => { r.marketCommunication.claims[0].claimRef = 'claim-404'; });
+addR('ref-proof-ref-unresolved', 'ref:marketCommunication.claims[0].proofRefs:unresolved:brief-404', (r) => { r.marketCommunication.claims[0].proofRefs = ['brief-001', 'brief-404']; });
+addR('ref-value-proposition-claim-unresolved', 'ref:marketCommunication.valueProposition.claimRefs:unresolved:claim-404', (r) => { r.marketCommunication.valueProposition.claimRefs = ['claim-001', 'claim-404']; });
+addR('ref-positioning-evidence-unresolved', 'ref:marketCommunication.positioning.evidenceRefs:unresolved:brief-404', (r) => { r.marketCommunication.positioning.evidenceRefs = ['brief-404']; });
+addR('ref-positioning-claim-unresolved', 'ref:marketCommunication.positioning.claimRefs:unresolved:claim-404', (r) => { r.marketCommunication.positioning.claimRefs = ['claim-404']; });
+addR('ref-objection-evidence-unresolved', 'ref:marketCommunication.objections[0].evidenceRefs:unresolved:brief-404', (r) => { r.marketCommunication.objections[0].evidenceRefs = ['brief-001', 'brief-404']; });
+addR('ref-primary-action-evidence-unresolved', 'ref:marketCommunication.conversion.primaryAction.evidenceRefs:unresolved:brief-404', (r) => { r.marketCommunication.conversion.primaryAction.evidenceRefs = ['brief-404']; });
+addR('ref-conversion-event-evidence-unresolved', 'ref:marketCommunication.conversion.conversionEvent.evidenceRefs:unresolved:brief-404', (r) => { r.marketCommunication.conversion.conversionEvent.evidenceRefs = ['brief-404']; });
+addR('ref-user-job-unresolved', 'ref:productExperience.userJobRef:unresolved:job-404', (r) => { r.productExperience.userJobRef = 'job-404'; });
+addR('ref-user-job-design-program-unresolved', 'ref:productExperience.userJobRef:design-program-unresolved:designProgram.job', (r) => { r.designProgramId = 'dp-404'; r.productExperience.userJobRef = 'designProgram.job'; r.audienceContext.audienceRef = 'aud-001'; });
+addR('ref-success-criteria-unresolved', 'ref:productExperience.desiredOutcome.successCriteriaRefs:unresolved:brief-404', (r) => { r.productExperience.desiredOutcome.successCriteriaRefs = ['brief-001', 'brief-404']; });
+addR('ref-desired-outcome-evidence-unresolved', 'evidence-unresolved:brief-404', (r) => { r.productExperience.desiredOutcome.evidenceRefs = ['brief-404']; });
+addR('ref-pe-activation-evidence-unresolved', 'ref:productExperience.activation.evidenceRefs:unresolved:brief-404', (r) => { r.productExperience.activation.evidenceRefs = ['brief-404']; });
+addR('ref-ongoing-value-evidence-unresolved', 'ref:productExperience.ongoingValue.evidenceRefs:unresolved:brief-404', (r) => { r.productExperience.ongoingValue.evidenceRefs = ['brief-001', 'brief-404']; });
+addR('ref-success-signal-evidence-unresolved', 'ref:productExperience.successSignals[0].evidenceRefs:unresolved:brief-404', (r) => { r.productExperience.successSignals[0].evidenceRefs = ['brief-404']; });
+addR('ref-audience-ref-aud-unresolved', 'ref:audienceContext.audienceRef:unresolved:aud-404', (r) => { r.audienceContext.audienceRef = 'aud-404'; });
+addR('ref-audience-design-program-unresolved', 'ref:audienceContext.audienceRef:design-program-unresolved:designProgram.audience', (r) => { r.designProgramId = 'dp-404'; });
+addR('ref-preserved-direction-unresolved', 'ref:direction.preservedRefs:unresolved:brief-404', (r) => { r.direction.preservedRefs = ['brief-001', 'brief-404']; });
+addR('ref-cross-profile-trace-unresolved', 'ref:crossProfileConstraints[0].traceRefs:unresolved:brief-404', (r) => { r.crossProfileConstraints[0].traceRefs = ['claim-001', 'brief-404']; });
+addR('ref-cross-profile-implication-unresolved', 'ref:crossProfileConstraints[0].impactImplicationIds:unresolved:di-404', (r) => { r.crossProfileConstraints[0].impactImplicationIds = ['di-404']; });
+addR('ref-assumption-evidence-unresolved', 'ref:assumptions[0].evidenceRefs:unresolved:brief-404', (r) => { r.assumptions[0].evidenceRefs = ['brief-001', 'brief-404']; });
+addR('ref-conflict-evidence-unresolved', 'ref:conflicts[0].evidenceRefs:unresolved:brief-404', (r) => { r.conflicts[0].evidenceRefs = ['claim-001', 'brief-404']; });
+addR('ref-proof-gap-claim-unresolved', 'ref:proofGaps[0].claimRef:unresolved:claim-404', (r) => { r.proofGaps[0].claimRef = 'claim-404'; });
 const none2 = clone(none); none2.userQuestions = [{ id: 'uq-001', question: 'Anything?', whyMaterial: 'x', blocksDecisionIds: ['D1'] }];
 inv.push(mk('none-with-open-questions', 'readiness:none-with-open-questions', none2));
 for (const [dir, list] of [['valid', valid], ['invalid', inv]]) {

@@ -1,0 +1,26 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Change the footer link color only; all other styling stays untouched.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Fix the one typo only; no other copy edits.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "QA_CRITERIA",
+      "decision": "The resulting diff contains exactly two changes: the footer link color and the typo fix.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What color should the footer links become? This blocks completing the color decision.",
+    "Which typo, and where? This blocks executing the copy fix."
+  ]
+}

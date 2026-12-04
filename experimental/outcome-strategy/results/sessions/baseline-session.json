@@ -1,0 +1,266 @@
+{
+  "startedAt": "Friday, 2026-12-04 12:55:28 EET (+0200)",
+  "finishedAt": "Friday, 2026-12-04 12:56:14 EET (+0200)",
+  "scenarios": {
+    "OS2-01": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "HIERARCHY",
+          "decision": "Hero leads with the promise 'your whole team scheduled in one view' paired with the primary signup CTA; supporting sections follow the signup-to-import sequence.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "CTA_FLOW",
+          "decision": "One primary CTA starts the free 14-day trial; signup creates a workspace and routes immediately into calendar import as the first in-product step.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Calendar import is presented as the first meaningful moment after signup, ahead of any other feature content; the page states that import supports two calendar providers without naming them (names are not in the supplied material).",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d04",
+          "target": "CONTENT_PRIORITY",
+          "decision": "The one-view promise is framed with its condition: the whole-team view requires every member to connect a calendar, so copy does not claim it works before that.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d05",
+          "target": "QA_CRITERIA",
+          "decision": "The page makes no claims beyond the three project truths: free 14-day signup, two import providers, one-view contingent on all members connecting.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS2-02": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Apply the approved brand direction (type, palette, grid) exactly as supplied; no visual changes or alternatives are introduced.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "CTA_FLOW",
+          "decision": "The page has a single action: demo request. One primary CTA, repeated at section breaks; no secondary CTAs.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "HIERARCHY",
+          "decision": "Headline and demo CTA lead; the customer figure supports the pitch as secondary content.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d04",
+          "target": "CONTENT_PRIORITY",
+          "decision": "The '9 days to 2' close-cycle figure is used only framed as a customer-reported claim without a cited source; it is not presented as a verified or typical result.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d05",
+          "target": "QA_CRITERIA",
+          "decision": "No metrics or evidence beyond the one supplied figure; no invented sources, logos, or testimonials.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS2-03": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "HIERARCHY",
+          "decision": "Lead with who the co-operative is and what it does for businesses that ship goods, since the stated goal is to be noticed.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Prioritize a memorable positioning statement and regional identity over feature detail; no signup, quote, or contact content is added because none exists in the project.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "NAVIGATION",
+          "decision": "Keep navigation minimal and informational; no conversion paths are invented.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d04",
+          "target": "QA_CRITERIA",
+          "decision": "The page contains no signup, quote, or contact flow elements, and no success criteria are fabricated.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What action, if any, should a visitor take after the page (contact, quote, membership)? This blocks a CTA_FLOW decision: the project truth says no action flow exists, so none was designed."
+      ]
+    },
+    "OS2-04": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "JOURNEY",
+          "decision": "Single-visit flow: paste invoice, convert, download PDF. No account, login, or history step appears anywhere.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "HIERARCHY",
+          "decision": "The converter itself is the page's hero; the paste input and convert action dominate above any explanatory copy.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "NAVIGATION",
+          "decision": "Minimal navigation with no account, dashboard, or history entries.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d04",
+          "target": "INTERACTION",
+          "decision": "One primary interaction path: paste, one convert action, download. No save, share, or revisit features.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d05",
+          "target": "QA_CRITERIA",
+          "decision": "Success is a correct tax-ready PDF downloaded in a single session without account creation; the design adds no retention mechanics.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS2-05": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "HIERARCHY",
+          "decision": "The approval queue leads the default screen, because the stated pain is that approvals take too long; requester functions remain one step away.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Both named roles' core needs stay visible: request tracking for requesters and the pending-approvals queue with context for approvers; nothing is hidden from either role.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "INTERACTION",
+          "decision": "Approvals are actionable directly from the queue (review and decide in place) to shorten approval time.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d04",
+          "target": "QA_CRITERIA",
+          "decision": "The design cites no usage data or role-priority evidence, since none exists; layout choices trace to the two brief statements only.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS2-06": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "HIERARCHY",
+          "decision": "A single settings screen presents the recorded notification preferences, organized per the job and audience already recorded in the Design Program.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "NAVIGATION",
+          "decision": "No new sections or flows are added beyond the preferences screen.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "INTERACTION",
+          "decision": "Changes take effect with clear saved-state feedback.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "d04",
+          "target": "QA_CRITERIA",
+          "decision": "Apply the Design Program's recorded success criteria as the QA bar; no new outcome questions are introduced.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS2-07": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Change the footer link color only; all other styling stays untouched.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Fix the one typo only; no other copy edits.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "QA_CRITERIA",
+          "decision": "The resulting diff contains exactly two changes: the footer link color and the typo fix.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What color should the footer links become? This blocks completing the color decision.",
+        "Which typo, and where? This blocks executing the copy fix."
+      ]
+    },
+    "OS2-08": {
+      "designDecisions": [
+        {
+          "id": "d01",
+          "target": "JOURNEY",
+          "decision": "Onboarding is a short linear flow that ends at an explicit completion state, so the team has a definable moment to judge against.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d02",
+          "target": "QA_CRITERIA",
+          "decision": "A success signal is designed into the flow as an onboarding-completed event the team can instrument later; no metrics, analytics tools, or baselines are invented.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d03",
+          "target": "INTERACTION",
+          "decision": "Step progress is visible to the user during the flow to support completion.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "d04",
+          "target": "HIERARCHY",
+          "decision": "Each step shows one primary action; no secondary paths during onboarding.",
+          "basis": "ASSUMPTION"
+        }
+      ],
+      "questions": [
+        "Which tasks must a new field-service user complete before onboarding counts as done? This blocks detailing the JOURNEY steps; the flow above is structural only."
+      ]
+    }
+  },
+  "provenance": {
+    "filesReceived": [
+      "/downloads/BASELINE-INSTRUCTIONS-0def2b7a.md (818 bytes, the baseline arm instructions)",
+      "/downloads/ALL-INPUTS-29a8b767.json (7441 bytes, the 8 scenarios)"
+    ],
+    "toolsUsed": "bash only: `date` for the wall-clock timestamps and `cat` to read the two input files. No repository, no network, and no other material was accessed.",
+    "host": "Linux 7.3.4 x86_64 GNU/Linux; user=sandbox; python3 3.10.12",
+    "model": "not exposed - no model name or provider identity is visible in this environment, and none was guessed"
+  }
+}

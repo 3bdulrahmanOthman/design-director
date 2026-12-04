@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "id": "os-03",
+  "designProgramId": "dp-03",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "BLOCKED",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "OUTPUT_CLASS",
+      "TASK_SIGNAL",
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Nobody has said what success is; the answer changes hierarchy, CTA flow and navigation."
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-1",
+      "target": "CTA_FLOW",
+      "implication": "Do not design a conversion path yet; hold until the intended outcome is stated.",
+      "rationale": "No action flow exists and no goal is stated.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-2",
+      "target": "QA_CRITERIA",
+      "implication": "Review criteria for conversion are unavailable until the goal is known; review only clarity and honesty of content.",
+      "rationale": "Goal unknown.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "Audience is only 'businesses that ship goods'.",
+    "No capability, differentiation or evidence supplied.",
+    "'Take notice' is awareness, not an outcome event."
+  ],
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": []
+  },
+  "direction": {
+    "preservesUserDirection": false,
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "Not determinable from input.",
+      "audienceNeed": "Not determinable from input.",
+      "productCapability": "Not determinable from input.",
+      "benefit": "Not determinable from input.",
+      "status": "UNKNOWN"
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [],
+    "objections": [],
+    "conversion": {
+      "conversionGoal": {
+        "statement": null,
+        "status": "UNKNOWN"
+      },
+      "primaryAction": {
+        "statement": "None defined; no action flow exists.",
+        "actionId": null
+      },
+      "conversionEvent": {
+        "statement": null,
+        "observability": "UNKNOWN"
+      }
+    }
+  },
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "un-1",
+      "statement": "The outcome the co-operative wants from the site.",
+      "materiality": "BLOCKING",
+      "question": "What should a visitor do or the co-operative gain from the site (quote request, member enquiry, contact, something else)?"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "What should a visitor do, or what should the co-operative gain, from the site: quote request, membership enquiry, contact, or something else?",
+      "whyMaterial": "The only statement of purpose is 'take notice'.",
+      "blockedDecision": "Primary CTA, page hierarchy and navigation."
+    }
+  ]
+}

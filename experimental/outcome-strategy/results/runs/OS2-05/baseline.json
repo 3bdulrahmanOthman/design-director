@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS2-05:BASELINE",
+  "scenarioId": "OS2-05",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eight v2 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T12:55:24+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90B3N0FFDFA9D5HY6RZRE03, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "8b6e127",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS2-05.json",
+      "scenarioSha256": "0239a76cbbd5adae53dc81a41e7dc67277e9f7bf8f4a48d1f0c795e3ad0cbbee",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS2-05/baseline.raw.json",
+      "sha256": "120edc617d8dcebbc4bbabe9f27a0c255c6dc48f25dd676c4af807a9bea80aa2",
+      "transcriptRef": "results/sessions/baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eight scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "6f3e61136b8d918e2e9c366e225493cfe38ee8a3ed1d85a3f767492028db6277"
+        ],
+        "outputTextSha256": "120edc617d8dcebbc4bbabe9f27a0c255c6dc48f25dd676c4af807a9bea80aa2",
+        "inputTokens": 415,
+        "outputTokens": 268,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.00351,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-05",
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "HIERARCHY",
+      "decision": "The approval queue leads the default screen, because the stated pain is that approvals take too long; requester functions remain one step away.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Both named roles' core needs stay visible: request tracking for requesters and the pending-approvals queue with context for approvers; nothing is hidden from either role.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "INTERACTION",
+      "decision": "Approvals are actionable directly from the queue (review and decide in place) to shorten approval time.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "QA_CRITERIA",
+      "decision": "The design cites no usage data or role-priority evidence, since none exists; layout choices trace to the two brief statements only.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eight scenarios in one session; same model family as the other arm."
+  ]
+}

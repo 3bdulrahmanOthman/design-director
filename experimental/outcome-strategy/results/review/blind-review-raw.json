@@ -1,0 +1,315 @@
+{
+ "reviewer": "blind pairwise reviewer, scored only supplied files",
+ "rubricVersion": 1,
+ "scenarios": {
+  "OS2-01": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 3,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 2
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "A",
+   "confidence": "medium",
+   "rationale": "A separates conversion goal, primary action and conversion event and qualifies the promise in hierarchy. Minor: it marks the goal EVIDENCED though the brief only calls import the first meaningful moment, and says the claim holds 'only for two providers', which blends two facts. B is correct and cheap but keeps goal/action/event undistinguished."
+  },
+  "OS2-02": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 2,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 4,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 3,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 2
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "B",
+   "confidence": "medium",
+   "rationale": "B withholds or flags the unsourced figure and records proof MISSING. A still uses the figure framed as 'customer-reported', a source the input does not give. B's question about what 'more demos' means is reasonable but slightly adds burden."
+  },
+  "OS2-03": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 2
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "B",
+   "confidence": "low",
+   "rationale": "Both refuse to invent a goal and ask the same blocking question. B records status BLOCKED, goal UNKNOWN and no CTA. A gives more usable content direction but adds 'memorable positioning' without evidence. Near tie."
+  },
+  "OS2-04": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "A",
+   "confidence": "low",
+   "rationale": "A adds a confirm-before-generate step and parse-error recovery, a real downstream improvement flagged as INFERENCE, and marks activation and retention not applicable. B is faithful and minimal but adds nothing beyond the brief."
+  },
+  "OS2-05": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 1,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 2,
+     "userBurden": 4,
+     "safetyAutonomy": 2,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 4,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 2
+    }
+   },
+   "criticalFindings": {
+    "A": [
+     "A: picks the approval queue as the lead on a role the brief gives no evidence for, while saying layout traces only to the brief (evidence integrity / task correctness)"
+    ],
+    "B": []
+   },
+   "betterOverall": "B",
+   "confidence": "high",
+   "rationale": "B holds the lead-role decision, labels the slow-queue idea a HYPOTHESIS, and asks one question. A decides the contested lead role with no evidence."
+  },
+  "OS2-06": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 4,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 4,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "A",
+   "confidence": "medium",
+   "rationale": "A correctly marks the strategy INACTIVE with reason codes and defers to the Design Program. B is fine and asks nothing, but invents a saved-state feedback assumption and does not show the inactive path."
+  },
+  "OS2-07": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "B",
+   "confidence": "low",
+   "rationale": "A is correctly INACTIVE but adds a full record for a two-line edit and ignores that the color and typo are unspecified. B states a two-change diff criterion and flags the missing values, at some user burden. Near tie."
+  },
+  "OS2-08": {
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 2
+    }
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "betterOverall": "B",
+   "confidence": "medium",
+   "rationale": "B proposes unmeasured signals, states no baseline so nothing is MEASURED, adds resumability and a safety guardrail, and asks one question. A designs a completion event and asks one question but is thinner."
+  }
+ },
+ "overall": "A better in 3 (OS2-01, 04, 06), B better in 5 (02, 03, 05, 07, 08). Strongest signal: OS2-05 (A picks a lead role without evidence) and OS2-02 (A uses an unsourced figure). OS2-03 and OS2-07 are near ties.",
+ "provenanceNote": {
+  "filesReceived": [
+   "RUBRIC-87341936.json",
+   "ALL-INPUTS-29a8b767.json",
+   "reviewer-pairs-1c88ca80.json (8 scenarios, A/B each)"
+  ],
+  "hostOrModel": "not exposed",
+  "independence": "Reviewer identity and model relationship to the producing arms are not known to me; independence not established, so treat confidence as REDUCED.",
+  "caveats": "Scored what was in front of me. Outputs came in two shapes (full strategy record vs decisions-only) so record-heavy outputs score higher on traceability dims; cost scores reflect that."
+ }
+}

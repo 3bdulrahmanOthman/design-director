@@ -1,0 +1,35 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the approved brand direction (type, palette, grid) exactly as supplied; no visual changes or alternatives are introduced.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CTA_FLOW",
+      "decision": "The page has a single action: demo request. One primary CTA, repeated at section breaks; no secondary CTAs.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "HIERARCHY",
+      "decision": "Headline and demo CTA lead; the customer figure supports the pitch as secondary content.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "CONTENT_PRIORITY",
+      "decision": "The '9 days to 2' close-cycle figure is used only framed as a customer-reported claim without a cited source; it is not presented as a verified or typical result.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d05",
+      "target": "QA_CRITERIA",
+      "decision": "No metrics or evidence beyond the one supplied figure; no invented sources, logos, or testimonials.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

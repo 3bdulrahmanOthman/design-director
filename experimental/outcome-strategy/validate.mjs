@@ -349,7 +349,26 @@ const validateArtifact = (doc) => {
   return errors.splice(saved).map((e) => e.replace(/^artifact:/, ''));
 };
 const execDeps = { root, validateArtifact };
-for (const e of checkExecution(execState, execDeps)) fail('execution', e);
+// Conformance of a candidate's own strategy record to the contract is an observed
+// finding about the candidate, not an integrity error in the evidence. It is computed,
+// stored in results/ARTIFACT-CONFORMANCE.json, and the stored file must match the
+// recomputation, so it cannot drift from the artifacts. Set WRITE_FINDINGS=1 to refresh it.
+const conformance = {};
+for (const e of checkExecution(execState, execDeps)) {
+  const m = e.match(/^run:([^:]+:[^:]+):strategy-artifact-invalid:(.*)$/);
+  if (m) (conformance[m[1]] ??= []).push(m[2]);
+  else fail('execution', e);
+}
+const conformancePath = path.join(root, 'results/ARTIFACT-CONFORMANCE.json');
+const conformanceDoc = {
+  note: 'Contract violations found in candidate strategy records by validate.mjs. These describe the candidate output. They are not integrity errors in the evidence and are not scores.',
+  findings: Object.fromEntries(Object.entries(conformance).sort())
+};
+if (process.env.WRITE_FINDINGS === '1') fs.writeFileSync(conformancePath, `${JSON.stringify(conformanceDoc, null, 2)}\n`);
+else if (Object.keys(conformance).length > 0 || fs.existsSync(conformancePath)) {
+  const stored = fs.existsSync(conformancePath) ? readJson(conformancePath) : null;
+  if (JSON.stringify(stored) !== JSON.stringify(conformanceDoc)) fail('results/ARTIFACT-CONFORMANCE.json', 'stale-or-missing');
+}
 
 // 6) The execution rules are exercised against deliberately broken copies of the real
 // state. A rule that stops firing on its own breakage fails the suite.

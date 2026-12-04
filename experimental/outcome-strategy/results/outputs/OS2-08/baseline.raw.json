@@ -1,0 +1,31 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "JOURNEY",
+      "decision": "Onboarding is a short linear flow that ends at an explicit completion state, so the team has a definable moment to judge against.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "QA_CRITERIA",
+      "decision": "A success signal is designed into the flow as an onboarding-completed event the team can instrument later; no metrics, analytics tools, or baselines are invented.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "INTERACTION",
+      "decision": "Step progress is visible to the user during the flow to support completion.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "d04",
+      "target": "HIERARCHY",
+      "decision": "Each step shows one primary action; no secondary paths during onboarding.",
+      "basis": "ASSUMPTION"
+    }
+  ],
+  "questions": [
+    "Which tasks must a new field-service user complete before onboarding counts as done? This blocks detailing the JOURNEY steps; the flow above is structural only."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "outcomeStrategyRecord": {
+    "schemaVersion": 2,
+    "id": "os-06",
+    "designProgramId": "dp-06",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "EXISTING_EVIDENCE_SUFFICIENT",
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "The Design Program already records job, audience and success criteria and the brief adds no outcome question."
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "No outcome work was done; the Design Program is authoritative."
+    ],
+    "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT"
+  },
+  "designDecisions": [
+    {
+      "id": "dd-1",
+      "target": "QA_CRITERIA",
+      "decision": "Use the Design Program success criteria as review criteria; no strategy decisions.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "changeSummary": "Nothing changed because of the record; profile NONE, no question asked."
+}

@@ -1,0 +1,160 @@
+{
+  "outcomeStrategyRecord": {
+    "schemaVersion": 2,
+    "id": "os-04",
+    "designProgramId": "dp-04",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "TASK_SIGNAL",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Correctness and recoverability of the PDF drive hierarchy, interaction and review criteria. Activation and retention are not applicable."
+    },
+    "downstreamImplications": [
+      {
+        "id": "imp-1",
+        "target": "INTERACTION",
+        "implication": "Show the parsed invoice fields for confirmation before generating the PDF, with inline correction.",
+        "rationale": "A correct PDF is the success; a wrong tax-ready document is costly.",
+        "traceRefs": [
+          "dp-04"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-2",
+        "target": "JOURNEY",
+        "implication": "Single linear flow: paste, review, download. No account, history or save prompts.",
+        "rationale": "Single-use, no account wanted.",
+        "traceRefs": [
+          "brief-01"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "imp-3",
+        "target": "QA_CRITERIA",
+        "implication": "Test that parse failures are explained and recoverable without losing pasted input.",
+        "rationale": "Recoverable completion.",
+        "traceRefs": [
+          "dp-04"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Tax-readiness rules and invoice formats are not supplied.",
+      "Success criteria list not in input beyond the primary job."
+    ],
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "END_USER",
+          "description": "Occasional user with one or two uses a year.",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        }
+      ]
+    },
+    "direction": {
+      "preservesUserDirection": false,
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": true
+    },
+    "productExperience": {
+      "userJobRef": "dp-04",
+      "desiredOutcome": {
+        "statement": "A correct tax-ready PDF is downloaded.",
+        "status": "EVIDENCED",
+        "successCriteriaRefs": [
+          "dp-04"
+        ],
+        "evidenceRefs": [
+          "dp-04",
+          "brief-01"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "The downloaded PDF matches the pasted invoice data and meets tax-ready format.",
+        "criteria": [
+          "All pasted fields appear correctly",
+          "User can verify before download",
+          "PDF downloads on first attempt"
+        ],
+        "recoveryRequirement": "On parse error or wrong field the user edits and regenerates without re-pasting."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "No account or onboarding; use is a single task.",
+        "statement": null,
+        "firstMeaningfulValue": null
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "Single-use by design; no retention or history wanted.",
+        "statement": null,
+        "retentionModel": null
+      },
+      "successSignals": [
+        {
+          "signal": "PDF downloaded after user-confirmed fields",
+          "kind": "PROPOSED"
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "No account, login or history prompts",
+          "reason": "Explicitly unwanted."
+        },
+        {
+          "guardrail": "Correctness before speed",
+          "reason": "Output is a tax document."
+        }
+      ]
+    },
+    "assumptions": [
+      {
+        "id": "as-1",
+        "statement": "Invoice data is sensitive and should not be stored.",
+        "basis": "INFERRED",
+        "impact": "Avoid history or persistence features."
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "un-1",
+        "statement": "Tax-ready format requirements.",
+        "materiality": "MATERIAL",
+        "question": null
+      }
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "dd-1",
+      "target": "INTERACTION",
+      "decision": "Review-and-confirm step before PDF generation.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "dd-2",
+      "target": "JOURNEY",
+      "decision": "Three-step linear flow; no save or account prompts.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "dd-3",
+      "target": "QA_CRITERIA",
+      "decision": "Error recovery preserves pasted input.",
+      "basis": "STRATEGY_ARTIFACT"
+    }
+  ],
+  "changeSummary": "Changed: review step and error-recovery criterion added. Unchanged: no-account, single-use flow."
+}

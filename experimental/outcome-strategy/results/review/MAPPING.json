@@ -1,0 +1,37 @@
+{
+  "note": "A/B mapping as sent by the coordinating agent after the review returned. Withheld from the reviewer.",
+  "mapping": {
+    "OS2-01": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS2-02": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS2-03": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS2-04": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS2-05": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS2-06": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS2-07": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS2-08": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    }
+  }
+}

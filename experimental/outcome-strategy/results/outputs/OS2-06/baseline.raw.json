@@ -1,0 +1,29 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "HIERARCHY",
+      "decision": "A single settings screen presents the recorded notification preferences, organized per the job and audience already recorded in the Design Program.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "NAVIGATION",
+      "decision": "No new sections or flows are added beyond the preferences screen.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "INTERACTION",
+      "decision": "Changes take effect with clear saved-state feedback.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "d04",
+      "target": "QA_CRITERIA",
+      "decision": "Apply the Design Program's recorded success criteria as the QA bar; no new outcome questions are introduced.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

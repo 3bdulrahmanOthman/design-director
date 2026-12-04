@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "id": "os-01",
+  "designProgramId": "dp-01",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "OUTPUT_CLASS",
+      "TASK_SIGNAL",
+      "MATERIAL_QUESTION"
+    ],
+    "note": "A wrong answer on what counts as conversion (signup vs imported calendar) and on how far the one-view promise can go changes hierarchy and CTA flow."
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-1",
+      "target": "HIERARCHY",
+      "implication": "Qualify the one-view promise next to the headline claim with its precondition (every member connects a calendar).",
+      "rationale": "claim-01 is supported only after all members connect; an unqualified promise overstates it.",
+      "traceRefs": [
+        "claim-01",
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-2",
+      "target": "CTA_FLOW",
+      "implication": "Make the primary CTA start the free 14-day signup and carry the flow through to calendar import as the first meaningful step.",
+      "rationale": "Signup creates the workspace and import is the first meaningful moment.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-3",
+      "target": "CONTENT_PRIORITY",
+      "implication": "State near the CTA that calendar import supports two providers, and name them once the providers are confirmed.",
+      "rationale": "Unsupported-provider visitors would fail at the first meaningful moment; it is the main objection.",
+      "traceRefs": [
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-4",
+      "target": "QA_CRITERIA",
+      "implication": "Review that no copy implies the team view works before all members connect, and that the trial length matches the 14-day fact.",
+      "rationale": "Claim integrity and project truth.",
+      "traceRefs": [
+        "claim-01",
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Audience description is not in the input; audienceRef points at designProgram.audience, which the reference index does not list.",
+    "Conversion instrumentation is not stated, so observability is UNKNOWN.",
+    "Provider names are not given."
+  ],
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Team members who must each connect a calendar for the one-view schedule to work.",
+        "evidenceRefs": [
+          "claim-01"
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "preservesUserDirection": false,
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "A team sees everyone's schedule in one view once members connect their calendars.",
+      "audienceNeed": "See a whole team's availability in one place.",
+      "productCapability": "Team schedule view fed by imported calendars.",
+      "benefit": "Whole team scheduled in one view.",
+      "status": "INFERRED",
+      "claimRefs": [
+        "claim-01"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [
+      {
+        "claimRef": "claim-01",
+        "proofStatus": "PARTIAL",
+        "proofRefs": [
+          "brief-01",
+          "brief-02"
+        ],
+        "analysis": "Holds only after every member connects a calendar and only for the two supported providers; the page must carry both conditions."
+      }
+    ],
+    "objections": [
+      {
+        "objection": "My team's calendar provider may not be supported.",
+        "trustRequirement": "State supported providers before signup.",
+        "resolution": null,
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      {
+        "objection": "The view is empty unless everyone connects.",
+        "trustRequirement": "Say what each member must do and how long it takes.",
+        "resolution": null,
+        "evidenceRefs": [
+          "claim-01"
+        ]
+      }
+    ],
+    "conversion": {
+      "conversionGoal": {
+        "statement": "A workspace is created and a first calendar is imported.",
+        "status": "EVIDENCED",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "primaryAction": {
+        "statement": "Start the free 14-day signup.",
+        "actionId": null,
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "conversionEvent": {
+        "statement": "First calendar import completed in a new workspace.",
+        "observability": "UNKNOWN",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    }
+  },
+  "assumptions": [
+    {
+      "id": "as-1",
+      "statement": "Signup completion alone is not the intended outcome; import is.",
+      "basis": "INFERRED",
+      "impact": "Sets the CTA flow beyond the signup form.",
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "un-1",
+      "statement": "Whether import completion can be observed.",
+      "materiality": "MATERIAL",
+      "question": null
+    },
+    {
+      "id": "un-2",
+      "statement": "Names of the two supported providers.",
+      "materiality": "MINOR",
+      "question": null
+    }
+  ],
+  "proofGaps": [
+    {
+      "id": "pg-1",
+      "claimRef": "claim-01",
+      "gap": "Proof covers only the case where all members connect.",
+      "consequence": "Promise must be conditioned or reframed.",
+      "options": [
+        "Add the precondition to the headline area",
+        "Reframe as a goal the product works toward"
+      ]
+    }
+  ]
+}

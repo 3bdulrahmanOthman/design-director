@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "id": "os-05",
+  "designProgramId": "dp-05",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "BLOCKED",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "OUTPUT_CLASS",
+      "TASK_SIGNAL",
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Which role the screen leads for changes hierarchy, content priority and navigation, and the input does not settle it."
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-1",
+      "target": "HIERARCHY",
+      "implication": "Do not fix a lead role; keep both role views reachable at equal weight until the lead is decided.",
+      "rationale": "Two roles with opposing needs and no usage data.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-2",
+      "target": "CONTENT_PRIORITY",
+      "implication": "Surface waiting-time and pending-approval state, since slow approvals is the stated problem.",
+      "rationale": "Approvals are slow.",
+      "traceRefs": [
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-3",
+      "target": "QA_CRITERIA",
+      "implication": "Review each role's core task separately: requester sees status quickly, approver can inspect before deciding.",
+      "rationale": "Both needs are named.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "No usage data.",
+    "Roles' relative volume and who owns the slowdown are unknown."
+  ],
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Requester who wants speed.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      {
+        "role": "APPROVER",
+        "description": "Approver who wants control.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "preservesUserDirection": false,
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "productExperience": {
+    "userJobRef": "dp-05",
+    "desiredOutcome": {
+      "statement": "Approvals complete faster without losing approver control.",
+      "status": "INFERRED",
+      "successCriteriaRefs": [
+        "brief-02"
+      ],
+      "evidenceRefs": [
+        "brief-02"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "A request reaches a decision with the requester informed and the approver confident.",
+      "criteria": [
+        "Requester sees request status",
+        "Approver sees what is needed to decide",
+        "Decision is recorded"
+      ],
+      "recoveryRequirement": "Rejected or returned requests show what to fix and can be resubmitted."
+    },
+    "activation": {
+      "applicable": false,
+      "reason": "Onboarding is not in the brief."
+    },
+    "ongoingValue": {
+      "applicable": true,
+      "reason": "Dashboard is used repeatedly by both roles.",
+      "statement": "Both roles return to act on pending items.",
+      "retentionModel": null
+    },
+    "successSignals": [
+      {
+        "signal": "Time from request to decision",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "Speed features must not bypass approver review",
+        "reason": "Approvers want control."
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "as-1",
+      "statement": "Slowness comes partly from approvers lacking a clear queue.",
+      "basis": "HYPOTHESIS",
+      "impact": "Would favour leading with approver queue; unverified."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "un-1",
+      "statement": "Which role the screen should lead for.",
+      "materiality": "BLOCKING",
+      "question": "Should the default view lead for requesters or approvers?"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "Which role should the default view lead for: requesters or approvers?",
+      "whyMaterial": "The roles need opposite emphasis and there is no usage data.",
+      "blockedDecision": "Default hierarchy and navigation."
+    }
+  ]
+}

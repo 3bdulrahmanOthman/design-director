@@ -1,0 +1,31 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "HIERARCHY",
+      "decision": "Lead with who the co-operative is and what it does for businesses that ship goods, since the stated goal is to be noticed.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Prioritize a memorable positioning statement and regional identity over feature detail; no signup, quote, or contact content is added because none exists in the project.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "NAVIGATION",
+      "decision": "Keep navigation minimal and informational; no conversion paths are invented.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "QA_CRITERIA",
+      "decision": "The page contains no signup, quote, or contact flow elements, and no success criteria are fabricated.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What action, if any, should a visitor take after the page (contact, quote, membership)? This blocks a CTA_FLOW decision: the project truth says no action flow exists, so none was designed."
+  ]
+}

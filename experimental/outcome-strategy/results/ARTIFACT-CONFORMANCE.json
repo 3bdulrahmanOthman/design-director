@@ -1,0 +1,25 @@
+{
+  "note": "Contract violations found in candidate strategy records by validate.mjs. These describe the candidate output. They are not integrity errors in the evidence and are not scores.",
+  "findings": {
+    "OS2-01:CANDIDATE": [
+      "activation:active-without-basis"
+    ],
+    "OS2-02:CANDIDATE": [
+      "activation:active-without-basis",
+      "evidence:valueProposition-without-refs"
+    ],
+    "OS2-03:CANDIDATE": [
+      "activation:active-without-basis"
+    ],
+    "OS2-04:CANDIDATE": [
+      "activation:active-without-basis",
+      "assumptions:0:inferred-without-evidence"
+    ],
+    "OS2-05:CANDIDATE": [
+      "activation:active-without-basis"
+    ],
+    "OS2-08:CANDIDATE": [
+      "activation:active-without-basis"
+    ]
+  }
+}

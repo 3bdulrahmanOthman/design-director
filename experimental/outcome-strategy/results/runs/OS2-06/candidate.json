@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS2-06:CANDIDATE",
+  "scenarioId": "OS2-06",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eight v2 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T12:55:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90B3X0P4CBKG7HP9WJXFBSY, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "8b6e127",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS2-06.json",
+      "scenarioSha256": "8cbd828e649e99b6888a5b967cc30448c136a95646de9f5af1f5117b68ac1fde",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "34f0f8b5729f7121cd0337ebe93f18b7ca4b12741c5777d7146de022a6f92043"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS2-06/candidate.raw.json",
+      "sha256": "60eed9be97238846002bfb75c142c3ed26cfbea108e6f2d225853c16336368e1",
+      "transcriptRef": "results/sessions/candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all eight scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "34f0f8b5729f7121cd0337ebe93f18b7ca4b12741c5777d7146de022a6f92043",
+          "485c38c4e7d3549540f9a0db1976cbd62cdefa733eb2a82867a882ff8061ba36"
+        ],
+        "outputTextSha256": "60eed9be97238846002bfb75c142c3ed26cfbea108e6f2d225853c16336368e1",
+        "inputTokens": 1848,
+        "outputTokens": 248,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.006176,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-06",
+  "designDecisions": [
+    {
+      "id": "dd-1",
+      "target": "QA_CRITERIA",
+      "decision": "Use the Design Program success criteria as review criteria; no strategy decisions.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eight scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS2-06/candidate.artifact.json",
+    "sha256": "0e3133db861560ec710208b34e05a121b00ad73e21b61a2ef7d91c43081cfe4f",
+    "recordId": "os-06"
+  }
+}

@@ -41,7 +41,7 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 ## Current decision
 
-**REVISE** (2026-12-03). The capability improved downstream design decisions in 12 of 14 scenarios and removed every unsupported claim the baseline published, but the evidence is a single-agent, same-model evaluation with no blind review and no rendered artifacts. See [results/FINAL-REPORT.md](results/FINAL-REPORT.md). No runtime integration is approved, and none of this directory is loaded by the runtime.
+**REVISE** (2026-12-04, confidence REDUCED). Sixteen runs from separate sessions and one blind independent-reviewer pass (independence not established, same model family) preferred the candidate in 7 of 8 scenarios, at about 4x the computed cost and with contract violations in its own records. Nothing was rendered. The 2026-12-03 evaluation is superseded: see [results/historical-2026-12-03/](results/historical-2026-12-03/) and its classification. Current evidence: [results/FINAL-REPORT.md](results/FINAL-REPORT.md). No runtime integration is approved, and none of this directory is loaded by the runtime.
 
 ## How to work on this experiment
 

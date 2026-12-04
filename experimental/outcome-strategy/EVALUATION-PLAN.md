@@ -1,6 +1,6 @@
 # Outcome Strategy — Evaluation Plan
 
-- Status: **EXECUTED (single-agent); independent review NOT_RUN**
+- Status: **EXECUTED (separate sessions per arm); blind review by one separate session, independence not established; rendering NOT_RUN**
 - Related issue: [#27](https://github.com/3bdulrahmanOthman/design-director/issues/27)
 - Candidate spec: [SPEC.md](SPEC.md)
 
@@ -143,14 +143,13 @@ The decision must explain evidence, confidence, unresolved limitations, affected
 
 ## 8. Results status
 
-Baseline and candidate runs were executed on 2026-12-03 for all fourteen scenarios, by a single agent in one session, from the same commit with the same inputs. Records are in `results/baseline/` and `results/candidate/`, scorecards in `results/scorecards/`, and the aggregate in `results/SUMMARY.json`. The final recommendation is in `results/FINAL-REPORT.md`.
+Baseline and candidate were each run in a separate session on 2026-12-04 over the eight v2 scenarios (OS2-01..08), one pass per arm. Run records are in `results/runs/`, scorecards in `results/scorecards/`, the aggregate in `results/SUMMARY.json`, and the recommendation in `results/FINAL-REPORT.md`. The 2026-12-03 pass is historical and excluded.
 
-| Scenario group | Planned | Baseline | Candidate | Review |
+| Activity | Planned | Baseline | Candidate | Review |
 |---|---:|---|---|---|
-| Six primary scenarios | 6 | EXECUTED | EXECUTED | SAME_MODEL_REVIEW (blind review NOT_RUN) |
-| Boundary/failure scenarios | 8 | EXECUTED | EXECUTED | SAME_MODEL_REVIEW (blind review NOT_RUN) |
-| Rendered downstream artifacts | 14 | NOT_RUN | NOT_RUN | NOT_RUN |
-| Live provider execution and cost measurement | 1 | NOT_RUN | NOT_RUN | NOT_RUN |
+| v2 scenarios | 8 | OBSERVED (separate session) | OBSERVED (separate session) | INDEPENDENT_REVIEWER, blind, confidence REDUCED |
+| Rendered downstream artifacts | n/a | NOT_RUN | NOT_RUN | NOT_RUN |
+| Host token and billing telemetry | 16 | NOT_AVAILABLE | NOT_AVAILABLE | n/a (cost COMPUTED_FROM_TEXT) |
 
 Create new run records under `results/` only from actual execution. Do not pre-fill outcomes or imply that a prototype has passed.
 

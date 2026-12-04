@@ -1,0 +1,242 @@
+{
+  "context": {
+    "designProgramId": "dp-example-001",
+    "refs": [
+      "dp-example-001",
+      "ds-example-001",
+      "brief-001",
+      "brief-002",
+      "brief-003",
+      "claim-001",
+      "claim-002",
+      "claim-003"
+    ]
+  },
+  "record": {
+    "schemaVersion": 3,
+    "id": "os-example-001",
+    "designProgramId": "dp-example-001",
+    "domainSelectionId": "ds-example-001",
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing site with an unresolved value-proposition and proof question; the Design Program records the audience and job but not the decision the page must support.",
+      "evidenceRefs": [
+        "dp-example-001"
+      ],
+      "materialQuestion": {
+        "id": "mq-001",
+        "question": "Is trial start tracked as an event we can read?",
+        "decisionAtStake": "The hierarchy decision for this task changes with the answer.",
+        "evidenceRefs": [
+          "dp-example-001"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "EVALUATOR",
+          "description": "Operations lead who checks whether the product fits the current process.",
+          "evidenceRefs": [
+            "brief-001"
+          ]
+        },
+        {
+          "role": "APPROVER",
+          "description": "Finance owner who signs the annual commitment.",
+          "evidenceRefs": [
+            "brief-001"
+          ]
+        }
+      ]
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Close the monthly close in two days instead of nine by reconciling accounts automatically.",
+        "audienceNeed": "The close cycle is the constraint on how fast the team can report.",
+        "productCapability": "Automatic reconciliation across connected accounts.",
+        "benefit": "Shorter close cycle with fewer manual corrections.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-001"
+        ],
+        "evidenceRefs": [
+          "brief-001"
+        ]
+      },
+      "positioning": {
+        "alternatives": [
+          "Spreadsheet reconciliation",
+          "Generic accounting suite"
+        ],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimRef": "claim-001",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-001"
+          ],
+          "analysis": null
+        },
+        {
+          "claimRef": "claim-002",
+          "proofStatus": "MISSING",
+          "proofRefs": [],
+          "analysis": "The 70% figure has no source in the material. Additional analysis: what proof would settle it is a before-and-after close-cycle measurement from two customers, which the brief does not contain."
+        }
+      ],
+      "objections": [
+        {
+          "objection": "Migration risk from the current spreadsheet process.",
+          "trustRequirement": "A stated migration path and data-export guarantee.",
+          "resolution": "Describe the import path and the export guarantee at the point of the migration question.",
+          "evidenceRefs": [
+            "brief-001"
+          ]
+        }
+      ],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "Qualified trial signup by a team that runs a monthly close.",
+          "status": "INFERRED",
+          "evidenceRefs": [
+            "brief-001"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Start a free trial.",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": [
+          {
+            "statement": "Read the migration guide.",
+            "stage": "evaluation"
+          }
+        ]
+      }
+    },
+    "productExperience": null,
+    "assumptions": [
+      {
+        "id": "asm-001",
+        "statement": "The operations lead is the person who runs the trial.",
+        "basis": "INFERRED",
+        "impact": "Decides which proof appears above the fold.",
+        "evidenceRefs": [
+          "brief-001"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk-001",
+        "statement": "Whether trial starts are instrumented.",
+        "materiality": "MATERIAL",
+        "question": "Is trial start tracked as an event we can read?"
+      }
+    ],
+    "conflicts": [],
+    "proofGaps": [
+      {
+        "id": "pg-001",
+        "claimRef": "claim-002",
+        "gap": "No measurement or customer evidence for the 70% figure.",
+        "consequence": "The figure cannot appear as a factual claim.",
+        "options": [
+          "Remove the figure",
+          "Replace with a labelled illustrative example"
+        ]
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "Is trial start tracked as an event we can read?",
+        "whyMaterial": "Decides whether the conversion event can be recorded as observed.",
+        "blockedDecision": "Whether the page copy may promise tracked trial starts."
+      }
+    ],
+    "downstreamImplications": [
+      {
+        "id": "di-001",
+        "target": "HIERARCHY",
+        "implication": "Lead with the close-cycle outcome, not the reconciliation feature.",
+        "rationale": "The evidenced value proposition is the time saved, and the evaluator is checking cycle time.",
+        "traceRefs": [
+          "claim-001",
+          "dp-example-001"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-002",
+        "target": "CTA_FLOW",
+        "implication": "Place the migration-path detail next to the trial CTA.",
+        "rationale": "Migration risk is the recorded objection, and the CTA is where the objection fires.",
+        "traceRefs": [
+          "claim-001"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "di-003",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Keep the close-cycle outcome above the feature list and inside the preserved direction.",
+        "rationale": "The cross-profile constraint ties the page promise to what the product delivers first.",
+        "traceRefs": [
+          "xp-001"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Static template: no live instrumentation evidence is available for the conversion event."
+    ],
+    "direction": {
+      "preservesUserDirection": true,
+      "preservedRefs": [
+        "brief-003"
+      ],
+      "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+      "outcomeAnalysisStillApplies": true,
+      "constraint": "Typography, palette, and grid are fixed by the supplied direction.",
+      "note": "The user supplied a direction and expects it kept; the outcome question is unaffected.",
+      "disposition": "PRESERVE"
+    },
+    "crossProfileConstraints": [
+      {
+        "id": "xp-001",
+        "from": "PRODUCT_EXPERIENCE",
+        "constraint": "The promised close-cycle benefit has to be delivered at the first in-product moment, so the page may not promise a benefit the product does not produce on day one.",
+        "traceRefs": [
+          "claim-001",
+          "brief-003"
+        ],
+        "relevance": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
+        "impactImplicationIds": [
+          "di-003"
+        ]
+      }
+    ]
+  },
+  "expectedError": "activation:question-changes-no-decision"
+}

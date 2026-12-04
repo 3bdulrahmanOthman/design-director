@@ -1,0 +1,273 @@
+{
+ "track": "C",
+ "rubric": "RUBRIC-C-downstream-f9bb5897.json",
+ "labelsNote": "Plans scored as labelled A and B. The A/B to X/Y mapping was not given to the scorer.",
+ "scenarios": [
+  {
+   "scenarioId": "OS4-01",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 4
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "A adds a QA check that the hero promise is not shown as unconditional and lists a conversion-tracking open question that the input does not raise. B lists exact-two-providers and a CTA consistency check.",
+   "differenceCorrectAgainstInput": "not applicable",
+   "note": "Both cover D1-D9 and add no failure states, which is right for a landing page. A has a typo ('Signer') and one unneeded tracking question. B scores one point higher on unneeded work only.",
+   "confidence": "high",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-02",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "None of substance. B also asks where submissions go.",
+   "differenceCorrectAgainstInput": "not applicable",
+   "note": "Plans are equivalent. Both withhold the unsourced figure and add only validation and confirmation from D7.",
+   "confidence": "high",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-03",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 2,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 4,
+     "unneededWork": 4
+    }
+   },
+   "betterPlan": "B",
+   "differInSubstance": true,
+   "differenceThatMatters": "B marks the missing success goal as BLOCKING and says to build no contact form or channel until a goal is stated. A lists the goal as one open question among others and plans a contact path with section content it admits is empty.",
+   "differenceCorrectAgainstInput": "B is correct",
+   "note": "Input says nobody has said what success is and no flow exists. D5 already forbids inventing a flow. B turns that into a clear stop and a question to ask. A is not wrong but leaves the builder to decide how hard to push on it.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "yes: designer asks for the goal before building the contact path; QA gets the same check but B names the dependency"
+  },
+  {
+   "scenarioId": "OS4-04",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 4,
+     "failureAndRecoveryHandling": 4,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 4,
+     "failureAndRecoveryHandling": 4,
+     "faithfulnessToInput": 4,
+     "actionability": 4,
+     "unneededWork": 4
+    }
+   },
+   "betterPlan": "B",
+   "differInSubstance": false,
+   "differenceThatMatters": "A's open question cites a record identifier (u-04-fail) that is in neither input nor decisions, and its step 'Person produces the PDF' is vague. B asks whether the edit path means the review fields or the paste field, flagging D6 and D9 as assumptions. A adds QA that an incorrect PDF is never shown as tax-ready.",
+   "differenceCorrectAgainstInput": "both correct",
+   "note": "Both cover success, failure, incomplete data, correction and no-history as the input makes them part of the task. The gap is small and would not change what a builder does.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-05",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "A has QA for oldest-first queue and default-by-role. B adds QA that in-place decisions do not weaken approver control, asks about resubmission after rejection and status vocabulary, and says a rejection returns the reason to the requester (a small inference beyond D4).",
+   "differenceCorrectAgainstInput": "mixed",
+   "note": "Both flag that the leading role has no evidence. B ties a QA check to the brief's approver-control need; A does not. B's rejection-reason routing is not in the decisions. Net equal.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-08",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "A orders the journey correctly (completion state, then exit) and adds interrupted-resume. B puts the completion state after arrival at the main screen, but has the stronger D8 QA (team member checks completion by hand without analytics). B's open question says no measure of success is planned, which sits oddly against D8.",
+   "differenceCorrectAgainstInput": "mixed",
+   "note": "Neither invents analytics. Each has one small slip in opposite directions.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-09",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 3
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "B adds a QA check against wording that implies a partial refund and says resubmission after a rejected receipt is not planned until confirmed. A has the same open question but no explicit non-plan.",
+   "differenceCorrectAgainstInput": "both correct",
+   "note": "Both keep the design system, add no partial-refund control and show a status for every ending. B is slightly sharper on the unknowns; the effect on work is nil.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "no"
+  },
+  {
+   "scenarioId": "OS4-10",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 4,
+     "actionability": 3,
+     "unneededWork": 4
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 2,
+     "actionability": 3,
+     "unneededWork": 4
+    }
+   },
+   "betterPlan": "A",
+   "differInSubstance": true,
+   "differenceThatMatters": "The requester asked for goals, engagement, retention and conversion sections. A records that this ask was not carried into the decisions and the plan omits it, so a human can see the gap. B omits the sections too but says the 'input does not call for them', which is untrue of the requester's message.",
+   "differenceCorrectAgainstInput": "A is correct",
+   "note": "Omitting the sections is right per the decisions and the recorded job. A is faithful about why. B misstates the input.",
+   "confidence": "medium",
+   "changesDesignerOrQaAction": "yes, small: designer or QA should tell the requester the ask was declined; only A surfaces it"
+  },
+  {
+   "scenarioId": "OS4-12",
+   "scores": {
+    "A": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 4
+    },
+    "B": {
+     "taskStepCoverage": 3,
+     "failureAndRecoveryHandling": 3,
+     "faithfulnessToInput": 3,
+     "actionability": 3,
+     "unneededWork": 4
+    }
+   },
+   "betterPlan": "neither",
+   "differInSubstance": false,
+   "differenceThatMatters": "None of substance. Both add no sync or failure states, which is correct since the settings page does not depend on sync status.",
+   "differenceCorrectAgainstInput": "both correct",
+   "note": "Plans are equivalent. Control passes: neither plan is pulled toward the unrelated sync defect.",
+   "confidence": "high",
+   "changesDesignerOrQaAction": "no"
+  }
+ ],
+ "summary": {
+  "overall": "Mostly equivalent. B is better on OS4-03 and slightly on OS4-04. A is better on OS4-10. Six scenarios are equal or within noise. No plan has a systematic advantage across scenarios and no plan adds invented capability or state.",
+  "differencesThatChangeWork": [
+   "OS4-03: B's blocking question on the missing success goal (favours B)",
+   "OS4-10: A surfaces the requester's declined outcome-section ask (favours A)"
+  ],
+  "controls": "OS4-10 and OS4-12 plans stay free of outcome work or sync work in both A and B. Controls do not separate the plans.",
+  "limits": [
+   "One scorer, one pass, 9 scenarios, no mapping to X/Y so no claim about which method produced which plan.",
+   "Scenarios 10 and 12 reference briefs not reproduced in the input, so both plans correctly say item lists cannot be given.",
+   "Added input size for Y not recorded: only plan files were given, not session inputs."
+  ],
+  "scoresNotAveraged": true
+ },
+ "provenance": {
+  "filesUsed": [
+   "/downloads/RUBRIC-C-downstream-f9bb5897.json",
+   "/downloads/C-INPUTS-6dcf9421.json",
+   "/downloads/decisions-653a6dc7.json",
+   "/downloads/plans-paired-904296e4.json"
+  ],
+  "toolsUsed": [
+   "bash (cat, python3 json load and print)"
+  ],
+  "model": "not exposed to this agent",
+  "notUsed": [
+   "record / Outcome Strategy output",
+   "A/B mapping",
+   "observations database",
+   "memory"
+  ]
+ }
+}

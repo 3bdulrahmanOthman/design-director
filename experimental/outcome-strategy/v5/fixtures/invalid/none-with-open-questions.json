@@ -1,0 +1,93 @@
+{
+ "name": "none-with-open-questions",
+ "expect": "readiness:none-with-open-questions",
+ "input": {
+  "scenarioId": "FX-01",
+  "referenceIndex": [
+   "dp-example-001",
+   "brief-001",
+   "claim-001",
+   "claim-002"
+  ],
+  "facts": {}
+ },
+ "partA": {
+  "schemaVersion": 5,
+  "kind": "PART_A",
+  "arm": "CANDIDATE",
+  "runIndex": 1,
+  "frozen": true,
+  "scenarioId": "FX-01",
+  "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "promptHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "outputHash": "0659098590c9c89657e6078114f2ddc907a64791e3b5e7353f16828062057a00",
+  "session": {
+   "agentId": "agent-fixture-a",
+   "spawnedAt": "2026-12-04T10:00:00Z",
+   "receivedAt": "2026-12-04T10:01:00Z",
+   "model": "NOT_AVAILABLE"
+  },
+  "createdAt": "2026-12-04T10:01:05Z",
+  "strategyVisibleInPass": false,
+  "decisions": [
+   {
+    "id": "D1",
+    "target": "HIERARCHY",
+    "decision": "Lead with the close-cycle outcome.",
+    "basis": "PROJECT_CONTEXT"
+   },
+   {
+    "id": "D2",
+    "target": "CTA_FLOW",
+    "decision": "One primary CTA: start a free trial.",
+    "basis": "PROJECT_CONTEXT"
+   },
+   {
+    "id": "D3",
+    "target": "CONTENT_PRIORITY",
+    "decision": "Promise that trial starts are tracked.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "D4",
+    "target": "QA_CRITERIA",
+    "decision": "Check every product statement against the brief.",
+    "basis": "PROJECT_CONTEXT"
+   }
+  ]
+ },
+ "record": {
+  "schemaVersion": 5,
+  "id": "os-none-001",
+  "designProgramId": "dp-example-001",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+   "decision": "INACTIVE",
+   "reasonCodes": [
+    "NO_MATERIAL_OUTCOME_QUESTION"
+   ],
+   "note": "No specific outcome question changes a decision here."
+  },
+  "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+  "marketCommunication": null,
+  "productExperience": null,
+  "unknowns": [],
+  "userQuestions": [
+   {
+    "id": "uq-001",
+    "question": "Anything?",
+    "whyMaterial": "x",
+    "blocksDecisionIds": [
+     "D1"
+    ]
+   }
+  ],
+  "downstreamImplications": [],
+  "limitations": [
+   "No strategy analysis was run."
+  ],
+  "decisionChanges": []
+ }
+}

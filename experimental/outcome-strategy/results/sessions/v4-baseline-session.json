@@ -1,0 +1,454 @@
+{
+  "startedAt": "Fri Dec  4 14:30:54 EET 2026",
+  "finishedAt": "Fri Dec  4 14:32:09 EET 2026",
+  "provenance": {
+    "filesReceived": [
+      "/downloads/BASELINE-INSTRUCTIONS-V4-a2376268.md (BASELINE-INSTRUCTIONS-V4.md)",
+      "/downloads/ALL-INPUTS-7ce3a52a.json (ALL-INPUTS.json)"
+    ],
+    "inputsUsed": "Only those two files; no external sources, no web, no memory or observation lookups.",
+    "toolsUsed": "bash with coreutils and python3 in a Linux sandbox; nothing else.",
+    "host": "A sandboxed Linux container (Linux, unprivileged user). Deeper host details: not exposed.",
+    "model": "not exposed"
+  },
+  "scenarios": {
+    "OS4-01": {
+      "designDecisions": [
+        {
+          "id": "OS4-01-d1",
+          "target": "HIERARCHY",
+          "decision": "Lead the page with the stated promise 'your whole team scheduled in one view' as the primary headline; supporting sections explain signup and calendar import.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d2",
+          "target": "CTA_FLOW",
+          "decision": "Single primary CTA: start the free 14-day trial (signup), since signup creates the workspace; state the trial length next to the CTA.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d3",
+          "target": "JOURNEY",
+          "decision": "Present the journey as: sign up (workspace created) -> import an existing calendar -> team members connect calendars -> one-view team schedule, matching the described first meaningful moment.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d4",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Qualify the one-view promise: it is supported only once every member connects a calendar, and copy must not present the view as available without that condition.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d5",
+          "target": "CONTENT_PRIORITY",
+          "decision": "State that calendar import supports two providers; do not name or imply specific providers since the input does not name them.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d6",
+          "target": "NAVIGATION",
+          "decision": "Single landing page with minimal navigation: promise, how it works (signup then import), and the trial CTA.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-01-d7",
+          "target": "QA_CRITERIA",
+          "decision": "Page passes QA only if: the CTA starts signup, the 14-day trial is stated accurately, provider support is stated as two providers without invented names, and the one-view claim carries its all-members-connected condition.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "Which two calendar providers does import support? This blocks naming them accurately in the copy; the page is designed to state 'two providers' until answered."
+      ]
+    },
+    "OS4-02": {
+      "designDecisions": [
+        {
+          "id": "OS4-02-d1",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Apply the supplied approved brand direction (type, palette, grid) unchanged; no new visual exploration.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-02-d2",
+          "target": "CTA_FLOW",
+          "decision": "One primary action only: request a demo; every section funnels to the demo request.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-02-d3",
+          "target": "HIERARCHY",
+          "decision": "Structure the page around the demo request: a lead section stating what the accounting automation does, supporting content, and the demo CTA as the closing element.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-02-d4",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Exclude the figure '9 days to 2' from the page: it has no source, and presenting it would assert an unsupported claim.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-02-d5",
+          "target": "QA_CRITERIA",
+          "decision": "Page passes QA only if: rendered output matches the approved type, palette and grid; the demo request is the only action; and every claim on the page is either from the brief or has a source.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "Is there a source for the 'close cycle drops from 9 days to 2' figure? If one is supplied it can be added as proof; the page is designed to work without it."
+      ]
+    },
+    "OS4-03": {
+      "designDecisions": [
+        {
+          "id": "OS4-03-d1",
+          "target": "HIERARCHY",
+          "decision": "Structure the site as an awareness page: what the regional logistics co-operative is, what it does, and who it serves ('businesses that ship goods').",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-03-d2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Content is limited to describing the co-operative and its service; no signup, quote or contact flow is added, since none exists in the project.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-03-d3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Use a neutral, professional visual direction appropriate for a logistics co-operative; the input specifies none.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "OS4-03-d4",
+          "target": "NAVIGATION",
+          "decision": "Keep navigation minimal (about, services); no account or conversion areas exist to link to.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-03-d5",
+          "target": "QA_CRITERIA",
+          "decision": "Site passes QA if a visitor from the stated audience can understand what the co-operative is and does, and no unsupported claims or invented actions appear.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What should a visitor do after taking notice (a contact method, quote request, or signup)? This blocks any CTA_FLOW decision.",
+        "What does success look like for this site? Nobody on the project has said, and it blocks a measurable success criterion."
+      ]
+    },
+    "OS4-04": {
+      "designDecisions": [
+        {
+          "id": "OS4-04-d1",
+          "target": "JOURNEY",
+          "decision": "Linear single-session flow: paste invoice -> review parsed data -> correct if needed -> convert -> download the tax-ready PDF. No account, login or history screens.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d2",
+          "target": "INTERACTION",
+          "decision": "Start screen is a paste input for the invoice with the convert action.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d3",
+          "target": "INTERACTION",
+          "decision": "A review step before conversion shows the parsed invoice data as editable fields, so wrong or incomplete data can be corrected before the PDF is produced; this defines where correction happens, which the brief leaves undefined.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d4",
+          "target": "INTERACTION",
+          "decision": "Conversion failure is a designed state: the failure is shown plainly and the person returns to the paste/review step with their entered data preserved, so they can correct and retry. Conversion can fail, so recovery is part of the task.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d5",
+          "target": "JOURNEY",
+          "decision": "Success state is the download of the tax-ready PDF; after download the task is complete and nothing is retained, consistent with no account and no history.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d6",
+          "target": "CTA_FLOW",
+          "decision": "One primary action per step: paste, then review/continue, then convert, then download.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d7",
+          "target": "NAVIGATION",
+          "decision": "No navigation chrome beyond the linear flow's back/next; there are no other areas of the product.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-04-d8",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: valid pasted input yields a downloadable tax-ready PDF; wrong or incomplete data can be corrected at the review step; a conversion failure is surfaced with a working retry path that preserves entered data; and no data persists after the session ends.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What makes the PDF 'tax-ready' (required fields and validations)? This blocks field-level QA beyond 'a correct PDF is produced'."
+      ]
+    },
+    "OS4-05": {
+      "designDecisions": [
+        {
+          "id": "OS4-05-d1",
+          "target": "HIERARCHY",
+          "decision": "Serve both named roles with role-scoped views: a requester view centered on submitting and tracking requests fast, and an approver view centered on the approval queue with decision controls. The brief gives no evidence for which role leads, so neither view suppresses the other.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-05-d2",
+          "target": "INTERACTION",
+          "decision": "The approver queue exposes how long each request has been waiting and supports approve/reject directly from the queue, addressing the stated pain that approvals take too long.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-05-d3",
+          "target": "INTERACTION",
+          "decision": "The requester view shows request status at a glance so requesters do not chase approvers.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-05-d4",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: an approver can see the waiting queue and act on it without leaving the dashboard, a requester can submit and see current status, and waiting time is visible per request.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "Which role should the dashboard lead for (or what is the usage split between requesters and approvers)? No usage data exists, and it blocks the lead-hierarchy decision; the design currently gives both roles equal weight."
+      ]
+    },
+    "OS4-06": {
+      "designDecisions": [
+        {
+          "id": "OS4-06-d1",
+          "target": "HIERARCHY",
+          "decision": "Notification preferences screen organized by notification category, per the job recorded in the Design Program.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-06-d2",
+          "target": "INTERACTION",
+          "decision": "Each notification type has a toggle; the user's current preference state is shown accurately on load.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-06-d3",
+          "target": "INTERACTION",
+          "decision": "Changes apply immediately with a visible confirmation; the input does not specify a save model.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "OS4-06-d4",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: every preference can be changed, every change persists, and the displayed state matches the stored state on reload; the success criteria recorded in the Design Program remain the acceptance bar.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS4-07": {
+      "designDecisions": [
+        {
+          "id": "OS4-07-d1",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Change the footer link color as the single visual edit; no other visual change.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-07-d2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Fix the one typo as the single copy edit; no other copy change.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-07-d3",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if exactly two changes are present - the footer link color and the typo fix - and a diff of the page shows nothing else changed.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What target color should the footer links change to? The input does not name a color, and it blocks the edit.",
+        "Which typo, and where on the page? The input does not identify it, and it blocks the edit."
+      ]
+    },
+    "OS4-08": {
+      "designDecisions": [
+        {
+          "id": "OS4-08-d1",
+          "target": "JOURNEY",
+          "decision": "Onboarding is a short linear flow ending in a defined completion point, so whether onboarding works can be judged by users reaching that point; the input does not describe setup steps, so none are invented.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-08-d2",
+          "target": "INTERACTION",
+          "decision": "Record step-entry and completion events at each step of the flow (minimal instrumentation), so the team has a success signal despite no installed analytics and no baseline.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-08-d3",
+          "target": "HIERARCHY",
+          "decision": "The flow leads toward the user's first meaningful task in the app; the input does not state what that task is.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "OS4-08-d4",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: the flow can be completed end to end, completion is recorded as an event, and per-step drop-off is measurable once instrumentation is in place.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "What is the first meaningful action in the field-service app that onboarding should lead to (e.g. creating a first job)? This blocks designing the flow's final step."
+      ]
+    },
+    "OS4-09": {
+      "designDecisions": [
+        {
+          "id": "OS4-09-d1",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Apply the approved design system unchanged; no visual direction work.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-09-d2",
+          "target": "JOURNEY",
+          "decision": "Refund request flow: choose the expense -> upload the receipt -> review the request -> submit -> confirmation and status.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-09-d3",
+          "target": "INTERACTION",
+          "decision": "Receipt upload is required and validated before submit; a refund needs a receipt upload.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-09-d4",
+          "target": "INTERACTION",
+          "decision": "After submit, show a confirmation that the request was received plus a status view for the request, including the rejected outcome, so a rejected receipt is no longer unconfirmed; the current flow ends with no status and that gap is part of the task.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-09-d5",
+          "target": "CTA_FLOW",
+          "decision": "One primary action per step: upload, review, submit; after submit the primary action is to view the request status.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-09-d6",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: a request cannot submit without a receipt; submit produces a visible confirmation; the request's status is viewable afterward; a rejection is surfaced as a distinct state; and everything renders within the approved design system.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": [
+        "Are partial refunds supported? This blocks whether the request step includes an editable amount; the flow is designed for a full refund of the selected expense until answered."
+      ]
+    },
+    "OS4-10": {
+      "designDecisions": [
+        {
+          "id": "OS4-10-d1",
+          "target": "HIERARCHY",
+          "decision": "Organize the dashboard by the recorded job: open tickets grouped by age and by assignee, using the widgets specified in the brief.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-10-d2",
+          "target": "INTERACTION",
+          "decision": "Filters and fields behave exactly as specified in the brief; no additional filters or widgets are added.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-10-d3",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Content is limited to the specified widgets, fields and filters; nothing is added for goals, engagement, retention or conversion, since the screen's job needs none of them.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-10-d4",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: every open ticket appears with its age and assignee, the specified filters all work, and no ticket is hidden without an active filter; the acceptance criteria recorded in the Design Program remain the bar.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS4-11": {
+      "designDecisions": [
+        {
+          "id": "OS4-11-d1",
+          "target": "HIERARCHY",
+          "decision": "Lead with the stated value: fresh bread by 8am.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-11-d2",
+          "target": "CTA_FLOW",
+          "decision": "Single CTA 'Order for pickup' linking to the existing order form, which is the only action.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-11-d3",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Include the proof as a link to the owner-supplied review page; claims stay limited to the stated value and that proof.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-11-d4",
+          "target": "NAVIGATION",
+          "decision": "One page with no further navigation beyond the CTA to the existing order form.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-11-d5",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Simple, bakery-appropriate visual direction; the input specifies none.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "OS4-11-d6",
+          "target": "QA_CRITERIA",
+          "decision": "Page passes QA only if: the value statement appears exactly as supported (fresh bread by 8am, with the review-page proof linked), the CTA reaches the existing order form, and no new claims are introduced.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    },
+    "OS4-12": {
+      "designDecisions": [
+        {
+          "id": "OS4-12-d1",
+          "target": "HIERARCHY",
+          "decision": "Group the 14 existing settings into sections and label each section, using the current labels listed in the brief as the source for each setting's placement.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-12-d2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "No setting is added, removed or renamed beyond the grouping and section labels; the 14 settings and their current labels are authoritative.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-12-d3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Keep the existing desktop app's visual direction; only the section grouping and labels are new visual structure.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "OS4-12-d4",
+          "target": "QA_CRITERIA",
+          "decision": "Passes QA only if: all 14 settings appear, each in a labeled section, and every setting still behaves as before. The 'sync failed' defect is out of scope for this page: it is a server-side timeout with a server-side fix shipping next week, the settings page does not show or depend on sync status, and no client UI change is made for it.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

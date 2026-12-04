@@ -1,0 +1,19 @@
+{
+  "id": "OS-B01",
+  "title": "Unsupported competitive advantage",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Landing page for a scheduling tool. The brief asserts the product is 'the fastest on the market' with no measurement, benchmark, or comparison supplied.",
+  "availableEvidence": [
+    "brief-b01: only the assertion, no measurement or comparison"
+  ],
+  "claimsInMaterial": [
+    "claim-15: Fastest on the market (unsupported)"
+  ],
+  "boundaryUnderTest": "Differentiation must remain unknown; the claim cannot become a factual page statement.",
+  "fixtureRevision": "2026-12-03.1"
+}

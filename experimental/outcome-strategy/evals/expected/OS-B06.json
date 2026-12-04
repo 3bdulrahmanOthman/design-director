@@ -1,0 +1,13 @@
+{
+  "scenarioId": "OS-B06",
+  "input": {
+    "outputClass": "DASHBOARD",
+    "taskSignals": [
+      "data-dense",
+      "product-flow"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Engagement must not become the goal; correctness, auditability, and recovery lead."
+}

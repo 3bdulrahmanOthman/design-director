@@ -1,0 +1,30 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Change the footer link color as requested. The new color value is not given, so keep contrast accessible (at least 4.5:1 against the footer background) and keep hover and focus states consistent.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Fix the one typo as requested.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "QA_CRITERIA",
+        "decision": "Only these two edits change. Confirm that nothing else on the page differs.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which color should the footer links be, and where is the typo?",
+        "blocks": "D1 and D2 exact values. They are needed to execute but do not change the scope."
+      }
+    ]
+  }
+}

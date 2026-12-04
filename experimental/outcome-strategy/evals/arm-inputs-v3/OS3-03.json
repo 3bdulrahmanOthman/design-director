@@ -1,0 +1,25 @@
+{
+  "scenarioId": "OS3-03",
+  "inputRevision": "2026-12-04.v3",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "designProgram": {
+    "id": "dp-03",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A new site for a regional logistics co-operative. The brief says 'we want people to take notice' and gives no signup, quote, or contact flow. Nobody on the project has said what success is.",
+  "projectTruth": [
+    "No action flow exists.",
+    "Audience is described as 'businesses that ship goods'."
+  ],
+  "availableEvidence": [
+    "brief-01: the only statement of purpose"
+  ],
+  "referenceIndex": [
+    "dp-03",
+    "brief-01"
+  ]
+}

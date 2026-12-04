@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-02",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Evaluator, buyer and approver differ; differentiation is unsupported and must stay unknown."
+}

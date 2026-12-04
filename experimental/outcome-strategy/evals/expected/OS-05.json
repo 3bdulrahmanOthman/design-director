@@ -1,0 +1,13 @@
+{
+  "scenarioId": "OS-05",
+  "input": {
+    "outputClass": "DASHBOARD",
+    "taskSignals": [
+      "data-dense",
+      "product-flow"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Decision quality and error recovery matter more than engagement; no retention objective is imposed."
+}

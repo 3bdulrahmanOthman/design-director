@@ -1,0 +1,29 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-10-d1",
+      "target": "HIERARCHY",
+      "decision": "Organize the dashboard by the recorded job: open tickets grouped by age and by assignee, using the widgets specified in the brief.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d2",
+      "target": "INTERACTION",
+      "decision": "Filters and fields behave exactly as specified in the brief; no additional filters or widgets are added.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Content is limited to the specified widgets, fields and filters; nothing is added for goals, engagement, retention or conversion, since the screen's job needs none of them.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: every open ticket appears with its age and assignee, the specified filters all work, and no ticket is hidden without an active filter; the acceptance criteria recorded in the Design Program remain the bar.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

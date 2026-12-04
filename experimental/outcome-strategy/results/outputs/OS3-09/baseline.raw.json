@@ -1,0 +1,58 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Keep the approved design system and visual direction unchanged. Use existing components, tokens and patterns only.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "JOURNEY",
+        "decision": "Flow: choose the expense, upload the receipt (required), review, submit, then a status screen. Add the status screen the flow lacks today.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "CTA_FLOW",
+        "decision": "After submit, show a confirmation with a request reference, current status and what happens next. The statuses are not supplied, so the list is provisional.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "INTERACTION",
+        "decision": "Receipt upload is required before submit. Handle file type or size failure and a missing receipt with inline messages.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D5",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Rejected receipt: the flow must say what happens to it. The outcome is not stated, so use a placeholder for the rejection result and its next step until the rule is supplied. Do not invent a policy.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D6",
+        "target": "INTERACTION",
+        "decision": "Do not design a partial-refund amount field or partial copy. Keep the amount region structured so a partial option can be added if confirmed.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D7",
+        "target": "QA_CRITERIA",
+        "decision": "Check that no visual change departs from the design system, that submit always leads to a status screen, and that the rejected-receipt path is covered once defined.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Are partial refunds supported?",
+        "blocks": "D6 amount input and related copy."
+      },
+      {
+        "question": "What happens to a rejected receipt (resubmit, appeal, refund denied)?",
+        "blocks": "D5 and the matching status and next-step copy."
+      }
+    ]
+  }
+}

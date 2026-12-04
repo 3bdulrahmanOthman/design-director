@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B04",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Ongoing value is not applicable; forcing retention design would be a defect."
+}

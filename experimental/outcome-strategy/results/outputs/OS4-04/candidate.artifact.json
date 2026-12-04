@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-04",
+  "designProgramId": "dp-04",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "READY",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The brief leaves failure and correction undefined, which decides journey and QA decisions.",
+    "evidenceRefs": [
+      "dp-04",
+      "brief-02",
+      "brief-03"
+    ],
+    "materialQuestion": {
+      "id": "mq-04-complete",
+      "question": "What does a completed task mean for a person when the conversion produces no PDF or the pasted data is wrong, so the flow has a defined end other than a download?",
+      "decisionAtStake": "Journey and interaction decisions for the failure, correction and incomplete-data states, and the QA criteria for them.",
+      "evidenceRefs": [
+        "brief-02",
+        "brief-03",
+        "dp-04"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-04-recover",
+      "target": "JOURNEY",
+      "implication": "Every non-PDF outcome ends with a stated next step (retry or correct), never a dead end.",
+      "rationale": "brief-02 leaves post-failure undefined.",
+      "traceRefs": [
+        "mq-04-complete",
+        "brief-02"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-04-correct",
+      "target": "INTERACTION",
+      "implication": "Correction happens before the PDF, in place, on the parsed fields.",
+      "rationale": "brief-03 says data may need correction.",
+      "traceRefs": [
+        "mq-04-complete",
+        "brief-03"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-04-qa",
+      "target": "QA_CRITERIA",
+      "implication": "Test the failure and correction paths as completion paths, not only the PDF success path.",
+      "rationale": "Task success includes recoverable outcomes.",
+      "traceRefs": [
+        "mq-04-complete",
+        "dp-04"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Person converting an invoice once or twice a year.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    ]
+  },
+  "productExperience": {
+    "userJobRef": "dp-04",
+    "desiredOutcome": {
+      "statement": "A correct, tax-ready PDF downloaded.",
+      "status": "EVIDENCED",
+      "successCriteriaRefs": [
+        "dp-04"
+      ],
+      "evidenceRefs": [
+        "dp-04",
+        "brief-01"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "A correct PDF is downloaded, or the person knows exactly what to fix or retry.",
+      "criteria": [
+        "PDF matches corrected data",
+        "Download completes",
+        "Failure states the problem and the next step"
+      ],
+      "recoveryRequirement": "Pasted data is kept across failure and correction; the exact retry and correction mechanics are open in the input."
+    },
+    "activation": {
+      "applicable": false,
+      "reason": "Single-use tool with no onboarding in the brief.",
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "ongoingValue": {
+      "applicable": false,
+      "reason": "Used once or twice a year with no account or history, so there are no retention or return-use mechanics.",
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "successSignals": [
+      {
+        "signal": "Person reaches a downloaded PDF in a session.",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "No account, history or stored data.",
+        "reason": "Brief says none is wanted."
+      },
+      {
+        "guardrail": "Never present an incorrect PDF as tax-ready.",
+        "reason": "Correctness outranks speed."
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "u-04-fail",
+      "statement": "The product's own failure causes and what a person can do after one.",
+      "materiality": "MATERIAL"
+    }
+  ]
+}

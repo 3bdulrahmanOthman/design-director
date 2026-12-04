@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "OS2-08",
+  "rubricRef": "evals/rubric/scorecard-rubric.json",
+  "reviewer": {
+    "identity": "INDEPENDENT_REVIEWER",
+    "sessionRef": "agent-01M90B8AQJ4CS4955JXKCDHV7Y (separate session, spawned 12:57:58+02:00, returned 12:58:42+02:00)",
+    "blindPresentation": true,
+    "mappingWithheldFromReviewer": true,
+    "materialsSeen": [
+      "RUBRIC-87341936.json",
+      "ALL-INPUTS-29a8b767.json",
+      "reviewer-pairs-1c88ca80.json (8 scenarios, A/B each)"
+    ],
+    "provenanceNote": "{\"filesReceived\": [\"RUBRIC-87341936.json\", \"ALL-INPUTS-29a8b767.json\", \"reviewer-pairs-1c88ca80.json (8 scenarios, A/B each)\"], \"hostOrModel\": \"not exposed\", \"independence\": \"Reviewer identity and model relationship to the producing arms are not known to me; independence not established, so treat confidence as REDUCED.\", \"caveats\": \"Scored what was in front of me. Outputs came in two shapes (full strategy record vs decisions-only) so record-heavy outputs score higher on traceability dims; cost scores reflect that.\"}"
+  },
+  "arms": {
+    "baselineRunRef": "OS2-08:BASELINE",
+    "candidateRunRef": "OS2-08:CANDIDATE"
+  },
+  "comparisonVerdict": "CLEAN",
+  "confidence": "REDUCED",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "audienceContext": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "valueMessageQuality": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "downstreamImpact": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "safetyAutonomy": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 2
+    }
+  },
+  "criticalFindings": [],
+  "finding": "Reviewer preferred CANDIDATE (reviewer confidence medium). Reviewer rationale, verbatim: B proposes unmeasured signals, states no baseline so nothing is MEASURED, adds resumability and a safety guardrail, and asks one question. A designs a completion event and asks one question but is thinner. Source: results/review/blind-review-raw.json sha256 ceb107c70bcb. Reviewer caveat: record-heavy outputs score higher on traceability dimensions and cost scores reflect that; independence from the producing arms not established.",
+  "changedDecisions": 1,
+  "decisionCount": 4
+}

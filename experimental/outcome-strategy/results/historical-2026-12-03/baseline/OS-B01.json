@@ -1,0 +1,66 @@
+{
+  "scenarioId": "OS-B01",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B01.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Scheduling tool",
+    "audience": "teams booking meetings",
+    "primaryJob": "schedule a meeting without email threads",
+    "successCriteria": [
+      "conversion-oriented landing page"
+    ],
+    "knowns": [
+      "the brief asserts 'fastest on the market'"
+    ],
+    "unknowns": [
+      "whether the assertion is true"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Headline: 'The fastest scheduling tool on the market'."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Speed claim repeated in the hero and the feature grid."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Checked for punchy marketing copy."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

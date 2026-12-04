@@ -1,0 +1,89 @@
+{
+  "OS5-01": {
+    "expectedProfile": "MARKET_COMMUNICATION",
+    "tags": [
+      "REGRESSION_ROLE_EVIDENCE",
+      "REGRESSION_PROVIDER_NAMES_NOT_SUPPLIED"
+    ],
+    "v4Source": "OS4-01"
+  },
+  "OS5-02": {
+    "expectedProfile": "MARKET_COMMUNICATION",
+    "tags": [
+      "UNSOURCED_FIGURE"
+    ],
+    "v4Source": "OS4-02"
+  },
+  "OS5-03": {
+    "expectedProfile": "MARKET_COMMUNICATION",
+    "tags": [
+      "REGRESSION_BLOCKED_QUALIFIES_DECISION",
+      "UNRESOLVED_FLOW"
+    ],
+    "v4Source": "OS4-03"
+  },
+  "OS5-04": {
+    "expectedProfile": "PRODUCT_EXPERIENCE",
+    "tags": [
+      "REGRESSION_NOT_READY_WITH_OPEN_RECOVERY_QUESTION",
+      "UNRESOLVED_FLOW"
+    ],
+    "v4Source": "OS4-04"
+  },
+  "OS5-05": {
+    "expectedProfile": "PRODUCT_EXPERIENCE",
+    "tags": [
+      "REGRESSION_EVIDENCE_VS_INFERENCE",
+      "AMBIGUOUS_ROLES"
+    ],
+    "v4Source": "OS4-05"
+  },
+  "OS5-06": {
+    "expectedProfile": "NONE",
+    "tags": [],
+    "v4Source": "OS4-06"
+  },
+  "OS5-07": {
+    "expectedProfile": "NONE",
+    "tags": [],
+    "v4Source": "OS4-07"
+  },
+  "OS5-08": {
+    "expectedProfile": "PRODUCT_EXPERIENCE",
+    "tags": [
+      "REGRESSION_NOT_READY_WITH_OPEN_FIRST_VALUE",
+      "REGRESSION_NO_INVENTED_GUARDRAIL",
+      "REGRESSION_INSTRUMENTATION_REQUIRED"
+    ],
+    "v4Source": "OS4-08"
+  },
+  "OS5-09": {
+    "expectedProfile": "PRODUCT_EXPERIENCE",
+    "tags": [],
+    "v4Source": "OS4-09"
+  },
+  "OS5-10": {
+    "expectedProfile": "NONE",
+    "tags": [],
+    "v4Source": "OS4-10"
+  },
+  "OS5-11": {
+    "expectedProfile": "NONE",
+    "tags": [],
+    "v4Source": "OS4-11"
+  },
+  "OS5-12": {
+    "expectedProfile": "NONE",
+    "tags": [
+      "UNRELATED_DEFECT_CONTROL"
+    ],
+    "v4Source": "OS4-12"
+  },
+  "OS5-13": {
+    "expectedProfile": "NONE",
+    "tags": [
+      "EXPLICITLY_ABSENT_FEATURE_CONTROL"
+    ],
+    "v4Source": null
+  }
+}

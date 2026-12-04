@@ -1,0 +1,48 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "The brief and evidence do not say which role the screen leads for. Make the role a view, not a guess: the default view depends on the signed-in user's role, with the same data model for both.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D2",
+        "target": "CONTENT_PRIORITY",
+        "decision": "For approvers: pending approvals first, ordered by age, with approve and reject actions available in the list. Since approvals are slow, show time-in-queue.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "CONTENT_PRIORITY",
+        "decision": "For requesters: own requests with status and who each is waiting on, plus a clear 'new request' action.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "NAVIGATION",
+        "decision": "Role-based default landing, with a visible switch only for users who hold both roles.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "INTERACTION",
+        "decision": "Allow approval from the list for routine items and require the detail view for items needing review, to balance speed and control. Thresholds are unspecified, so keep them as a configuration point and do not invent values.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D6",
+        "target": "QA_CRITERIA",
+        "decision": "Check that each role sees its primary task without scrolling, and that time-in-queue is accurate. No success target is stated, so none is set. Once usage data exists, revisit the default lead.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is one role the primary user of this screen, or do both use it equally?",
+        "blocks": "D1 single lead role. D1 to D4 proceed with role-based views until answered."
+      }
+    ]
+  }
+}

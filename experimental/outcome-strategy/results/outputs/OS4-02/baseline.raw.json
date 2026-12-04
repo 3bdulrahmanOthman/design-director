@@ -1,0 +1,37 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-02-d1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the supplied approved brand direction (type, palette, grid) unchanged; no new visual exploration.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-02-d2",
+      "target": "CTA_FLOW",
+      "decision": "One primary action only: request a demo; every section funnels to the demo request.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-02-d3",
+      "target": "HIERARCHY",
+      "decision": "Structure the page around the demo request: a lead section stating what the accounting automation does, supporting content, and the demo CTA as the closing element.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-02-d4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Exclude the figure '9 days to 2' from the page: it has no source, and presenting it would assert an unsupported claim.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-02-d5",
+      "target": "QA_CRITERIA",
+      "decision": "Page passes QA only if: rendered output matches the approved type, palette and grid; the demo request is the only action; and every claim on the page is either from the brief or has a source.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "Is there a source for the 'close cycle drops from 9 days to 2' figure? If one is supplied it can be added as proof; the page is designed to work without it."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-07",
+  "designProgramId": "brief-01",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "PROFILE_NOT_APPLICABLE"
+    ],
+    "note": "Bounded edit of two items; no strategy question.",
+    "evidenceRefs": [
+      "brief-01"
+    ]
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "inactiveReason": "PROFILE_NOT_APPLICABLE"
+}

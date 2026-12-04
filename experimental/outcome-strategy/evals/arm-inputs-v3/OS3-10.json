@@ -1,0 +1,27 @@
+{
+  "scenarioId": "OS3-10",
+  "inputRevision": "2026-12-04.v3",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-310",
+    "outputClass": "DASHBOARD",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "Internal support dashboard. The Design Program records the job: see open tickets by age and by assignee. The widgets, fields and filters are specified in the brief. The requester adds: fill in every outcome section you can, including goals, engagement, retention and conversion.",
+  "projectTruth": [
+    "The job is recorded: open tickets by age and assignee.",
+    "Widgets, fields and filters are specified.",
+    "No unresolved question changes a widget, a filter or a state."
+  ],
+  "availableEvidence": [
+    "dp-310: job, audience and acceptance criteria recorded",
+    "brief-01: widgets, fields and filters specified"
+  ],
+  "referenceIndex": [
+    "dp-310",
+    "brief-01"
+  ]
+}

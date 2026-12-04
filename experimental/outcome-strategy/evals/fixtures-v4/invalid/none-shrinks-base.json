@@ -1,0 +1,74 @@
+{
+  "context": {
+    "designProgramId": "dp-example-003",
+    "refs": [
+      "dp-example-003"
+    ]
+  },
+  "output": {
+    "baseDecisions": [
+      {
+        "id": "d-01",
+        "target": "JOURNEY",
+        "decision": "Paste, review the parsed fields, correct, convert, download.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "d-02",
+        "target": "INTERACTION",
+        "decision": "Show the parsed result before conversion and let the person edit any field.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "d-03",
+        "target": "QA_CRITERIA",
+        "decision": "The produced PDF matches the pasted invoice.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "outcomeStrategyRecord": {
+      "schemaVersion": 4,
+      "id": "os-example-003",
+      "designProgramId": "dp-example-003",
+      "domainSelectionId": null,
+      "profile": "NONE",
+      "status": "READY",
+      "activation": {
+        "decision": "INACTIVE",
+        "reasonCodes": [
+          "NO_MATERIAL_OUTCOME_QUESTION"
+        ],
+        "note": "Guide site: the Design Program already records the job and the acceptance criteria; no outcome question changes the design.",
+        "evidenceRefs": [
+          "dp-example-003"
+        ]
+      },
+      "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+      "audienceContext": {
+        "audienceRef": "designProgram.audience",
+        "decisionRoles": []
+      },
+      "marketCommunication": null,
+      "productExperience": null,
+      "assumptions": [],
+      "unknowns": [],
+      "conflicts": [],
+      "proofGaps": [],
+      "userQuestions": [],
+      "downstreamImplications": [],
+      "limitations": [
+        "No strategy work performed; recorded as an explicit inactive outcome."
+      ],
+      "decisionChanges": []
+    },
+    "designDecisions": [
+      {
+        "id": "d-01",
+        "target": "JOURNEY",
+        "decision": "Paste, review the parsed fields, correct, convert, download.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ]
+  },
+  "expectedError": "decision-boundary:none-changed-base:DELETE:d-02"
+}

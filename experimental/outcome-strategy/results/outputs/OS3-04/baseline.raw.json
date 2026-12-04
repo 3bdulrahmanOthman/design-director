@@ -1,0 +1,49 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "One screen centred on the job: a paste area for the invoice, a clear primary action to generate, and the PDF result with a Download action.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "JOURNEY",
+        "decision": "Linear path: paste, review the parsed result, generate, download. No account, no login, no saved history, no dashboard.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "INTERACTION",
+        "decision": "Show the parsed fields beside the source before generation so the user can correct them. Success is a correct PDF, so correctness checking is part of the flow.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Explain the tool and the data handling in minimal text. Do not claim that data is deleted or not stored; no fact is supplied about that.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "INTERACTION",
+        "decision": "Design for a once-or-twice-a-year user: plain labels, no jargon, no onboarding tour, no required setup.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D6",
+        "target": "INTERACTION",
+        "decision": "Include states for unparseable invoices, missing required tax fields and generation failure, each with a specific fix instruction.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D7",
+        "target": "QA_CRITERIA",
+        "decision": "A user who has never seen the tool can go from paste to a downloaded PDF without an account. The generated PDF fields match the pasted invoice values.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": []
+  }
+}

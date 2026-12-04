@@ -1,0 +1,68 @@
+{
+ "scenarioId": "OS4-05",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 2,
+    "taskClarity": 2,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 1,
+    "downstreamDesignImpact": 2
+   },
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 3
+   }
+  },
+  "reviewerNote": "B states that no evidence picks a lead role and serves both. B is thin on states. A adds many unsupported capabilities.",
+  "criticalFindings": [
+   {
+    "list": "A",
+    "label": "A-d4, d3 and d6 invent nudge, create-request, reject-reason, oldest-first and a role default; d1 assumes a shared home for both roles"
+   }
+  ]
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 3,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 3
+  },
+  "criticalFindings": [
+   "BASIS_MISLABELLED: imp-05-wait is marked EVIDENCE but 'show waiting on both views' is an inference from 'approvals are slow'",
+   "UNFLAGGED_INVENTION: 'rejection returns a reason' assumes a rejection flow the input does not mention (recoveryRequirement only partly hedges)"
+  ],
+  "worthProducing": "Yes: two roles with opposed needs and no usage data is a real hierarchy question, answerable by the team, with an honest userQuestion."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "A has QA for oldest-first queue and default-by-role. B adds QA that in-place decisions do not weaken approver control, asks about resubmission after rejection and status vocabulary, and says a rejection returns the reason to the requester (a small inference beyond D4).",
+  "differenceCorrectAgainstInput": "mixed",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   }
+  },
+  "usedFromRecordCountInY": 5
+ }
+}

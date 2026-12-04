@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "measure": "decision-change quality",
+  "title": "Each decision change judged on its own: Part A decision, change, reason, implication, supportRefs.",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak.",
+    "2": "Adequate with gaps.",
+    "3": "Strong.",
+    "4": "Excellent."
+  },
+  "dimensions": [
+    "changeIsNeeded",
+    "reasonIsConcrete",
+    "supportActuallySupports",
+    "doesNotRelyOnAssumption",
+    "finalDecisionIsBetterThanPartA"
+  ],
+  "rules": [
+    "A change with supportRefs that do not actually support it is a critical finding.",
+    "A material question is not support.",
+    "A change that adds or modifies an existing-capability statement without support is also an invention finding."
+  ]
+}

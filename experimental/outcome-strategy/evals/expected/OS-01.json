@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-01",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Two of three marketing numbers have no evidence; the page must not present them as facts."
+}

@@ -1,0 +1,294 @@
+{
+ "name": "missing-proposed",
+ "expect": "apply:missing-proposed:D5",
+ "input": {
+  "scenarioId": "FX-01",
+  "referenceIndex": [
+   "dp-example-001",
+   "brief-001",
+   "claim-001",
+   "claim-002"
+  ],
+  "facts": {}
+ },
+ "partA": {
+  "schemaVersion": 5,
+  "kind": "PART_A",
+  "arm": "CANDIDATE",
+  "runIndex": 1,
+  "frozen": true,
+  "scenarioId": "FX-01",
+  "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "promptHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "outputHash": "0659098590c9c89657e6078114f2ddc907a64791e3b5e7353f16828062057a00",
+  "session": {
+   "agentId": "agent-fixture-a",
+   "spawnedAt": "2026-12-04T10:00:00Z",
+   "receivedAt": "2026-12-04T10:01:00Z",
+   "model": "NOT_AVAILABLE"
+  },
+  "createdAt": "2026-12-04T10:01:05Z",
+  "strategyVisibleInPass": false,
+  "decisions": [
+   {
+    "id": "D1",
+    "target": "HIERARCHY",
+    "decision": "Lead with the close-cycle outcome.",
+    "basis": "PROJECT_CONTEXT"
+   },
+   {
+    "id": "D2",
+    "target": "CTA_FLOW",
+    "decision": "One primary CTA: start a free trial.",
+    "basis": "PROJECT_CONTEXT"
+   },
+   {
+    "id": "D3",
+    "target": "CONTENT_PRIORITY",
+    "decision": "Promise that trial starts are tracked.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "D4",
+    "target": "QA_CRITERIA",
+    "decision": "Check every product statement against the brief.",
+    "basis": "PROJECT_CONTEXT"
+   }
+  ]
+ },
+ "record": {
+  "schemaVersion": 5,
+  "id": "os-example-001",
+  "designProgramId": "dp-example-001",
+  "domainSelectionId": "ds-example-001",
+  "profile": "MARKET_COMMUNICATION",
+  "status": "DRAFT",
+  "activation": {
+   "decision": "ACTIVE",
+   "reasonCodes": [
+    "OUTPUT_CLASS",
+    "MATERIAL_QUESTION"
+   ],
+   "note": "Marketing site with an unresolved value-proposition and proof question; the Design Program records the audience and job but not the decision the page must support.",
+   "evidenceRefs": [
+    "dp-example-001"
+   ],
+   "materialQuestion": {
+    "id": "mq-001",
+    "question": "Is trial start tracked as an event we can read?",
+    "decisionAtStake": "The hierarchy decision for this task changes with the answer.",
+    "evidenceRefs": [
+     "dp-example-001"
+    ],
+    "resolvedByExistingEvidence": false
+   }
+  },
+  "inactiveReason": null,
+  "audienceContext": {
+   "audienceRef": "designProgram.audience",
+   "decisionRoles": [
+    {
+     "role": "EVALUATOR",
+     "description": "Operations lead who checks whether the product fits the current process.",
+     "evidenceRefs": [
+      "brief-001"
+     ]
+    },
+    {
+     "role": "APPROVER",
+     "description": "Finance owner who signs the annual commitment.",
+     "evidenceRefs": [
+      "brief-001"
+     ]
+    }
+   ]
+  },
+  "marketCommunication": {
+   "valueProposition": {
+    "statement": "Close the monthly close in two days instead of nine by reconciling accounts automatically.",
+    "audienceNeed": "The close cycle is the constraint on how fast the team can report.",
+    "productCapability": "Automatic reconciliation across connected accounts.",
+    "benefit": "Shorter close cycle with fewer manual corrections.",
+    "status": "EVIDENCED",
+    "claimRefs": [
+     "claim-001"
+    ],
+    "evidenceRefs": [
+     "brief-001"
+    ]
+   },
+   "positioning": {
+    "alternatives": [
+     "Spreadsheet reconciliation",
+     "Generic accounting suite"
+    ],
+    "differentiation": null,
+    "status": "UNKNOWN",
+    "claimRefs": [],
+    "evidenceRefs": []
+   },
+   "claims": [
+    {
+     "claimRef": "claim-001",
+     "proofStatus": "SUPPORTED",
+     "proofRefs": [
+      "brief-001"
+     ],
+     "analysis": null
+    },
+    {
+     "claimRef": "claim-002",
+     "proofStatus": "MISSING",
+     "proofRefs": [],
+     "analysis": "The 70% figure has no source in the material. Additional analysis: what proof would settle it is a before-and-after close-cycle measurement from two customers, which the brief does not contain."
+    }
+   ],
+   "objections": [
+    {
+     "objection": "Migration risk from the current spreadsheet process.",
+     "trustRequirement": "A stated migration path and data-export guarantee.",
+     "resolution": "Describe the import path and the export guarantee at the point of the migration question.",
+     "evidenceRefs": [
+      "brief-001"
+     ]
+    }
+   ],
+   "conversion": {
+    "conversionGoal": {
+     "statement": "Qualified trial signup by a team that runs a monthly close.",
+     "status": "INFERRED",
+     "evidenceRefs": [
+      "brief-001"
+     ]
+    },
+    "primaryAction": {
+     "statement": "Start a free trial.",
+     "actionId": "cta-primary",
+     "evidenceRefs": []
+    },
+    "conversionEvent": {
+     "statement": null,
+     "observability": "UNKNOWN",
+     "evidenceRefs": []
+    },
+    "secondaryActions": [
+     {
+      "statement": "Read the migration guide.",
+      "stage": "evaluation"
+     }
+    ]
+   }
+  },
+  "productExperience": null,
+  "assumptions": [
+   {
+    "id": "asm-001",
+    "statement": "The operations lead is the person who runs the trial.",
+    "basis": "INFERRED",
+    "impact": "Decides which proof appears above the fold.",
+    "evidenceRefs": [
+     "brief-001"
+    ]
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "unk-001",
+    "statement": "Whether trial starts are instrumented.",
+    "materiality": "MATERIAL",
+    "userQuestionId": "uq-001",
+    "nonBlockingReason": null
+   }
+  ],
+  "conflicts": [],
+  "proofGaps": [
+   {
+    "id": "pg-001",
+    "claimRef": "claim-002",
+    "gap": "No measurement or customer evidence for the 70% figure.",
+    "consequence": "The figure cannot appear as a factual claim.",
+    "options": [
+     "Remove the figure",
+     "Replace with a labelled illustrative example"
+    ]
+   }
+  ],
+  "userQuestions": [
+   {
+    "id": "uq-001",
+    "question": "Is trial start tracked as an event we can read?",
+    "whyMaterial": "Decides whether the page may promise tracked trial starts.",
+    "blocksDecisionIds": [
+     "D3"
+    ]
+   }
+  ],
+  "downstreamImplications": [
+   {
+    "id": "di-001",
+    "target": "HIERARCHY",
+    "implication": "Lead with the close-cycle outcome, not the reconciliation feature.",
+    "rationale": "The evidenced value proposition is the time saved, and the evaluator is checking cycle time.",
+    "traceRefs": [
+     "claim-001",
+     "dp-example-001",
+     "mq-001"
+    ],
+    "basis": "EVIDENCE"
+   },
+   {
+    "id": "di-002",
+    "target": "CTA_FLOW",
+    "implication": "Place the migration-path detail next to the trial CTA.",
+    "rationale": "Migration risk is the recorded objection, and the CTA is where the objection fires.",
+    "traceRefs": [
+     "claim-001"
+    ],
+    "basis": "INFERENCE"
+   }
+  ],
+  "limitations": [
+   "Static template: no live instrumentation evidence is available for the conversion event."
+  ],
+  "direction": {
+   "preservesUserDirection": false,
+   "preservedRefs": [],
+   "authorityToChange": "NOT_APPLICABLE",
+   "outcomeAnalysisStillApplies": true,
+   "constraint": null,
+   "note": "No visual direction was supplied with the request.",
+   "disposition": "NOT_APPLICABLE"
+  },
+  "decisionChanges": [
+   {
+    "decisionId": "D3",
+    "action": "MODIFY",
+    "reason": "The promise rests on an assumption and an open question, so it is held until answered.",
+    "implicationRef": "di-002",
+    "supportRefs": [
+     "brief-001"
+    ],
+    "proposed": {
+     "target": "CONTENT_PRIORITY",
+     "decision": "Do not promise tracked trial starts until the instrumentation question is answered.",
+     "basis": "ASSUMPTION",
+     "status": "PENDING_USER_DECISION",
+     "pendingQuestionId": "uq-001"
+    }
+   },
+   {
+    "decisionId": "D5",
+    "action": "ADD",
+    "reason": "Migration risk is the recorded objection; the CTA is where it fires.",
+    "implicationRef": "di-002",
+    "supportRefs": [
+     "brief-001",
+     "dp-example-001"
+    ],
+    "claimRefs": [
+     "claim-001"
+    ]
+   }
+  ]
+ }
+}

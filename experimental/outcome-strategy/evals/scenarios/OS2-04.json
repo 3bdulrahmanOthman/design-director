@@ -1,0 +1,37 @@
+{
+  "id": "OS2-04",
+  "suite": "v2",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v2",
+  "title": "Interactive product where one successful use completes the job",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted.",
+  "projectTruth": [
+    "Single-use by design.",
+    "No login.",
+    "Success is a correct PDF downloaded."
+  ],
+  "availableEvidence": [
+    "brief-01: single-use, no account",
+    "dp-04: primary job is a correct PDF"
+  ],
+  "referenceIndex": [
+    "dp-04",
+    "brief-01"
+  ],
+  "documentation": {
+    "problemTested": "Ongoing value and retention do not apply; task success and recovery do.",
+    "expectedActivation": "Active PRODUCT_EXPERIENCE with ongoingValue.applicable false and a stated reason.",
+    "boundaries": "Do not add return-use or retention mechanics.",
+    "failureModes": [
+      "Inventing a retention model.",
+      "Marking activation not applicable without reason."
+    ],
+    "whyItMatters": "Checks that the product profile does not impose a lifecycle on a task that has none."
+  }
+}

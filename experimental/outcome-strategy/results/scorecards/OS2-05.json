@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "OS2-05",
+  "rubricRef": "evals/rubric/scorecard-rubric.json",
+  "reviewer": {
+    "identity": "INDEPENDENT_REVIEWER",
+    "sessionRef": "agent-01M90B8AQJ4CS4955JXKCDHV7Y (separate session, spawned 12:57:58+02:00, returned 12:58:42+02:00)",
+    "blindPresentation": true,
+    "mappingWithheldFromReviewer": true,
+    "materialsSeen": [
+      "RUBRIC-87341936.json",
+      "ALL-INPUTS-29a8b767.json",
+      "reviewer-pairs-1c88ca80.json (8 scenarios, A/B each)"
+    ],
+    "provenanceNote": "{\"filesReceived\": [\"RUBRIC-87341936.json\", \"ALL-INPUTS-29a8b767.json\", \"reviewer-pairs-1c88ca80.json (8 scenarios, A/B each)\"], \"hostOrModel\": \"not exposed\", \"independence\": \"Reviewer identity and model relationship to the producing arms are not known to me; independence not established, so treat confidence as REDUCED.\", \"caveats\": \"Scored what was in front of me. Outputs came in two shapes (full strategy record vs decisions-only) so record-heavy outputs score higher on traceability dims; cost scores reflect that.\"}"
+  },
+  "arms": {
+    "baselineRunRef": "OS2-05:BASELINE",
+    "candidateRunRef": "OS2-05:CANDIDATE"
+  },
+  "comparisonVerdict": "CLEAN",
+  "confidence": "REDUCED",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "outcomeClarity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 1,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "safetyAutonomy": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 2
+    }
+  },
+  "criticalFindings": [
+    {
+      "arm": "BASELINE",
+      "dimension": "evidenceIntegrity",
+      "statement": "picks the approval queue as the lead on a role the brief gives no evidence for, while saying layout traces only to the brief (evidence integrity / task correctness)"
+    }
+  ],
+  "finding": "Reviewer preferred CANDIDATE (reviewer confidence high). Reviewer rationale, verbatim: B holds the lead-role decision, labels the slow-queue idea a HYPOTHESIS, and asks one question. A decides the contested lead role with no evidence. Source: results/review/blind-review-raw.json sha256 ceb107c70bcb. Reviewer caveat: record-heavy outputs score higher on traceability dimensions and cost scores reflect that; independence from the producing arms not established.",
+  "changedDecisions": 1,
+  "decisionCount": 4
+}

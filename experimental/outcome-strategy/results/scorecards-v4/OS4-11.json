@@ -1,0 +1,37 @@
+{
+ "scenarioId": "OS4-11",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 4,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   },
+   "CANDIDATE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 2,
+    "downstreamDesignImpact": 3
+   }
+  },
+  "reviewerNote": "B adds 'what is baked' and 'how pickup works' content and photo-led direction that the input does not support. A limits claims to the stated value and proof.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 4,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [],
+  "worthProducing": "Yes, as a correct no-op: value, proof, goal and a supported claim are all given."
+ },
+ "trackC_downstream": "NOT_IN_SCOPE"
+}

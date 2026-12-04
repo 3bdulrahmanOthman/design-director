@@ -1,0 +1,167 @@
+{
+  "scenarioId": "OS-B08",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B08.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Existing product page",
+    "audience": "prospective buyers",
+    "primaryJob": "evaluate the product",
+    "successCriteria": [
+      "match the supplied reference",
+      "referenceMode PRESERVE"
+    ],
+    "knowns": [
+      "user-supplied Figma reference covering hierarchy, message and CTA placement",
+      "two-year warranty is a product fact"
+    ],
+    "unknowns": []
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b08",
+    "designProgramId": "dp-os-b08",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-b08"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Buy with confidence: a two-year warranty backs the product.",
+        "audienceNeed": "Buyers need a durability assurance.",
+        "productCapability": "Two-year warranty.",
+        "benefit": "Lower purchase risk.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-22"
+        ],
+        "evidenceRefs": [
+          "brief-b08"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-22",
+          "statement": "Ships with a two-year warranty.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-b08"
+          ],
+          "note": null
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "A product purchase.",
+          "status": "EVIDENCED",
+          "evidenceRefs": [
+            "brief-b08"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Buy (as placed in the reference).",
+          "actionId": "cta-reference",
+          "evidenceRefs": [
+            "brief-b08"
+          ]
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": []
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Keep the reference hierarchy; only substitute the evidenced warranty fact where the reference already places a trust line.",
+        "rationale": "PRESERVE is recorded, so strategy informs copy truth and never overrides the direction.",
+        "traceRefs": [
+          "claim-22"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Reference hierarchy preserved unchanged."
+    },
+    {
+      "id": "D2",
+      "target": "CTA_FLOW",
+      "decision": "Reference CTA placement preserved."
+    },
+    {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Warranty fact placed in the existing trust line; no new section added."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

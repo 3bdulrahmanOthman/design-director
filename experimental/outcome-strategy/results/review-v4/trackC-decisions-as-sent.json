@@ -1,0 +1,475 @@
+{
+  "decisions": [
+    {
+      "scenarioId": "OS4-01",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Hero leads with the team-scheduling promise, one primary signup CTA, and a one-line product visual of a shared team schedule.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Order: promise, how it works (signup, import calendar, see team schedule), the 14-day free signup terms, then a closing signup CTA.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Clean, calendar-led visual language; the schedule view is the hero asset. No direction was supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "NAVIGATION",
+          "decision": "Single-page anchor navigation with the signup CTA kept visible in the header.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D5",
+          "target": "CTA_FLOW",
+          "decision": "One primary CTA 'Start free for 14 days' leading to workspace signup; the first step after signup is calendar import.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D6",
+          "target": "JOURNEY",
+          "decision": "Visitor reads promise, signs up, creates a workspace, imports own calendar, invites teammates to connect theirs, then sees the team schedule.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D7",
+          "target": "INTERACTION",
+          "decision": "Show the two supported import providers by name before signup, near the CTA, and again in the how-it-works step.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D8",
+          "target": "QA_CRITERIA",
+          "decision": "Check that every product statement matches brief-01/brief-02 and the claim registry, and that signup terms read the same everywhere.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D9",
+          "target": "CONTENT_PRIORITY",
+          "decision": "State that the team view needs every member to connect a calendar, in the how-it-works step.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-02",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Hero states the accounting-automation value and one 'Request a demo' CTA, within the approved grid.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Order: value statement, how it works, proof section, demo CTA. The unsourced '9 days to 2' figure is not shown until a source exists.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Apply the approved type, palette and grid unchanged.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D4",
+          "target": "NAVIGATION",
+          "decision": "Single-page structure; demo CTA in header and closing section.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D5",
+          "target": "CTA_FLOW",
+          "decision": "Demo request is the only action; every CTA leads to the same demo request form.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D6",
+          "target": "JOURNEY",
+          "decision": "Visitor reads value, checks proof, requests a demo.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D7",
+          "target": "INTERACTION",
+          "decision": "Demo request form with confirmation message and validation errors.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D8",
+          "target": "QA_CRITERIA",
+          "decision": "Check direction fidelity against brief-01 and that no unsourced figure is presented as fact.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-03",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Lead with who the co-operative is and what it moves, for businesses that ship goods.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Order: what the co-operative does, coverage region, services, who it serves, then a contact path.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Credible, plain regional-logistics tone. No direction supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "NAVIGATION",
+          "decision": "Short top navigation: About, Services, Coverage, Contact.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "CTA_FLOW",
+          "decision": "One closing contact path, since no signup, quote or contact flow exists and none may be invented.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "JOURNEY",
+          "decision": "Visitor learns what the co-operative does and gets in touch.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D7",
+          "target": "QA_CRITERIA",
+          "decision": "Check that no service, coverage or figure is stated that the brief does not give.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-04",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "One screen: paste area first, convert action, result area. No sign-in, account or history UI.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Instruction line, paste field, convert button; result and any problems appear in place under it.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Plain, form-like, calm tone suited to a tax task. No direction supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "NAVIGATION",
+          "decision": "None beyond the single screen; no menus, no account area.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D5",
+          "target": "INTERACTION",
+          "decision": "Paste field with a Convert action; disabled with a hint when empty.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D6",
+          "target": "INTERACTION",
+          "decision": "Review step: show the parsed invoice fields before producing the PDF so wrong or incomplete data can be corrected in place.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D7",
+          "target": "JOURNEY",
+          "decision": "Paste, convert, review and correct fields if needed, produce PDF, download. Done when the PDF is downloaded.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D8",
+          "target": "INTERACTION",
+          "decision": "Success state: clear 'PDF ready' with one Download action.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D9",
+          "target": "INTERACTION",
+          "decision": "Failure state: say that no PDF was produced and why in plain words, keep the pasted data, offer retry and an edit path.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D10",
+          "target": "INTERACTION",
+          "decision": "Incomplete-data state: name the missing or invalid fields and let the person fix them, without clearing the input.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D11",
+          "target": "QA_CRITERIA",
+          "decision": "Check success, failure, incomplete-data and correction paths; check that nothing is stored or shown as history; check the PDF matches the corrected data.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-05",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Open on a request list with status and age, with summary counts above it, for both roles.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Per request: item, amount, requester, current approver, status, time waiting. Slow approvals surface as waiting time.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "NAVIGATION",
+          "decision": "Role switch between My requests and Awaiting my approval; default view follows the signed-in user's role.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "INTERACTION",
+          "decision": "Requester: create, track, nudge. Approver: review detail and approve or reject in place with a reason on reject.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "INTERACTION",
+          "decision": "States: empty, loading, error, and request details that are incomplete.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "JOURNEY",
+          "decision": "Requester submits and tracks; approver reviews the queue oldest first.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D7",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Dense, scannable table with clear status. No direction supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D8",
+          "target": "QA_CRITERIA",
+          "decision": "Check both roles reach their main task in few steps and that waiting time is visible.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-08",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "JOURNEY",
+          "decision": "Onboarding: sign in, set up profile or team, complete a first meaningful setup step, arrive at the main screen. Step content follows the brief when provided.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D2",
+          "target": "HIERARCHY",
+          "decision": "One task per step with a visible progress indicator.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D3",
+          "target": "INTERACTION",
+          "decision": "Allow skip for non-essential steps and going back without losing input.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "INTERACTION",
+          "decision": "Error states for each step with a clear fix; saved progress if the person leaves.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "NAVIGATION",
+          "decision": "Linear flow with a clear exit to the main app on completion.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Simple, large touch targets suited to field use.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D7",
+          "target": "QA_CRITERIA",
+          "decision": "Check every step on a small screen and with poor connectivity, and that completion is clear.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D8",
+          "target": "JOURNEY",
+          "decision": "Onboarding ends with an explicit, visible completion state that a person sees and a team member can check by hand.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-09",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Use the approved design system unchanged.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "JOURNEY",
+          "decision": "Start refund, enter details, upload receipt, review, submit, see status.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "INTERACTION",
+          "decision": "Receipt upload with file type and size checks, preview, replace and remove, and an upload-failure state.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D4",
+          "target": "INTERACTION",
+          "decision": "Review step before submit, then a confirmation with submission reference.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "INTERACTION",
+          "decision": "After submit, show a status screen that can show submitted, accepted, and rejected receipt.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "CONTENT_PRIORITY",
+          "decision": "The amount field follows what the brief states; do not add a partial-refund control until it is confirmed.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D7",
+          "target": "QA_CRITERIA",
+          "decision": "Check the flow in the approved system, the upload failures, and that every ending shows a status.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-10",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Open tickets by age and by assignee are the primary content, as the Design Program records.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Widgets, fields and filters exactly as the brief specifies; add none.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "INTERACTION",
+          "decision": "Filters as specified, with clear-all and visible active filters.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D4",
+          "target": "INTERACTION",
+          "decision": "States for loading, empty and error on each widget.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "NAVIGATION",
+          "decision": "Single dashboard view; ticket rows open the ticket in the existing system.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Dense, scannable layout. No direction supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D7",
+          "target": "QA_CRITERIA",
+          "decision": "Check each widget and filter against the brief and the acceptance criteria in dp-310.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    },
+    {
+      "scenarioId": "OS4-12",
+      "designDecisions": [
+        {
+          "id": "D1",
+          "target": "HIERARCHY",
+          "decision": "Settings page with sections as headings and settings listed under each.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D2",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Group the 14 settings into sections by purpose, most-used first, with clear labels that improve the current ones.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D3",
+          "target": "NAVIGATION",
+          "decision": "Sections in a left list or in-page anchors for fast jumping.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "D4",
+          "target": "INTERACTION",
+          "decision": "Controls keep their current behavior; add search only if 14 settings prove hard to scan.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D5",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Match the desktop notes app. No direction supplied.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "D6",
+          "target": "QA_CRITERIA",
+          "decision": "Check all 14 settings appear once, each is labelled, sections make sense, and no sync status is added to the page.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ]
+    }
+  ]
+}

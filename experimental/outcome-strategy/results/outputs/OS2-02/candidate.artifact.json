@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "id": "os-02",
+  "designProgramId": "dp-02",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "OUTPUT_CLASS",
+      "TASK_SIGNAL",
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Direction is preserved, but an outcome question remains: what a demo request is for, and how to treat the unsourced figure. Both change content priority and CTA flow."
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-1",
+      "target": "CONTENT_PRIORITY",
+      "implication": "Do not present the 9-to-2-days figure as fact; omit it or label it as unverified until a source is supplied.",
+      "rationale": "claim-01 has no source.",
+      "traceRefs": [
+        "claim-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-2",
+      "target": "CTA_FLOW",
+      "implication": "Keep demo request as the single action; its qualification fields wait on the user's answer about the intended outcome.",
+      "rationale": "Demo request is the only action; the goal behind it is unrecorded.",
+      "traceRefs": [
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-3",
+      "target": "VISUAL_DIRECTION",
+      "implication": "Apply the approved type, palette and grid unchanged, including to any proof or CTA treatment.",
+      "rationale": "User direction is authoritative.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-4",
+      "target": "QA_CRITERIA",
+      "implication": "Review that the preserved direction is intact and that no unsourced number appears as fact.",
+      "rationale": "Direction authority and claim integrity.",
+      "traceRefs": [
+        "brief-01",
+        "claim-01"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Audience is not in the input; audienceRef points at designProgram.audience.",
+    "Whether the figure can be sourced is unknown."
+  ],
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "BUYER",
+        "description": "Accounting-automation buyer who would request a demo.",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "preservesUserDirection": true,
+    "preservedRefs": [
+      "brief-01"
+    ],
+    "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+    "outcomeAnalysisStillApplies": true,
+    "constraint": "Type, palette and grid stay as approved.",
+    "note": "Preservation limits visual change only; outcome analysis still applies."
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "Accounting automation that shortens the close cycle (unproven).",
+      "audienceNeed": "Faster financial close.",
+      "productCapability": "Accounting automation (specific capabilities not supplied).",
+      "benefit": "Shorter close cycle, magnitude unsourced.",
+      "status": "HYPOTHESIS",
+      "claimRefs": [
+        "claim-01"
+      ]
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [
+      {
+        "claimRef": "claim-01",
+        "proofStatus": "MISSING",
+        "analysis": "Needs a named source, customer and period before it can appear as fact."
+      }
+    ],
+    "objections": [
+      {
+        "objection": "Is the claimed improvement real?",
+        "trustRequirement": "A sourced, attributable result.",
+        "resolution": null
+      }
+    ],
+    "conversion": {
+      "conversionGoal": {
+        "statement": null,
+        "status": "UNKNOWN"
+      },
+      "primaryAction": {
+        "statement": "Request a demo.",
+        "actionId": null,
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "conversionEvent": {
+        "statement": null,
+        "observability": "UNKNOWN"
+      }
+    }
+  },
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "un-1",
+      "statement": "What outcome a demo request serves beyond 'more demos' (qualified demo, booked, held, pipeline).",
+      "materiality": "MATERIAL",
+      "question": "Does 'more demos' mean any request, or qualified and attended demos?"
+    },
+    {
+      "id": "un-2",
+      "statement": "Whether demo request is observable.",
+      "materiality": "MATERIAL",
+      "question": null
+    }
+  ],
+  "proofGaps": [
+    {
+      "id": "pg-1",
+      "claimRef": "claim-01",
+      "gap": "No source for 9 days to 2.",
+      "consequence": "Cannot be a headline or stat.",
+      "options": [
+        "Supply source",
+        "Remove figure",
+        "Reword as unquantified benefit"
+      ]
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "Does 'get more demos' mean any demo request, or qualified and attended demos?",
+      "whyMaterial": "Determines how strongly the form qualifies visitors.",
+      "blockedDecision": "Demo form fields and qualification step."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-09:BASELINE",
+  "scenarioId": "OS3-09",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-09.json",
+      "scenarioSha256": "8048a70db76102eb2ced22944810319eb254efc4aedab32fb57a80419055b716",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-09/baseline.raw.json",
+      "sha256": "d0971ea1425d3158312fa9a6776100f3d5e83d2b0c6b4b2e772825336486fc5c",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 2,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "477e90b7d748d55888ea4b62d509f132cd5015bb2f05c22fe3fc7d87f8bb760c"
+        ],
+        "outputTextSha256": "d0971ea1425d3158312fa9a6776100f3d5e83d2b0c6b4b2e772825336486fc5c",
+        "inputTokens": 490,
+        "outputTokens": 579,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.00677,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-309",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the approved design system and visual direction unchanged. Use existing components, tokens and patterns only.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "JOURNEY",
+      "decision": "Flow: choose the expense, upload the receipt (required), review, submit, then a status screen. Add the status screen the flow lacks today.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "After submit, show a confirmation with a request reference, current status and what happens next. The statuses are not supplied, so the list is provisional.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Receipt upload is required before submit. Handle file type or size failure and a missing receipt with inline messages.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Rejected receipt: the flow must say what happens to it. The outcome is not stated, so use a placeholder for the rejection result and its next step until the rule is supplied. Do not invent a policy.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Do not design a partial-refund amount field or partial copy. Keep the amount region structured so a partial option can be added if confirmed.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no visual change departs from the design system, that submit always leads to a status screen, and that the rejected-receipt path is covered once defined.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "scenarioId": "OS5-04",
+  "inputRevision": "2026-12-04.v5",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-04",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted. The intended end state is a correct, tax-ready PDF that the person downloads. The brief does not define what happens when the conversion does not produce one, or when the pasted data is wrong or incomplete.",
+  "projectTruth": [
+    "Single-use by design: used once or twice a year.",
+    "No login, no account, no history, and none is wanted.",
+    "The intended end state is a correct, tax-ready PDF downloaded.",
+    "Conversion of a pasted invoice can fail. What a person can do after a failure is not defined.",
+    "Pasted invoice data may need correction before the PDF is produced. Where and how that happens is not defined.",
+    "A correct PDF alone does not define what completing the task means when conversion fails or the data is wrong."
+  ],
+  "availableEvidence": [
+    "brief-01: single-use, no account",
+    "dp-04: primary job is a correct PDF",
+    "brief-02: conversion can fail; what happens after a failure is not defined",
+    "brief-03: pasted data may need correction before the PDF; how is not defined"
+  ],
+  "referenceIndex": [
+    "dp-04",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ]
+}

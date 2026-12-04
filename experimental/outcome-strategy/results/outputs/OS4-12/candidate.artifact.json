@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-12",
+  "designProgramId": "dp-412",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "NO_MATERIAL_OUTCOME_QUESTION"
+    ],
+    "note": "The sync-failed defect is server-side and the settings page neither shows nor depends on sync status, so it changes no decision.",
+    "evidenceRefs": [
+      "dp-412",
+      "brief-02",
+      "brief-03"
+    ]
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION"
+}

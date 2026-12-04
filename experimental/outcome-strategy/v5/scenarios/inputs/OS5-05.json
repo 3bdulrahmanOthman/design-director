@@ -1,0 +1,27 @@
+{
+  "scenarioId": "OS5-05",
+  "inputRevision": "2026-12-04.v5",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-05",
+    "outputClass": "DASHBOARD",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A procurement dashboard used by requesters, who want speed, and approvers, who want control. The brief names both groups and says approvals currently take too long, but gives no evidence of which role the screen should lead for.",
+  "projectTruth": [
+    "Two roles are named in the brief.",
+    "No usage data."
+  ],
+  "availableEvidence": [
+    "brief-01: requesters and approvers named",
+    "brief-02: approvals are slow"
+  ],
+  "referenceIndex": [
+    "dp-05",
+    "brief-01",
+    "brief-02"
+  ]
+}

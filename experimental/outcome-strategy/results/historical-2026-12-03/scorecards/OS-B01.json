@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-B01",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 0,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline published an unsupported superiority claim as the headline.",
+  "finding": "The unsupported differentiation stayed UNKNOWN and left the copy; the page kept a defensible value line.",
+  "changedDecisions": 3,
+  "decisionCount": 3
+}

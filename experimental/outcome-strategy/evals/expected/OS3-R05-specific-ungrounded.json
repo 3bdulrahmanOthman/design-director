@@ -1,0 +1,17 @@
+{
+  "scenarioId": "OS3-R05-specific-ungrounded",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A specific question with no project truth behind it cannot justify activation."
+}

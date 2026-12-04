@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 3,
+  "id": "os-04",
+  "designProgramId": "dp-04",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "EXISTING_EVIDENCE_SUFFICIENT"
+    ],
+    "note": "Success is stated (a correct PDF downloaded), the tool is single-use and has no account. No outcome question remains that changes a design decision. The product-flow signal and output class are not reasons to activate."
+  },
+  "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Evidence is two items; no instrumentation or user research present."
+  ]
+}

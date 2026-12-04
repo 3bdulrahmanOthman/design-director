@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-02",
+  "designProgramId": "dp-02",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The figure has no source, which changes where and whether it is placed.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02",
+      "claim-01"
+    ],
+    "materialQuestion": {
+      "id": "mq-02-figure",
+      "question": "Can the unsourced '9 days to 2' close-cycle figure appear as a headline proof point on a page whose only action is a demo request?",
+      "decisionAtStake": "Content priority and hierarchy: whether the figure leads the hero or the proof section, or is withheld.",
+      "evidenceRefs": [
+        "brief-02",
+        "claim-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-02-figure",
+      "target": "CONTENT_PRIORITY",
+      "implication": "Do not lead with or headline the unsourced figure; keep it out until a source exists, or label it as a customer-reported example if the owner confirms that.",
+      "rationale": "claim-01 is unsourced.",
+      "traceRefs": [
+        "mq-02-figure",
+        "claim-01"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-02-vis",
+      "target": "VISUAL_DIRECTION",
+      "implication": "Apply the approved type, palette and grid unchanged.",
+      "rationale": "The direction is authoritative.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [
+    {
+      "decisionId": "D2",
+      "action": "MODIFY",
+      "reason": "Figure is held out of the hero and proof section until sourced.",
+      "ref": "imp-02-figure"
+    }
+  ],
+  "direction": {
+    "disposition": "PRESERVE",
+    "preservesUserDirection": true,
+    "preservedRefs": [
+      "brief-01"
+    ],
+    "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+    "outcomeAnalysisStillApplies": true,
+    "note": "Preservation constrains visuals only; the unsourced figure still matters."
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "EVALUATOR",
+        "description": "Person deciding whether to request a demo.",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      }
+    ]
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "Accounting automation that shortens the close.",
+      "audienceNeed": "A faster month-end close.",
+      "productCapability": "Accounting automation.",
+      "benefit": "Faster close, quantified only if sourced.",
+      "status": "HYPOTHESIS",
+      "claimRefs": [
+        "claim-01"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [
+      {
+        "claimRef": "claim-01",
+        "proofStatus": "MISSING",
+        "analysis": "A source would need to show the customer, period and measure behind 9 days to 2."
+      }
+    ],
+    "objections": [
+      {
+        "objection": "Is the 9 to 2 days figure real?",
+        "trustRequirement": "A named source or customer attribution before the figure is shown as proof."
+      }
+    ],
+    "conversion": {
+      "conversionGoal": {
+        "statement": "More demo requests.",
+        "status": "EVIDENCED",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "primaryAction": {
+        "statement": "Request a demo.",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "conversionEvent": {
+        "statement": null,
+        "observability": "UNKNOWN"
+      }
+    }
+  },
+  "proofGaps": [
+    {
+      "id": "pg-02-1",
+      "claimRef": "claim-01",
+      "gap": "No source for the 9 days to 2 figure.",
+      "consequence": "It cannot be presented as fact.",
+      "options": [
+        "Obtain a customer source",
+        "Drop the figure",
+        "Use qualitative proof"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "u-02-event",
+      "statement": "Whether demo requests are tracked as the observed conversion event.",
+      "materiality": "MINOR"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "Is there a source or customer attribution for the 9 days to 2 figure?",
+      "whyMaterial": "Decides whether the figure may be shown.",
+      "blockedDecision": "D2 placement of the figure"
+    }
+  ]
+}

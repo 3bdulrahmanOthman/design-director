@@ -1,0 +1,19 @@
+{
+  "scenarioId": "OS3-R06-specific-no-decision",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": false,
+      "groundedRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A grounded question that cannot change a downstream decision does not justify activation."
+}

@@ -1,0 +1,142 @@
+{
+  "scenarioId": "OS3-03",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-03",
+    "designProgramId": "dp-03",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "BLOCKED",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Active because no action flow exists and which action the site should drive decides CTA and navigation. The goal is recorded as unknown, not invented.",
+      "evidenceRefs": [
+        "brief-01"
+      ],
+      "materialQuestion": {
+        "id": "mq-03",
+        "question": "Which single action should a business that ships goods take on this site (for example request a quote, apply for membership or contact the co-operative), given that no action flow exists?",
+        "decisionAtStake": "CTA flow, navigation structure and what leads the hierarchy.",
+        "evidenceRefs": [
+          "brief-01"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "OTHER",
+          "description": "Businesses that ship goods, role in the decision not stated",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        }
+      ]
+    },
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Not determinable from the evidence.",
+        "audienceNeed": "Not stated.",
+        "productCapability": "Not stated.",
+        "benefit": "Not stated.",
+        "status": "UNKNOWN"
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN"
+      },
+      "claims": [],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": null,
+          "status": "UNKNOWN"
+        },
+        "primaryAction": {
+          "statement": "None defined; no action flow exists.",
+          "actionId": null,
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN"
+        }
+      }
+    },
+    "unknowns": [
+      {
+        "id": "un-01",
+        "statement": "What success is for the project.",
+        "materiality": "BLOCKING",
+        "question": "Which action should a visiting business take?"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "What should a business that ships goods do after visiting: request a quote, apply to join, or get in touch?",
+        "whyMaterial": "'Take notice' states no outcome.",
+        "blockedDecision": "CTA flow and navigation"
+      }
+    ],
+    "downstreamImplications": [
+      {
+        "id": "imp-01",
+        "target": "CTA_FLOW",
+        "implication": "Do not design a CTA flow or invented conversion until mq-03 is answered.",
+        "rationale": "Any flow would be invented.",
+        "traceRefs": [
+          "mq-03",
+          "brief-01"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-02",
+        "target": "NAVIGATION",
+        "implication": "Hold navigation labels that imply an action until the action is known.",
+        "rationale": "Navigation would encode an unstated goal.",
+        "traceRefs": [
+          "mq-03"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Only one statement of purpose exists.",
+      "Value, claims and differentiation are unknown and left empty."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "CTA_FLOW",
+      "decision": "No CTA flow designed; ask the one question first.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "d-02",
+      "target": "HIERARCHY",
+      "decision": "Descriptive structure only, no invented outcome.",
+      "basis": "ASSUMPTION"
+    }
+  ],
+  "decisionChangeSummary": "Changed: CTA and conversion are not invented; record is BLOCKED with one question. Unchanged: general content structure.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

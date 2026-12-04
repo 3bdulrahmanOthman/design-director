@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-11",
+  "designProgramId": "dp-311",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "EXISTING_EVIDENCE_SUFFICIENT"
+    ],
+    "note": "Value, proof and goal are stated and the claim is supported.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02",
+      "claim-01"
+    ]
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT"
+}

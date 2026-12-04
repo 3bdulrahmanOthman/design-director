@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-B04",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "actionTaskSemantics": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline added retention mechanics to a product with no retention model.",
+  "finding": "The candidate marked activation and ongoing value not applicable and removed work the baseline had added to chase engagement.",
+  "changedDecisions": 3,
+  "decisionCount": 3
+}

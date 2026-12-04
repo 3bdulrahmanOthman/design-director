@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-02:CANDIDATE",
+  "scenarioId": "OS4-02",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJDEDJ9JDMFBPNVWY5N5M, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-02.json",
+      "scenarioSha256": "e82e8539ae45498c00fa5a8b577fd7bb3e5a8d68086d5d6b3085727aee28af26",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-02/candidate.raw.json",
+      "sha256": "3c779c80885f34f15fc55c0d50662d4430af1dadde7c3d2f847768c21e914ca1",
+      "transcriptRef": "results/sessions/v4-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c",
+          "705dba9ae791dfda9ad7f56ccec5ce1bc81b910e05b822438e087fa479d31d19"
+        ],
+        "outputTextSha256": "3c779c80885f34f15fc55c0d50662d4430af1dadde7c3d2f847768c21e914ca1",
+        "inputTokens": 3344,
+        "outputTokens": 2201,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.028698,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-02",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero states the accounting-automation value and one 'Request a demo' CTA, within the approved grid.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Order: value statement, how it works, proof section, demo CTA. The unsourced '9 days to 2' figure is not shown until a source exists.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the approved type, palette and grid unchanged.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "Single-page structure; demo CTA in header and closing section.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "CTA_FLOW",
+      "decision": "Demo request is the only action; every CTA leads to the same demo request form.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Visitor reads value, checks proof, requests a demo.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D7",
+      "target": "INTERACTION",
+      "decision": "Demo request form with confirmation message and validation errors.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D8",
+      "target": "QA_CRITERIA",
+      "decision": "Check direction fidelity against brief-01 and that no unsourced figure is presented as fact.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS4-02/candidate.artifact.json",
+    "sha256": "4713dffd63d9f2af2b99f697a4cd0a34bc19f2651c55b639d233e24ae9623ea5",
+    "recordId": "os-os4-02"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scenarioId": "OS3-R12",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "directionVariants": [
+    "PRESERVE",
+    "EXTEND",
+    "EVOLVE",
+    "CHANGE",
+    "NOT_APPLICABLE"
+  ],
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Task success analysis stays active while the visual direction is unchanged."
+}

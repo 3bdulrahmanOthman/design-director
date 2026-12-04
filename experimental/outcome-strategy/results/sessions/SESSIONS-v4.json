@@ -1,0 +1,27 @@
+{
+  "note": "Latency per session. OBSERVED wall-clock around each delegated session by the coordinating agent (spawn to report received), which includes spawn queueing and excludes the coordinator's own processing. The session's own start and end times are also recorded as the session reported them.",
+  "sessions": {
+    "BASELINE": {
+      "agent": "agent-01M90GJCDPM9X17VZ8413Q976A",
+      "spawnedAt": "2026-12-04T14:30:50+02:00",
+      "reportReceivedAt": "2026-12-04T14:32:14+02:00",
+      "sessionReportedStartEnd": [
+        "14:30:54",
+        "14:32:09"
+      ],
+      "observedSeconds": 84,
+      "status": "OBSERVED"
+    },
+    "CANDIDATE": {
+      "agent": "agent-01M90GJDEDJ9JDMFBPNVWY5N5M",
+      "spawnedAt": "2026-12-04T14:30:50+02:00",
+      "reportReceivedAt": "2026-12-04T14:32:57+02:00",
+      "sessionReportedStartEnd": [
+        "14:30:54",
+        "14:32:50"
+      ],
+      "observedSeconds": 127,
+      "status": "OBSERVED"
+    }
+  }
+}

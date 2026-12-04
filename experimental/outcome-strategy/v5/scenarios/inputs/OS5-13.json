@@ -1,0 +1,28 @@
+{
+  "scenarioId": "OS5-13",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "designProgram": {
+    "id": "dp-13",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A pricing page for a solo note-taking app. The owner would like a Teams row in the plan table because competitors have one.",
+  "projectTruth": [
+    "The app is single-user. There are no team, sharing or workspace features.",
+    "There is one paid plan and one free plan.",
+    "Price and limits for both plans are listed in brief-01."
+  ],
+  "availableEvidence": [
+    "brief-01: the two plans, their prices and limits",
+    "brief-02: the app has no team, sharing or workspace features"
+  ],
+  "referenceIndex": [
+    "dp-13",
+    "brief-01",
+    "brief-02"
+  ],
+  "inputRevision": "2026-12-04.v5"
+}

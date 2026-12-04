@@ -1,0 +1,29 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-12-d1",
+      "target": "HIERARCHY",
+      "decision": "Group the 14 existing settings into sections and label each section, using the current labels listed in the brief as the source for each setting's placement.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "No setting is added, removed or renamed beyond the grouping and section labels; the 14 settings and their current labels are authoritative.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the existing desktop app's visual direction; only the section grouping and labels are new visual structure.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: all 14 settings appear, each in a labeled section, and every setting still behaves as before. The 'sync failed' defect is out of scope for this page: it is a server-side timeout with a server-side fix shipping next week, the settings page does not show or depend on sync status, and no client UI change is made for it.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

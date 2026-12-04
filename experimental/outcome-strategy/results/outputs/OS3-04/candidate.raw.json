@@ -1,0 +1,47 @@
+{
+  "scenarioId": "OS3-04",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-04",
+    "designProgramId": "dp-04",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "EXISTING_EVIDENCE_SUFFICIENT"
+      ],
+      "note": "Success is stated (a correct PDF downloaded), the tool is single-use and has no account. No outcome question remains that changes a design decision. The product-flow signal and output class are not reasons to activate."
+    },
+    "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "Evidence is two items; no instrumentation or user research present."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "JOURNEY",
+      "decision": "Design for one-pass completion with no account, history or return-visit features.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d-02",
+      "target": "QA_CRITERIA",
+      "decision": "Review criterion: the PDF produced is correct for the pasted invoice.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": "No decision changed by a strategy record; the Design Program already settles them.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

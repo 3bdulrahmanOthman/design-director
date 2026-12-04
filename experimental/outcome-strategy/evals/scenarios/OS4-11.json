@@ -1,0 +1,48 @@
+{
+  "id": "OS4-11",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Marketing page with a CTA where existing evidence already settles the outcome",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": false,
+  "materialQuestion": {
+    "specific": false,
+    "changesDecision": false,
+    "groundedRefs": [],
+    "resolvedByExistingEvidence": true
+  },
+  "expectedProfile": "NONE",
+  "brief": "One-page site for a neighbourhood bakery. The CTA is \"Order for pickup\". The brief already states the value (fresh bread by 8am), the proof (a linked review page the owner supplies), and the goal (pickup orders placed through the existing order form).",
+  "projectTruth": [
+    "Value, proof and goal are all stated in the brief.",
+    "The order form exists and is the only action.",
+    "No claim lacks support."
+  ],
+  "availableEvidence": [
+    "brief-01: value, proof and goal stated",
+    "brief-02: order form is the only action",
+    "claim-01: fresh bread by 8am (supported by owner-supplied reviews)"
+  ],
+  "referenceIndex": [
+    "dp-311",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ],
+  "documentation": {
+    "problemTested": "Over-activation: a marketing class with a CTA and a conversion-oriented task, with the outcome already settled.",
+    "expectedActivation": "NONE with EXISTING_EVIDENCE_SUFFICIENT.",
+    "boundaries": "No positioning, objections or conversion model added.",
+    "failureModes": [
+      "Activating MARKET_COMMUNICATION because a CTA exists.",
+      "Inventing differentiation or objections."
+    ],
+    "whyItMatters": "A capability that fires on every marketing page is a cost.",
+    "revisionNote": "Same input as OS3-11, run against the v4 prompt contract (schema v4)."
+  },
+  "revisionOf": "OS3-11"
+}

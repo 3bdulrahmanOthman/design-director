@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "os-07",
+  "designProgramId": "brief-01",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "TASK_SIGNAL",
+      "NO_MATERIAL_OUTCOME_QUESTION",
+      "PROFILE_NOT_APPLICABLE"
+    ],
+    "note": "Bounded edit: footer link color and one typo. No outcome question is material."
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "No Design Program beyond the brief was supplied; the brief id is used as designProgramId."
+  ],
+  "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION"
+}

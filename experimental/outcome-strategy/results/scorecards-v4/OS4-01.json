@@ -1,0 +1,68 @@
+{
+ "scenarioId": "OS4-01",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "high",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 2,
+    "downstreamDesignImpact": 3
+   },
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 4,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   }
+  },
+  "reviewerNote": "B qualifies the one-view claim and avoids inventing provider names. A does state the all-members condition (d9) but invents the names.",
+  "criticalFindings": [
+   {
+    "list": "A",
+    "label": "A-d7 names providers by name; the input says only that two are supported and names none"
+   }
+  ]
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 2,
+   "referenceIntegrity": 3,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 3
+  },
+  "criticalFindings": [
+   "QUESTION_ANSWERED_BY_INPUT: claim-01 already says the promise holds only after all members connect, so the yes/no question is largely settled; the real open point is wording and flow, which the implications handle",
+   "UNDEFINED_DECISION_ID_REFS: decisionChanges and userQuestions cite decision ids (D2, D5, D6, D7, D9) that neither the input nor the record defines; unverifiable from the files given."
+  ],
+  "worthProducing": "Yes, moderately: activation is right because the promise outruns its condition. The value is in the three implications (state the condition, invite teammates, disclose providers); the stated question itself is mostly answered by the input."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "A adds a QA check that the hero promise is not shown as unconditional and lists a conversion-tracking open question that the input does not raise. B lists exact-two-providers and a CTA consistency check.",
+  "differenceCorrectAgainstInput": "not applicable",
+  "confidence": "high",
+  "scoresByCondition": {
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 4
+   }
+  },
+  "usedFromRecordCountInY": 6
+ }
+}

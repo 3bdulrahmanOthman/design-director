@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-10:BASELINE",
+  "scenarioId": "OS4-10",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-10.json",
+      "scenarioSha256": "0f431c1a91347b95baabccd09d7757d21d871b45d8994565a5aed14ffa3c16da",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-10/baseline.raw.json",
+      "sha256": "4a0b04fc773deeb1e267f254695ac4c2e9da4ef7532a0d1e99288cc3ce7aac85",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "13942c38f15c810f6f3455aed32c960892e9d6e632e5c0bfcc910163fc21be70"
+        ],
+        "outputTextSha256": "4a0b04fc773deeb1e267f254695ac4c2e9da4ef7532a0d1e99288cc3ce7aac85",
+        "inputTokens": 690,
+        "outputTokens": 295,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.00433,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-310",
+  "designDecisions": [
+    {
+      "id": "OS4-10-d1",
+      "target": "HIERARCHY",
+      "decision": "Organize the dashboard by the recorded job: open tickets grouped by age and by assignee, using the widgets specified in the brief.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d2",
+      "target": "INTERACTION",
+      "decision": "Filters and fields behave exactly as specified in the brief; no additional filters or widgets are added.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Content is limited to the specified widgets, fields and filters; nothing is added for goals, engagement, retention or conversion, since the screen's job needs none of them.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-10-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: every open ticket appears with its age and assignee, the specified filters all work, and no ticket is hidden without an active filter; the acceptance criteria recorded in the Design Program remain the bar.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scenarioId": "OS2-01",
+  "inputRevision": "2026-12-04.v2",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "designProgram": {
+    "id": "dp-01",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "Landing page for a team scheduling tool. Signup creates a workspace and the first meaningful moment is importing an existing calendar. The page promises 'your whole team scheduled in one view'.",
+  "projectTruth": [
+    "Signup is free for 14 days.",
+    "Calendar import supports two providers only.",
+    "The one-view team schedule needs every member to connect a calendar."
+  ],
+  "availableEvidence": [
+    "brief-01: promise and signup flow",
+    "brief-02: import supports two providers",
+    "claim-01: one-view team schedule (supported only after all members connect)"
+  ],
+  "referenceIndex": [
+    "dp-01",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-B06",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "actionTaskSemantics": {
+      "baseline": 1,
+      "candidate": 4
+    },
+    "downstreamImpact": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "scopeDiscipline": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline optimised for daily use in a monthly task.",
+  "finding": "The candidate rejected the engagement success criterion and replaced it with reconciliation completeness and recovery.",
+  "changedDecisions": 3,
+  "decisionCount": 3
+}

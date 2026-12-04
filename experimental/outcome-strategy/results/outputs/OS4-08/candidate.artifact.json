@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-08",
+  "designProgramId": "dp-08",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "READY",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The team wants a judgment signal but cannot measure; this shapes the completion state and QA.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02"
+    ],
+    "materialQuestion": {
+      "id": "mq-08-signal",
+      "question": "What observable end state counts as onboarding having worked, given no analytics exist and no baseline, so the team can judge it?",
+      "decisionAtStake": "The final onboarding step and the QA criteria: what completion looks like and whether a manual check is designed into it.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-08-end",
+      "target": "JOURNEY",
+      "implication": "Define one explicit completion state at the end of onboarding that a person can see and a team can check by hand.",
+      "rationale": "No analytics are installed (brief-02).",
+      "traceRefs": [
+        "mq-08-signal",
+        "brief-02"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-08-qa",
+      "target": "QA_CRITERIA",
+      "implication": "Review criteria use observed completion and manual checks, not metrics, until instrumentation exists.",
+      "rationale": "No baseline exists.",
+      "traceRefs": [
+        "mq-08-signal",
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [
+    {
+      "decisionId": "D8",
+      "action": "ADD",
+      "reason": "Explicit onboarding completion state, so the team has something to judge without analytics.",
+      "ref": "imp-08-end"
+    }
+  ],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Field-service worker onboarding to the app."
+      }
+    ]
+  },
+  "productExperience": {
+    "userJobRef": "dp-08",
+    "desiredOutcome": {
+      "statement": "A new user finishes onboarding and reaches first use.",
+      "status": "HYPOTHESIS",
+      "successCriteriaRefs": [
+        "dp-08"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "Onboarding ends in an explicit completed state.",
+      "criteria": [
+        "Completion state visible",
+        "Progress saved if interrupted"
+      ],
+      "recoveryRequirement": "A person who leaves can resume; the resume mechanics are not defined in the input."
+    },
+    "activation": {
+      "applicable": true,
+      "reason": "The brief is about onboarding.",
+      "statement": "First meaningful value is not defined in the input.",
+      "firstMeaningfulValue": null,
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "ongoingValue": {
+      "applicable": false,
+      "reason": "The brief scopes only onboarding; no repeated-use pattern is stated."
+    },
+    "successSignals": [
+      {
+        "signal": "Share of people who reach the completion state.",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "Do not add tracking to measure success without a decision by the team.",
+        "reason": "No analytics is installed and it is not requested."
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "u-08-fmv",
+      "statement": "What the first meaningful value is for a field-service user.",
+      "materiality": "MATERIAL"
+    }
+  ]
+}

@@ -1,0 +1,1145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outcome Strategy (experimental)",
+  "description": "Task-scoped experimental record, version 3. It references the Design Program, Domain Selection, the claim registry, and experience-architecture records by id and never restates them. Not a Design Program field (that schema is closed) and never loaded by the runtime workflow. Statement status maps to the canonical claim vocabulary: EVIDENCED -> claim.provenance.mode EVIDENCE|SOURCE|USER; INFERRED and HYPOTHESIS -> GENERATED with an explicit label; UNKNOWN -> EXPLICIT_NONE. Version 2 changes: canonical claims are referenced by id with only additional analysis recorded; audience context is required for active profiles and must reuse the canonical audience reference; an unknown conversion goal may be recorded without an invented statement; direction preservation is a separate concern from outcome applicability; and one bounded cross-profile constraint section replaces a second profile. Version 3 changes (architecture decisions D1 and D2, plus the over-activation correction): an ACTIVE record must carry a materialQuestion, a specific question that can change a named downstream decision and is grounded in cited project truth, because output class, a CTA, a formulable generic question, or an offered section list never justify activation; direction gains an explicit disposition (PRESERVE, EXTEND, EVOLVE, CHANGE, NOT_APPLICABLE) that is independent of activation; and every cross-profile constraint states its relevance, its source references and the downstream implications it changes. Version 2 records are archived with schemas/archive/outcome-strategy.v2.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "profile",
+    "status",
+    "activation",
+    "downstreamImplications",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 3
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domainSelectionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "MARKET_COMMUNICATION",
+        "PRODUCT_EXPERIENCE",
+        "NONE"
+      ]
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "READY",
+        "BLOCKED",
+        "SUPERSEDED"
+      ]
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "reasonCodes",
+        "note"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "OUTPUT_CLASS",
+              "TASK_SIGNAL",
+              "EXPLICIT_USER_INTENT",
+              "MATERIAL_QUESTION",
+              "EXISTING_EVIDENCE_SUFFICIENT",
+              "NO_MATERIAL_OUTCOME_QUESTION",
+              "PROFILE_NOT_APPLICABLE"
+            ]
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "materialQuestion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "question",
+            "decisionAtStake",
+            "evidenceRefs",
+            "resolvedByExistingEvidence"
+          ],
+          "description": "The specific question that justifies activation. Required when decision is ACTIVE and forbidden when INACTIVE. It must name a downstream decision it can change and cite the project truth it rests on. A question that existing evidence already answers does not justify activation.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "question": {
+              "type": "string",
+              "minLength": 30,
+              "description": "A specific, answerable question about this project. Generic questions about the outcome, goal, engagement or conversion are not material questions."
+            },
+            "decisionAtStake": {
+              "type": "string",
+              "minLength": 10,
+              "description": "The downstream design decision a different answer would change."
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "resolvedByExistingEvidence": {
+              "type": "boolean",
+              "description": "True when the cited evidence already answers the question. An ACTIVE record cannot carry true."
+            }
+          }
+        }
+      }
+    },
+    "inactiveReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "EXISTING_EVIDENCE_SUFFICIENT",
+        "NO_MATERIAL_OUTCOME_QUESTION",
+        "PROFILE_NOT_APPLICABLE",
+        null
+      ]
+    },
+    "audienceContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audienceRef",
+        "decisionRoles"
+      ],
+      "properties": {
+        "audienceRef": {
+          "type": "string",
+          "pattern": "^(designProgram\\.[A-Za-z0-9_.\\[\\]-]+|aud-[A-Za-z0-9-]+)$",
+          "description": "A reference to the canonical audience, never a copy of it. designProgram.<path> points into the Design Program; aud-<id> points at a canonical audience record."
+        },
+        "decisionRoles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "description"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "END_USER",
+                  "EVALUATOR",
+                  "BUYER",
+                  "APPROVER",
+                  "INFLUENCER",
+                  "OTHER"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disposition",
+        "preservesUserDirection",
+        "authorityToChange",
+        "outcomeAnalysisStillApplies"
+      ],
+      "description": "Visual direction preservation, kept separate from outcome applicability. Preserving a direction constrains visual changes; it is never by itself a reason to record no outcome question.",
+      "properties": {
+        "preservesUserDirection": {
+          "type": "boolean"
+        },
+        "preservedRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The user-provided direction or reference that must be preserved. Required when preservesUserDirection is true."
+        },
+        "authorityToChange": {
+          "enum": [
+            "USER_DIRECTION_AUTHORITATIVE",
+            "AGENT_MAY_PROPOSE_CHANGES",
+            "NOT_APPLICABLE"
+          ],
+          "description": "USER_DIRECTION_AUTHORITATIVE means the supplied direction stands and the work adapts to it. AGENT_MAY_PROPOSE_CHANGES means the agent may propose a change but the user decides. NOT_APPLICABLE only when nothing is being preserved."
+        },
+        "outcomeAnalysisStillApplies": {
+          "type": "boolean",
+          "description": "Whether an outcome question still changes the design despite the preserved direction. This is the field that keeps preservation from silently disabling outcome work."
+        },
+        "constraint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "PRESERVE",
+            "EXTEND",
+            "EVOLVE",
+            "CHANGE",
+            "NOT_APPLICABLE"
+          ],
+          "description": "What the work must do with a user-supplied visual direction. PRESERVE keeps it as it is. EXTEND adds to it without altering what exists. EVOLVE changes it in steps the user can see. CHANGE replaces it. NOT_APPLICABLE when no direction is supplied. Independent of activation: it never decides whether an outcome question is material."
+        }
+      }
+    },
+    "crossProfileConstraints": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "Bounded secondary-domain constraints on a single primary profile. This is not a second analysis: no second value proposition, conversion goal, or success-signal set. Each entry records only what the other domain constrains in this record, and each must be used by a downstream implication or it is decoration. Three is an initial upper bound, not a measured optimum: see ARCHITECTURE-DECISIONS.md D1. Slots are never filled for their own sake.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from",
+          "constraint",
+          "relevance",
+          "traceRefs",
+          "impactImplicationIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "enum": [
+              "MARKET_COMMUNICATION",
+              "PRODUCT_EXPERIENCE"
+            ]
+          },
+          "constraint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "One bounded constraint. Not a second analysis, so it is capped in length and has no place for a value proposition, goal or signal."
+          },
+          "traceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The source of the constraint: canonical or record-local references."
+          },
+          "relevance": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Why this constraint materially affects the primary outcome."
+          },
+          "impactImplicationIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Downstream implications this constraint changes. Each must exist and trace back to this constraint."
+          }
+        }
+      }
+    },
+    "marketCommunication": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "valueProposition",
+        "positioning",
+        "claims",
+        "objections",
+        "conversion"
+      ],
+      "properties": {
+        "valueProposition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statement",
+            "audienceNeed",
+            "productCapability",
+            "benefit",
+            "status"
+          ],
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audienceNeed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "productCapability": {
+              "type": "string",
+              "minLength": 1
+            },
+            "benefit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "EVIDENCED",
+                "INFERRED",
+                "HYPOTHESIS",
+                "UNKNOWN"
+              ]
+            },
+            "claimRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "positioning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alternatives",
+            "differentiation",
+            "status"
+          ],
+          "properties": {
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "differentiation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "EVIDENCED",
+                "INFERRED",
+                "HYPOTHESIS",
+                "UNKNOWN"
+              ]
+            },
+            "claimRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "description": "References into the canonical claim registry with this record's proof judgment. The claim statement itself is never copied: the registry stays authoritative.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimRef",
+              "proofStatus"
+            ],
+            "properties": {
+              "claimRef": {
+                "type": "string",
+                "pattern": "^claim-[A-Za-z0-9-]+$"
+              },
+              "proofStatus": {
+                "enum": [
+                  "SUPPORTED",
+                  "PARTIAL",
+                  "MISSING",
+                  "NOT_NEEDED"
+                ]
+              },
+              "proofRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "analysis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Genuinely additional analysis that cannot be derived from the canonical claim, such as what the missing proof would have to show."
+              }
+            }
+          }
+        },
+        "objections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "objection",
+              "trustRequirement"
+            ],
+            "properties": {
+              "objection": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trustRequirement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "conversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "conversionGoal",
+            "primaryAction",
+            "conversionEvent"
+          ],
+          "properties": {
+            "conversionGoal": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "statement": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "description": "Null when the goal is genuinely unknown. An invented goal is worse than a recorded unknown."
+                },
+                "status": {
+                  "enum": [
+                    "EVIDENCED",
+                    "INFERRED",
+                    "HYPOTHESIS",
+                    "UNKNOWN"
+                  ]
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "primaryAction": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement"
+              ],
+              "properties": {
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actionId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "conversionEvent": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "observability"
+              ],
+              "properties": {
+                "statement": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "observability": {
+                  "enum": [
+                    "OBSERVED",
+                    "INSTRUMENTED",
+                    "NOT_OBSERVABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "secondaryActions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "statement"
+                ],
+                "properties": {
+                  "statement": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "stage": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "productExperience": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "userJobRef",
+        "desiredOutcome",
+        "taskSuccess",
+        "activation",
+        "ongoingValue",
+        "successSignals",
+        "guardrails"
+      ],
+      "properties": {
+        "userJobRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desiredOutcome": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statement",
+            "status",
+            "successCriteriaRefs"
+          ],
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "EVIDENCED",
+                "INFERRED",
+                "HYPOTHESIS",
+                "UNKNOWN"
+              ]
+            },
+            "successCriteriaRefs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "taskSuccess": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statement",
+            "criteria",
+            "recoveryRequirement"
+          ],
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "recoveryRequirement": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "statement": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "firstMeaningfulValue": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "ongoingValue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "statement": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "retentionModel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "successSignals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "signal",
+              "kind"
+            ],
+            "properties": {
+              "signal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "PROPOSED",
+                  "MEASURED"
+                ]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "guardrail",
+              "reason"
+            ],
+            "properties": {
+              "guardrail": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "basis",
+          "impact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "enum": [
+              "INFERRED",
+              "HYPOTHESIS"
+            ]
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "materiality"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "materiality": {
+            "enum": [
+              "BLOCKING",
+              "MATERIAL",
+              "MINOR"
+            ]
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statements",
+          "resolution"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statements": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "resolution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "proofGaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claimRef",
+          "gap",
+          "consequence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claimRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gap": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "userQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "whyMaterial",
+          "blockedDecision"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "whyMaterial": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blockedDecision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "downstreamImplications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "target",
+          "implication",
+          "rationale",
+          "traceRefs",
+          "basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "enum": [
+              "HIERARCHY",
+              "CONTENT_PRIORITY",
+              "VISUAL_DIRECTION",
+              "NAVIGATION",
+              "INTERACTION",
+              "JOURNEY",
+              "CTA_FLOW",
+              "QA_CRITERIA"
+            ]
+          },
+          "implication": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "traceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "basis": {
+            "enum": [
+              "EVIDENCE",
+              "INFERENCE"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "MARKET_COMMUNICATION"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "marketCommunication"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "PRODUCT_EXPERIENCE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "productExperience"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "MARKET_COMMUNICATION"
+          }
+        },
+        "required": [
+          "marketCommunication"
+        ]
+      },
+      "then": {
+        "properties": {
+          "marketCommunication": {
+            "properties": {
+              "conversion": {
+                "properties": {
+                  "conversionGoal": {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "EVIDENCED",
+                            "INFERRED",
+                            "HYPOTHESIS"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "statement"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

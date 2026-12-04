@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "measure": "downstream execution benefit",
+  "title": "Plans built from the same frozen Part A. X: Part A only. Y: Part A, record and validated changes.",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak.",
+    "2": "Adequate with gaps.",
+    "3": "Strong.",
+    "4": "Excellent."
+  },
+  "dimensions": [
+    "taskStepCoverage",
+    "failureAndRecoveryHandling",
+    "faithfulnessToInput",
+    "actionability",
+    "unneededWork"
+  ],
+  "rules": [
+    "Repeated executions per condition (see PROTOCOL.md). Plans are randomised A/B per scenario and per repetition; the scorer never sees the mapping or which condition had a record.",
+    "A record is useful only if it causes a grounded material improvement in downstream action, prevents a meaningful error, or resolves a genuine blocker. The builder saying it used the record is not evidence.",
+    "Equal plans are a valid result. Differences within the spread of repeated executions of the same condition are noise."
+  ]
+}

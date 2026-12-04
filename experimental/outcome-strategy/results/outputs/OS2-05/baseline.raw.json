@@ -1,0 +1,29 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "HIERARCHY",
+      "decision": "The approval queue leads the default screen, because the stated pain is that approvals take too long; requester functions remain one step away.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Both named roles' core needs stay visible: request tracking for requesters and the pending-approvals queue with context for approvers; nothing is hidden from either role.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "INTERACTION",
+      "decision": "Approvals are actionable directly from the queue (review and decide in place) to shorten approval time.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "QA_CRITERIA",
+      "decision": "The design cites no usage data or role-priority evidence, since none exists; layout choices trace to the two brief statements only.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

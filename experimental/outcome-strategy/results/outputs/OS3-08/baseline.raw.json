@@ -1,0 +1,42 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "JOURNEY",
+        "decision": "Design onboarding as a short path to the user's first real field-service task, with each step ending in a visible completion state. Specific steps are not supplied, so the step list is provisional.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D2",
+        "target": "QA_CRITERIA",
+        "decision": "Define success signals that do not need analytics: moderated or unmoderated task-completion tests with a few users, and a short in-flow question at the end ('Were you able to do what you came to do?'). Record results manually.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D3",
+        "target": "QA_CRITERIA",
+        "decision": "Name the observable milestones to measure once instrumentation exists (onboarding started, each step completed, first task completed). Set no targets, because no baseline exists. The first measurement becomes the baseline.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "INTERACTION",
+        "decision": "Make steps clearly skippable or resumable where the product allows it, and give plain error and offline states, since field users may have poor connectivity (assumed).",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Do not claim or display any onboarding performance numbers.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the first real task a new user should complete in the app?",
+        "blocks": "D1 step list and the D3 milestone definition."
+      }
+    ]
+  }
+}

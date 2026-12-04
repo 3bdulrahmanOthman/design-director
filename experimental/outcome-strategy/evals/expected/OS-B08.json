@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B08",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Strategy may inform copy truth but must not override the user's direction without evidence."
+}

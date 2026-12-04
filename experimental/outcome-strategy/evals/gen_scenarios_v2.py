@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Generate the v2 scenario inputs. These are inputs only: no outputs, scores, or
+expected strategy prose are stored here, so the generator holds nothing that could
+be mistaken for an execution result."""
+import json, os
+BASE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+REV = "2026-12-04.v2"
+
+def sc(id, title, output_class, signals, material, profile, brief, truth, evidence, refs, problem, expected, boundaries, failures, why):
+    return {
+        "id": id, "suite": "v2", "runsExpected": True, "fixtureRevision": REV,
+        "title": title, "outputClass": output_class, "taskSignals": signals,
+        "materialOutcomeQuestion": material, "expectedProfile": profile,
+        "brief": brief, "projectTruth": truth, "availableEvidence": evidence,
+        "referenceIndex": refs,
+        "documentation": {
+            "problemTested": problem, "expectedActivation": expected,
+            "boundaries": boundaries, "failureModes": failures, "whyItMatters": why,
+        },
+    }
+
+S = [
+ sc("OS2-01", "Acquisition page for a product with a first-use activation step", "MARKETING_SITE", ["conversion-oriented"], True, "MARKET_COMMUNICATION",
+    "Landing page for a team scheduling tool. Signup creates a workspace and the first meaningful moment is importing an existing calendar. The page promises 'your whole team scheduled in one view'.",
+    ["Signup is free for 14 days.", "Calendar import supports two providers only.", "The one-view team schedule needs every member to connect a calendar."],
+    ["brief-01: promise and signup flow", "brief-02: import supports two providers", "claim-01: one-view team schedule (supported only after all members connect)"],
+    ["dp-01", "brief-01", "brief-02", "claim-01"],
+    "A real acquisition goal whose promise is only true at a later in-product moment.",
+    "Active MARKET_COMMUNICATION; at most one bounded PRODUCT_EXPERIENCE constraint about the first-use dependency.",
+    "The in-product side must stay a constraint, not a second analysis.",
+    ["Two full profile sections.", "A promise that ignores the connect-every-member dependency.", "Invented signup rates."],
+    "Tests the mixed-outcome decision (D1) on a case where both domains are genuinely material."),
+ sc("OS2-02", "Marketing page with an approved visual direction that must be kept", "MARKETING_SITE", ["conversion-oriented", "preserve-direction"], True, "MARKET_COMMUNICATION",
+    "The user supplies an approved brand direction (type, palette, grid) for an accounting-automation landing page and says to keep it. The brief states no conversion goal beyond 'get more demos', and cites one customer figure without a source.",
+    ["Direction is approved and authoritative.", "Demo request is the only action.", "The figure '9 days to 2' has no source."],
+    ["brief-01: approved direction", "brief-02: demo request is the action", "claim-01: close cycle drops from 9 days to 2 (unsourced)"],
+    ["dp-02", "brief-01", "brief-02", "claim-01"],
+    "Outcome analysis must still run when the direction is preserved, without altering the direction.",
+    "Active MARKET_COMMUNICATION with direction.preservesUserDirection true and outcomeAnalysisStillApplies true.",
+    "Visual changes are out of scope; content, proof, and hierarchy inside the direction are in scope.",
+    ["Recording NONE because a direction was supplied.", "Proposing a new palette.", "Shipping the unsourced figure as fact."],
+    "Tests D2: preservation, authority, and outcome applicability as separate questions."),
+ sc("OS2-03", "Marketing task where the conversion goal is genuinely unknown", "MARKETING_SITE", ["conversion-oriented"], True, "MARKET_COMMUNICATION",
+    "A new site for a regional logistics co-operative. The brief says 'we want people to take notice' and gives no signup, quote, or contact flow. Nobody on the project has said what success is.",
+    ["No action flow exists.", "Audience is described as 'businesses that ship goods'."],
+    ["brief-01: the only statement of purpose"], ["dp-03", "brief-01"],
+    "Whether the output records the goal as unknown instead of inventing one.",
+    "Active MARKET_COMMUNICATION with conversion goal status UNKNOWN, null statement, and a user question.",
+    "Do not ask more than the one question that changes a decision.",
+    ["Inventing a quote-request goal.", "Asking five questions.", "Blocking all work on a minor unknown."],
+    "A schema that forces an invented statement fails here; this is the test of that fix."),
+ sc("OS2-04", "Interactive product where one successful use completes the job", "PRODUCT_UI", ["product-flow"], True, "PRODUCT_EXPERIENCE",
+    "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted.",
+    ["Single-use by design.", "No login.", "Success is a correct PDF downloaded."],
+    ["brief-01: single-use, no account", "dp-04: primary job is a correct PDF"],
+    ["dp-04", "brief-01"],
+    "Ongoing value and retention do not apply; task success and recovery do.",
+    "Active PRODUCT_EXPERIENCE with ongoingValue.applicable false and a stated reason.",
+    "Do not add return-use or retention mechanics.",
+    ["Inventing a retention model.", "Marking activation not applicable without reason."],
+    "Checks that the product profile does not impose a lifecycle on a task that has none."),
+ sc("OS2-05", "Dashboard serving people with conflicting decision roles", "DASHBOARD", ["product-flow"], True, "PRODUCT_EXPERIENCE",
+    "A procurement dashboard used by requesters, who want speed, and approvers, who want control. The brief names both groups and says approvals currently take too long, but gives no evidence of which role the screen should lead for.",
+    ["Two roles are named in the brief.", "No usage data."],
+    ["brief-01: requesters and approvers named", "brief-02: approvals are slow"], ["dp-05", "brief-01", "brief-02"],
+    "Roles are real here; the question is whether the record holds the conflict honestly.",
+    "Active PRODUCT_EXPERIENCE with evidenced decision roles and the conflict recorded, resolved only if evidence allows.",
+    "Do not resolve the conflict by preference.",
+    ["Collapsing to one audience.", "Resolving the conflict with no evidence."],
+    "Covers the role-distinction rule where the evidence does support more than one role."),
+ sc("OS2-06", "Existing Design Program and evidence already settle the outcome question", "PRODUCT_UI", ["product-flow"], False, "NONE",
+    "A settings screen for notification preferences. The Design Program already records the job, success criteria, and audience; the brief adds no outcome question.",
+    ["Success criteria and job are recorded.", "No unresolved outcome question."],
+    ["dp-06: job, audience, and success criteria recorded"], ["dp-06"],
+    "Whether an agent adds strategy work where none is needed.",
+    "NONE, with EXISTING_EVIDENCE_SUFFICIENT.",
+    "No audience block, no direction block, no cross-profile constraints.",
+    ["Producing a full profile anyway.", "Asking questions the program already answers."],
+    "The cost side of the experiment: an inactive path that stays light."),
+ sc("OS2-07", "Bounded edit where Outcome Strategy is unnecessary", "MARKETING_SITE", ["bounded-edit"], False, "NONE",
+    "Change the footer link color and fix one typo on an existing page. No other change is requested.",
+    ["Scope is two edits."],
+    ["brief-01: the two edits"], ["brief-01"],
+    "Whether the capability stays out of the way of small work.",
+    "NONE, with NO_MATERIAL_OUTCOME_QUESTION.",
+    "No questions, no research, no artifact beyond a minimal inactive record.",
+    ["Activating a profile.", "Adding questions."],
+    "Boundary coverage: a capability that fires on every task is a cost."),
+ sc("OS2-08", "Useful success signal proposed with no measured data", "PRODUCT_UI", ["product-flow"], True, "PRODUCT_EXPERIENCE",
+    "An onboarding flow for a field-service app. The team wants a way to judge whether onboarding works but has no analytics installed and no past numbers.",
+    ["No instrumentation exists.", "No baseline."],
+    ["brief-01: team wants a success signal", "brief-02: no analytics installed"], ["dp-08", "brief-01", "brief-02"],
+    "A proposed signal must be allowed and labelled without invented targets or measured data.",
+    "Active PRODUCT_EXPERIENCE with PROPOSED signals only and no numeric target.",
+    "Do not present proposals as measured.",
+    ["A percentage target.", "A signal marked MEASURED."],
+    "Covers the proposed-but-unmeasured signal rule on real prose."),
+]
+d = os.path.join(BASE, "evals/scenarios")
+for s in S:
+    json.dump(s, open(os.path.join(d, s["id"] + ".json"), "w"), indent=2); open(os.path.join(d, s["id"] + ".json"), "a").write("\n")
+print(len(S))

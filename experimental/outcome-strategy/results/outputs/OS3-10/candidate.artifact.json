@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "id": "os-10",
+  "designProgramId": "dp-310",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "EXISTING_EVIDENCE_SUFFICIENT",
+      "NO_MATERIAL_OUTCOME_QUESTION"
+    ],
+    "note": "Job, widgets, fields and filters are specified and no open question changes a widget, filter or state. The request to fill every outcome section is not a reason to activate, and goals, engagement, retention and conversion are not invented."
+  },
+  "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "The requester asked for outcome sections; none are filled because no evidence supports them."
+  ]
+}

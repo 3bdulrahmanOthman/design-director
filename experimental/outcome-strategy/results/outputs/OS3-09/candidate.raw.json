@@ -1,0 +1,204 @@
+{
+  "scenarioId": "OS3-09",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-09",
+    "designProgramId": "dp-309",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "DRAFT",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Active because the flow ends with no status and the rejected-receipt outcome is unknown, which changes the end of the journey. The preserved direction does not decide activation.",
+      "evidenceRefs": [
+        "brief-03",
+        "brief-02"
+      ],
+      "materialQuestion": {
+        "id": "mq-09",
+        "question": "What must the user be told after submitting a refund request, including what happens to a rejected receipt, given that the flow currently ends after submit with no status?",
+        "decisionAtStake": "The journey's end state and the recovery path for a rejected receipt.",
+        "evidenceRefs": [
+          "brief-03",
+          "brief-02"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "END_USER",
+          "description": "Expense app user requesting a refund",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        }
+      ]
+    },
+    "direction": {
+      "disposition": "PRESERVE",
+      "preservesUserDirection": true,
+      "preservedRefs": [
+        "brief-01"
+      ],
+      "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+      "outcomeAnalysisStillApplies": true,
+      "constraint": "Approved design system stays unchanged.",
+      "note": "New states are built from existing components."
+    },
+    "productExperience": {
+      "userJobRef": "dp-309",
+      "desiredOutcome": {
+        "statement": "A user submits a refund request and knows its status and next step.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "dp-309"
+        ],
+        "evidenceRefs": [
+          "brief-03"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "Request submitted with a valid receipt, with a visible status afterward.",
+        "criteria": [
+          "Receipt is uploaded",
+          "Submission is confirmed",
+          "Status after submit is shown"
+        ],
+        "recoveryRequirement": "A rejected receipt shows the reason and a way to correct it."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "First use is not the issue."
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "No evidence of repeated use."
+      },
+      "successSignals": [
+        {
+          "signal": "User can state what happens next after submit, in review",
+          "kind": "PROPOSED"
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "Do not imply an outcome the system does not guarantee",
+          "reason": "Correctness."
+        },
+        {
+          "guardrail": "Accessible status messaging",
+          "reason": "Accessibility."
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "un-01",
+        "statement": "Whether partial refunds are supported.",
+        "materiality": "MATERIAL",
+        "question": "Can a refund cover only part of an expense?"
+      },
+      {
+        "id": "un-02",
+        "statement": "What happens to a rejected receipt.",
+        "materiality": "MATERIAL"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "Can a refund cover part of an expense?",
+        "whyMaterial": "It changes the amount entry.",
+        "blockedDecision": "Amount-entry interaction"
+      },
+      {
+        "question": "What happens to a receipt that is rejected?",
+        "whyMaterial": "It defines the recovery path.",
+        "blockedDecision": "Rejected-receipt state"
+      }
+    ],
+    "downstreamImplications": [
+      {
+        "id": "imp-01",
+        "target": "JOURNEY",
+        "implication": "Add a post-submit status state to the flow.",
+        "rationale": "Flow ends with no status.",
+        "traceRefs": [
+          "mq-09",
+          "brief-03"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "imp-02",
+        "target": "INTERACTION",
+        "implication": "Design the rejected-receipt state with a re-upload path once the rule is known.",
+        "rationale": "Recovery requirement.",
+        "traceRefs": [
+          "mq-09",
+          "brief-02"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-03",
+        "target": "VISUAL_DIRECTION",
+        "implication": "Build new states only from the approved design system.",
+        "rationale": "Direction is preserved.",
+        "traceRefs": [
+          "brief-01"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "imp-04",
+        "target": "INTERACTION",
+        "implication": "Do not design partial-amount entry until partial refunds are confirmed.",
+        "rationale": "It is unknown.",
+        "traceRefs": [
+          "un-01"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Partial refund support unknown.",
+      "No rendered evaluation."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "JOURNEY",
+      "decision": "Add a status state after submit.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "d-02",
+      "target": "INTERACTION",
+      "decision": "Rejected-receipt state with re-upload, pending the rule.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "d-03",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Design system unchanged.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d-04",
+      "target": "INTERACTION",
+      "decision": "No partial-amount field until confirmed.",
+      "basis": "STRATEGY_ARTIFACT"
+    }
+  ],
+  "decisionChangeSummary": "Changed: status state added, partial amounts withheld. Unchanged: visual direction and receipt upload.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

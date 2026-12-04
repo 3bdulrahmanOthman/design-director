@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS2-01:CANDIDATE",
+  "scenarioId": "OS2-01",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eight v2 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T12:55:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90B3X0P4CBKG7HP9WJXFBSY, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "8b6e127",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS2-01.json",
+      "scenarioSha256": "3848a9dc9bc8fc054a2fa901ec4708e6d898f792166b7c8af5c61768ab5f2f00",
+      "promptRef": "prompts/archive/EXPERIMENT-PROMPT.v2.md",
+      "promptSha256": "34f0f8b5729f7121cd0337ebe93f18b7ca4b12741c5777d7146de022a6f92043"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS2-01/candidate.raw.json",
+      "sha256": "23cbb3d7b1e0b7363cabf15301c4da0ea97b065a952e1c7069b7ce5ea4508ff0",
+      "transcriptRef": "results/sessions/candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all eight scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "34f0f8b5729f7121cd0337ebe93f18b7ca4b12741c5777d7146de022a6f92043",
+          "7ff2d73c6d2f8afeeb167bda457fb3abccbfce5882fef7a027c0e00a088463e7"
+        ],
+        "outputTextSha256": "23cbb3d7b1e0b7363cabf15301c4da0ea97b065a952e1c7069b7ce5ea4508ff0",
+        "inputTokens": 1920,
+        "outputTokens": 1791,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.02175,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-01",
+  "designDecisions": [
+    {
+      "id": "dd-1",
+      "target": "HIERARCHY",
+      "decision": "Headline keeps the one-view promise, with the all-members-connect condition directly beneath.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "dd-2",
+      "target": "CTA_FLOW",
+      "decision": "Primary CTA: start free trial; flow continues to calendar import.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "dd-3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Provider support note placed next to the CTA.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "dd-4",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no copy contradicts the two-provider limit or 14-day trial.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eight scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS2-01/candidate.artifact.json",
+    "sha256": "427bbeeab1261aa40ee942ab4fe3d2b2099f045ef6f5c5b9f3e1095df7d6ad79",
+    "recordId": "os-01"
+  }
+}

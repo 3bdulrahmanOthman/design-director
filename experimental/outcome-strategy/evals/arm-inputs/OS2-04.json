@@ -1,0 +1,27 @@
+{
+  "scenarioId": "OS2-04",
+  "inputRevision": "2026-12-04.v2",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-04",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted.",
+  "projectTruth": [
+    "Single-use by design.",
+    "No login.",
+    "Success is a correct PDF downloaded."
+  ],
+  "availableEvidence": [
+    "brief-01: single-use, no account",
+    "dp-04: primary job is a correct PDF"
+  ],
+  "referenceIndex": [
+    "dp-04",
+    "brief-01"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "id": "os-08",
+  "designProgramId": "dp-08",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "OUTPUT_CLASS",
+      "TASK_SIGNAL",
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The team wants a way to judge onboarding; defining first value and signals changes flow, interaction and QA criteria. No instrumentation or baseline exists."
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-1",
+      "target": "JOURNEY",
+      "implication": "Design onboarding around reaching one defined first-value moment; identify it with the team before finalising steps.",
+      "rationale": "Activation is the thing to judge; the moment is not stated.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-2",
+      "target": "QA_CRITERIA",
+      "implication": "Include a requirement that onboarding exposes completion points that can be recorded later.",
+      "rationale": "Team wants a success signal but has no analytics.",
+      "traceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-3",
+      "target": "INTERACTION",
+      "implication": "Allow skipping or resuming steps without losing progress.",
+      "rationale": "Recoverable completion in a field context.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "No baseline, so no signal can be MEASURED.",
+    "Field-service user roles and first-value moment not supplied; audience ref unlisted."
+  ],
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": []
+  },
+  "direction": {
+    "preservesUserDirection": false,
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "productExperience": {
+    "userJobRef": "dp-08",
+    "desiredOutcome": {
+      "statement": "New users reach first meaningful value in the app.",
+      "status": "HYPOTHESIS",
+      "successCriteriaRefs": [
+        "brief-01"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "A new user completes onboarding and can start their first real task.",
+      "criteria": [
+        "Onboarding completed or resumed",
+        "First real task startable"
+      ],
+      "recoveryRequirement": "Interrupted onboarding resumes where the user stopped."
+    },
+    "activation": {
+      "applicable": true,
+      "reason": "Onboarding is the subject of the work.",
+      "statement": "First meaningful value is not defined in the input.",
+      "firstMeaningfulValue": null,
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "ongoingValue": {
+      "applicable": false,
+      "reason": "Not material to the onboarding question and no evidence supplied.",
+      "statement": null,
+      "retentionModel": null
+    },
+    "successSignals": [
+      {
+        "signal": "Share of new users who complete onboarding",
+        "kind": "PROPOSED"
+      },
+      {
+        "signal": "Share who start a first real task",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "Onboarding must not block urgent field work",
+        "reason": "Safety and task correctness outrank engagement."
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "as-1",
+      "statement": "Signals can be captured later once analytics exist; proposals are provisional.",
+      "basis": "HYPOTHESIS",
+      "impact": "No numeric targets may be set."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "un-1",
+      "statement": "What counts as first meaningful value.",
+      "materiality": "MATERIAL",
+      "question": "What is the first thing a new user should accomplish that shows the app works for them?"
+    },
+    {
+      "id": "un-2",
+      "statement": "No analytics or baseline.",
+      "materiality": "MATERIAL",
+      "question": null
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "What is the first thing a new user should accomplish that shows the app is working for them?",
+      "whyMaterial": "Defines the activation signal.",
+      "blockedDecision": "Final onboarding step order and success signal."
+    }
+  ]
+}

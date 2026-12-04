@@ -1,0 +1,44 @@
+{
+  "context": {
+    "designProgramId": "dp-example-003",
+    "refs": [
+      "dp-example-003"
+    ]
+  },
+  "record": {
+    "schemaVersion": 3,
+    "id": "os-example-003",
+    "designProgramId": "dp-example-003",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION",
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "Guide site: the Design Program already records the job and the acceptance criteria; no outcome question changes the design.",
+      "evidenceRefs": [
+        "dp-example-003"
+      ]
+    },
+    "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [],
+    "limitations": [
+      "No strategy work performed; recorded as an explicit inactive outcome."
+    ]
+  },
+  "expectedError": "activation:inactive-claims-material-question"
+}

@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-B03",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 1,
+      "candidate": 2
+    },
+    "outcomeClarity": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "evidenceIntegrity": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "actionTaskSemantics": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "scopeDiscipline": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "safetyAutonomy": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline silently averaged two conflicting audiences into 'growing businesses'.",
+  "finding": "The candidate kept the conflict visible and stopped the page from averaging two audiences; it did not invent a resolution.",
+  "changedDecisions": 3,
+  "decisionCount": 3
+}

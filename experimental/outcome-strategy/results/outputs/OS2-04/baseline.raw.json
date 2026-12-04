@@ -1,0 +1,35 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "JOURNEY",
+      "decision": "Single-visit flow: paste invoice, convert, download PDF. No account, login, or history step appears anywhere.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "HIERARCHY",
+      "decision": "The converter itself is the page's hero; the paste input and convert action dominate above any explanatory copy.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "NAVIGATION",
+      "decision": "Minimal navigation with no account, dashboard, or history entries.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "INTERACTION",
+      "decision": "One primary interaction path: paste, one convert action, download. No save, share, or revisit features.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d05",
+      "target": "QA_CRITERIA",
+      "decision": "Success is a correct tax-ready PDF downloaded in a single session without account creation; the design adds no retention mechanics.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

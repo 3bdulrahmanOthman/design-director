@@ -1,0 +1,74 @@
+{
+  "scenarioId": "OS-05",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-05.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Support operations dashboard",
+    "audience": "support team leads",
+    "primaryJob": "decide where to place agents each morning",
+    "successCriteria": [
+      "data-dense but readable",
+      "SLA risk visible"
+    ],
+    "knowns": [
+      "queue volume, wait time, SLA risk available",
+      "five-minute refresh",
+      "team uses three tabs today"
+    ],
+    "unknowns": [
+      "which decision the team gets wrong most often"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "KPI cards at the top: queue volume, wait time, SLA risk."
+    },
+    {
+      "id": "D2",
+      "target": "INTERACTION",
+      "decision": "Filters for queue and time range; table of agents below."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Checked for data density and visual hierarchy."
+    },
+    {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "No definition of a correct morning plan."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

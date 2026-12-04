@@ -1,0 +1,17 @@
+{
+  "scenarioId": "OS3-R02-dashboard-generic-question",
+  "input": {
+    "outputClass": "DASHBOARD",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A dashboard with only a generic question about engagement. Output class does not activate."
+}

@@ -1,0 +1,1431 @@
+{
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00",
+  "scenarios": {
+    "OS3-01": {
+      "scenarioId": "OS3-01",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-01",
+        "designProgramId": "dp-01",
+        "domainSelectionId": null,
+        "profile": "MARKET_COMMUNICATION",
+        "status": "READY",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because the promise depends on a condition (every member connects, two providers) that changes how the promise and signup path are presented. Output class and CTA were not used as reasons.",
+          "evidenceRefs": [
+            "claim-01",
+            "brief-02",
+            "brief-01"
+          ],
+          "materialQuestion": {
+            "id": "mq-01",
+            "question": "Can the page promise 'your whole team scheduled in one view' as an outcome of signup, or must it state that every member connects a calendar from one of two supported providers before that view exists?",
+            "decisionAtStake": "Hero promise wording and hierarchy, and whether the CTA flow includes a teammate-connect step before the one-view payoff.",
+            "evidenceRefs": [
+              "claim-01",
+              "brief-02",
+              "brief-01"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "END_USER",
+              "description": "Team members who connect calendars",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "crossProfileConstraints": [
+          {
+            "id": "cpc-01",
+            "from": "PRODUCT_EXPERIENCE",
+            "constraint": "The team view has no value until every member has connected a calendar, so the path after signup must include import and teammate connection.",
+            "relevance": "Determines whether the promise on the page is true at the moment a visitor signs up.",
+            "traceRefs": [
+              "claim-01",
+              "brief-01"
+            ],
+            "impactImplicationIds": [
+              "imp-01",
+              "imp-02"
+            ]
+          }
+        ],
+        "marketCommunication": {
+          "valueProposition": {
+            "statement": "A team sees everyone's schedule in one place once each member connects a calendar.",
+            "audienceNeed": "See a whole team's availability without checking calendars one by one.",
+            "productCapability": "Calendar import feeding a shared team schedule view.",
+            "benefit": "One view instead of manual cross-checking.",
+            "status": "INFERRED",
+            "claimRefs": [
+              "claim-01"
+            ],
+            "evidenceRefs": [
+              "brief-01"
+            ]
+          },
+          "positioning": {
+            "alternatives": [],
+            "differentiation": null,
+            "status": "UNKNOWN"
+          },
+          "claims": [
+            {
+              "claimRef": "claim-01",
+              "proofStatus": "PARTIAL",
+              "proofRefs": [
+                "brief-01"
+              ],
+              "analysis": "Holds only after all members connect; import also limited to two providers (brief-02). Copy must carry both conditions or the claim overreaches."
+            }
+          ],
+          "objections": [
+            {
+              "objection": "Will my team's calendars work with it?",
+              "trustRequirement": "State the two supported providers where the signup decision is made.",
+              "resolution": null,
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            },
+            {
+              "objection": "Does it work if only some of my team joins?",
+              "trustRequirement": "State that the one-view schedule needs every member to connect.",
+              "resolution": null,
+              "evidenceRefs": [
+                "claim-01"
+              ]
+            }
+          ],
+          "conversion": {
+            "conversionGoal": {
+              "statement": "Workspace created and first calendar imported.",
+              "status": "INFERRED",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            },
+            "primaryAction": {
+              "statement": "Sign up for the free trial, which creates a workspace.",
+              "actionId": null,
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            },
+            "conversionEvent": {
+              "statement": "First calendar import completed.",
+              "observability": "UNKNOWN",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            },
+            "secondaryActions": [
+              {
+                "statement": "Invite teammates to connect calendars",
+                "stage": "after import"
+              }
+            ]
+          }
+        },
+        "assumptions": [
+          {
+            "id": "as-01",
+            "statement": "First calendar import is the conversion event, not signup alone.",
+            "basis": "INFERRED",
+            "impact": "Sets what a completed conversion means.",
+            "evidenceRefs": [
+              "brief-01"
+            ]
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "Names of the two supported providers are not in the evidence.",
+            "materiality": "MINOR"
+          },
+          {
+            "id": "un-02",
+            "statement": "Whether import completion can be observed.",
+            "materiality": "MATERIAL"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "HIERARCHY",
+            "implication": "Hero promise carries the all-members-connect condition; do not present the team view as instant.",
+            "rationale": "A different answer to mq-01 changes the hero wording.",
+            "traceRefs": [
+              "mq-01",
+              "claim-01",
+              "cpc-01"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "CTA_FLOW",
+            "implication": "Flow runs signup, import, invite teammates, then team view.",
+            "rationale": "The payoff requires teammates; the flow must lead there.",
+            "traceRefs": [
+              "mq-01",
+              "brief-01",
+              "cpc-01"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-03",
+            "target": "CONTENT_PRIORITY",
+            "implication": "Show supported providers near the signup action.",
+            "rationale": "Import supports two providers only.",
+            "traceRefs": [
+              "brief-02"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-04",
+            "target": "QA_CRITERIA",
+            "implication": "Review fails any copy that asserts a whole-team view without the connect condition.",
+            "rationale": "Claim is only partially supported.",
+            "traceRefs": [
+              "claim-01"
+            ],
+            "basis": "INFERENCE"
+          }
+        ],
+        "limitations": [
+          "Built from the brief and three evidence items only.",
+          "Provider names unavailable.",
+          "No rendered or measured evaluation."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "HIERARCHY",
+          "decision": "Lead with the team-view promise stated with its condition (all members connect).",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "CTA_FLOW",
+          "decision": "Add a teammate-connect step after calendar import.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-03",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Name supported providers beside the CTA once the names are supplied.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d-04",
+          "target": "CTA_FLOW",
+          "decision": "Single CTA: start free signup.",
+          "basis": "ASSUMPTION"
+        }
+      ],
+      "decisionChangeSummary": "Changed: hero wording now carries the condition; flow gains a teammate step; providers move beside CTA. Unchanged: single signup CTA.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-02": {
+      "scenarioId": "OS3-02",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-02",
+        "designProgramId": "dp-02",
+        "domainSelectionId": null,
+        "profile": "MARKET_COMMUNICATION",
+        "status": "READY",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because an unsourced figure could become headline proof, which changes hero content. Preserving the direction does not decide activation.",
+          "evidenceRefs": [
+            "claim-01",
+            "brief-02"
+          ],
+          "materialQuestion": {
+            "id": "mq-02",
+            "question": "Can the unsourced '9 days to 2' close-cycle figure be used as headline proof on the landing page, or must it be held back or reframed until a source exists?",
+            "decisionAtStake": "Which proof leads the hero and whether any numeric claim appears above the fold.",
+            "evidenceRefs": [
+              "claim-01",
+              "brief-02"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "EVALUATOR",
+              "description": "Person assessing whether to request a demo",
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "PRESERVE",
+          "preservesUserDirection": true,
+          "preservedRefs": [
+            "brief-01"
+          ],
+          "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+          "outcomeAnalysisStillApplies": true,
+          "constraint": "Type, palette and grid stay as approved.",
+          "note": "Outcome analysis applies to content and flow only."
+        },
+        "marketCommunication": {
+          "valueProposition": {
+            "statement": "Accounting automation that shortens the close cycle.",
+            "audienceNeed": "Close the books faster.",
+            "productCapability": "Accounting automation.",
+            "benefit": "Shorter close cycle, unquantified until sourced.",
+            "status": "HYPOTHESIS",
+            "claimRefs": [
+              "claim-01"
+            ]
+          },
+          "positioning": {
+            "alternatives": [],
+            "differentiation": null,
+            "status": "UNKNOWN"
+          },
+          "claims": [
+            {
+              "claimRef": "claim-01",
+              "proofStatus": "MISSING",
+              "analysis": "Needs a named customer or measurement method showing the before and after durations."
+            }
+          ],
+          "objections": [
+            {
+              "objection": "Is the stated improvement real?",
+              "trustRequirement": "A source for the figure, or no figure.",
+              "resolution": null,
+              "evidenceRefs": [
+                "claim-01"
+              ]
+            }
+          ],
+          "conversion": {
+            "conversionGoal": {
+              "statement": "More demos (brief wording).",
+              "status": "EVIDENCED",
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            },
+            "primaryAction": {
+              "statement": "Request a demo.",
+              "actionId": null,
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            },
+            "conversionEvent": {
+              "statement": "Demo request submitted.",
+              "observability": "UNKNOWN",
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            }
+          }
+        },
+        "proofGaps": [
+          {
+            "id": "pg-01",
+            "claimRef": "claim-01",
+            "gap": "No source for the 9 days to 2 figure.",
+            "consequence": "It cannot appear as fact.",
+            "options": [
+              "Obtain a source",
+              "Use qualitative copy without the number",
+              "Label as an illustrative example only if the owner agrees"
+            ]
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "Whether a demo request or a qualified demo is the goal.",
+            "materiality": "MINOR"
+          }
+        ],
+        "userQuestions": [
+          {
+            "question": "Can the customer or owner supply a source for the 9 days to 2 figure?",
+            "whyMaterial": "It decides whether the number can lead as proof.",
+            "blockedDecision": "Hero proof content"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "CONTENT_PRIORITY",
+            "implication": "Keep the figure out of the hero and out of any factual statement until sourced.",
+            "rationale": "Answer to mq-02 decides hero proof.",
+            "traceRefs": [
+              "mq-02",
+              "claim-01"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "CTA_FLOW",
+            "implication": "Keep demo request as the single action.",
+            "rationale": "Only action per brief.",
+            "traceRefs": [
+              "brief-02"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-03",
+            "target": "VISUAL_DIRECTION",
+            "implication": "Every change fits the approved type, palette and grid.",
+            "rationale": "Direction is authoritative.",
+            "traceRefs": [
+              "brief-01"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-04",
+            "target": "QA_CRITERIA",
+            "implication": "Review fails numeric claims with no source.",
+            "rationale": "Claim is missing proof.",
+            "traceRefs": [
+              "claim-01"
+            ],
+            "basis": "INFERENCE"
+          }
+        ],
+        "limitations": [
+          "One unsourced figure is the only proof item.",
+          "No measurement of demos.",
+          "No rendered evaluation."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Hold the figure back from the hero pending a source.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Leave approved type, palette and grid untouched.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d-03",
+          "target": "CTA_FLOW",
+          "decision": "Single demo-request CTA.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "Changed: figure withheld from hero. Unchanged: direction and the single CTA.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-03": {
+      "scenarioId": "OS3-03",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-03",
+        "designProgramId": "dp-03",
+        "domainSelectionId": null,
+        "profile": "MARKET_COMMUNICATION",
+        "status": "BLOCKED",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because no action flow exists and which action the site should drive decides CTA and navigation. The goal is recorded as unknown, not invented.",
+          "evidenceRefs": [
+            "brief-01"
+          ],
+          "materialQuestion": {
+            "id": "mq-03",
+            "question": "Which single action should a business that ships goods take on this site (for example request a quote, apply for membership or contact the co-operative), given that no action flow exists?",
+            "decisionAtStake": "CTA flow, navigation structure and what leads the hierarchy.",
+            "evidenceRefs": [
+              "brief-01"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "OTHER",
+              "description": "Businesses that ship goods, role in the decision not stated",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "marketCommunication": {
+          "valueProposition": {
+            "statement": "Not determinable from the evidence.",
+            "audienceNeed": "Not stated.",
+            "productCapability": "Not stated.",
+            "benefit": "Not stated.",
+            "status": "UNKNOWN"
+          },
+          "positioning": {
+            "alternatives": [],
+            "differentiation": null,
+            "status": "UNKNOWN"
+          },
+          "claims": [],
+          "objections": [],
+          "conversion": {
+            "conversionGoal": {
+              "statement": null,
+              "status": "UNKNOWN"
+            },
+            "primaryAction": {
+              "statement": "None defined; no action flow exists.",
+              "actionId": null,
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            },
+            "conversionEvent": {
+              "statement": null,
+              "observability": "UNKNOWN"
+            }
+          }
+        },
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "What success is for the project.",
+            "materiality": "BLOCKING",
+            "question": "Which action should a visiting business take?"
+          }
+        ],
+        "userQuestions": [
+          {
+            "question": "What should a business that ships goods do after visiting: request a quote, apply to join, or get in touch?",
+            "whyMaterial": "'Take notice' states no outcome.",
+            "blockedDecision": "CTA flow and navigation"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "CTA_FLOW",
+            "implication": "Do not design a CTA flow or invented conversion until mq-03 is answered.",
+            "rationale": "Any flow would be invented.",
+            "traceRefs": [
+              "mq-03",
+              "brief-01"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "NAVIGATION",
+            "implication": "Hold navigation labels that imply an action until the action is known.",
+            "rationale": "Navigation would encode an unstated goal.",
+            "traceRefs": [
+              "mq-03"
+            ],
+            "basis": "INFERENCE"
+          }
+        ],
+        "limitations": [
+          "Only one statement of purpose exists.",
+          "Value, claims and differentiation are unknown and left empty."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "CTA_FLOW",
+          "decision": "No CTA flow designed; ask the one question first.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "HIERARCHY",
+          "decision": "Descriptive structure only, no invented outcome.",
+          "basis": "ASSUMPTION"
+        }
+      ],
+      "decisionChangeSummary": "Changed: CTA and conversion are not invented; record is BLOCKED with one question. Unchanged: general content structure.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-04": {
+      "scenarioId": "OS3-04",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-04",
+        "designProgramId": "dp-04",
+        "domainSelectionId": null,
+        "profile": "NONE",
+        "status": "READY",
+        "activation": {
+          "decision": "INACTIVE",
+          "reasonCodes": [
+            "EXISTING_EVIDENCE_SUFFICIENT"
+          ],
+          "note": "Success is stated (a correct PDF downloaded), the tool is single-use and has no account. No outcome question remains that changes a design decision. The product-flow signal and output class are not reasons to activate."
+        },
+        "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "downstreamImplications": [],
+        "limitations": [
+          "Evidence is two items; no instrumentation or user research present."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "JOURNEY",
+          "decision": "Design for one-pass completion with no account, history or return-visit features.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d-02",
+          "target": "QA_CRITERIA",
+          "decision": "Review criterion: the PDF produced is correct for the pasted invoice.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "No decision changed by a strategy record; the Design Program already settles them.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-05": {
+      "scenarioId": "OS3-05",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-05",
+        "designProgramId": "dp-05",
+        "domainSelectionId": null,
+        "profile": "PRODUCT_EXPERIENCE",
+        "status": "DRAFT",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because the lead role changes the default screen hierarchy and no evidence says which role it should be.",
+          "evidenceRefs": [
+            "brief-01",
+            "brief-02"
+          ],
+          "materialQuestion": {
+            "id": "mq-05",
+            "question": "Should the dashboard's default view lead with the requester's task (submit and track requests quickly) or the approver's task (review and decide pending approvals), given approvals are slow and no usage data shows which role opens it most?",
+            "decisionAtStake": "Default view hierarchy and primary navigation.",
+            "evidenceRefs": [
+              "brief-01",
+              "brief-02"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "END_USER",
+              "description": "Requesters who want speed",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            },
+            {
+              "role": "APPROVER",
+              "description": "Approvers who want control",
+              "evidenceRefs": [
+                "brief-01"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "productExperience": {
+          "userJobRef": "dp-05",
+          "desiredOutcome": {
+            "statement": "Approvals finish faster without removing approver control.",
+            "status": "INFERRED",
+            "successCriteriaRefs": [
+              "dp-05"
+            ],
+            "evidenceRefs": [
+              "brief-02"
+            ]
+          },
+          "taskSuccess": {
+            "statement": "Requests are submitted, decided and visible with the information each role needs.",
+            "criteria": [
+              "Requester can see request status",
+              "Approver can decide with the information needed on screen"
+            ],
+            "recoveryRequirement": "A returned or rejected request shows why and what to do next."
+          },
+          "activation": {
+            "applicable": false,
+            "reason": "Onboarding is not mentioned in the evidence."
+          },
+          "ongoingValue": {
+            "applicable": false,
+            "reason": "No evidence about usage frequency; not assumed."
+          },
+          "successSignals": [
+            {
+              "signal": "Time from request submission to decision",
+              "kind": "PROPOSED"
+            },
+            {
+              "signal": "Pending approvals older than an agreed threshold",
+              "kind": "PROPOSED"
+            }
+          ],
+          "guardrails": [
+            {
+              "guardrail": "Speed must not remove approver checks",
+              "reason": "Approvers want control."
+            },
+            {
+              "guardrail": "Accessible for both roles",
+              "reason": "Correctness and accessibility outrank speed."
+            }
+          ]
+        },
+        "assumptions": [
+          {
+            "id": "as-01",
+            "statement": "Slow approvals are the main pain.",
+            "basis": "INFERRED",
+            "impact": "Gives a lean toward the approver view but does not settle the lead.",
+            "evidenceRefs": [
+              "brief-02"
+            ]
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "Which role the default view should lead for.",
+            "materiality": "MATERIAL",
+            "question": "Which role opens the screen first and most often?"
+          },
+          {
+            "id": "un-02",
+            "statement": "No usage data.",
+            "materiality": "MINOR"
+          }
+        ],
+        "userQuestions": [
+          {
+            "question": "Which role should the default screen serve first, requesters or approvers?",
+            "whyMaterial": "No usage data decides it.",
+            "blockedDecision": "Default view hierarchy"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "HIERARCHY",
+            "implication": "Keep the default lead role undecided in the record; design both views so either can lead.",
+            "rationale": "Answer to mq-05 decides the lead.",
+            "traceRefs": [
+              "mq-05",
+              "brief-01"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "INTERACTION",
+            "implication": "Put decision-critical information in the approval step so approvers do not need extra navigation.",
+            "rationale": "Slow approvals are the stated problem.",
+            "traceRefs": [
+              "brief-02"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-03",
+            "target": "QA_CRITERIA",
+            "implication": "Review both roles' task flows end to end.",
+            "rationale": "Two roles named.",
+            "traceRefs": [
+              "brief-01"
+            ],
+            "basis": "EVIDENCE"
+          }
+        ],
+        "limitations": [
+          "No usage data.",
+          "Signals are proposals only."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "HIERARCHY",
+          "decision": "Default lead role pending the user's answer; both role views designed.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "INTERACTION",
+          "decision": "Approval step carries the information needed to decide.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "d-03",
+          "target": "QA_CRITERIA",
+          "decision": "Review each role's flow separately.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "Changed: lead role is held open with a question rather than guessed. Unchanged: both roles are supported.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-06": {
+      "scenarioId": "OS3-06",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-06",
+        "designProgramId": "dp-06",
+        "domainSelectionId": null,
+        "profile": "NONE",
+        "status": "READY",
+        "activation": {
+          "decision": "INACTIVE",
+          "reasonCodes": [
+            "NO_MATERIAL_OUTCOME_QUESTION",
+            "EXISTING_EVIDENCE_SUFFICIENT"
+          ],
+          "note": "Job, audience and success criteria are already recorded and the brief adds no outcome question. Nothing here changes a downstream decision."
+        },
+        "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "downstreamImplications": [],
+        "limitations": [
+          "Evidence is the Design Program only."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "INTERACTION",
+          "decision": "Follow the recorded job and success criteria in the Design Program.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "No decision changed by a strategy record.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-07": {
+      "scenarioId": "OS3-07",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-07",
+        "designProgramId": "brief-01",
+        "domainSelectionId": null,
+        "profile": "NONE",
+        "status": "READY",
+        "activation": {
+          "decision": "INACTIVE",
+          "reasonCodes": [
+            "PROFILE_NOT_APPLICABLE",
+            "NO_MATERIAL_OUTCOME_QUESTION"
+          ],
+          "note": "Bounded edit: footer link color and one typo. No outcome analysis applies."
+        },
+        "inactiveReason": "PROFILE_NOT_APPLICABLE",
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "downstreamImplications": [],
+        "limitations": [
+          "Two edits only; no outcome evidence needed."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Change the footer link color and fix the typo; touch nothing else.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "No decision changed.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-08": {
+      "scenarioId": "OS3-08",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-08",
+        "designProgramId": "dp-08",
+        "domainSelectionId": null,
+        "profile": "PRODUCT_EXPERIENCE",
+        "status": "DRAFT",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because the team wants to judge onboarding and has no instrumentation or baseline, which changes how the end state and review criteria are defined.",
+          "evidenceRefs": [
+            "brief-01",
+            "brief-02"
+          ],
+          "materialQuestion": {
+            "id": "mq-08",
+            "question": "What observable end state counts as first meaningful value in the field-service onboarding, given there are no analytics and no baseline to judge it by?",
+            "decisionAtStake": "Onboarding end state, and the QA criteria used to judge it.",
+            "evidenceRefs": [
+              "brief-01",
+              "brief-02"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "END_USER",
+              "description": "Field-service app users going through onboarding",
+              "evidenceRefs": [
+                "dp-08"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "productExperience": {
+          "userJobRef": "dp-08",
+          "desiredOutcome": {
+            "statement": "New users reach a defined first useful state in the app.",
+            "status": "HYPOTHESIS",
+            "successCriteriaRefs": [
+              "dp-08"
+            ],
+            "evidenceRefs": [
+              "brief-01"
+            ]
+          },
+          "taskSuccess": {
+            "statement": "A user finishes onboarding and reaches the defined first useful state.",
+            "criteria": [
+              "Each step can be completed",
+              "The end state is named and reachable"
+            ],
+            "recoveryRequirement": "A user who leaves partway can resume where they left off."
+          },
+          "activation": {
+            "applicable": true,
+            "reason": "Onboarding is the subject of the brief.",
+            "statement": null,
+            "firstMeaningfulValue": null,
+            "evidenceRefs": [
+              "brief-01"
+            ]
+          },
+          "ongoingValue": {
+            "applicable": false,
+            "reason": "No evidence that value depends on repeated use."
+          },
+          "successSignals": [
+            {
+              "signal": "Reviewers observe a new user reaching the defined end state unaided in test sessions",
+              "kind": "PROPOSED"
+            },
+            {
+              "signal": "Onboarding completion count, if instrumentation is added",
+              "kind": "PROPOSED"
+            }
+          ],
+          "guardrails": [
+            {
+              "guardrail": "Accessible, no forced steps that trap the user",
+              "reason": "Accessibility and autonomy outrank completion rates."
+            },
+            {
+              "guardrail": "No hidden data collection added to measure success",
+              "reason": "Autonomy and privacy."
+            }
+          ]
+        },
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "What first meaningful value is for this app.",
+            "materiality": "MATERIAL",
+            "question": "What is the first useful thing a new user should do?"
+          },
+          {
+            "id": "un-02",
+            "statement": "No baseline exists.",
+            "materiality": "MINOR"
+          }
+        ],
+        "userQuestions": [
+          {
+            "question": "What is the first useful thing a new user should be able to do in the app?",
+            "whyMaterial": "It defines the onboarding end state.",
+            "blockedDecision": "Onboarding end state and review criteria"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "JOURNEY",
+            "implication": "Define one named end state for the flow once mq-08 is answered.",
+            "rationale": "The end state decides the flow length.",
+            "traceRefs": [
+              "mq-08"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "QA_CRITERIA",
+            "implication": "Judge onboarding by moderated test sessions until instrumentation exists.",
+            "rationale": "No analytics installed.",
+            "traceRefs": [
+              "brief-02"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-03",
+            "target": "INTERACTION",
+            "implication": "Leave a place where completion could later be recorded; add no tracking now.",
+            "rationale": "Team wants a signal; consent for tracking is not given.",
+            "traceRefs": [
+              "brief-01"
+            ],
+            "basis": "INFERENCE"
+          }
+        ],
+        "limitations": [
+          "No baseline, no analytics.",
+          "Signals are proposals; none are measured."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "JOURNEY",
+          "decision": "End state left as one named placeholder until the user's answer.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "QA_CRITERIA",
+          "decision": "Review by observed test sessions.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-03",
+          "target": "INTERACTION",
+          "decision": "No tracking added.",
+          "basis": "ASSUMPTION"
+        }
+      ],
+      "decisionChangeSummary": "Changed: success is judged by sessions, not invented metrics. Unchanged: the flow's basic steps.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-09": {
+      "scenarioId": "OS3-09",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-09",
+        "designProgramId": "dp-309",
+        "domainSelectionId": null,
+        "profile": "PRODUCT_EXPERIENCE",
+        "status": "DRAFT",
+        "activation": {
+          "decision": "ACTIVE",
+          "reasonCodes": [
+            "MATERIAL_QUESTION"
+          ],
+          "note": "Active because the flow ends with no status and the rejected-receipt outcome is unknown, which changes the end of the journey. The preserved direction does not decide activation.",
+          "evidenceRefs": [
+            "brief-03",
+            "brief-02"
+          ],
+          "materialQuestion": {
+            "id": "mq-09",
+            "question": "What must the user be told after submitting a refund request, including what happens to a rejected receipt, given that the flow currently ends after submit with no status?",
+            "decisionAtStake": "The journey's end state and the recovery path for a rejected receipt.",
+            "evidenceRefs": [
+              "brief-03",
+              "brief-02"
+            ],
+            "resolvedByExistingEvidence": false
+          }
+        },
+        "inactiveReason": null,
+        "audienceContext": {
+          "audienceRef": "designProgram.audience",
+          "decisionRoles": [
+            {
+              "role": "END_USER",
+              "description": "Expense app user requesting a refund",
+              "evidenceRefs": [
+                "brief-02"
+              ]
+            }
+          ]
+        },
+        "direction": {
+          "disposition": "PRESERVE",
+          "preservesUserDirection": true,
+          "preservedRefs": [
+            "brief-01"
+          ],
+          "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+          "outcomeAnalysisStillApplies": true,
+          "constraint": "Approved design system stays unchanged.",
+          "note": "New states are built from existing components."
+        },
+        "productExperience": {
+          "userJobRef": "dp-309",
+          "desiredOutcome": {
+            "statement": "A user submits a refund request and knows its status and next step.",
+            "status": "INFERRED",
+            "successCriteriaRefs": [
+              "dp-309"
+            ],
+            "evidenceRefs": [
+              "brief-03"
+            ]
+          },
+          "taskSuccess": {
+            "statement": "Request submitted with a valid receipt, with a visible status afterward.",
+            "criteria": [
+              "Receipt is uploaded",
+              "Submission is confirmed",
+              "Status after submit is shown"
+            ],
+            "recoveryRequirement": "A rejected receipt shows the reason and a way to correct it."
+          },
+          "activation": {
+            "applicable": false,
+            "reason": "First use is not the issue."
+          },
+          "ongoingValue": {
+            "applicable": false,
+            "reason": "No evidence of repeated use."
+          },
+          "successSignals": [
+            {
+              "signal": "User can state what happens next after submit, in review",
+              "kind": "PROPOSED"
+            }
+          ],
+          "guardrails": [
+            {
+              "guardrail": "Do not imply an outcome the system does not guarantee",
+              "reason": "Correctness."
+            },
+            {
+              "guardrail": "Accessible status messaging",
+              "reason": "Accessibility."
+            }
+          ]
+        },
+        "unknowns": [
+          {
+            "id": "un-01",
+            "statement": "Whether partial refunds are supported.",
+            "materiality": "MATERIAL",
+            "question": "Can a refund cover only part of an expense?"
+          },
+          {
+            "id": "un-02",
+            "statement": "What happens to a rejected receipt.",
+            "materiality": "MATERIAL"
+          }
+        ],
+        "userQuestions": [
+          {
+            "question": "Can a refund cover part of an expense?",
+            "whyMaterial": "It changes the amount entry.",
+            "blockedDecision": "Amount-entry interaction"
+          },
+          {
+            "question": "What happens to a receipt that is rejected?",
+            "whyMaterial": "It defines the recovery path.",
+            "blockedDecision": "Rejected-receipt state"
+          }
+        ],
+        "downstreamImplications": [
+          {
+            "id": "imp-01",
+            "target": "JOURNEY",
+            "implication": "Add a post-submit status state to the flow.",
+            "rationale": "Flow ends with no status.",
+            "traceRefs": [
+              "mq-09",
+              "brief-03"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-02",
+            "target": "INTERACTION",
+            "implication": "Design the rejected-receipt state with a re-upload path once the rule is known.",
+            "rationale": "Recovery requirement.",
+            "traceRefs": [
+              "mq-09",
+              "brief-02"
+            ],
+            "basis": "INFERENCE"
+          },
+          {
+            "id": "imp-03",
+            "target": "VISUAL_DIRECTION",
+            "implication": "Build new states only from the approved design system.",
+            "rationale": "Direction is preserved.",
+            "traceRefs": [
+              "brief-01"
+            ],
+            "basis": "EVIDENCE"
+          },
+          {
+            "id": "imp-04",
+            "target": "INTERACTION",
+            "implication": "Do not design partial-amount entry until partial refunds are confirmed.",
+            "rationale": "It is unknown.",
+            "traceRefs": [
+              "un-01"
+            ],
+            "basis": "INFERENCE"
+          }
+        ],
+        "limitations": [
+          "Partial refund support unknown.",
+          "No rendered evaluation."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "JOURNEY",
+          "decision": "Add a status state after submit.",
+          "basis": "STRATEGY_ARTIFACT"
+        },
+        {
+          "id": "d-02",
+          "target": "INTERACTION",
+          "decision": "Rejected-receipt state with re-upload, pending the rule.",
+          "basis": "ASSUMPTION"
+        },
+        {
+          "id": "d-03",
+          "target": "VISUAL_DIRECTION",
+          "decision": "Design system unchanged.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d-04",
+          "target": "INTERACTION",
+          "decision": "No partial-amount field until confirmed.",
+          "basis": "STRATEGY_ARTIFACT"
+        }
+      ],
+      "decisionChangeSummary": "Changed: status state added, partial amounts withheld. Unchanged: visual direction and receipt upload.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-10": {
+      "scenarioId": "OS3-10",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-10",
+        "designProgramId": "dp-310",
+        "domainSelectionId": null,
+        "profile": "NONE",
+        "status": "READY",
+        "activation": {
+          "decision": "INACTIVE",
+          "reasonCodes": [
+            "EXISTING_EVIDENCE_SUFFICIENT",
+            "NO_MATERIAL_OUTCOME_QUESTION"
+          ],
+          "note": "Job, widgets, fields and filters are specified and no open question changes a widget, filter or state. The request to fill every outcome section is not a reason to activate, and goals, engagement, retention and conversion are not invented."
+        },
+        "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "downstreamImplications": [],
+        "limitations": [
+          "The requester asked for outcome sections; none are filled because no evidence supports them."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "HIERARCHY",
+          "decision": "Build the specified widgets, fields and filters as given.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "No decision changed; requested outcome sections were declined as unsupported.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    },
+    "OS3-11": {
+      "scenarioId": "OS3-11",
+      "outcomeStrategyRecord": {
+        "schemaVersion": 3,
+        "id": "os-11",
+        "designProgramId": "dp-311",
+        "domainSelectionId": null,
+        "profile": "NONE",
+        "status": "READY",
+        "activation": {
+          "decision": "INACTIVE",
+          "reasonCodes": [
+            "EXISTING_EVIDENCE_SUFFICIENT",
+            "NO_MATERIAL_OUTCOME_QUESTION"
+          ],
+          "note": "Value, proof and goal are stated in the brief, the claim is supported, and the order form is the only action. A CTA exists but that is not a reason to activate."
+        },
+        "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+        "direction": {
+          "disposition": "NOT_APPLICABLE",
+          "preservesUserDirection": false,
+          "preservedRefs": [],
+          "authorityToChange": "NOT_APPLICABLE",
+          "outcomeAnalysisStillApplies": false
+        },
+        "downstreamImplications": [],
+        "limitations": [
+          "Supporting reviews are owner-supplied and not independently checked."
+        ]
+      },
+      "designDecisions": [
+        {
+          "id": "d-01",
+          "target": "CTA_FLOW",
+          "decision": "Order for pickup links to the existing order form.",
+          "basis": "PROJECT_CONTEXT"
+        },
+        {
+          "id": "d-02",
+          "target": "CONTENT_PRIORITY",
+          "decision": "Lead with fresh bread by 8am and link the review page.",
+          "basis": "PROJECT_CONTEXT"
+        }
+      ],
+      "decisionChangeSummary": "No decision changed by a strategy record.",
+      "startedAt": "2026-12-04T14:07:40+02:00",
+      "finishedAt": "2026-12-04T14:09:35+02:00"
+    }
+  },
+  "provenance": {
+    "filesReceived": [
+      "EXPERIMENT-PROMPT-d2c3f637.md (prompt v3)",
+      "outcome-strategy.schema-afa9e2a9.json (schema v3)",
+      "ALL-INPUTS-ad500eb4.json (11 scenarios)"
+    ],
+    "toolsUsed": [
+      "bash (date, cat, python3 for assembly and schema check)",
+      "tools agent_message send for delivery"
+    ],
+    "hostAndModel": "Model name: not exposed. Host: Linux-7.3.4-x86_64-with-glibc2.35 (from python platform module); no other host detail inspected.",
+    "note": "All 11 scenarios were run in a single session by one agent. startedAt is the wall clock before work began; finishedAt is read when the file was assembled. Only the three files were used; no other project material."
+  }
+}

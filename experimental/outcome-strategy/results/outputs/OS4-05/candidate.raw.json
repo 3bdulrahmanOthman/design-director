@@ -1,0 +1,236 @@
+{
+  "baseDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Open on a request list with status and age, with summary counts above it, for both roles.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Per request: item, amount, requester, current approver, status, time waiting. Slow approvals surface as waiting time.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "NAVIGATION",
+      "decision": "Role switch between My requests and Awaiting my approval; default view follows the signed-in user's role.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Requester: create, track, nudge. Approver: review detail and approve or reject in place with a reason on reject.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "States: empty, loading, error, and request details that are incomplete.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Requester submits and tracks; approver reviews the queue oldest first.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Dense, scannable table with clear status. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D8",
+      "target": "QA_CRITERIA",
+      "decision": "Check both roles reach their main task in few steps and that waiting time is visible.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "outcomeStrategyRecord": {
+    "schemaVersion": 4,
+    "id": "os-os4-05",
+    "designProgramId": "dp-05",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "DRAFT",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "The two named roles pull the default hierarchy in different directions.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "materialQuestion": {
+        "id": "mq-05-lead",
+        "question": "Which role should the default screen lead for, requesters who want speed or approvers who want control, when approvals are slow and there is no usage data?",
+        "decisionAtStake": "Hierarchy of the default view and the default of the role switch.",
+        "evidenceRefs": [
+          "brief-01",
+          "brief-02"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "downstreamImplications": [
+      {
+        "id": "imp-05-wait",
+        "target": "HIERARCHY",
+        "implication": "Make time-waiting visible on both views, since slow approvals are the only stated problem.",
+        "rationale": "brief-02 says approvals are slow.",
+        "traceRefs": [
+          "mq-05-lead",
+          "brief-02"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+    ],
+    "decisionChanges": [],
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": true
+    },
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "END_USER",
+          "description": "Requester who wants speed.",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        },
+        {
+          "role": "APPROVER",
+          "description": "Approver who wants control.",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        }
+      ]
+    },
+    "productExperience": {
+      "userJobRef": "dp-05",
+      "desiredOutcome": {
+        "statement": "Faster approvals without losing approver control.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "dp-05"
+        ],
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "A requester sees where a request stands; an approver decides without hunting.",
+        "criteria": [
+          "Status and age visible",
+          "Approver can decide in place"
+        ],
+        "recoveryRequirement": "Rejection returns a reason to the requester; the resubmission mechanics are not in the input."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "Onboarding is not part of the brief."
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "No evidence that value depends on a return pattern; usage data is absent."
+      },
+      "successSignals": [
+        {
+          "signal": "Time from submission to decision shortens.",
+          "kind": "PROPOSED"
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "Approver control is not weakened for speed.",
+          "reason": "Approvers want control."
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "u-05-role",
+        "statement": "Which role the default view should lead for.",
+        "materiality": "MATERIAL",
+        "question": "Which role should open the dashboard first, or should it follow the user's role?"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "Should the default view lead for requesters, approvers, or follow the signed-in role?",
+        "whyMaterial": "No usage data decides it.",
+        "blockedDecision": "D1 hierarchy"
+      }
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Open on a request list with status and age, with summary counts above it, for both roles.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Per request: item, amount, requester, current approver, status, time waiting. Slow approvals surface as waiting time.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "NAVIGATION",
+      "decision": "Role switch between My requests and Awaiting my approval; default view follows the signed-in user's role.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Requester: create, track, nudge. Approver: review detail and approve or reject in place with a reason on reject.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "States: empty, loading, error, and request details that are incomplete.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Requester submits and tracks; approver reviews the queue oldest first.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Dense, scannable table with clear status. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D8",
+      "target": "QA_CRITERIA",
+      "decision": "Check both roles reach their main task in few steps and that waiting time is visible.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": [
+    "No decisions changed. D1 and D3 stay as assumptions pending the role question."
+  ],
+  "startedAt": "2026-12-04T14:30:54+02:00",
+  "finishedAt": "2026-12-04T14:32:50+02:00",
+  "provenance": "Received: EXPERIMENT-PROMPT.md v4, outcome-strategy.schema.json v4, ALL-INPUTS.json (12 scenarios); nothing else used. Tools: shell and Python in a sandbox to read the files, build the JSON and validate it; no web, memory or other sources used for the content. Host and model: not exposed."
+}

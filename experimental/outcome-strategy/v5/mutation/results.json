@@ -1,0 +1,246 @@
+[
+  {
+    "id": "M01",
+    "file": "lib/runset.mjs",
+    "rule": "P1-1 verifyRunSet stops plan-dependent checks when the plan is invalid",
+    "status": "KILLED",
+    "caught_by": "readRunSet:malformed-plan:plannedRuns-string:rejected-by-the-catch-backstop-not-by-validation:runset:internal-error:(fp.plannedRuns ?? []).map is not a function",
+    "failures": 12
+  },
+  {
+    "id": "M02",
+    "file": "lib/runset.mjs",
+    "rule": "P1-1 catch backstop in verifyRunSet",
+    "status": "SURVIVED",
+    "caught_by": "",
+    "failures": 0,
+    "classification": "survived-equivalence-not-established"
+  },
+  {
+    "id": "M03",
+    "file": "lib/runset-disk.mjs",
+    "rule": "P1-1 catch backstop in readRunSet",
+    "status": "SURVIVED",
+    "caught_by": "",
+    "failures": 0,
+    "classification": "survived-equivalence-not-established"
+  },
+  {
+    "id": "M04",
+    "file": "lib/runset.mjs",
+    "rule": "P1-1 non-object plan guard",
+    "status": "KILLED",
+    "caught_by": "runset:freeze-plan-missing:rule-did-not-fire:runset:freeze-plan-missing got=[runset:internal-error:Cannot read properties of undefined (reading 'rule')]",
+    "failures": 5
+  },
+  {
+    "id": "M05",
+    "file": "lib/runset.mjs",
+    "rule": "P1-3 plan source path validation in verifyFreezePlan",
+    "status": "KILLED",
+    "caught_by": "readRunSet:malformed-plan:sourcePaths-dotgit:no-structured-plan-error got=disk:report-files-received-differ-from-plan-or-frozen-part-a:pass-b",
+    "failures": 8
+  },
+  {
+    "id": "M06",
+    "file": "lib/runset.mjs",
+    "rule": "P1-2 in-memory orphan Apply",
+    "status": "KILLED",
+    "caught_by": "orphan:verifyRunSet-apply:rule-did-not-fire:runset:apply-without-pass-b got=[runset:frozen-readback-without-pass-b]",
+    "failures": 1
+  },
+  {
+    "id": "M07",
+    "file": "lib/runset.mjs",
+    "rule": "P1-2 in-memory orphan frozen read-back",
+    "status": "KILLED",
+    "caught_by": "orphan:verifyRunSet-readback:rule-did-not-fire:runset:frozen-readback-without-pass-b got=[runset:apply-without-pass-b]",
+    "failures": 1
+  },
+  {
+    "id": "M08",
+    "file": "lib/runset-disk.mjs",
+    "rule": "P1-2 disk orphan Apply",
+    "status": "KILLED",
+    "caught_by": "orphan:apply-altered-hash-recomputed:rule-did-not-fire:disk:apply-without-pass-b got=[runset:apply-without-pass-b|runset:frozen-readback-without-pass-b|disk:frozen-readba",
+    "failures": 3
+  },
+  {
+    "id": "M09",
+    "file": "lib/runset-disk.mjs",
+    "rule": "P1-2 disk orphan frozen read-back",
+    "status": "KILLED",
+    "caught_by": "orphan:readback-without-pass-b:rule-did-not-fire:disk:frozen-readback-without-pass-b got=[runset:frozen-readback-without-pass-b]",
+    "failures": 1
+  },
+  {
+    "id": "M10",
+    "file": "lib/runset-disk.mjs",
+    "rule": "P1-3 source blobs verified on read-back",
+    "status": "KILLED",
+    "caught_by": "binding:declared-partAPrompt-altered-consistently:rule-did-not-fire:plancommit:source-hash-differs-from-declared:partAPrompt got=[]",
+    "failures": 8
+  },
+  {
+    "id": "M11",
+    "file": "lib/plan-commit.mjs",
+    "rule": "P1-3 blob hash compared with declared hash",
+    "status": "KILLED",
+    "caught_by": "binding:declared-partAPrompt-altered-consistently:rule-did-not-fire:plancommit:source-hash-differs-from-declared:partAPrompt got=[]",
+    "failures": 9
+  },
+  {
+    "id": "M12",
+    "file": "lib/plan-commit.mjs",
+    "rule": "P1-3 symlink or directory rejected",
+    "status": "KILLED",
+    "caught_by": "binding:path-is-symlink:rule-did-not-fire:plancommit:source-not-a-regular-file:partAPrompt got=[plancommit:source-hash-differs-from-declared:partAPrompt]",
+    "failures": 1
+  },
+  {
+    "id": "M13",
+    "file": "lib/plan-commit.mjs",
+    "rule": "P1-3 ls-tree single-entry check",
+    "status": "SURVIVED",
+    "caught_by": "",
+    "failures": 0,
+    "classification": "equivalent"
+  },
+  {
+    "id": "M14",
+    "file": "lib/plan-commit.mjs",
+    "rule": "P1-3 traversal, empty, dot and .git segments in validateRepoPath",
+    "status": "KILLED",
+    "caught_by": "readRunSet:malformed-plan:sourcePaths-dotgit:no-structured-plan-error got=disk:report-files-received-differ-from-plan-or-frozen-part-a:pass-b",
+    "failures": 8
+  },
+  {
+    "id": "M15",
+    "file": "lib/plan-commit.mjs",
+    "rule": "P1-3 character set and leading character in validateRepoPath",
+    "status": "KILLED",
+    "caught_by": "validateRepoPath:wrong-for:\"a\\\\b\"",
+    "failures": 4
+  },
+  {
+    "id": "M16",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 preflight binds declared hashes to committed blobs",
+    "status": "KILLED",
+    "caught_by": "preflight:mis-bound-partAPrompt:rule-did-not-fire:preflight:plancommit:source-hash-differs-from-declared:partAPrompt got=[preflight:worktree-source-differs-from-declared:",
+    "failures": 5
+  },
+  {
+    "id": "M17",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 preflight checks the plan is in the commit",
+    "status": "KILLED",
+    "caught_by": "preflight:plan-uncommitted:accepted",
+    "failures": 7
+  },
+  {
+    "id": "M18",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 tracked files have no uncommitted change",
+    "status": "KILLED",
+    "caught_by": "preflight:worktree-dirty:rule-did-not-fire:preflight:tracked-files-have-uncommitted-changes got=[preflight:worktree-source-differs-from-declared:partAPrompt]",
+    "failures": 1
+  },
+  {
+    "id": "M19",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 working-tree source files equal declared hashes",
+    "status": "KILLED",
+    "caught_by": "preflight:worktree-source-edited:rule-did-not-fire:preflight:worktree-source-differs-from-declared:partAPrompt got=[preflight:tracked-files-have-uncommitted-changes]",
+    "failures": 1
+  },
+  {
+    "id": "M20",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 input file equals declared hash",
+    "status": "KILLED",
+    "caught_by": "preflight:input-file-differs:accepted",
+    "failures": 2
+  },
+  {
+    "id": "M21",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 existing session reports rejected",
+    "status": "KILLED",
+    "caught_by": "preflight:session-reports-already-exist:accepted",
+    "failures": 3
+  },
+  {
+    "id": "M22",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 future-dated commit rejected",
+    "status": "KILLED",
+    "caught_by": "preflight:commit-in-the-future:accepted",
+    "failures": 2
+  },
+  {
+    "id": "M23",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 plan file must be canonical",
+    "status": "KILLED",
+    "caught_by": "preflight:plan-not-canonical:rule-did-not-fire:preflight:plan-file-not-canonical got=[preflight:plancommit:file-in-commit-differs-from-plan]",
+    "failures": 1
+  },
+  {
+    "id": "M24",
+    "file": "lib/preflight.mjs",
+    "rule": "P1-4 preflight stops after an invalid plan",
+    "status": "KILLED",
+    "caught_by": "preflight:plan-not-an-object:rejected-by-the-catch-backstop-not-by-validation:preflight:internal-error:Cannot read properties of undefined (reading 'partAPrompt')",
+    "failures": 1
+  },
+  {
+    "id": "M25",
+    "file": "preflight.mjs",
+    "rule": "P1-4 CLI exit code follows the result",
+    "status": "KILLED",
+    "caught_by": "preflight:cli-missing-reports:status=0",
+    "failures": 3
+  },
+  {
+    "id": "M26",
+    "file": "lib/preflight.mjs",
+    "rule": "Round 4 reportsDir is mandatory in the API",
+    "status": "KILLED",
+    "caught_by": "preflight:reports-dir-required:rule-did-not-fire:preflight:reports-dir-required got=[preflight:reports-dir-missing-or-not-a-directory]",
+    "failures": 3
+  },
+  {
+    "id": "M27",
+    "file": "lib/preflight.mjs",
+    "rule": "Round 4 reportsDir must be an existing directory",
+    "status": "KILLED",
+    "caught_by": "preflight:reports-dir-nonexistent:rejected-by-the-catch-backstop-not-by-validation:preflight:internal-error:ENOENT: no such file or directory, scandir '/tmp/v5-runset-R9K",
+    "failures": 4
+  },
+  {
+    "id": "M28",
+    "file": "preflight.mjs",
+    "rule": "Round 4 CLI passes --reports through",
+    "status": "KILLED",
+    "caught_by": "preflight:cli-empty-reports-succeeds:status=1 {\"ok\":false,\"errors\":[\"preflight:reports-dir-required\"],\"checks\":[\"plan-valid-and-canonical\",\"plan-committed-and-in-history\"",
+    "failures": 2
+  },
+  {
+    "id": "M29",
+    "file": "preflight.mjs",
+    "rule": "Round 4 CLI: a missing --reports is rejected, not defaulted",
+    "status": "KILLED",
+    "caught_by": "preflight:cli-missing-reports:status=1",
+    "failures": 1
+  },
+  {
+    "id": "M30",
+    "file": "lib/runset.mjs",
+    "rule": "Round 4 exactly two runs per arm in verifyRunSet (upper bound)",
+    "status": "KILLED",
+    "caught_by": "disk:third-run-file:rule-did-not-fire:runset:more-than-two-runs:CANDIDATE got=[runset:schema:$.partARuns:maxItems|runset:schema:$.partARuns[4].runIndex:maximum|runset:unp",
+    "failures": 1,
+    "classification": "killed-only-through-schema-constraint"
+  }
+]

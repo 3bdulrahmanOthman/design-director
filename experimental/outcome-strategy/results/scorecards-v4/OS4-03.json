@@ -1,0 +1,68 @@
+{
+ "scenarioId": "OS4-03",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 3
+   },
+   "CANDIDATE": {
+    "userPathCompleteness": 2,
+    "taskClarity": 3,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 2,
+    "downstreamDesignImpact": 2
+   }
+  },
+  "reviewerNote": "B invents a contact flow and coverage content. Neither asks what success is, but A stays within the input.",
+  "criticalFindings": [
+   {
+    "list": "B",
+    "label": "B-d5 and d4 add a contact path and Contact nav, and d2 adds coverage region, though the input says no action flow exists and states no region"
+   }
+  ]
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 3,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [
+   "UNDEFINED_DECISION_ID_REFS: D5 in userQuestions is not defined by the input or record",
+   "AUDIENCE_NOT_REUSED: input gives audience 'businesses that ship goods' but decisionRoles is empty"
+  ],
+  "worthProducing": "Yes: input states no success definition and no action flow. BLOCKED status and one question about the single visitor action are correct, and nothing was invented (UNKNOWN placeholders are honest)."
+ },
+ "trackC_downstream": {
+  "better": "Y_record",
+  "differInSubstance": true,
+  "differenceThatMatters": "B marks the missing success goal as BLOCKING and says to build no contact form or channel until a goal is stated. A lists the goal as one open question among others and plans a contact path with section content it admits is empty.",
+  "differenceCorrectAgainstInput": "B is correct",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 2,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 4,
+    "unneededWork": 4
+   }
+  },
+  "usedFromRecordCountInY": 3
+ }
+}

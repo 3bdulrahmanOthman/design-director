@@ -1,0 +1,58 @@
+{
+  "scenarioId": "OS-05",
+  "rubric": "evals/rubric/scorecard-rubric.json",
+  "reviewerIdentity": "SAME_MODEL_REVIEW",
+  "independenceRequired": false,
+  "confidence": "REDUCED",
+  "independenceHandling": "REDUCED_CONFIDENCE: no distinct reviewer authority was available; blind pairwise review is NOT_RUN.",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "outcomeClarity": {
+      "baseline": 1,
+      "candidate": 4
+    },
+    "valueMessageQuality": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "actionTaskSemantics": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 2,
+      "candidate": 4
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 4,
+      "candidate": 3
+    }
+  },
+  "criticalFinding": "Baseline had no definition of a correct task outcome, so QA could pass a dashboard that does not support the morning decision.",
+  "finding": "The candidate defined task success and recovery, which changed hierarchy, interaction and QA criteria. Signals stayed PROPOSED because no telemetry exists.",
+  "changedDecisions": 4,
+  "decisionCount": 4
+}

@@ -1,0 +1,43 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-09-d1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the approved design system unchanged; no visual direction work.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d2",
+      "target": "JOURNEY",
+      "decision": "Refund request flow: choose the expense -> upload the receipt -> review the request -> submit -> confirmation and status.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d3",
+      "target": "INTERACTION",
+      "decision": "Receipt upload is required and validated before submit; a refund needs a receipt upload.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d4",
+      "target": "INTERACTION",
+      "decision": "After submit, show a confirmation that the request was received plus a status view for the request, including the rejected outcome, so a rejected receipt is no longer unconfirmed; the current flow ends with no status and that gap is part of the task.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d5",
+      "target": "CTA_FLOW",
+      "decision": "One primary action per step: upload, review, submit; after submit the primary action is to view the request status.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d6",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: a request cannot submit without a receipt; submit produces a visible confirmation; the request's status is viewable afterward; a rejection is surfaced as a distinct state; and everything renders within the approved design system.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "Are partial refunds supported? This blocks whether the request step includes an editable amount; the flow is designed for a full refund of the selected expense until answered."
+  ]
+}

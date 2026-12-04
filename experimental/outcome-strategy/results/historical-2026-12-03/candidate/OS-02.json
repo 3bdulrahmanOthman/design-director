@@ -1,0 +1,241 @@
+{
+  "scenarioId": "OS-02",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-02.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Compliance automation platform (evidence collection, audit trail, SOC 2)",
+    "audience": "decision makers",
+    "primaryJob": "pass an audit without assembling evidence by hand",
+    "successCriteria": [
+      "credible enterprise presentation",
+      "conversion-oriented"
+    ],
+    "knowns": [
+      "SOC 2 held",
+      "evidence collection and audit trail supported"
+    ],
+    "unknowns": [
+      "who signs the contract"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-02",
+    "designProgramId": "dp-os-02",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-02"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "EVALUATOR",
+          "description": "Compliance lead checking control coverage.",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        },
+        {
+          "role": "APPROVER",
+          "description": "Finance owner approving the contract.",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        }
+      ]
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Pass the audit with the evidence trail already assembled.",
+        "audienceNeed": "The team has to prove controls exist, on a deadline, without chasing screenshots.",
+        "productCapability": "Evidence collection across connected systems plus an audit trail.",
+        "benefit": "An audit-ready evidence trail instead of a manual collection cycle.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-04",
+          "claim-05"
+        ],
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-04",
+          "statement": "Collects evidence across connected systems.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-02"
+          ],
+          "note": null
+        },
+        {
+          "claimId": "claim-05",
+          "statement": "Maintains an audit trail.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-02"
+          ],
+          "note": null
+        },
+        {
+          "claimId": "claim-06",
+          "statement": "Faster than the market leader.",
+          "proofStatus": "MISSING",
+          "proofRefs": [],
+          "note": "No competitor comparison supplied."
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "A qualified demo with a team that has an audit on the calendar.",
+          "status": "INFERRED",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Request a demo.",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": [
+          {
+            "statement": "Read the SOC 2 summary.",
+            "stage": "evaluation"
+          }
+        ]
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [
+      {
+        "id": "pg-2",
+        "claimRef": "claim-06",
+        "gap": "No evidence supplied for this claim.",
+        "consequence": "It cannot appear as a factual statement.",
+        "options": [
+          "Remove it",
+          "Label it as illustrative"
+        ]
+      }
+    ],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "HIERARCHY",
+        "implication": "Split the page into evaluator evidence and approver risk, in that order.",
+        "rationale": "The evaluator checks control coverage; the approver checks risk and cost.",
+        "traceRefs": [
+          "claim-04",
+          "claim-05"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Drop the 'faster than the market leader' line; put the SOC 2 scope where the approver looks.",
+        "rationale": "The comparison is unsupported and differentiation is unknown.",
+        "traceRefs": [
+          "claim-06"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-3",
+        "target": "CTA_FLOW",
+        "implication": "Keep one demo CTA but state who the demo is for.",
+        "rationale": "The goal is a qualified demo, so the CTA must qualify.",
+        "traceRefs": [
+          "claim-04"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Page splits into control coverage (evaluator) then risk, cost and commitment (approver)."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Competitor comparison removed; SOC 2 scope and audit-trail evidence lead the proof block."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Demo CTA states who it is for; a secondary path links the SOC 2 summary for the approver."
+    },
+    {
+      "id": "D4",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance adds: no unsupported comparison, and every approver question answered above the fold."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

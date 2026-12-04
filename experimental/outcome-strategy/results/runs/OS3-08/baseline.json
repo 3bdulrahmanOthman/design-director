@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-08:BASELINE",
+  "scenarioId": "OS3-08",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-08.json",
+      "scenarioSha256": "78dcbdeb03e38759cdf82f2eaea17e3e07c67e6d273149305fb5b826f4a634e4",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-08/baseline.raw.json",
+      "sha256": "4f147d12e9901991650090c480ac1ca065385d6133eba15b072645e3343ecc95",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "cbf450b09ce1dfd92e65d97286d034fcf0cec5634516c5f6219935d39f11641b"
+        ],
+        "outputTextSha256": "4f147d12e9901991650090c480ac1ca065385d6133eba15b072645e3343ecc95",
+        "inputTokens": 394,
+        "outputTokens": 438,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.005168,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-08",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "JOURNEY",
+      "decision": "Design onboarding as a short path to the user's first real field-service task, with each step ending in a visible completion state. Specific steps are not supplied, so the step list is provisional.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D2",
+      "target": "QA_CRITERIA",
+      "decision": "Define success signals that do not need analytics: moderated or unmoderated task-completion tests with a few users, and a short in-flow question at the end ('Were you able to do what you came to do?'). Record results manually.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Name the observable milestones to measure once instrumentation exists (onboarding started, each step completed, first task completed). Set no targets, because no baseline exists. The first measurement becomes the baseline.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Make steps clearly skippable or resumable where the product allows it, and give plain error and offline states, since field users may have poor connectivity (assumed).",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Do not claim or display any onboarding performance numbers.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

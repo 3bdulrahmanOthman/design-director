@@ -1,0 +1,190 @@
+{
+  "scenarioId": "OS-05",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-05.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Support operations dashboard",
+    "audience": "support team leads",
+    "primaryJob": "decide where to place agents each morning",
+    "successCriteria": [
+      "data-dense but readable",
+      "SLA risk visible"
+    ],
+    "knowns": [
+      "queue volume, wait time, SLA risk available",
+      "five-minute refresh",
+      "team uses three tabs today"
+    ],
+    "unknowns": [
+      "which decision the team gets wrong most often"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-05",
+    "designProgramId": "dp-os-05",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Interactive product where the definition of a successful task was not recorded in the Design Program.",
+      "evidenceRefs": [
+        "dp-os-05"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": {
+      "userJobRef": "designProgram.primaryJob",
+      "desiredOutcome": {
+        "statement": "Every queue is covered before the first shift, with no queue left understaffed.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "SLA risk visible"
+        ],
+        "evidenceRefs": [
+          "brief-05"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "A coverage plan that leaves no queue below minimum staffing.",
+        "criteria": [
+          "All queues assigned",
+          "No queue below minimum",
+          "Plan is saved and visible to the team"
+        ],
+        "recoveryRequirement": "An assignment can be undone and the queue returns to its previous state."
+      },
+      "activation": {
+        "applicable": true,
+        "reason": "The first morning decides whether the dashboard replaces the three-tab process.",
+        "statement": "First coverage plan built from the dashboard alone.",
+        "firstMeaningfulValue": "A complete plan saved without opening the spreadsheets.",
+        "evidenceRefs": [
+          "brief-05"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": true,
+        "reason": "Planning happens every morning, so repeated use is the value model.",
+        "statement": "Daily plans stay accurate as volume changes.",
+        "retentionModel": "Daily operational use.",
+        "evidenceRefs": []
+      },
+      "successSignals": [
+        {
+          "signal": "Plans completed before shift start",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        },
+        {
+          "signal": "Manual tab reconciliations per morning",
+          "kind": "PROPOSED",
+          "evidenceRefs": []
+        }
+      ],
+      "guardrails": []
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "HIERARCHY",
+        "implication": "Lead with uncovered queues and coverage gaps, not with volume totals.",
+        "rationale": "The outcome is a coverage decision; totals do not answer it.",
+        "traceRefs": [
+          "brief-05"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "INTERACTION",
+        "implication": "Make assignment reversible and show the resulting coverage before saving.",
+        "rationale": "Task success includes recovery, so the interaction must support undo.",
+        "traceRefs": [
+          "brief-05"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "di-3",
+        "target": "QA_CRITERIA",
+        "implication": "Review against decision accuracy and recovery, not engagement.",
+        "rationale": "The team uses the tool briefly and correctly; time-in-tool is not a goal.",
+        "traceRefs": [
+          "brief-05"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Uncovered queues and coverage gaps lead; volume totals become secondary."
+    },
+    {
+      "id": "D2",
+      "target": "INTERACTION",
+      "decision": "Assignment previews the resulting coverage and can be undone."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Review criteria: plan correctness, recovery, and time to a saved plan. Engagement explicitly not a criterion."
+    },
+    {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Success signals recorded as proposed, not measured."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

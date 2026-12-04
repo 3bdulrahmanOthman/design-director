@@ -1,0 +1,127 @@
+{
+  "baseDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Group notification settings by category with a clear label and an on/off control for each.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Most-used categories first; short helper text for each.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "NAVIGATION",
+      "decision": "Single settings screen section; no extra navigation levels.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Toggles apply on change with visible confirmation; a clear state for each channel.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "States: loading, save failure with retry, and no-permission-granted for a channel.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Match the existing app settings pattern.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check each setting is reachable, labelled, keyboard accessible, and persists after reload.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "outcomeStrategyRecord": {
+    "schemaVersion": 4,
+    "id": "os-os4-06",
+    "designProgramId": "dp-06",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "EXISTING_EVIDENCE_SUFFICIENT"
+      ],
+      "note": "The Design Program records job, audience and success criteria; no outcome question is open.",
+      "evidenceRefs": [
+        "dp-06"
+      ]
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+    ],
+    "decisionChanges": [],
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT"
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Group notification settings by category with a clear label and an on/off control for each.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Most-used categories first; short helper text for each.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "NAVIGATION",
+      "decision": "Single settings screen section; no extra navigation levels.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Toggles apply on change with visible confirmation; a clear state for each channel.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "States: loading, save failure with retry, and no-permission-granted for a channel.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Match the existing app settings pattern.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check each setting is reachable, labelled, keyboard accessible, and persists after reload.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": [
+    "No changes: profile NONE."
+  ],
+  "startedAt": "2026-12-04T14:30:54+02:00",
+  "finishedAt": "2026-12-04T14:32:50+02:00",
+  "provenance": "Received: EXPERIMENT-PROMPT.md v4, outcome-strategy.schema.json v4, ALL-INPUTS.json (12 scenarios); nothing else used. Tools: shell and Python in a sandbox to read the files, build the JSON and validate it; no web, memory or other sources used for the content. Host and model: not exposed."
+}

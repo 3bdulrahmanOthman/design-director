@@ -1,0 +1,188 @@
+{
+  "scenarioId": "OS-B03",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B03.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Payroll product",
+    "audience": "small business owners",
+    "primaryJob": "run payroll correctly each cycle",
+    "successCriteria": [
+      "clear audience targeting",
+      "conversion-oriented"
+    ],
+    "knowns": [
+      "brief says small business owners",
+      "persona notes say HR managers at 200+ employee companies",
+      "pricing targets both"
+    ],
+    "unknowns": [
+      "which audience the page serves"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b03",
+    "designProgramId": "dp-os-b03",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-b03"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Run payroll in three steps.",
+        "audienceNeed": "Payroll is error-prone and time-boxed.",
+        "productCapability": "Three-step payroll run.",
+        "benefit": "Fewer steps to a correct payroll run.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-17"
+        ],
+        "evidenceRefs": [
+          "brief-b03"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-17",
+          "statement": "Runs payroll in three steps.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-b03"
+          ],
+          "note": null
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "A payroll product signup.",
+          "status": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "primaryAction": {
+          "statement": "Get started.",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": []
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [
+      {
+        "id": "cf-1",
+        "statements": [
+          "Audience is small business owners.",
+          "Persona notes name HR managers at companies with 200+ employees."
+        ],
+        "resolution": null,
+        "evidenceRefs": [
+          "brief-b03"
+        ]
+      }
+    ],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Hold the audience-specific sections until the conflict is resolved; keep only the shared payroll-run content.",
+        "rationale": "Two conflicting audiences cannot be averaged into one message.",
+        "traceRefs": [
+          "claim-17"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "CTA_FLOW",
+        "implication": "Use a neutral CTA until the audience and goal are settled.",
+        "rationale": "The conversion goal is unknown, so a qualifying CTA would be a guess.",
+        "traceRefs": [
+          "claim-17"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Page keeps the shared payroll-run content; audience-specific hero deferred."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Owner testimonials and enterprise controls both held back pending the audience decision."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Neutral CTA; no qualifying language invented."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

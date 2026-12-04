@@ -1,0 +1,30 @@
+{
+  "scenarioId": "OS3-11",
+  "inputRevision": "2026-12-04.v3",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "designProgram": {
+    "id": "dp-311",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "One-page site for a neighbourhood bakery. The CTA is \"Order for pickup\". The brief already states the value (fresh bread by 8am), the proof (a linked review page the owner supplies), and the goal (pickup orders placed through the existing order form).",
+  "projectTruth": [
+    "Value, proof and goal are all stated in the brief.",
+    "The order form exists and is the only action.",
+    "No claim lacks support."
+  ],
+  "availableEvidence": [
+    "brief-01: value, proof and goal stated",
+    "brief-02: order form is the only action",
+    "claim-01: fresh bread by 8am (supported by owner-supplied reviews)"
+  ],
+  "referenceIndex": [
+    "dp-311",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ]
+}

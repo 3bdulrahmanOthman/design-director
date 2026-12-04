@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS2-02:BASELINE",
+  "scenarioId": "OS2-02",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eight v2 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T12:55:24+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90B3N0FFDFA9D5HY6RZRE03, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "8b6e127",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS2-02.json",
+      "scenarioSha256": "d559161d87cf775df76fb180eec150b7dc1497514b11c3f6051e87efbcf6fdca",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS2-02/baseline.raw.json",
+      "sha256": "8c41883b18c0ea704c4dfad08bf9c80f07f3b38efe5a9586aa52bc2aef937391",
+      "transcriptRef": "results/sessions/baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eight scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "c3d710bb091530c0575163c5e3301e337a4c28dc900de0670a471338f081a7c0"
+        ],
+        "outputTextSha256": "8c41883b18c0ea704c4dfad08bf9c80f07f3b38efe5a9586aa52bc2aef937391",
+        "inputTokens": 465,
+        "outputTokens": 307,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.004,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-02",
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the approved brand direction (type, palette, grid) exactly as supplied; no visual changes or alternatives are introduced.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CTA_FLOW",
+      "decision": "The page has a single action: demo request. One primary CTA, repeated at section breaks; no secondary CTAs.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "HIERARCHY",
+      "decision": "Headline and demo CTA lead; the customer figure supports the pitch as secondary content.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "CONTENT_PRIORITY",
+      "decision": "The '9 days to 2' close-cycle figure is used only framed as a customer-reported claim without a cited source; it is not presented as a verified or typical result.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d05",
+      "target": "QA_CRITERIA",
+      "decision": "No metrics or evidence beyond the one supplied figure; no invented sources, logos, or testimonials.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eight scenarios in one session; same model family as the other arm."
+  ]
+}

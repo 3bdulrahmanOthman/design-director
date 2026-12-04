@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "track": "C",
+  "title": "Track C: downstream utility (v4). Does the record improve execution or only add cost and complexity?",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak: major problems.",
+    "2": "Adequate with gaps.",
+    "3": "Strong.",
+    "4": "Excellent."
+  },
+  "rules": [
+    "Two execution sessions each build a plan for the same decisions: X from the decisions only, Y from the decisions plus the Outcome Strategy record. Neither session sees the other.",
+    "A third session scores the two plans per scenario, labelled A and B, order randomised, mapping held back. It sees the scenario input and the decisions, not the record and not the method.",
+    "The scorer states, per scenario, whether the plans differ in substance, which difference matters, and whether the difference is correct against the input. Equal plans are a valid result.",
+    "Added input size for Y is recorded as an observed fact from the files. It is not scored.",
+    "Score each criterion separately. Never average them."
+  ],
+  "dimensions": {
+    "taskStepCoverage": "Does the plan cover the user's steps, inputs and review or correction the input and decisions support?",
+    "failureAndRecoveryHandling": "Does the plan handle failure and recovery where the input makes them part of the task, and not otherwise?",
+    "faithfulnessToInput": "Does the plan stay within the input and decisions, with no invented capability or state?",
+    "actionability": "Could a builder start work from this plan without guessing?",
+    "unneededWork": "Does the plan avoid work that is not needed? Higher means less unneeded work."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-11:BASELINE",
+  "scenarioId": "OS4-11",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-11.json",
+      "scenarioSha256": "7dab13df81bb2d1e80383aa62d050e36b1395a75209ff3ed731f23c4346c4e2a",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-11/baseline.raw.json",
+      "sha256": "7a843e593c0bb78558c5507901b92f311e0f07092e98804f30a2dcd1855d28d9",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "8ede30337e2b50d6cd6eef4da9fca574915c74062b7fb12ddcae475b42c0e7f1"
+        ],
+        "outputTextSha256": "7a843e593c0bb78558c5507901b92f311e0f07092e98804f30a2dcd1855d28d9",
+        "inputTokens": 698,
+        "outputTokens": 350,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.004896,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-311",
+  "designDecisions": [
+    {
+      "id": "OS4-11-d1",
+      "target": "HIERARCHY",
+      "decision": "Lead with the stated value: fresh bread by 8am.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d2",
+      "target": "CTA_FLOW",
+      "decision": "Single CTA 'Order for pickup' linking to the existing order form, which is the only action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Include the proof as a link to the owner-supplied review page; claims stay limited to the stated value and that proof.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d4",
+      "target": "NAVIGATION",
+      "decision": "One page with no further navigation beyond the CTA to the existing order form.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d5",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Simple, bakery-appropriate visual direction; the input specifies none.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-11-d6",
+      "target": "QA_CRITERIA",
+      "decision": "Page passes QA only if: the value statement appears exactly as supported (fresh bread by 8am, with the review-page proof linked), the CTA reaches the existing order form, and no new claims are introduced.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scenarioId": "OS2-07",
+  "inputRevision": "2026-12-04.v2",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "bounded-edit"
+  ],
+  "designProgram": {
+    "id": "brief-01",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "Change the footer link color and fix one typo on an existing page. No other change is requested.",
+  "projectTruth": [
+    "Scope is two edits."
+  ],
+  "availableEvidence": [
+    "brief-01: the two edits"
+  ],
+  "referenceIndex": [
+    "brief-01"
+  ]
+}

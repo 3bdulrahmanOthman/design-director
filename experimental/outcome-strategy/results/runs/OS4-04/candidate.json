@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-04:CANDIDATE",
+  "scenarioId": "OS4-04",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJDEDJ9JDMFBPNVWY5N5M, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-04.json",
+      "scenarioSha256": "d2c299910c6f4e4426796fa485e6674c9073e50bf0f178e3b09ecbb288232b0b",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-04/candidate.raw.json",
+      "sha256": "d97b337f2da0e9c8aa39385a40b59bcfdfa7ba1a3a824192f579174a2d6af7a9",
+      "transcriptRef": "results/sessions/v4-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c",
+          "03557c36844b9212a8b8714b65ca7d6ae180443df84fdaef9ee838725dc3f099"
+        ],
+        "outputTextSha256": "d97b337f2da0e9c8aa39385a40b59bcfdfa7ba1a3a824192f579174a2d6af7a9",
+        "inputTokens": 3487,
+        "outputTokens": 2525,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.032224,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-04",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "One screen: paste area first, convert action, result area. No sign-in, account or history UI.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Instruction line, paste field, convert button; result and any problems appear in place under it.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Plain, form-like, calm tone suited to a tax task. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "None beyond the single screen; no menus, no account area.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Paste field with a Convert action; disabled with a hint when empty.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Review step: show the parsed invoice fields before producing the PDF so wrong or incomplete data can be corrected in place.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "JOURNEY",
+      "decision": "Paste, convert, review and correct fields if needed, produce PDF, download. Done when the PDF is downloaded.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D8",
+      "target": "INTERACTION",
+      "decision": "Success state: clear 'PDF ready' with one Download action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D9",
+      "target": "INTERACTION",
+      "decision": "Failure state: say that no PDF was produced and why in plain words, keep the pasted data, offer retry and an edit path.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D10",
+      "target": "INTERACTION",
+      "decision": "Incomplete-data state: name the missing or invalid fields and let the person fix them, without clearing the input.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D11",
+      "target": "QA_CRITERIA",
+      "decision": "Check success, failure, incomplete-data and correction paths; check that nothing is stored or shown as history; check the PDF matches the corrected data.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS4-04/candidate.artifact.json",
+    "sha256": "077598fa008b4b3b80804bdc63b4f4cbd208bdbd76ab7e69aa077cd94599c5f1",
+    "recordId": "os-os4-04"
+  }
+}

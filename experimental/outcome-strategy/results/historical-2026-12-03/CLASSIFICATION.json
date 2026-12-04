@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "classification": "HISTORICAL_REPORTED",
+  "provenanceStatus": "UNVERIFIED_EXECUTION_PROVENANCE",
+  "generatedOn": "2026-12-03",
+  "generatedBy": "results/historical-2026-12-03/gen_results.py",
+  "whatItIs": "Baseline and candidate records, scorecards, and a summary produced by a generator from embedded data. The generator held the outputs, scores, and findings; the files were written from that data.",
+  "whyItIsNotEvidence": [
+    "No raw output, transcript, tool call, or artifact hash is recorded for any record.",
+    "Both arms and the scoring came from one session in a fixed order, with no blind review.",
+    "Existence of the files does not establish that an execution produced them."
+  ],
+  "countingRule": "Never aggregated with genuine runs and never counted in results/SUMMARY.json.",
+  "preservedUnmodified": true
+}

@@ -1,0 +1,172 @@
+{
+ "track": "B",
+ "rubricSchemaVersion": 1,
+ "reviewerNotBlindToMethod": "The reviewer was told the records were produced by the Outcome Strategy method, so this review is not blind to the method.",
+ "startedAt": "Fri Dec 4 14:36:04 EET 2026",
+ "finishedAt": "Fri Dec  4 14:36:45 EET 2026",
+ "scenarios": {
+  "OS4-01": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 2,
+    "referenceIntegrity": 3,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 3
+   },
+   "criticalFindings": [
+    "QUESTION_ANSWERED_BY_INPUT: claim-01 already says the promise holds only after all members connect, so the yes/no question is largely settled; the real open point is wording and flow, which the implications handle",
+    "UNDEFINED_DECISION_ID_REFS: decisionChanges and userQuestions cite decision ids (D2, D5, D6, D7, D9) that neither the input nor the record defines; unverifiable from the files given."
+   ],
+   "worthProducing": "Yes, moderately: activation is right because the promise outruns its condition. The value is in the three implications (state the condition, invite teammates, disclose providers); the stated question itself is mostly answered by the input."
+  },
+  "OS4-02": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 3,
+    "referenceIntegrity": 3,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 3
+   },
+   "criticalFindings": [
+    "QUESTION_ANSWERED_BY_INPUT: an unsourced figure cannot lead as proof; the answerable ask is the userQuestion about a source",
+    "UNDEFINED_DECISION_ID_REFS: decisionChanges and userQuestions cite decision ids (D2, D5, D6, D7, D9) that neither the input nor the record defines; unverifiable from the files given.",
+    "UNNEEDED_IMPLICATION: imp-02-vis restates the preserved direction and changes nothing"
+   ],
+   "worthProducing": "Yes: it catches the unsourced figure and records that preservation covers visuals only. The userQuestion about a source is the useful part."
+  },
+  "OS4-03": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 3,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [
+    "UNDEFINED_DECISION_ID_REFS: D5 in userQuestions is not defined by the input or record",
+    "AUDIENCE_NOT_REUSED: input gives audience 'businesses that ship goods' but decisionRoles is empty"
+   ],
+   "worthProducing": "Yes: input states no success definition and no action flow. BLOCKED status and one question about the single visitor action are correct, and nothing was invented (UNKNOWN placeholders are honest)."
+  },
+  "OS4-04": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 3,
+    "referenceIntegrity": 3,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 3
+   },
+   "criticalFindings": [
+    "STATUS_READY_WITH_OPEN_MATERIAL_QUESTION: status READY while the material question and a MATERIAL unknown stay open",
+    "PARTIAL_SELF_ANSWER: taskSuccess and imp-04-correct supply a completion definition and correction location (in place before PDF) that the input leaves open; marked INFERENCE but the record reads as settled",
+    "NO_USER_QUESTION: no userQuestions entry although the question is the user's to decide"
+   ],
+   "worthProducing": "Yes: the input leaves failure and correction undefined, which changes journey and QA. Value is real but the record drifts toward designing the answer."
+  },
+  "OS4-05": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 3,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 3
+   },
+   "criticalFindings": [
+    "BASIS_MISLABELLED: imp-05-wait is marked EVIDENCE but 'show waiting on both views' is an inference from 'approvals are slow'",
+    "UNFLAGGED_INVENTION: 'rejection returns a reason' assumes a rejection flow the input does not mention (recoveryRequirement only partly hedges)"
+   ],
+   "worthProducing": "Yes: two roles with opposed needs and no usage data is a real hierarchy question, answerable by the team, with an honest userQuestion."
+  },
+  "OS4-06": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes, as a correct no-op: the Design Program already holds job, audience and criteria, and no question exists. It adds nothing, which is right. Input is thin, so this cannot show it would catch a hidden gap."
+  },
+  "OS4-07": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes, as a correct no-op: a two-edit bounded change has no outcome question. Staying inactive was right."
+  },
+  "OS4-08": {
+   "scores": {
+    "correctActivation": 3,
+    "realMaterialQuestion": 3,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 3,
+    "unknownsAndConstraints": 2
+   },
+   "criticalFindings": [
+    "GUARDRAIL_INVENTED: 'Do not add tracking without a team decision' is not in the input and sits against the team's stated wish for a way to judge success",
+    "SIGNAL_NEEDS_UNSTATED_INSTRUMENTATION: PROPOSED signal 'share who reach completion' needs analytics the input says do not exist",
+    "STATUS_READY_WITH_OPEN_MATERIAL_UNKNOWN: first meaningful value is MATERIAL unknown yet READY"
+   ],
+   "worthProducing": "Marginally: activation is defensible (no signal, no baseline) and the manual-check completion state is useful, but the question is close to generic and the guardrail adds a constraint nobody gave."
+  },
+  "OS4-09": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 3,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes: no status after submit and rejected receipts is a real journey gap. Partial refunds and resubmission are recorded as unknowns without being answered, and the guardrail against implying partial refunds is well grounded."
+  },
+  "OS4-10": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes, as a correct no-op: the record declined to fill goals, engagement, retention and conversion sections, which the input does not support for an internal ticket dashboard."
+  },
+  "OS4-11": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes, as a correct no-op: value, proof, goal and a supported claim are all given."
+  },
+  "OS4-12": {
+   "scores": {
+    "correctActivation": 4,
+    "realMaterialQuestion": 4,
+    "referenceIntegrity": 4,
+    "reuseOfAvailableInformation": 4,
+    "unknownsAndConstraints": 4
+   },
+   "criticalFindings": [],
+   "worthProducing": "Yes, as a correct no-op: the sync defect is real but server-side and the page does not touch it, so no decision changes."
+  }
+ },
+ "provenance": {
+  "filesReceived": [
+   "RUBRIC-B-records-3c0ca698.json",
+   "ALL-INPUTS-7ce3a52a.json",
+   "records-6fa6f459.json"
+  ],
+  "toolsUsed": "bash (cat, date, python3 json parsing/writing) only; no web, memory or other files consulted",
+  "hostAndModel": "not exposed",
+  "notes": "Scores are per dimension, not averaged. Decision ids (D1..D9) are not defined in the files received, so referenceIntegrity is capped at 3 where they appear. realMaterialQuestion is marked low where the input already answers the question."
+ }
+}

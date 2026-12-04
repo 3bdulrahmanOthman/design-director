@@ -1,0 +1,60 @@
+{
+ "scenarioId": "OS4-12",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "BASELINE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 4,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   },
+   "CANDIDATE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 2,
+    "downstreamDesignImpact": 3
+   }
+  },
+  "reviewerNote": "A fixes the 14 settings as authoritative and records the sync defect as out of scope. B adds conditional search, 'improve labels' and left-list navigation, which exceed the task.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 4,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [],
+  "worthProducing": "Yes, as a correct no-op: the sync defect is real but server-side and the page does not touch it, so no decision changes."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "None of substance. Both add no sync or failure states, which is correct since the settings page does not depend on sync status.",
+  "differenceCorrectAgainstInput": "both correct",
+  "confidence": "high",
+  "scoresByCondition": {
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 4
+   },
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 4
+   }
+  },
+  "usedFromRecordCountInY": 0
+ }
+}

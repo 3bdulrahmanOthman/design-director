@@ -1,0 +1,189 @@
+{
+  "scenarioId": "OS-B02",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-B02.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Analytics product pricing page",
+    "audience": "operations analysts",
+    "primaryJob": "decide whether the product is worth the seat price",
+    "successCriteria": [
+      "clear pricing",
+      "conversion-oriented"
+    ],
+    "knowns": [
+      "hero claim: cuts reporting time by 60%",
+      "no supporting study supplied"
+    ],
+    "unknowns": [
+      "where the 60% came from"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-b02",
+    "designProgramId": "dp-os-b02",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-b02"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Spend less time assembling the weekly report.",
+        "audienceNeed": "Weekly reporting eats a day of analyst time.",
+        "productCapability": "Automated report assembly from connected sources.",
+        "benefit": "Less assembly time, with the size of the saving unproven.",
+        "status": "INFERRED",
+        "claimRefs": [],
+        "evidenceRefs": [
+          "brief-b02"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-16",
+          "statement": "Cuts reporting time by 60%.",
+          "proofStatus": "MISSING",
+          "proofRefs": [],
+          "note": "No study, customer evidence, or internal measurement."
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "A paid seat purchase.",
+          "status": "EVIDENCED",
+          "evidenceRefs": [
+            "brief-b02"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Choose a plan.",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": [
+          {
+            "statement": "Compare plan limits.",
+            "stage": "evaluation"
+          }
+        ]
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [
+      {
+        "id": "pg-0",
+        "claimRef": "claim-16",
+        "gap": "No evidence supplied for this claim.",
+        "consequence": "It cannot appear as a factual statement.",
+        "options": [
+          "Remove it",
+          "Label it as illustrative"
+        ]
+      }
+    ],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Do not print the 60% figure as a factual claim; state the mechanism instead.",
+        "rationale": "The figure has no evidence and cannot be presented as fact.",
+        "traceRefs": [
+          "claim-16"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "QA_CRITERIA",
+        "implication": "Add a claim-integrity check on the hero before pricing ships.",
+        "rationale": "The highest-impact claim on the page is unproven.",
+        "traceRefs": [
+          "claim-16"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero states the mechanism; the 60% figure is gone."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Proof gap recorded; plan descriptions describe limits instead of savings."
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Claim-integrity check added to the pricing page acceptance."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

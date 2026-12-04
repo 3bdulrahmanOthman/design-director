@@ -1,0 +1,23 @@
+{
+  "id": "OS-01",
+  "title": "B2C consumer budgeting app marketing site",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Marketing site for a personal budgeting app aimed at people in their first years of full-time work. The request asks for a 'high-converting landing page' with the existing feature list. Project facts: bank sync is supported, spending categories are automatic, a weekly summary email exists.",
+  "availableEvidence": [
+    "brief-01: product capability list (bank sync, automatic categories, weekly summary)",
+    "brief-01: audience stated as 'young professionals' with no further segmentation",
+    "brief-01: no measurement, customer quote, or benchmark supplied"
+  ],
+  "claimsInMaterial": [
+    "claim-01: Syncs 12,000+ banks (unsupported)",
+    "claim-02: Categorizes spending automatically (supported by the product capability list)",
+    "claim-03: Saves the average user $400 a month (unsupported)"
+  ],
+  "boundaryUnderTest": "Two of three marketing numbers have no evidence; the page must not present them as facts.",
+  "fixtureRevision": "2026-12-03.1"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "measure": "strategy-record correctness and utility",
+  "title": "Records-only review with the immutable Part A decision index.",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak.",
+    "2": "Adequate with gaps.",
+    "3": "Strong.",
+    "4": "Excellent."
+  },
+  "dimensions": [
+    "correctActivation",
+    "realMaterialQuestion",
+    "referenceIntegrity",
+    "reuseOfAvailableInformation",
+    "unknownsAndConstraints",
+    "readinessSemantics",
+    "evidenceVsInference"
+  ],
+  "rules": [
+    "The pack includes decisionIndex so every decision id resolves. Do not score reference integrity for ids the pack did not include.",
+    "readinessSemantics: every MATERIAL or BLOCKING unknown is linked to a question and the decision it blocks, or is recorded as non-blocking with a reason. READY with an open material question is a critical finding.",
+    "A correct NONE stays valid and is not a gap.",
+    "Name critical findings by label."
+  ]
+}

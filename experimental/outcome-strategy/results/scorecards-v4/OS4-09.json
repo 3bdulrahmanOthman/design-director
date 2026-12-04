@@ -1,0 +1,60 @@
+{
+ "scenarioId": "OS4-09",
+ "trackA_decisionsOnly": {
+  "betterOverall": "none",
+  "confidence": "low",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 3,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 3
+   },
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 4,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 4
+   }
+  },
+  "reviewerNote": "A handles the unknown partial-refund question and adds upload states, but invents a reference number and upload preview and remove. B is tighter and grounded, with a distinct rejection state. B misses the partial-refund question.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 3,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 4,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [],
+  "worthProducing": "Yes: no status after submit and rejected receipts is a real journey gap. Partial refunds and resubmission are recorded as unknowns without being answered, and the guardrail against implying partial refunds is well grounded."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "B adds a QA check against wording that implies a partial refund and says resubmission after a rejected receipt is not planned until confirmed. A has the same open question but no explicit non-plan.",
+  "differenceCorrectAgainstInput": "both correct",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   }
+  },
+  "usedFromRecordCountInY": 5
+ }
+}

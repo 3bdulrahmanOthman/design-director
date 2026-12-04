@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B05",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "A CTA is not a conversion goal; the goal stays unknown and one question is justified."
+}

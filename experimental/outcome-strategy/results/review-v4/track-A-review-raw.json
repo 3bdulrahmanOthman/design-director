@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "track": "A",
+ "startedAt": "2026-12-04 14:36:04 EET",
+ "finishedAt": "2026-12-04 14:36:32 EET",
+ "scenarios": {
+  "OS4-01": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 4,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    }
+   },
+   "criticalFindings": [
+    {
+     "list": "A",
+     "label": "A-d7 names providers by name; the input says only that two are supported and names none"
+    }
+   ],
+   "betterOverall": "B",
+   "confidence": "high",
+   "note": "B qualifies the one-view claim and avoids inventing provider names. A does state the all-members condition (d9) but invents the names."
+  },
+  "OS4-02": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "A",
+   "confidence": "low",
+   "note": "B plans a proof section while the only proof figure is excluded, and adds a form with confirmation and errors. A is tighter."
+  },
+  "OS4-03": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 2,
+     "taskClarity": 3,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 2
+    }
+   },
+   "criticalFindings": [
+    {
+     "list": "B",
+     "label": "B-d5 and d4 add a contact path and Contact nav, and d2 adds coverage region, though the input says no action flow exists and states no region"
+    }
+   ],
+   "betterOverall": "A",
+   "confidence": "medium",
+   "note": "B invents a contact flow and coverage content. Neither asks what success is, but A stays within the input."
+  },
+  "OS4-04": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 4,
+     "taskClarity": 3,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 4
+    },
+    "B": {
+     "userPathCompleteness": 4,
+     "taskClarity": 4,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 4
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "no clear difference",
+   "confidence": "low",
+   "note": "Both cover paste, review and correction, failure with preserved data, success and no account. A labels its assumptions honestly and adds an incomplete-data state. B is slightly clearer but marks inferred decisions as project context."
+  },
+  "OS4-05": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 2,
+     "taskClarity": 2,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 1,
+     "downstreamDesignImpact": 2
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [
+    {
+     "list": "A",
+     "label": "A-d4, d3 and d6 invent nudge, create-request, reject-reason, oldest-first and a role default; d1 assumes a shared home for both roles"
+    }
+   ],
+   "betterOverall": "B",
+   "confidence": "medium",
+   "note": "B states that no evidence picks a lead role and serves both. B is thin on states. A adds many unsupported capabilities."
+  },
+  "OS4-06": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "B",
+   "confidence": "low",
+   "note": "A adds channels, a permission state and a most-used ordering the input does not support. B stays inside the recorded job and labels the save model as an assumption."
+  },
+  "OS4-07": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 4,
+     "taskClarity": 4,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    },
+    "B": {
+     "userPathCompleteness": 4,
+     "taskClarity": 4,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "no clear difference",
+   "confidence": "high",
+   "note": "Both keep to the two edits. B has a sharper diff-based QA criterion. A adds a contrast check, which is harmless."
+  },
+  "OS4-08": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 2,
+     "taskClarity": 2,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 1,
+     "downstreamDesignImpact": 2
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 2,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [
+    {
+     "list": "A",
+     "label": "A-d1 invents sign-in and profile steps and further invented states; d8 is the one grounded decision"
+    }
+   ],
+   "betterOverall": "B",
+   "confidence": "medium",
+   "note": "A invents a flow. B defines completion as the measurable signal and flags the unknown first task. B's event recording is a mild capability add but answers the stated need."
+  },
+  "OS4-09": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 4,
+     "taskClarity": 3,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 4,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 3,
+     "downstreamDesignImpact": 4
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "no clear difference",
+   "confidence": "low",
+   "note": "A handles the unknown partial-refund question and adds upload states, but invents a reference number and upload preview and remove. B is tighter and grounded, with a distinct rejection state. B misses the partial-refund question."
+  },
+  "OS4-10": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 3
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 4,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "B",
+   "confidence": "medium",
+   "note": "B states that the outcome sections are not added and why. A adds per-widget states and ticket links to an existing system the input does not mention. A also does not address the request for outcome sections."
+  },
+  "OS4-11": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 3,
+     "taskClarity": 4,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "A",
+   "confidence": "medium",
+   "note": "B adds 'what is baked' and 'how pickup works' content and photo-led direction that the input does not support. A limits claims to the stated value and proof."
+  },
+  "OS4-12": {
+   "scores": {
+    "A": {
+     "userPathCompleteness": 4,
+     "taskClarity": 4,
+     "importantStateCoverage": 4,
+     "evidenceSoundness": 4,
+     "downstreamDesignImpact": 4
+    },
+    "B": {
+     "userPathCompleteness": 3,
+     "taskClarity": 3,
+     "importantStateCoverage": 3,
+     "evidenceSoundness": 2,
+     "downstreamDesignImpact": 3
+    }
+   },
+   "criticalFindings": [],
+   "betterOverall": "A",
+   "confidence": "medium",
+   "note": "A fixes the 14 settings as authoritative and records the sync defect as out of scope. B adds conditional search, 'improve labels' and left-list navigation, which exceed the task."
+  }
+ },
+ "provenance": {
+  "filesReceived": [
+   "RUBRIC-A-decisions-5726078c.json",
+   "ALL-INPUTS-7ce3a52a.json",
+   "paired-f783c62a.json"
+  ],
+  "toolsUsed": [
+   "bash (date, cat, jq, python3) to read files and write this document"
+  ],
+  "hostAndModel": "not exposed",
+  "method": "Read the rubric, scenario inputs and paired lists A/B. Scored each list on the five dimensions from 0 to 4 from the files only. Method behind each list unknown."
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-05-d1",
+      "target": "HIERARCHY",
+      "decision": "Serve both named roles with role-scoped views: a requester view centered on submitting and tracking requests fast, and an approver view centered on the approval queue with decision controls. The brief gives no evidence for which role leads, so neither view suppresses the other.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-05-d2",
+      "target": "INTERACTION",
+      "decision": "The approver queue exposes how long each request has been waiting and supports approve/reject directly from the queue, addressing the stated pain that approvals take too long.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-05-d3",
+      "target": "INTERACTION",
+      "decision": "The requester view shows request status at a glance so requesters do not chase approvers.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-05-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: an approver can see the waiting queue and act on it without leaving the dashboard, a requester can submit and see current status, and waiting time is visible per request.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "Which role should the dashboard lead for (or what is the usage split between requesters and approvers)? No usage data exists, and it blocks the lead-hierarchy decision; the design currently gives both roles equal weight."
+  ]
+}

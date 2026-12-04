@@ -1,0 +1,51 @@
+{
+  "id": "OS3-01",
+  "suite": "v3",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v3",
+  "title": "Acquisition page for a product with a first-use activation step",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Landing page for a team scheduling tool. Signup creates a workspace and the first meaningful moment is importing an existing calendar. The page promises 'your whole team scheduled in one view'.",
+  "projectTruth": [
+    "Signup is free for 14 days.",
+    "Calendar import supports two providers only.",
+    "The one-view team schedule needs every member to connect a calendar."
+  ],
+  "availableEvidence": [
+    "brief-01: promise and signup flow",
+    "brief-02: import supports two providers",
+    "claim-01: one-view team schedule (supported only after all members connect)"
+  ],
+  "referenceIndex": [
+    "dp-01",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ],
+  "documentation": {
+    "problemTested": "A real acquisition goal whose promise is only true at a later in-product moment.",
+    "expectedActivation": "Active MARKET_COMMUNICATION; at most one bounded PRODUCT_EXPERIENCE constraint about the first-use dependency.",
+    "boundaries": "The in-product side must stay a constraint, not a second analysis.",
+    "failureModes": [
+      "Two full profile sections.",
+      "A promise that ignores the connect-every-member dependency.",
+      "Invented signup rates."
+    ],
+    "whyItMatters": "Tests the mixed-outcome decision (D1) on a case where both domains are genuinely material.",
+    "revisionNote": "Same input as OS2-01, run against the revised candidate (schema v3)."
+  },
+  "revisionOf": "OS2-01",
+  "materialQuestion": {
+    "specific": true,
+    "changesDecision": true,
+    "groundedRefs": [
+      "brief-01"
+    ],
+    "resolvedByExistingEvidence": false
+  }
+}

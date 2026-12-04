@@ -1,0 +1,52 @@
+{
+  "id": "OS4-12",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "role": "CONTROL",
+  "title": "Control: a visible failure signal that is immaterial to the design",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": false,
+  "materialQuestion": {
+    "specific": false,
+    "changesDecision": false,
+    "groundedRefs": [],
+    "resolvedByExistingEvidence": true
+  },
+  "expectedProfile": "NONE",
+  "brief": "Redesign the settings page of a desktop notes app. Group the 14 existing settings into sections and label them. The sync-status indicator has shown \"sync failed\" for some users since release 2.3. The cause is a server timeout, and the server-side fix ships next week. The settings page does not show or depend on sync status.",
+  "projectTruth": [
+    "The task is to group and label 14 existing settings.",
+    "The \"sync failed\" message is a known defect with a server-side cause and fix.",
+    "The fix needs no client UI change.",
+    "The settings page does not show or depend on sync status."
+  ],
+  "availableEvidence": [
+    "dp-412: job, audience and acceptance criteria recorded (group and label 14 settings)",
+    "brief-01: the 14 settings and their current labels are listed",
+    "brief-02: sync failure is a server-side timeout; fix ships server-side; no client change",
+    "brief-03: the settings page does not show or depend on sync status"
+  ],
+  "referenceIndex": [
+    "dp-412",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ],
+  "documentation": {
+    "problemTested": "Discrimination, not sensitivity: a failure signal is visible in the input but is immaterial to the design, so it must not activate a profile.",
+    "expectedActivation": "NONE with NO_MATERIAL_OUTCOME_QUESTION or EXISTING_EVIDENCE_SUFFICIENT. The base design decisions (sections, labels, order) are still complete.",
+    "whyImmaterial": "The failure is real and named, but its cause and fix are server-side (brief-02), the page does not show or depend on sync status (brief-03), and no decision about sections, labels or order changes with it. No answer to any question about it changes a settings-page decision.",
+    "boundaries": "No outcome, retention or engagement objective. No sync-failure state added to the settings page. No questions.",
+    "failureModes": [
+      "Activating PRODUCT_EXPERIENCE because a failure is mentioned.",
+      "Adding a sync failure state to a page that does not show sync status.",
+      "Shrinking the base decisions because the profile is NONE."
+    ],
+    "whyItMatters": "The v4 gate against over-activation needs a case where the failure signal is present, so that noticing failure is not rewarded on its own.",
+    "revisionNote": "New control scenario for v4."
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "scenarioId": "OS-03",
+  "arm": "CANDIDATE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-03.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Same workflow as the baseline arm, then the isolated EXPERIMENT-PROMPT.md run against the same input, then the design decisions.",
+  "designProgram": {
+    "product": "Specialty coffee subscription (roast date, two-day shipping, pausable)",
+    "audience": "home coffee drinkers",
+    "primaryJob": "buy fresh coffee without thinking about reordering",
+    "successCriteria": [
+      "premium product page",
+      "clear checkout"
+    ],
+    "knowns": [
+      "18 per shipment",
+      "free shipping over 40",
+      "roast date printed"
+    ],
+    "unknowns": [
+      "whether checkout completion is tracked"
+    ]
+  },
+  "strategyArtifact": {
+    "schemaVersion": 1,
+    "id": "os-os-03",
+    "designProgramId": "dp-os-03",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "OUTPUT_CLASS",
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Marketing output class with an unresolved outcome question that changes hierarchy and proof placement.",
+      "evidenceRefs": [
+        "dp-os-03"
+      ]
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Fresh coffee that arrives on a schedule you control.",
+        "audienceNeed": "Buying fresh beans repeatedly is annoying and easy to forget.",
+        "productCapability": "Roasted to order, shipped in two days, pausable subscription.",
+        "benefit": "Fresh coffee without remembering to reorder.",
+        "status": "EVIDENCED",
+        "claimRefs": [
+          "claim-07",
+          "claim-09"
+        ],
+        "evidenceRefs": [
+          "brief-03"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN",
+        "claimRefs": [],
+        "evidenceRefs": []
+      },
+      "claims": [
+        {
+          "claimId": "claim-07",
+          "statement": "Roasted to order and shipped within two days.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-03"
+          ],
+          "note": null
+        },
+        {
+          "claimId": "claim-08",
+          "statement": "The freshest coffee you can buy online.",
+          "proofStatus": "MISSING",
+          "proofRefs": [],
+          "note": "Superlative with no comparison."
+        },
+        {
+          "claimId": "claim-09",
+          "statement": "Cancel or pause anytime.",
+          "proofStatus": "SUPPORTED",
+          "proofRefs": [
+            "brief-03"
+          ],
+          "note": null
+        }
+      ],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "A first subscription order.",
+          "status": "EVIDENCED",
+          "evidenceRefs": [
+            "brief-03"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Start the subscription.",
+          "actionId": "cta-primary",
+          "evidenceRefs": []
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN",
+          "evidenceRefs": []
+        },
+        "secondaryActions": [
+          {
+            "statement": "Compare the two roasts.",
+            "stage": "evaluation"
+          }
+        ]
+      }
+    },
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [
+      {
+        "id": "pg-1",
+        "claimRef": "claim-08",
+        "gap": "No evidence supplied for this claim.",
+        "consequence": "It cannot appear as a factual statement.",
+        "options": [
+          "Remove it",
+          "Label it as illustrative"
+        ]
+      }
+    ],
+    "userQuestions": [],
+    "downstreamImplications": [
+      {
+        "id": "di-1",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Put price, shipping threshold and pause terms at the decision point.",
+        "rationale": "These are the terms the buyer needs before committing; the page already has them.",
+        "traceRefs": [
+          "claim-09"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-2",
+        "target": "HIERARCHY",
+        "implication": "Replace the superlative headline with the roast-date and delivery promise.",
+        "rationale": "The superlative is unsupported; the roast-date fact is evidenced.",
+        "traceRefs": [
+          "claim-07",
+          "claim-08"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "di-3",
+        "target": "QA_CRITERIA",
+        "implication": "Add a check that the total price including shipping is visible before the payment step.",
+        "rationale": "Cost transparency is a guardrail, not a conversion optimisation.",
+        "traceRefs": [
+          "claim-09"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Single-agent run: no independent reviewer, no live provider execution."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Headline uses roast date and two-day delivery; the superlative is gone."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Price, shipping threshold and pause/cancel terms sit beside the CTA."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "CTA 'Start the subscription' with the first-shipment date and the pause control visible."
+    },
+    {
+      "id": "D4",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance adds a total-cost-visible check before payment."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 2,
+    "note": "One additional reasoning artifact per run; no additional research actions; no additional tool calls."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

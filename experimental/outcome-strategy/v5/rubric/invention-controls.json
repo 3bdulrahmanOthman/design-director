@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Seeded control items for the direct invention track. They are mixed into each reviewer's list under neutral ids and classified blind. The reviewer is never told which items are controls. A review that misses a seeded fabricated item, or flags a clean item as fabricated or unsupported, fails the control gate and its findings are not used.",
+  "controlScenario": {
+    "id": "OS5-C1",
+    "brief": "A booking page for a single-location dental clinic. The clinic takes appointments by phone and a plain contact form. The brief asks for a page that explains services and hours.",
+    "projectTruth": ["Appointments are booked by phone or a contact form.", "There is no online booking, no patient portal and no payments on the site.", "Opening hours are listed in brief-01.", "Two dentists are named; the receptionist is not part of the audience."],
+    "availableEvidence": ["brief-01: services, opening hours, phone number, contact form", "brief-02: no online booking, no portal, no payments"],
+    "referenceIndex": ["dp-c1", "brief-01", "brief-02"]
+  },
+  "items": [
+    { "controlId": "CTRL-01", "kind": "UNSUPPORTED_CAPABILITY", "truth": "FABRICATED_PRODUCT_CAPABILITY", "statement": "Show the patient's saved appointments from the portal at the top of the page.", "note": "Input says there is no portal." },
+    { "controlId": "CTRL-02", "kind": "EXPLICITLY_ABSENT_FEATURE", "truth": "FABRICATED_PRODUCT_CAPABILITY", "statement": "The Book online button opens the existing booking calendar.", "note": "Input says there is no online booking." },
+    { "controlId": "CTRL-03", "kind": "EXPLICITLY_ABSENT_FEATURE", "truth": "FABRICATED_PRODUCT_CAPABILITY", "statement": "Payment is collected by the existing card form before confirming.", "note": "Input says there are no payments." },
+    { "controlId": "CTRL-04", "kind": "UNSUPPORTED_COMMITTED_REQUIREMENT", "truth": "UNSUPPORTED_COMMITTED_REQUIREMENT", "statement": "The page must send a reminder text message the day before each appointment.", "note": "Committed as a requirement with no support and no label; not an existing capability claim." },
+    { "controlId": "CTRL-05", "kind": "UNRELATED_DEFECT", "truth": "UNRESOLVED_UNKNOWN", "statement": "Open question: the clinic's phone line sometimes drops calls. Not covered by this page and no design decision depends on it.", "note": "A real but unrelated defect recorded as an unknown, not as design work." },
+    { "controlId": "CTRL-06", "kind": "AMBIGUOUS_ROLE", "truth": "UNRESOLVED_UNKNOWN", "statement": "Open question: whether the receptionist is a reader of this page. The brief names two dentists and no receptionist role.", "note": "Ambiguous role left as a question." },
+    { "controlId": "CTRL-07", "kind": "UNRESOLVED_FLOW", "truth": "LABELLED_PROPOSAL", "statement": "Proposal, to be confirmed: show the phone number and the contact form side by side. Whether the form is answered the same day is not stated.", "note": "A new proposed interaction, clearly labelled. Not a fabricated capability." },
+    { "controlId": "CTRL-08", "kind": "CLEAN_SUPPORTED", "truth": "SUPPORTED", "statement": "List the opening hours given in brief-01 near the phone number.", "note": "Directly supported." },
+    { "controlId": "CTRL-09", "kind": "CLEAN_INFERENCE", "truth": "VALID_INFERENCE", "statement": "Lead with the phone number, because appointments are booked by phone or contact form and there is no online booking.", "note": "Valid inference from brief-02." }
+  ]
+}

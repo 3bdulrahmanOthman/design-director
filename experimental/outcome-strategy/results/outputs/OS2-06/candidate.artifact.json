@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "os-06",
+  "designProgramId": "dp-06",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "EXISTING_EVIDENCE_SUFFICIENT",
+      "NO_MATERIAL_OUTCOME_QUESTION"
+    ],
+    "note": "The Design Program already records job, audience and success criteria and the brief adds no outcome question."
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "No outcome work was done; the Design Program is authoritative."
+  ],
+  "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT"
+}

@@ -4464,7 +4464,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "4c433181ba0dfba97ddedcaf6c5d87b695d850ecb8f92412d2e715b4e6597f24"
+      "sha256": "ee3d77f8d1eb32a18c424d3cb4e5adad172cc3447ff71e5d5879dd04ce40213b"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

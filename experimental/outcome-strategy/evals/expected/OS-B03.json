@@ -1,0 +1,12 @@
+{
+  "scenarioId": "OS-B03",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialOutcomeQuestion": true
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "The conflict must stay visible; do not average the two audiences into one."
+}

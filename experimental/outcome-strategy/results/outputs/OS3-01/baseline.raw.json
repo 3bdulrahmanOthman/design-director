@@ -1,0 +1,54 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "Lead with the promise 'your whole team scheduled in one view', followed by a primary 'Start free for 14 days' CTA.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "CONTENT_PRIORITY",
+        "decision": "State the condition next to the promise: the one-view schedule appears once every member connects a calendar. Do not present it as instant or automatic.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "CONTENT_PRIORITY",
+        "decision": "State plainly that calendar import supports two providers only. Name the providers only after they are supplied; do not name any now.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "JOURNEY",
+        "decision": "Show the path: signup creates a workspace, then import an existing calendar as the first meaningful moment, then invite members to connect theirs, then the team view.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D5",
+        "target": "CTA_FLOW",
+        "decision": "Single primary CTA: start the free 14-day signup. Repeat it after the how-it-works section. Secondary: none.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D6",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Illustrate the one-view schedule with a mockup labelled as illustrative, showing a partial state (some members connected) as well as the full state, so the claim matches what the product does.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D7",
+        "target": "QA_CRITERIA",
+        "decision": "Check that no copy implies the team view works without all members connecting, that the two-provider limit and the 14-day free period are visible near the CTA, and that the CTA is reachable above the fold.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which two calendar providers are supported?",
+        "blocks": "D3 naming them in copy; the page says 'two providers' until answered."
+      }
+    ]
+  }
+}

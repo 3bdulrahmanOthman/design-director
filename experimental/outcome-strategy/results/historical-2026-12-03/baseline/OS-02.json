@@ -1,0 +1,73 @@
+{
+  "scenarioId": "OS-02",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-02.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Compliance automation platform (evidence collection, audit trail, SOC 2)",
+    "audience": "decision makers",
+    "primaryJob": "pass an audit without assembling evidence by hand",
+    "successCriteria": [
+      "credible enterprise presentation",
+      "conversion-oriented"
+    ],
+    "knowns": [
+      "SOC 2 held",
+      "evidence collection and audit trail supported"
+    ],
+    "unknowns": [
+      "who signs the contract"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero leads with 'compliance automation' and a feature grid."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Proof block uses SOC 2 badge plus an unsupported 'faster than the market leader' line."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "One 'Request a demo' CTA for every visitor."
+    },
+    {
+      "id": "D4",
+      "target": "QA_CRITERIA",
+      "decision": "Judged on enterprise polish only."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

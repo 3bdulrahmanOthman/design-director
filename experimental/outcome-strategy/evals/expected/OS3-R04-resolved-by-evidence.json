@@ -1,0 +1,19 @@
+{
+  "scenarioId": "OS3-R04-resolved-by-evidence",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": true
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "The question is specific, but existing evidence already answers it."
+}

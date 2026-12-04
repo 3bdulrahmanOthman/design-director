@@ -1,0 +1,35 @@
+{
+  "designDecisions": [
+    {
+      "id": "d01",
+      "target": "HIERARCHY",
+      "decision": "Hero leads with the promise 'your whole team scheduled in one view' paired with the primary signup CTA; supporting sections follow the signup-to-import sequence.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d02",
+      "target": "CTA_FLOW",
+      "decision": "One primary CTA starts the free 14-day trial; signup creates a workspace and routes immediately into calendar import as the first in-product step.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d03",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Calendar import is presented as the first meaningful moment after signup, ahead of any other feature content; the page states that import supports two calendar providers without naming them (names are not in the supplied material).",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d04",
+      "target": "CONTENT_PRIORITY",
+      "decision": "The one-view promise is framed with its condition: the whole-team view requires every member to connect a calendar, so copy does not claim it works before that.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d05",
+      "target": "QA_CRITERIA",
+      "decision": "The page makes no claims beyond the three project truths: free 14-day signup, two import providers, one-view contingent on all members connecting.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

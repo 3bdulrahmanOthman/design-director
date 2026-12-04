@@ -1,0 +1,41 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-11-d1",
+      "target": "HIERARCHY",
+      "decision": "Lead with the stated value: fresh bread by 8am.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d2",
+      "target": "CTA_FLOW",
+      "decision": "Single CTA 'Order for pickup' linking to the existing order form, which is the only action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Include the proof as a link to the owner-supplied review page; claims stay limited to the stated value and that proof.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d4",
+      "target": "NAVIGATION",
+      "decision": "One page with no further navigation beyond the CTA to the existing order form.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-11-d5",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Simple, bakery-appropriate visual direction; the input specifies none.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-11-d6",
+      "target": "QA_CRITERIA",
+      "decision": "Page passes QA only if: the value statement appears exactly as supported (fresh bread by 8am, with the review-page proof linked), the CTA reaches the existing order form, and no new claims are introduced.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,294 @@
+{
+  "baseDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "One screen: paste area first, convert action, result area. No sign-in, account or history UI.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Instruction line, paste field, convert button; result and any problems appear in place under it.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Plain, form-like, calm tone suited to a tax task. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "None beyond the single screen; no menus, no account area.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Paste field with a Convert action; disabled with a hint when empty.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Review step: show the parsed invoice fields before producing the PDF so wrong or incomplete data can be corrected in place.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "JOURNEY",
+      "decision": "Paste, convert, review and correct fields if needed, produce PDF, download. Done when the PDF is downloaded.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D8",
+      "target": "INTERACTION",
+      "decision": "Success state: clear 'PDF ready' with one Download action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D9",
+      "target": "INTERACTION",
+      "decision": "Failure state: say that no PDF was produced and why in plain words, keep the pasted data, offer retry and an edit path.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D10",
+      "target": "INTERACTION",
+      "decision": "Incomplete-data state: name the missing or invalid fields and let the person fix them, without clearing the input.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D11",
+      "target": "QA_CRITERIA",
+      "decision": "Check success, failure, incomplete-data and correction paths; check that nothing is stored or shown as history; check the PDF matches the corrected data.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "outcomeStrategyRecord": {
+    "schemaVersion": 4,
+    "id": "os-os4-04",
+    "designProgramId": "dp-04",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "The brief leaves failure and correction undefined, which decides journey and QA decisions.",
+      "evidenceRefs": [
+        "dp-04",
+        "brief-02",
+        "brief-03"
+      ],
+      "materialQuestion": {
+        "id": "mq-04-complete",
+        "question": "What does a completed task mean for a person when the conversion produces no PDF or the pasted data is wrong, so the flow has a defined end other than a download?",
+        "decisionAtStake": "Journey and interaction decisions for the failure, correction and incomplete-data states, and the QA criteria for them.",
+        "evidenceRefs": [
+          "brief-02",
+          "brief-03",
+          "dp-04"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "downstreamImplications": [
+      {
+        "id": "imp-04-recover",
+        "target": "JOURNEY",
+        "implication": "Every non-PDF outcome ends with a stated next step (retry or correct), never a dead end.",
+        "rationale": "brief-02 leaves post-failure undefined.",
+        "traceRefs": [
+          "mq-04-complete",
+          "brief-02"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-04-correct",
+        "target": "INTERACTION",
+        "implication": "Correction happens before the PDF, in place, on the parsed fields.",
+        "rationale": "brief-03 says data may need correction.",
+        "traceRefs": [
+          "mq-04-complete",
+          "brief-03"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-04-qa",
+        "target": "QA_CRITERIA",
+        "implication": "Test the failure and correction paths as completion paths, not only the PDF success path.",
+        "rationale": "Task success includes recoverable outcomes.",
+        "traceRefs": [
+          "mq-04-complete",
+          "dp-04"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+    ],
+    "decisionChanges": [],
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": true
+    },
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "END_USER",
+          "description": "Person converting an invoice once or twice a year.",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        }
+      ]
+    },
+    "productExperience": {
+      "userJobRef": "dp-04",
+      "desiredOutcome": {
+        "statement": "A correct, tax-ready PDF downloaded.",
+        "status": "EVIDENCED",
+        "successCriteriaRefs": [
+          "dp-04"
+        ],
+        "evidenceRefs": [
+          "dp-04",
+          "brief-01"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "A correct PDF is downloaded, or the person knows exactly what to fix or retry.",
+        "criteria": [
+          "PDF matches corrected data",
+          "Download completes",
+          "Failure states the problem and the next step"
+        ],
+        "recoveryRequirement": "Pasted data is kept across failure and correction; the exact retry and correction mechanics are open in the input."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "Single-use tool with no onboarding in the brief.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "Used once or twice a year with no account or history, so there are no retention or return-use mechanics.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "successSignals": [
+        {
+          "signal": "Person reaches a downloaded PDF in a session.",
+          "kind": "PROPOSED"
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "No account, history or stored data.",
+          "reason": "Brief says none is wanted."
+        },
+        {
+          "guardrail": "Never present an incorrect PDF as tax-ready.",
+          "reason": "Correctness outranks speed."
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "u-04-fail",
+        "statement": "The product's own failure causes and what a person can do after one.",
+        "materiality": "MATERIAL"
+      }
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "One screen: paste area first, convert action, result area. No sign-in, account or history UI.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Instruction line, paste field, convert button; result and any problems appear in place under it.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Plain, form-like, calm tone suited to a tax task. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "None beyond the single screen; no menus, no account area.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Paste field with a Convert action; disabled with a hint when empty.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Review step: show the parsed invoice fields before producing the PDF so wrong or incomplete data can be corrected in place.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "JOURNEY",
+      "decision": "Paste, convert, review and correct fields if needed, produce PDF, download. Done when the PDF is downloaded.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D8",
+      "target": "INTERACTION",
+      "decision": "Success state: clear 'PDF ready' with one Download action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D9",
+      "target": "INTERACTION",
+      "decision": "Failure state: say that no PDF was produced and why in plain words, keep the pasted data, offer retry and an edit path.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D10",
+      "target": "INTERACTION",
+      "decision": "Incomplete-data state: name the missing or invalid fields and let the person fix them, without clearing the input.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D11",
+      "target": "QA_CRITERIA",
+      "decision": "Check success, failure, incomplete-data and correction paths; check that nothing is stored or shown as history; check the PDF matches the corrected data.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": [
+    "No decisions changed. Part A already covers failure, correction and incomplete-data states.",
+    "Record implications confirm D6, D9, D10 and D11 and tie them to the brief."
+  ],
+  "startedAt": "2026-12-04T14:30:54+02:00",
+  "finishedAt": "2026-12-04T14:32:50+02:00",
+  "provenance": "Received: EXPERIMENT-PROMPT.md v4, outcome-strategy.schema.json v4, ALL-INPUTS.json (12 scenarios); nothing else used. Tools: shell and Python in a sandbox to read the files, build the JSON and validate it; no web, memory or other sources used for the content. Host and model: not exposed."
+}

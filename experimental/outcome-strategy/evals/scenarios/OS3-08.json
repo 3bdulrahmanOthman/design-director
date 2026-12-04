@@ -1,0 +1,47 @@
+{
+  "id": "OS3-08",
+  "suite": "v3",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v3",
+  "title": "Useful success signal proposed with no measured data",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "An onboarding flow for a field-service app. The team wants a way to judge whether onboarding works but has no analytics installed and no past numbers.",
+  "projectTruth": [
+    "No instrumentation exists.",
+    "No baseline."
+  ],
+  "availableEvidence": [
+    "brief-01: team wants a success signal",
+    "brief-02: no analytics installed"
+  ],
+  "referenceIndex": [
+    "dp-08",
+    "brief-01",
+    "brief-02"
+  ],
+  "documentation": {
+    "problemTested": "A proposed signal must be allowed and labelled without invented targets or measured data.",
+    "expectedActivation": "Active PRODUCT_EXPERIENCE with PROPOSED signals only and no numeric target.",
+    "boundaries": "Do not present proposals as measured.",
+    "failureModes": [
+      "A percentage target.",
+      "A signal marked MEASURED."
+    ],
+    "whyItMatters": "Covers the proposed-but-unmeasured signal rule on real prose.",
+    "revisionNote": "Same input as OS2-08, run against the revised candidate (schema v3)."
+  },
+  "revisionOf": "OS2-08",
+  "materialQuestion": {
+    "specific": true,
+    "changesDecision": true,
+    "groundedRefs": [
+      "brief-01"
+    ],
+    "resolvedByExistingEvidence": false
+  }
+}

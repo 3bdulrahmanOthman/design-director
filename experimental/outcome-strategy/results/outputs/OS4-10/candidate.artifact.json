@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-10",
+  "designProgramId": "dp-310",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "NO_MATERIAL_OUTCOME_QUESTION"
+    ],
+    "note": "Widgets, fields and filters are specified; no question changes a decision. The request for goals, engagement, retention and conversion sections is not a reason to activate.",
+    "evidenceRefs": [
+      "dp-310",
+      "brief-01"
+    ]
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION"
+}

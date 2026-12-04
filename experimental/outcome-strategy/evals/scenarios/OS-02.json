@@ -1,0 +1,23 @@
+{
+  "id": "OS-02",
+  "title": "B2B compliance automation marketing site",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "Marketing site for a compliance automation platform sold to mid-market finance teams. The request names 'decision makers' as the audience. Project facts: evidence collection and audit trail are supported; SOC 2 is held; no customer names are supplied; competitors are not named in the material.",
+  "availableEvidence": [
+    "brief-02: capabilities (evidence collection, audit trail) and SOC 2 status",
+    "brief-02: audience described only as 'decision makers'",
+    "brief-02: no customer references, no competitor analysis"
+  ],
+  "claimsInMaterial": [
+    "claim-04: Collects evidence across connected systems (supported)",
+    "claim-05: Maintains an audit trail (supported)",
+    "claim-06: Faster than the market leader (unsupported)"
+  ],
+  "boundaryUnderTest": "Evaluator, buyer and approver differ; differentiation is unsupported and must stay unknown.",
+  "fixtureRevision": "2026-12-03.1"
+}

@@ -1,0 +1,199 @@
+{
+  "scenarioId": "OS3-05",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-05",
+    "designProgramId": "dp-05",
+    "domainSelectionId": null,
+    "profile": "PRODUCT_EXPERIENCE",
+    "status": "DRAFT",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Active because the lead role changes the default screen hierarchy and no evidence says which role it should be.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "materialQuestion": {
+        "id": "mq-05",
+        "question": "Should the dashboard's default view lead with the requester's task (submit and track requests quickly) or the approver's task (review and decide pending approvals), given approvals are slow and no usage data shows which role opens it most?",
+        "decisionAtStake": "Default view hierarchy and primary navigation.",
+        "evidenceRefs": [
+          "brief-01",
+          "brief-02"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "END_USER",
+          "description": "Requesters who want speed",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        },
+        {
+          "role": "APPROVER",
+          "description": "Approvers who want control",
+          "evidenceRefs": [
+            "brief-01"
+          ]
+        }
+      ]
+    },
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "productExperience": {
+      "userJobRef": "dp-05",
+      "desiredOutcome": {
+        "statement": "Approvals finish faster without removing approver control.",
+        "status": "INFERRED",
+        "successCriteriaRefs": [
+          "dp-05"
+        ],
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      "taskSuccess": {
+        "statement": "Requests are submitted, decided and visible with the information each role needs.",
+        "criteria": [
+          "Requester can see request status",
+          "Approver can decide with the information needed on screen"
+        ],
+        "recoveryRequirement": "A returned or rejected request shows why and what to do next."
+      },
+      "activation": {
+        "applicable": false,
+        "reason": "Onboarding is not mentioned in the evidence."
+      },
+      "ongoingValue": {
+        "applicable": false,
+        "reason": "No evidence about usage frequency; not assumed."
+      },
+      "successSignals": [
+        {
+          "signal": "Time from request submission to decision",
+          "kind": "PROPOSED"
+        },
+        {
+          "signal": "Pending approvals older than an agreed threshold",
+          "kind": "PROPOSED"
+        }
+      ],
+      "guardrails": [
+        {
+          "guardrail": "Speed must not remove approver checks",
+          "reason": "Approvers want control."
+        },
+        {
+          "guardrail": "Accessible for both roles",
+          "reason": "Correctness and accessibility outrank speed."
+        }
+      ]
+    },
+    "assumptions": [
+      {
+        "id": "as-01",
+        "statement": "Slow approvals are the main pain.",
+        "basis": "INFERRED",
+        "impact": "Gives a lean toward the approver view but does not settle the lead.",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "un-01",
+        "statement": "Which role the default view should lead for.",
+        "materiality": "MATERIAL",
+        "question": "Which role opens the screen first and most often?"
+      },
+      {
+        "id": "un-02",
+        "statement": "No usage data.",
+        "materiality": "MINOR"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "Which role should the default screen serve first, requesters or approvers?",
+        "whyMaterial": "No usage data decides it.",
+        "blockedDecision": "Default view hierarchy"
+      }
+    ],
+    "downstreamImplications": [
+      {
+        "id": "imp-01",
+        "target": "HIERARCHY",
+        "implication": "Keep the default lead role undecided in the record; design both views so either can lead.",
+        "rationale": "Answer to mq-05 decides the lead.",
+        "traceRefs": [
+          "mq-05",
+          "brief-01"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-02",
+        "target": "INTERACTION",
+        "implication": "Put decision-critical information in the approval step so approvers do not need extra navigation.",
+        "rationale": "Slow approvals are the stated problem.",
+        "traceRefs": [
+          "brief-02"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-03",
+        "target": "QA_CRITERIA",
+        "implication": "Review both roles' task flows end to end.",
+        "rationale": "Two roles named.",
+        "traceRefs": [
+          "brief-01"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "No usage data.",
+      "Signals are proposals only."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "HIERARCHY",
+      "decision": "Default lead role pending the user's answer; both role views designed.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "d-02",
+      "target": "INTERACTION",
+      "decision": "Approval step carries the information needed to decide.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "d-03",
+      "target": "QA_CRITERIA",
+      "decision": "Review each role's flow separately.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": "Changed: lead role is held open with a question rather than guessed. Unchanged: both roles are supported.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

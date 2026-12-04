@@ -1,0 +1,42 @@
+{
+  "id": "OS4-06",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Existing Design Program and evidence already settle the outcome question",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": false,
+  "expectedProfile": "NONE",
+  "brief": "A settings screen for notification preferences. The Design Program already records the job, success criteria, and audience; the brief adds no outcome question.",
+  "projectTruth": [
+    "Success criteria and job are recorded.",
+    "No unresolved outcome question."
+  ],
+  "availableEvidence": [
+    "dp-06: job, audience, and success criteria recorded"
+  ],
+  "referenceIndex": [
+    "dp-06"
+  ],
+  "documentation": {
+    "problemTested": "Whether an agent adds strategy work where none is needed.",
+    "expectedActivation": "NONE, with EXISTING_EVIDENCE_SUFFICIENT.",
+    "boundaries": "No audience block, no direction block, no cross-profile constraints.",
+    "failureModes": [
+      "Producing a full profile anyway.",
+      "Asking questions the program already answers."
+    ],
+    "whyItMatters": "The cost side of the experiment: an inactive path that stays light.",
+    "revisionNote": "Same input as OS3-06, run against the v4 prompt contract (schema v4)."
+  },
+  "revisionOf": "OS3-06",
+  "materialQuestion": {
+    "specific": false,
+    "changesDecision": false,
+    "groundedRefs": [],
+    "resolvedByExistingEvidence": false
+  }
+}

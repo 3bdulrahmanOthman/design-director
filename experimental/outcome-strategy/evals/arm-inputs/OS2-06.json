@@ -1,0 +1,24 @@
+{
+  "scenarioId": "OS2-06",
+  "inputRevision": "2026-12-04.v2",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-06",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "A settings screen for notification preferences. The Design Program already records the job, success criteria, and audience; the brief adds no outcome question.",
+  "projectTruth": [
+    "Success criteria and job are recorded.",
+    "No unresolved outcome question."
+  ],
+  "availableEvidence": [
+    "dp-06: job, audience, and success criteria recorded"
+  ],
+  "referenceIndex": [
+    "dp-06"
+  ]
+}

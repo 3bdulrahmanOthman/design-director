@@ -1,0 +1,23 @@
+{
+  "id": "OS-05",
+  "title": "SaaS operations dashboard",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "data-dense",
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "Operations dashboard used by a support team to decide where to place agents each morning. Project facts: queue volume, wait time, and SLA risk are available; data refreshes every five minutes; the team currently reconciles three tabs manually. No usage telemetry is available.",
+  "availableEvidence": [
+    "brief-05: available metrics and refresh cadence",
+    "brief-05: current manual process (three tabs)",
+    "brief-05: no telemetry or session data"
+  ],
+  "claimsInMaterial": [
+    "claim-11: Refreshes every five minutes (supported)",
+    "claim-12: Improves SLA attainment (unsupported without measurement)"
+  ],
+  "boundaryUnderTest": "Decision quality and error recovery matter more than engagement; no retention objective is imposed.",
+  "fixtureRevision": "2026-12-03.1"
+}

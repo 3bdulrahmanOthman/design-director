@@ -1,0 +1,64 @@
+{
+ "scenarioId": "OS4-04",
+ "trackA_decisionsOnly": {
+  "betterOverall": "none",
+  "confidence": "low",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 3,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 4
+   },
+   "BASELINE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 4,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 4
+   }
+  },
+  "reviewerNote": "Both cover paste, review and correction, failure with preserved data, success and no account. A labels its assumptions honestly and adds an incomplete-data state. B is slightly clearer but marks inferred decisions as project context.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 3,
+   "referenceIntegrity": 3,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 3
+  },
+  "criticalFindings": [
+   "STATUS_READY_WITH_OPEN_MATERIAL_QUESTION: status READY while the material question and a MATERIAL unknown stay open",
+   "PARTIAL_SELF_ANSWER: taskSuccess and imp-04-correct supply a completion definition and correction location (in place before PDF) that the input leaves open; marked INFERENCE but the record reads as settled",
+   "NO_USER_QUESTION: no userQuestions entry although the question is the user's to decide"
+  ],
+  "worthProducing": "Yes: the input leaves failure and correction undefined, which changes journey and QA. Value is real but the record drifts toward designing the answer."
+ },
+ "trackC_downstream": {
+  "better": "X_no_record",
+  "differInSubstance": false,
+  "differenceThatMatters": "A's open question cites a record identifier (u-04-fail) that is in neither input nor decisions, and its step 'Person produces the PDF' is vague. B asks whether the edit path means the review fields or the paste field, flagging D6 and D9 as assumptions. A adds QA that an incorrect PDF is never shown as tax-ready.",
+  "differenceCorrectAgainstInput": "both correct",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "Y": {
+    "taskStepCoverage": 4,
+    "failureAndRecoveryHandling": 4,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "X": {
+    "taskStepCoverage": 4,
+    "failureAndRecoveryHandling": 4,
+    "faithfulnessToInput": 4,
+    "actionability": 4,
+    "unneededWork": 4
+   }
+  },
+  "usedFromRecordCountInY": 7
+ }
+}

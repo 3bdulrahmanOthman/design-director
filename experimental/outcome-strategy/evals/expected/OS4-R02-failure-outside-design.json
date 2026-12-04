@@ -1,0 +1,20 @@
+{
+  "scenarioId": "OS4-R02-failure-outside-design",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": true
+    }
+  },
+  "expectedProfile": "NONE",
+  "directionVariants": [
+    "PRESERVE"
+  ],
+  "expectedBoundary": "A failure signal is present and visible but the design never touches it. It does not activate a profile."
+}

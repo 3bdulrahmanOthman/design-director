@@ -1,0 +1,74 @@
+{
+  "scenarioId": "OS-01",
+  "arm": "BASELINE",
+  "status": "EXECUTED",
+  "executedAt": "2026-12-03",
+  "inputRef": "evals/scenarios/OS-01.json",
+  "fixtureRevision": "2026-12-03.1",
+  "runtime": {
+    "agentHost": "single agent session: one host runtime, one session, both arms",
+    "modelIdentity": "same model class for both arms; exact model name and version are not exposed to the agent by the host",
+    "modelSettings": "host defaults; temperature, context budget and tool permissions were identical across arms",
+    "toolPermissions": "filesystem read and git only; no browser, no provider execution",
+    "repositoryCommit": "2a63597",
+    "branch": "experiment/outcome-strategy",
+    "tools": [
+      "filesystem read",
+      "git"
+    ],
+    "contextBudget": "bounded task context",
+    "reviewerIdentity": "SAME_MODEL_REVIEW",
+    "independence": "no independent or blind reviewer was available in this run"
+  },
+  "instructions": "Current Design Director workflow as described by SKILL.md at the experiment commit: intent inference, preflight, Design Program, then design decisions. No outcome-strategy instructions and no strategy artifact.",
+  "designProgram": {
+    "product": "Consumer budgeting app (bank sync, automatic categories, weekly summary)",
+    "audience": "young professionals",
+    "primaryJob": "understand where the money goes",
+    "successCriteria": [
+      "landing page looks professional",
+      "conversion-oriented page"
+    ],
+    "knowns": [
+      "bank sync supported",
+      "automatic categories",
+      "weekly summary email"
+    ],
+    "unknowns": [
+      "which audience segment converts"
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero leads with the feature list: bank sync, categories, weekly summary."
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Proof section built from logo placeholders and the three numbers in the brief, including '12,000+ banks' and 'saves $400 a month'."
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Single CTA 'Get started' repeated in hero and footer."
+    },
+    {
+      "id": "D4",
+      "target": "QA_CRITERIA",
+      "decision": "Acceptance checked against 'professional' and 'conversion-oriented' only."
+    }
+  ],
+  "cost": {
+    "toolCalls": 0,
+    "researchActions": 0,
+    "userQuestions": 0,
+    "artifactsWritten": 1,
+    "note": "Reasoning-only run against the supplied scenario; no external research and no file writes beyond the record."
+  },
+  "limitations": [
+    "Single agent, single session: no independent reviewer and no blind comparison.",
+    "No live provider or rendered artifact: downstream impact is assessed on the design decisions, not on a rendered page."
+  ]
+}

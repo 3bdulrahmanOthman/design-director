@@ -230,9 +230,32 @@ if (fs.existsSync(scenarioDir)) {
       if (s[field] === undefined) fail(`scenario:${file}`, `missing:${field}`);
     }
     if (routeProfile(s) !== s.expectedProfile) fail(`scenario:${file}`, `routing-mismatch:${routeProfile(s)}:${s.expectedProfile}`);
-    for (const arm of ['baseline', 'candidate']) {
-      const p = path.join(resultsDir, arm, `${s.id}.json`);
-      if (!fs.existsSync(p)) fail(`scenario:${file}`, `missing-run-record:${arm}`);
+    // v1 scenarios are historical inputs (see results/historical-2026-12-03/PROVENANCE.md).
+    // They are kept for traceability of the first pass and are not part of the live suite,
+    // so they carry no run requirement. The v2 suite below does.
+    if (s.runsExpected === true) {
+      for (const arm of ['BASELINE', 'CANDIDATE']) {
+        const p = path.join(resultsDir, 'runs', s.id, `${arm.toLowerCase()}.json`);
+        if (!fs.existsSync(p)) fail(`scenario:${file}`, `missing-run-record:${arm}`);
+      }
+    }
+  }
+}
+
+// 5) Provenance guards: generated or unverified records may never sit in results/runs/,
+// and historical material may never be referenced as a run.
+const runsRoot = path.join(resultsDir, 'runs');
+if (fs.existsSync(runsRoot)) {
+  for (const scenarioDir of fs.readdirSync(runsRoot)) {
+    const dir = path.join(runsRoot, scenarioDir);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const rec = readJson(path.join(dir, file));
+      const where = `runs:${scenarioDir}/${file}`;
+      if (rec.provenanceStatus !== 'OBSERVED') {
+        fail(where, `provenanceStatus:${rec.provenanceStatus}:only-OBSERVED-belongs-in-runs`);
+      }
+      if (!rec.rawOutput || !rec.rawOutput.sha256) fail(where, 'rawOutput:missing');
     }
   }
 }

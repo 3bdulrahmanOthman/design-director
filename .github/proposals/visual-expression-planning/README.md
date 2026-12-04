@@ -33,6 +33,7 @@ The proposed solution is not “add more effects” or “generate more componen
 
 | Document | Responsibility |
 |---|---|
+| [RFC.md](RFC.md) | VEP-1 audit result: verified gap, minimal contract outline, integration cost, maintainer decisions |
 | [SPEC.md](SPEC.md) | Proposed behavior, lifecycle, plan/board content, routing, user prompt, QA, boundaries |
 | [CONTRACT-MAP.md](CONTRACT-MAP.md) | Current source-of-truth ownership and exact gaps to verify |
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | Checkpoints, candidate files, sequencing, release boundaries |

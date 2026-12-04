@@ -106,7 +106,7 @@ These are facts about the current release gates, listed so the cost is visible. 
 | 3 | Generation Brief: typed section reference list or consume the plan by id? | Not decided. Needs a maintainer choice at integration (decision 8) | `inputRefs` is closed; a one-key addition is the cheapest, CDIR pass-through is lossy |
 | 4 | Composition vocabulary registry-backed? | No. Guidance only; `compositionPattern` is a short string with an `other` path | a registry would lock patterns in and add a counted file |
 | 5 | Which dimensions are deterministic? | Structure, resolution of refs, uniqueness, repetition justification, board-claim consistency, skip semantics. Not distinctiveness, rendered fidelity or visual quality | section 4 |
-| 6 | Minimal VEB per task class and a valid no-board path | No board for simple tasks, internal board when exploration changes a decision, deliverable only on user choice or explicit request. Contents scale from style tile plus one styleframe up to the full set in SPEC section 10 | SPEC sections 10, 14, 18 |
+| 6 | Minimal VEB per task class and a valid no-board path | No board for simple tasks, internal board when exploration changes a decision, deliverable only on user choice or explicit request. Contents are the minimum decision-relevant set of parts for the actual uncertainty, up to the full set in SPEC section 10; no fixed set is assumed per task class (VEB-CONTENTS-OUTLINE.md section 3) | SPEC sections 10, 14, 18 |
 
 ## 9. Maintainer decisions
 

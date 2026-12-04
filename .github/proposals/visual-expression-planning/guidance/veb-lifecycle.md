@@ -13,11 +13,13 @@ Extends: `capabilities/visual-workbench.md` only if an operation is shown to be 
 ## Is a board worth building
 Build one only when it can change a decision. Signals: material uncertainty, novelty, complexity, public visibility, several high-impact visual choices, or an explicit request. Do not build one because a provider is available. A SIMPLE task gets no board unless the user asked for one (validator: `board:simple-task-board`).
 
-## Depth scales with the task
-| Task | Minimum board |
+## Depth scales with the uncertainty
+Include the minimum decision-relevant set of board parts required to explore the actual uncertainty. Do not assume every high-impact uncertainty requires the same fixed set of parts. Examples: a composition uncertainty needs composition options, not just a styleframe; an iconography uncertainty needs treatments. The rows below are starting profiles, not fixed sets.
+
+| Task | Typical starting profile |
 |---|---|
-| One high-impact uncertainty | style tile plus one styleframe |
-| Marketing or launch page | style tile, composition options for the hero and one defining section, selected styleframes |
+| One high-impact uncertainty | only the parts that explore it, with the cover, summary and ledger |
+| Marketing or launch page | usually style tile, composition options for the hero and one defining section, selected styleframes, when those are what is uncertain |
 | Product UI | the above plus only the components and states the task needs |
 | Broad direction change | full set: foundations, component gallery, pattern gallery, treatment explorations, styleframes, page assembly preview |
 

@@ -33,10 +33,12 @@ Composition (part 3) comes before components (part 4). That follows the principl
 | Task class | Parts included | Notes |
 |---|---|---|
 | Simple, one section, no material uncertainty | none | No board. Plan activation is SKIPPED. Scenario VE-07 and VE-N16. |
-| One high-impact uncertainty | 0, 1, 2 (one style tile), 7 (one styleframe) | The minimum useful board. |
-| Public marketing or launch page | 0, 1, 2, 3, 6, 7, 8 | Components and patterns only if the design system lacks them. |
-| Product UI with new components | 0 to 9 | Components limited to those the task needs. |
-| Broad direction change | all | The full set. |
+| One high-impact uncertainty | 0, 1, plus only the parts that explore that uncertainty | The set depends on the uncertainty. Examples: a composition uncertainty needs part 3 (composition options), not just a styleframe; an iconography uncertainty needs part 6 (treatments); a foundations uncertainty needs part 2. No fixed set applies. |
+| Public marketing or launch page | 0, 1, plus the parts its uncertainties need. Typical starting point: 2, 3, 6, 7, 8 | A starting profile, not a fixed set. Components and patterns only if the design system lacks them. |
+| Product UI with new components | 0, 1, plus the parts its uncertainties need. Typical starting point: 0 to 9 | A starting profile, not a fixed set. Components limited to those the task needs. |
+| Broad direction change | all, when the uncertainties span them | The full set is the upper bound, not a default. |
+
+Rule for every row: Include the minimum decision-relevant set of board parts required to explore the actual uncertainty. Do not assume every high-impact uncertainty requires the same fixed set of parts. Parts 0 and 1 are always present when a board exists, because they carry the decision and its reasons.
 
 Part 9 is its own part, not notes on other parts. It is included whenever the plan states a content or locale risk, not only for product UI.
 

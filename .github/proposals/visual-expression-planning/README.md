@@ -41,6 +41,7 @@ The proposed solution is not “add more effects” or “generate more componen
 | [prototype/](prototype/README.md) | VEP-2: schema, template, standalone validator, fixtures (not wired into npm test) |
 | [guidance/](guidance/README.md) | VEP-3: draft guidance for ambition, composition, effects, iconography and the board lifecycle |
 | [scenarios/](scenarios/README.md) | VEP-4: static scenario pack; rendered and live results are NOT_RUN |
+| [DECISION-REVIEW-BRIEF.md](DECISION-REVIEW-BRIEF.md) | Brief for RFC decisions 5 to 9: alternatives, recommendation, consequences, approvals needed |
 | [RECOMMENDATION.md](RECOMMENDATION.md) | Draft recommendation for the maintainer |
 
 ## Non-runtime boundary

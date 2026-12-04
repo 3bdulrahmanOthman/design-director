@@ -1,0 +1,604 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "PROTOTYPE (VEP-2). Proposal material, not a payload schema. Not registered, not wired into npm test.",
+  "title": "Visual Expression Plan (prototype)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "designProgramId",
+    "status",
+    "activation",
+    "basis",
+    "ambition",
+    "page",
+    "sections",
+    "ledger",
+    "board",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^VEP-[a-z0-9-]+$"
+    },
+    "designProgramId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "APPROVED",
+        "SUPERSEDED"
+      ]
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PLANNED",
+            "SKIPPED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visualWorldId",
+        "creativeBriefId",
+        "visualConceptId"
+      ],
+      "properties": {
+        "visualWorldId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creativeBriefId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visualConceptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceAnalysisId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "screenMapRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetPlanId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediumStrategyId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ambition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "rationale"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "EXPRESSIVE",
+            "FUNCTIONAL",
+            "MIXED"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "narrative",
+        "focalSequence",
+        "rhythm",
+        "antiGenericMoves"
+      ],
+      "properties": {
+        "narrative": {
+          "type": "string",
+          "minLength": 1
+        },
+        "focalSequence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rhythm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repeatedGrammar",
+            "justification"
+          ],
+          "properties": {
+            "repeatedGrammar": {
+              "type": "boolean"
+            },
+            "justification": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "antiGenericMoves": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "materiality",
+          "materialityReason",
+          "sourceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SEC-[a-z0-9-]+$"
+          },
+          "materiality": {
+            "enum": [
+              "MATERIAL",
+              "SUPPORTING",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "materialityReason": {
+            "type": "string",
+            "minLength": 10
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dominantIdea": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compositionPattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "focalAnchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "readingPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "textVisualBalance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "purpose",
+                "family",
+                "target",
+                "treatment",
+                "intensity",
+                "combination",
+                "contrastImpact",
+                "performanceCost",
+                "staticFallback",
+                "reducedMotion"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^FX-[a-z0-9-]+$"
+                },
+                "purpose": {
+                  "enum": [
+                    "HIERARCHY",
+                    "DEPTH",
+                    "MATERIALITY",
+                    "ATMOSPHERE",
+                    "FEEDBACK",
+                    "STORYTELLING",
+                    "DIAGRAM_CLARITY"
+                  ]
+                },
+                "family": {
+                  "enum": [
+                    "SURFACE",
+                    "LIGHTING",
+                    "ATMOSPHERE",
+                    "DEPTH",
+                    "FOCUS",
+                    "FEEDBACK",
+                    "DIAGRAM_TREATMENT"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "treatment": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "intensity": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "combination": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contrastImpact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "performanceCost": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "staticFallback": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reducedMotion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "iconography": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "role",
+                "family",
+                "strokeFill",
+                "sizing",
+                "accessibleName",
+                "encodes",
+                "rtlBehavior",
+                "assetRef"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^IC-[a-z0-9-]+$"
+                },
+                "kind": {
+                  "enum": [
+                    "INTERFACE_ICON",
+                    "PICTOGRAM",
+                    "SPOT_ILLUSTRATION",
+                    "TECHNICAL_ILLUSTRATION",
+                    "DIAGRAM",
+                    "PHOTOGRAPHY",
+                    "PRODUCT_UI_FRAGMENT",
+                    "THREE_D_OR_PROCEDURAL"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "SEMANTIC",
+                    "DECORATIVE"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "strokeFill": {
+                  "enum": [
+                    "STROKE",
+                    "FILL",
+                    "DUOTONE",
+                    "NOT_APPLICABLE"
+                  ]
+                },
+                "sizing": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "accessibleName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "encodes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "rtlBehavior": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "assetRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "interactionRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "motionRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "responsive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "performance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "criterion",
+                "status",
+                "evidenceRef"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^ACC-[a-z0-9-]+$"
+                },
+                "criterion": {
+                  "type": "string",
+                  "minLength": 10
+                },
+                "status": {
+                  "enum": [
+                    "PLANNED",
+                    "OBSERVED",
+                    "UNRESOLVED"
+                  ]
+                },
+                "evidenceRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sectionId",
+          "selected",
+          "rejected",
+          "rationale",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DEC-[a-z0-9-]+$"
+          },
+          "sectionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selected": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "option",
+                "reason"
+              ],
+              "properties": {
+                "option": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 10
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "userChoice",
+        "artifactRefs",
+        "inspectionRefs",
+        "limitation"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_USED",
+            "INTERNAL",
+            "DELIVERABLE",
+            "BLOCKED"
+          ]
+        },
+        "userChoice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asked",
+            "answer",
+            "source"
+          ],
+          "properties": {
+            "asked": {
+              "type": "boolean"
+            },
+            "answer": {
+              "enum": [
+                "NONE",
+                "INTERNAL",
+                "DELIVER",
+                "EXPLICIT_REQUEST"
+              ]
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "artifactRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "inspectionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

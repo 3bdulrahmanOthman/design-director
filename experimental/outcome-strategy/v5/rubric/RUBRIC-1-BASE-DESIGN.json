@@ -31,5 +31,14 @@
     "minimumPerArmPerScenario": 2,
     "frozenPartA": "CANDIDATE run 1, designated by index before any output is read",
     "noiseFloor": "spread between run 1 and run 2 of the same arm and between baseline and candidate on matching run indexes"
+  },
+  "noiseFloor": {
+    "scope": "per dimension, over the four Part A samples (BASELINE run 1 and 2, CANDIDATE run 1 and 2)",
+    "bound": "the largest absolute difference between any two of the four sample scores for that dimension (maximum minus minimum)",
+    "effect": "candidateFinal score minus the frozen candidate Part A (run 1) score, same dimension",
+    "improvementCounts": "only when effect is strictly greater than the bound; equal does not count",
+    "averaging": false,
+    "poolingDimensions": false,
+    "status": "approximate bound for comparison, not a variance or significance estimate; two runs per arm cannot support one"
   }
 }

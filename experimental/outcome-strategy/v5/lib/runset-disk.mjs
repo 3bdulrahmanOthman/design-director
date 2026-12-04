@@ -2,7 +2,8 @@
 //
 // <dir>/                      one directory per scenario
 //   LAYOUT.json               {layout:'outcome-strategy-runset', version:1}
-//   freeze-plan.json          written FIRST, before any Part A spawn
+//   freeze-plan.json          the full plan: scenario, every run (arm, runIndex, frozen), file hashes. Committed to git before any session
+//   freeze-plan-commit.json   {commit, path}: the git commit that holds the plan file (optional until a real run)
 //   input.json                the scenario input the sessions received
 //   part-a/<ARM>-run-<n>.json {layoutVersion, freezePlanSha256, artifact}   ARM = BASELINE | CANDIDATE
 //   pass-b/B1.json            Pass B ingest object (bound to frozen run 1)
@@ -15,14 +16,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sha256, hashJson } from './artifact.mjs';
-import { verifyRunSet, deriveFrozen, buildRunSet } from './runset.mjs';
+import { verifyRunSet, deriveFrozen, buildRunSet, serialize as ser } from './runset.mjs';
+import { verifyPlanCommitted } from './plan-commit.mjs';
 
-export const LAYOUT = { layout: 'outcome-strategy-runset', version: 1 };
+export const LAYOUT = { layout: 'outcome-strategy-runset', version: 2 };
 const PART_A_RE = /^(BASELINE|CANDIDATE)-run-([0-9]+)\.json$/;
-const FIXED = new Set(['LAYOUT.json', 'MANIFEST.json', 'freeze-plan.json', 'input.json', 'apply.json', 'frozen-readback.json', 'pass-b/B1.json']);
+const FIXED = new Set(['LAYOUT.json', 'MANIFEST.json', 'freeze-plan.json', 'input.json', 'apply.json', 'frozen-readback.json', 'pass-b/B1.json', 'freeze-plan-commit.json']);
 
-const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v);
-export const serialize = (v) => `${JSON.stringify(stable(v), null, 2)}\n`;
+export const serialize = ser;
 export const partAFileName = (arm, runIndex) => `part-a/${arm}-run-${runIndex}.json`;
 
 // Writes the layout. The freeze plan is written first, and every Part A file commits to its hash.
@@ -31,7 +32,8 @@ export function writeRunSet(dir, { runSet, input }, opts = {}) {
   fs.mkdirSync(path.join(dir, 'pass-b'), { recursive: true });
   const put = (rel, v) => fs.writeFileSync(path.join(dir, rel), serialize(v));
   put('LAYOUT.json', LAYOUT);
-  put('freeze-plan.json', { schemaVersion: 5, kind: 'FREEZE_PLAN', scenarioId: runSet.scenarioId, ...runSet.freezePlan });
+  if (opts.planBytes) fs.writeFileSync(path.join(dir, 'freeze-plan.json'), opts.planBytes); else put('freeze-plan.json', runSet.freezePlan);
+  if (runSet.freezePlanCommit) put('freeze-plan-commit.json', runSet.freezePlanCommit);
   const planHash = sha256(fs.readFileSync(path.join(dir, 'freeze-plan.json')));
   if (input !== undefined) put('input.json', input);
   runSet.partARuns.forEach((a, i) => put(opts.fileName ? opts.fileName(a, i) : partAFileName(a.arm, a.runIndex), { layoutVersion: 1, freezePlanSha256: planHash, artifact: a }));
@@ -54,7 +56,7 @@ export function writeManifest(dir) {
 }
 
 // Reads a run set from disk. Returns {errors, runSet (as stored), derived (hashes and frozen re-derived)}.
-export function readRunSet(dir, expected = {}) {
+export function readRunSet(dir, expected = {}, opts = {}) {
   const errors = [];
   const e = (c) => errors.push(`disk:${c}`);
   const readJ = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')); } catch { e(`unreadable-or-missing:${rel}`); return undefined; } };
@@ -79,10 +81,12 @@ export function readRunSet(dir, expected = {}) {
 
   // Freeze plan: on disk, hash-bound by every Part A file, and not newer than any of them.
   const planRaw = present.includes('freeze-plan.json') ? fs.readFileSync(path.join(dir, 'freeze-plan.json')) : null;
-  const plan = planRaw ? JSON.parse(planRaw.toString('utf8')) : undefined;
-  if (!plan) e('freeze-plan-file-missing');
+  let plan;
+  try { plan = planRaw ? JSON.parse(planRaw.toString('utf8')) : undefined; } catch { e('unreadable-or-missing:freeze-plan.json'); }
+  if (!planRaw) e('freeze-plan-file-missing');
   const planHash = planRaw ? sha256(planRaw) : null;
   const planMtime = planRaw ? fs.statSync(path.join(dir, 'freeze-plan.json')).mtimeMs : null;
+  const commitRef = present.includes('freeze-plan-commit.json') ? readJ('freeze-plan-commit.json') : undefined;
 
   const stored = [];
   const derived = [];
@@ -101,16 +105,21 @@ export function readRunSet(dir, expected = {}) {
     if (Number.isInteger(a.runIndex)) { d.frozen = deriveFrozen(a.arm, a.runIndex); if (a.frozen !== d.frozen) e(`stored-frozen-differs:${r}`); }
     stored.push(a); derived.push(d);
   }
-  if (plan && plan.scenarioId !== stored[0]?.scenarioId && stored.length) e('freeze-plan-scenario-mismatch');
 
   const passB = present.includes('pass-b/B1.json') ? readJ('pass-b/B1.json') : undefined;
   const apply = present.includes('apply.json') ? readJ('apply.json') : undefined;
   const snap = present.includes('frozen-readback.json') ? readJ('frozen-readback.json') : undefined;
-  const mk = (arts) => buildRunSet({ scenarioId: plan?.scenarioId ?? arts[0]?.scenarioId, freezePlan: plan ? { rule: plan.rule, recordedAt: plan.recordedAt } : undefined, artifacts: arts, passB, apply, frozenPartAAfterPassB: snap });
+  const mk = (arts) => buildRunSet({ scenarioId: plan?.scenarioId ?? arts[0]?.scenarioId, freezePlan: plan, freezePlanSha256: planHash ?? undefined, freezePlanCommit: commitRef, artifacts: arts, passB, apply, frozenPartAAfterPassB: snap });
   if (apply?.final !== undefined && hashJson(apply.final) !== apply.finalHash) e('apply-final-hash-mismatch');
   const runSet = mk(stored);
   const derivedSet = mk(derived);
   // The same verifier as the in-memory path, on the stored data. Disk adds the checks above; it removes none.
   for (const x of verifyRunSet(runSet, expected)) errors.push(x);
+  // Git commitment of the plan, when the caller can reach the repository.
+  if (opts.requireCommit && !commitRef) e('freeze-plan-commit-missing');
+  if (commitRef && opts.repoDir && planHash && stored.length) {
+    const first = Math.min(...stored.map((a) => Date.parse(a?.session?.spawnedAt)));
+    for (const x of verifyPlanCommitted({ repoDir: opts.repoDir, commit: commitRef.commit, relPath: commitRef.path, planSha256: planHash, firstSpawnAt: new Date(first).toISOString() })) errors.push(x);
+  }
   return { errors, runSet, derived: derivedSet };
 }

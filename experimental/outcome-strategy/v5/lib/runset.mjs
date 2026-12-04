@@ -1,7 +1,17 @@
 // v5 run set: every Part A run of one scenario, the single frozen Part A, Pass B and the apply result.
 // `frozen` is derived from the owner's freeze rule, never taken from a session's report. verifyRunSet recomputes
 // every hash and cross-checks each claimed flag against the derived one. Static only: nothing here runs a model.
-import { hashJson, verifyPartAArtifact, verifyPassBProvenance } from './artifact.mjs';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { hashJson, sha256, verifyPartAArtifact, verifyPassBProvenance } from './artifact.mjs';
+import { validateSchema } from '../../../../scripts/validate-runtime-artifact.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const RUNSET_SCHEMA = JSON.parse(fs.readFileSync(path.join(here, '..', 'schemas', 'run-set.v5.schema.json'), 'utf8'));
+// Canonical file bytes: sorted keys, two-space indent, final newline. A freeze plan file must be exactly these bytes.
+const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v);
+export const serialize = (v) => `${JSON.stringify(stable(v), null, 2)}\n`;
 
 export const MIN_RUNS_PER_ARM = 2;
 export const FREEZE_RULE = 'CANDIDATE_RUN_1';
@@ -25,14 +35,37 @@ export function ingestPassB({ frozenArtifact, record, session }) {
   };
 }
 
-export function buildRunSet({ scenarioId, freezePlan, artifacts, passB, apply, frozenPartAAfterPassB }) {
-  return { schemaVersion: 5, kind: 'RUN_SET', scenarioId, freezePlan, partARuns: artifacts, ...(passB ? { passB } : {}), ...(apply ? { apply } : {}), ...(frozenPartAAfterPassB ? { frozenPartAAfterPassB } : {}) };
+export function buildRunSet({ scenarioId, freezePlan, freezePlanSha256, freezePlanCommit, artifacts, passB, apply, frozenPartAAfterPassB }) {
+  return { schemaVersion: 5, kind: 'RUN_SET', scenarioId, freezePlan, freezePlanSha256: freezePlanSha256 ?? (freezePlan ? sha256(serialize(freezePlan)) : undefined), ...(freezePlanCommit ? { freezePlanCommit } : {}), partARuns: artifacts, ...(passB ? { passB } : {}), ...(apply ? { apply } : {}), ...(frozenPartAAfterPassB ? { frozenPartAAfterPassB } : {}) };
+}
+
+// The freeze plan names every run (scenario, arm, runIndex) and which one is frozen, before any session.
+export function verifyFreezePlan(plan) {
+  const errors = [];
+  const e = (c) => errors.push(`freezeplan:${c}`);
+  if (plan?.kind !== 'FREEZE_PLAN' || plan?.schemaVersion !== 5) e('wrong-kind');
+  if (plan?.rule !== FREEZE_RULE) e('wrong-rule');
+  const runs = Array.isArray(plan?.plannedRuns) ? plan.plannedRuns : [];
+  if (runs.some((r) => r?.scenarioId !== plan?.scenarioId)) e('planned-run-scenario-mismatch');
+  for (const arm of ['BASELINE', 'CANDIDATE']) {
+    const idx = runs.filter((r) => r?.arm === arm).map((r) => r.runIndex);
+    if (idx.length < MIN_RUNS_PER_ARM) e(`fewer-than-two-planned-runs:${arm}`);
+    if (new Set(idx).size !== idx.length) e(`duplicate-planned-run:${arm}`);
+    if ([...idx].sort((p, q) => p - q).some((v, k) => v !== k + 1)) e(`planned-run-indexes-not-contiguous:${arm}`);
+  }
+  for (const r of runs) if (r?.frozen !== deriveFrozen(r?.arm, r?.runIndex)) e(`planned-frozen-flag-differs-from-rule:${r?.arm}#${r?.runIndex}`);
+  const fr = runs.filter((r) => r?.frozen === true);
+  if (fr.length !== 1) e(`planned-frozen-count:${fr.length}`);
+  if (plan?.frozenRun?.arm !== 'CANDIDATE' || plan?.frozenRun?.runIndex !== 1) e('frozen-run-not-candidate-1');
+  if (Number.isNaN(Date.parse(plan?.recordedAt))) e('bad-recordedAt');
+  return errors;
 }
 
 export function verifyRunSet(rs, expected = {}) {
   const errors = [];
   const e = (c) => errors.push(`runset:${c}`);
   if (rs?.schemaVersion !== 5 || rs?.kind !== 'RUN_SET') e('wrong-kind');
+  for (const x of validateSchema(path.join(here, '..', '..', '..', '..'), rs, RUNSET_SCHEMA)) errors.push(`runset:schema:${x}`);
   const runs = Array.isArray(rs?.partARuns) ? rs.partARuns : [];
   if (!runs.length) { e('no-part-a-runs'); return errors; }
 
@@ -66,10 +99,21 @@ export function verifyRunSet(rs, expected = {}) {
   if (new Set(runs.map((a) => a?.promptHash)).size > 1) e('prompt-hash-differs-between-runs');
   if (new Set(runs.map((a) => a?.inputHash)).size > 1) e('input-hash-differs-between-runs');
 
-  // The freeze rule is recorded before the first Part A session is spawned.
+  // The freeze plan: a full file with a hash, naming every run. The run set references it by hash.
   const fp = rs.freezePlan;
-  if (fp?.rule !== FREEZE_RULE || Number.isNaN(Date.parse(fp?.recordedAt))) e('freeze-plan-missing');
+  if (!fp || fp.rule !== FREEZE_RULE || Number.isNaN(Date.parse(fp.recordedAt))) e('freeze-plan-missing');
   else {
+    for (const x of verifyFreezePlan(fp)) errors.push(`runset:${x}`);
+    if (fp.scenarioId !== rs.scenarioId) e('freeze-plan-scenario-mismatch');
+    if (rs.freezePlanSha256 !== sha256(serialize(fp))) e('freeze-plan-hash-mismatch');
+    const planned = new Set((fp.plannedRuns ?? []).map((r) => `${r.arm}#${r.runIndex}`));
+    const have = new Set(runs.map((a) => `${a?.arm}#${a?.runIndex}`));
+    for (const k of have) if (!planned.has(k)) e(`unplanned-run:${k}`);
+    for (const k of planned) if (!have.has(k)) e(`planned-run-missing:${k}`);
+    if (fp.files) for (const a of runs) {
+      if (a?.inputHash !== fp.files.input) e(`input-hash-differs-from-plan:${a?.arm}#${a?.runIndex}`);
+      if (a?.promptHash !== fp.files.partAPrompt) e(`prompt-hash-differs-from-plan:${a?.arm}#${a?.runIndex}`);
+    }
     const first = Math.min(...runs.map((a) => Date.parse(a?.session?.spawnedAt)));
     if (Date.parse(fp.recordedAt) > first) e('freeze-plan-after-first-spawn');
   }

@@ -6,17 +6,16 @@ Frame from the owner: v5 is a simple, verifiable contract that shows whether the
 
 Each item names where the conflict is, why it matters, and what resolves it. Nothing here was resolved by editing v1-v4.
 
-## C1. Run record, ingest and on-disk layout for the three-stage flow (decided and built, static only)
-- Built: `lib/runset.mjs` (`ingestPartA`, `ingestPassB`, `buildRunSet`, `verifyRunSet`), `runIndex` and `frozen` in `schemas/part-a-artifact.v5.schema.json`, and the checks in `lib/artifact.mjs`. `frozen` is derived from the freeze rule (CANDIDATE run 1), never taken from a session. Each rule is exercised by mutation in `validate-v5.mjs` (missing runIndex, two frozen runs, a frozen Part A rewritten after Pass B, and 20 more).
-- The v4 run record, execution contract and ingest are untouched. v5 does not reuse them, so a v5 run is not a v4 run record.
+## C1. Run record, schema, ingest and on-disk layout for the three-stage flow (built, static only)
+- Built under v5/: `schemas/run-set.v5.schema.json` and `schemas/freeze-plan.v5.schema.json` (additionalProperties false throughout, validated inside `verifyRunSet`); `lib/runset.mjs`; `lib/runset-disk.mjs` (layout version 2); `lib/plan-commit.mjs`; `lib/ingest-files.mjs` (reads session report files, verifies, persists, re-reads). `frozen` is derived from the freeze rule, never taken from a session. The v4 run record, execution contract and ingest are untouched and not reused.
+- Everything is exercised on synthetic data (FX ids, the 39 fixtures as files, synthetic reports). That proves the contract. It does not prove the ingestion of a real run, and fixture data is not evidence of value.
 - What this does NOT establish (all remain NOT_ESTABLISHED):
-  - That a real session received only what the protocol says. Provenance (agent id, times, model) is whatever the session or the coordinator reports. The hashes prove content, not who saw what.
-  - That the freeze rule was fixed before outputs were read. The freeze plan has a timestamp, checked against the first spawn time, but both times come from the coordinator's own clock and records.
-  - That the read-back snapshot after Pass B is honest. `frozenPartAAfterPassB` is supplied by the harness from the stored artifact. If the same party wrote both, the check proves consistency only.
-  - Reviewer independence. It stays NOT_ESTABLISHED and confidence REDUCED.
-  - That any file loads into a real run. No v5 run set exists from a real session, and the ingest has been exercised only on synthetic FX data, which is never evidence.
-  - Model identity and host usage: NOT_AVAILABLE unless a session reports them.
-  - Disk layout and file ingest are now designed and built (`lib/runset-disk.mjs`, PROTOCOL section 8). They are tamper evidence only. A file's mtime and the manifest can be rewritten by whoever controls the directory, and a coordinator who writes the freeze plan late can also set its time.
+  - That a real session received only what the protocol says. A report's `filesReceived` is the session's own claim. Hashes prove content, not exposure.
+  - That the freeze plan was fixed before outputs were read. It is a hashed file committed to git, and its commit date is checked against the first spawn, but the commit date, the spawn times and the file times all come from the coordinator's side. The plan does not independently prove what any agent saw.
+  - That the read-back after Pass B is honest. Ingest takes it from the stored file, so the check shows consistency with the stored artifact, not that nothing outside the harness changed it.
+  - Reviewer independence (confidence REDUCED). Model identity and host usage are NOT_AVAILABLE unless a session reports them.
+  - Manifest hashes and file times are tamper evidence only. Whoever controls the directory controls them.
+  - That the git commit exists in the repository a reviewer can reach: `lib/plan-commit.mjs` runs only when the caller passes the repository.
 
 ## C2. v4 documents describe v4 only, and are pinned (decided: v5 stays in v5/, README pointer only)
 - Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.
@@ -37,9 +36,10 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 - Where: `v5/prompts/PASS-A-BASE-DESIGN.prompt.txt`.
 - Both arms use this one file, so the prompts are identical by construction, and the validator checks the prompt has no strategy wording. What no file can prove is what a session actually received. Session provenance records the files sent and their hashes, taken from the session's own report, and independence stays NOT_ESTABLISHED.
 
-## C6. Noise floor (decided by the owner, built into the protocol)
-- Decision: Part A runs at least twice per scenario per arm (`PROTOCOL.md` section 7). Candidate run 1 is the frozen Part A by index. With two runs the floor is a rough bound, not a variance estimate, and reports must say that.
-- Still open under C1: the run record, artifact schema and ingest do not yet carry `runIndex` and `frozen`.
+## C6. Noise floor (decided by the owner, built)
+- Decision: Part A runs at least twice per scenario per arm (`PROTOCOL.md` section 7). Candidate run 1 is the frozen Part A by index.
+- Built: the exact formula (`lib/noise-floor.mjs`, RUBRIC-1): per dimension, bound = largest difference among the four Part A samples; an improvement counts only when the effect is strictly greater; no averaging or pooling. runIndex and the frozen flag are carried by the artifact schema, the RunSet schema, the run set, the disk layout and the file ingest (see C1).
+- Still true: with two runs per arm this is an approximate bound for comparison, not a variance or significance estimate.
 
 ## C7. Pass B cannot see which decisions are good, only which exist
 - Where: `v5/lib/apply-changes.mjs`, `v5/lib/verify-v5.mjs`.

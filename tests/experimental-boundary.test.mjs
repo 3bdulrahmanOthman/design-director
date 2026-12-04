@@ -22,14 +22,14 @@ const committed = fs.readFileSync(path.join(repo, 'docs/release/RELEASE-MANIFEST
 // Baseline: the copy reproduces the committed manifest byte for byte.
 const committedPaths = listed(JSON.parse(committed));
 assert.ok(committedPaths.length > 0, 'manifest lists files (parser sanity)');
-assert.deepEqual(listed(rebuilt()), committedPaths, 'baseline: rebuilding lists the committed payload');
+assert.deepEqual(rebuilt(), JSON.parse(committed), 'baseline: rebuilt manifest matches the committed manifest');
 
 // (a) Files inside experimental/ do not enter the manifest.
 put('experimental/probe/a.txt');
 put('experimental/b.txt');
 const withExperimental = rebuilt();
 assert.equal(listed(withExperimental).filter(f => f === 'experimental' || f.startsWith('experimental/')).length, 0, 'experimental/ files are not in the manifest');
-assert.deepEqual(listed(withExperimental), committedPaths, 'payload is unchanged by experimental/ content');
+assert.deepEqual(withExperimental, JSON.parse(committed), 'payload and metadata are unchanged by experimental/ content');
 
 // (b) The release validator ignores experimental/ without weakening the rest of its checks.
 const ok = node('validate-cp12-release.mjs', copy);

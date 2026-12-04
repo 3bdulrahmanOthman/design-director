@@ -4452,7 +4452,7 @@
     },
     {
       "path": "tests/experimental-boundary.test.mjs",
-      "sha256": "b2a06826796c9f5ade59fcbdf5ad1b0fde1ed0c7076bc50efef935c3786eead7"
+      "sha256": "eb2eb802725098240574e975d0924697d724ea18bf606e94400b4758627aa902"
     },
     {
       "path": "tests/operation-routing.test.mjs",

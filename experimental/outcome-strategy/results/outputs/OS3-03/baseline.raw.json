@@ -1,0 +1,46 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "CONTENT_PRIORITY",
+        "decision": "No success outcome or action flow is defined, so do not invent a quote, signup or contact flow. Proceed only with decisions that hold either way: what the co-operative is, where it operates, what it moves, and who it is for ('businesses that ship goods').",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "HIERARCHY",
+        "decision": "Lead with a plain statement of who the co-operative is and what it does for shippers. Do not choose a single dominant CTA yet.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D3",
+        "target": "CTA_FLOW",
+        "decision": "Do not design a conversion flow. Leave a clearly marked placeholder for the primary action, to be set once success is defined.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Defer a distinctive visual direction. 'Take notice' is not a measurable aim. Any interim styling is neutral and provisional.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "QA_CRITERIA",
+        "decision": "No success criteria can be written. Add a criterion once the goal is stated. Interim check: no invented services, regions, numbers or claims appear.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What should a visitor do, and what counts as success for the site (for example request a quote, call, or become a member)?",
+        "blocks": "D2 dominant CTA, D3 action flow, D4 visual direction and D5 success criteria."
+      },
+      {
+        "question": "Which services and regions does the co-operative offer?",
+        "blocks": "D1 content specifics."
+      }
+    ]
+  }
+}

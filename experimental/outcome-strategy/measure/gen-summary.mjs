@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadExecutionState, computeSummary } from '../lib/execution-contract.mjs';
+import { loadExecutionState, suiteState, computeSummary } from '../lib/execution-contract.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const state = loadExecutionState(root);
+const full = loadExecutionState(root);
+const state = suiteState(full, 'v2');
 const commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim();
 const summary = computeSummary(state, {
   commit,

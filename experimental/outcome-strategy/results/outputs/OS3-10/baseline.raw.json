@@ -1,0 +1,37 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "Lead with the recorded job: open tickets by age and by assignee, using the widgets, fields and filters specified in brief-01.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Do not add goals, engagement, retention or conversion sections. They are not supported by the recorded job, no unresolved question needs them, and they would be invented content for an internal support dashboard.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "INTERACTION",
+        "decision": "Implement the specified filters and widgets exactly. Their details are in brief-01, which was not supplied to me beyond its summary, so none are restated or extended.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "INTERACTION",
+        "decision": "Include empty (no open tickets), loading, error and no-filter-match states for each widget.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "QA_CRITERIA",
+        "decision": "Verify against the acceptance criteria recorded in dp-310, and that age and assignee counts reconcile with the underlying ticket list.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": []
+  }
+}

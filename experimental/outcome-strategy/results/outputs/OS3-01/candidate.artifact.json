@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 3,
+  "id": "os-01",
+  "designProgramId": "dp-01",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "READY",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Active because the promise depends on a condition (every member connects, two providers) that changes how the promise and signup path are presented. Output class and CTA were not used as reasons.",
+    "evidenceRefs": [
+      "claim-01",
+      "brief-02",
+      "brief-01"
+    ],
+    "materialQuestion": {
+      "id": "mq-01",
+      "question": "Can the page promise 'your whole team scheduled in one view' as an outcome of signup, or must it state that every member connects a calendar from one of two supported providers before that view exists?",
+      "decisionAtStake": "Hero promise wording and hierarchy, and whether the CTA flow includes a teammate-connect step before the one-view payoff.",
+      "evidenceRefs": [
+        "claim-01",
+        "brief-02",
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "inactiveReason": null,
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Team members who connect calendars",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "crossProfileConstraints": [
+    {
+      "id": "cpc-01",
+      "from": "PRODUCT_EXPERIENCE",
+      "constraint": "The team view has no value until every member has connected a calendar, so the path after signup must include import and teammate connection.",
+      "relevance": "Determines whether the promise on the page is true at the moment a visitor signs up.",
+      "traceRefs": [
+        "claim-01",
+        "brief-01"
+      ],
+      "impactImplicationIds": [
+        "imp-01",
+        "imp-02"
+      ]
+    }
+  ],
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "A team sees everyone's schedule in one place once each member connects a calendar.",
+      "audienceNeed": "See a whole team's availability without checking calendars one by one.",
+      "productCapability": "Calendar import feeding a shared team schedule view.",
+      "benefit": "One view instead of manual cross-checking.",
+      "status": "INFERRED",
+      "claimRefs": [
+        "claim-01"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [
+      {
+        "claimRef": "claim-01",
+        "proofStatus": "PARTIAL",
+        "proofRefs": [
+          "brief-01"
+        ],
+        "analysis": "Holds only after all members connect; import also limited to two providers (brief-02). Copy must carry both conditions or the claim overreaches."
+      }
+    ],
+    "objections": [
+      {
+        "objection": "Will my team's calendars work with it?",
+        "trustRequirement": "State the two supported providers where the signup decision is made.",
+        "resolution": null,
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      },
+      {
+        "objection": "Does it work if only some of my team joins?",
+        "trustRequirement": "State that the one-view schedule needs every member to connect.",
+        "resolution": null,
+        "evidenceRefs": [
+          "claim-01"
+        ]
+      }
+    ],
+    "conversion": {
+      "conversionGoal": {
+        "statement": "Workspace created and first calendar imported.",
+        "status": "INFERRED",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "primaryAction": {
+        "statement": "Sign up for the free trial, which creates a workspace.",
+        "actionId": null,
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "conversionEvent": {
+        "statement": "First calendar import completed.",
+        "observability": "UNKNOWN",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "secondaryActions": [
+        {
+          "statement": "Invite teammates to connect calendars",
+          "stage": "after import"
+        }
+      ]
+    }
+  },
+  "assumptions": [
+    {
+      "id": "as-01",
+      "statement": "First calendar import is the conversion event, not signup alone.",
+      "basis": "INFERRED",
+      "impact": "Sets what a completed conversion means.",
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "un-01",
+      "statement": "Names of the two supported providers are not in the evidence.",
+      "materiality": "MINOR"
+    },
+    {
+      "id": "un-02",
+      "statement": "Whether import completion can be observed.",
+      "materiality": "MATERIAL"
+    }
+  ],
+  "downstreamImplications": [
+    {
+      "id": "imp-01",
+      "target": "HIERARCHY",
+      "implication": "Hero promise carries the all-members-connect condition; do not present the team view as instant.",
+      "rationale": "A different answer to mq-01 changes the hero wording.",
+      "traceRefs": [
+        "mq-01",
+        "claim-01",
+        "cpc-01"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-02",
+      "target": "CTA_FLOW",
+      "implication": "Flow runs signup, import, invite teammates, then team view.",
+      "rationale": "The payoff requires teammates; the flow must lead there.",
+      "traceRefs": [
+        "mq-01",
+        "brief-01",
+        "cpc-01"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-03",
+      "target": "CONTENT_PRIORITY",
+      "implication": "Show supported providers near the signup action.",
+      "rationale": "Import supports two providers only.",
+      "traceRefs": [
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-04",
+      "target": "QA_CRITERIA",
+      "implication": "Review fails any copy that asserts a whole-team view without the connect condition.",
+      "rationale": "Claim is only partially supported.",
+      "traceRefs": [
+        "claim-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "Built from the brief and three evidence items only.",
+    "Provider names unavailable.",
+    "No rendered or measured evaluation."
+  ]
+}

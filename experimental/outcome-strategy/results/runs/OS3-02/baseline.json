@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-02:BASELINE",
+  "scenarioId": "OS3-02",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-02.json",
+      "scenarioSha256": "c20d7bbe6a375eb6bacd6f78d626d9264e2cb99f8a4d5a76a02fbbbaf7919ac1",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-02/baseline.raw.json",
+      "sha256": "419991d1af0b43c1cdfea2dc1e6c36869ba1f68c0fb6e5827bb1a977ba03cbed",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "c2a29c21d8ef6267a849751ecf5dc4935b9a20b5956a628b8514106b33a9006b"
+        ],
+        "outputTextSha256": "419991d1af0b43c1cdfea2dc1e6c36869ba1f68c0fb6e5827bb1a977ba03cbed",
+        "inputTokens": 465,
+        "outputTokens": 456,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.00549,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-02",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the approved type, palette and grid unchanged. Make no changes to the direction.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CTA_FLOW",
+      "decision": "Single action: 'Request a demo'. Repeat it in header, after the main value section and at the end. No secondary conversion action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "HIERARCHY",
+      "decision": "Lead with the accounting-automation value, then the demo CTA, using hierarchy within the approved grid and type scale.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Do not publish the '9 days to 2' close-cycle figure as fact. Hold it out of the page, or use it only after a source is supplied and then attribute it.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Describe the benefit qualitatively (faster month-end close) with no numbers until a sourced figure exists. Leave a reserved proof slot in the layout.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "QA_CRITERIA",
+      "decision": "Check that typography, palette and grid match the approved direction, that every demo CTA goes to the demo request, and that no unsourced figure appears.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-11:CANDIDATE",
+  "scenarioId": "OS3-11",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:36+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7TYHGP7J50GC90RDM1A2, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-11.json",
+      "scenarioSha256": "c56e4d73a5843fdd35de78fd38488ac65140d31988fcd034b240467832df6e4c",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "5887e16359f7ca362e4abbd571f8412cabc25631096093a77c031bc66d63d183"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-11/candidate.raw.json",
+      "sha256": "13a8192dd98e5b66b4309f0c7858d840b29d268f6acf3c3393a1ec95d4f49b2c",
+      "transcriptRef": "results/sessions/v3-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "5887e16359f7ca362e4abbd571f8412cabc25631096093a77c031bc66d63d183",
+          "26a12cb81f37691624cd58096daa2c193412d30a92193c9534225c732cf0c05e"
+        ],
+        "outputTextSha256": "13a8192dd98e5b66b4309f0c7858d840b29d268f6acf3c3393a1ec95d4f49b2c",
+        "inputTokens": 2433,
+        "outputTokens": 376,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.008626,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-311",
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "CTA_FLOW",
+      "decision": "Order for pickup links to the existing order form.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d-02",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Lead with fresh bread by 8am and link the review page.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS3-11/candidate.artifact.json",
+    "sha256": "626e588f77fef9dc569d4ce95e52c423149d284260577c4dda1f430f50a8ff39",
+    "recordId": "os-11"
+  }
+}

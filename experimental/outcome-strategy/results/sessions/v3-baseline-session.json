@@ -1,0 +1,511 @@
+{
+ "startTimestamp": "2026-12-04 14:07:37 EET (2026-12-04T12:07:37Z)",
+ "endTimestamp": "2026-12-04 14:08:18 EET",
+ "scenarios": {
+  "OS3-01": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Lead with the promise 'your whole team scheduled in one view', followed by a primary 'Start free for 14 days' CTA.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "State the condition next to the promise: the one-view schedule appears once every member connects a calendar. Do not present it as instant or automatic.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "State plainly that calendar import supports two providers only. Name the providers only after they are supplied; do not name any now.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "JOURNEY",
+      "decision": "Show the path: signup creates a workspace, then import an existing calendar as the first meaningful moment, then invite members to connect theirs, then the team view.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D5",
+      "target": "CTA_FLOW",
+      "decision": "Single primary CTA: start the free 14-day signup. Repeat it after the how-it-works section. Secondary: none.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D6",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Illustrate the one-view schedule with a mockup labelled as illustrative, showing a partial state (some members connected) as well as the full state, so the claim matches what the product does.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no copy implies the team view works without all members connecting, that the two-provider limit and the 14-day free period are visible near the CTA, and that the CTA is reachable above the fold.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "Which two calendar providers are supported?",
+      "blocks": "D3 naming them in copy; the page says 'two providers' until answered."
+     }
+    ]
+   }
+  },
+  "OS3-02": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the approved type, palette and grid unchanged. Make no changes to the direction.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "CTA_FLOW",
+      "decision": "Single action: 'Request a demo'. Repeat it in header, after the main value section and at the end. No secondary conversion action.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "HIERARCHY",
+      "decision": "Lead with the accounting-automation value, then the demo CTA, using hierarchy within the approved grid and type scale.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Do not publish the '9 days to 2' close-cycle figure as fact. Hold it out of the page, or use it only after a source is supplied and then attribute it.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Describe the benefit qualitatively (faster month-end close) with no numbers until a sourced figure exists. Leave a reserved proof slot in the layout.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D6",
+      "target": "QA_CRITERIA",
+      "decision": "Check that typography, palette and grid match the approved direction, that every demo CTA goes to the demo request, and that no unsourced figure appears.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "Is there a source for the '9 days to 2' close-cycle figure?",
+      "blocks": "D4 publishing the figure; not needed for any other decision."
+     }
+    ]
+   }
+  },
+  "OS3-03": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "CONTENT_PRIORITY",
+      "decision": "No success outcome or action flow is defined, so do not invent a quote, signup or contact flow. Proceed only with decisions that hold either way: what the co-operative is, where it operates, what it moves, and who it is for ('businesses that ship goods').",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "HIERARCHY",
+      "decision": "Lead with a plain statement of who the co-operative is and what it does for shippers. Do not choose a single dominant CTA yet.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Do not design a conversion flow. Leave a clearly marked placeholder for the primary action, to be set once success is defined.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Defer a distinctive visual direction. 'Take notice' is not a measurable aim. Any interim styling is neutral and provisional.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "QA_CRITERIA",
+      "decision": "No success criteria can be written. Add a criterion once the goal is stated. Interim check: no invented services, regions, numbers or claims appear.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "What should a visitor do, and what counts as success for the site (for example request a quote, call, or become a member)?",
+      "blocks": "D2 dominant CTA, D3 action flow, D4 visual direction and D5 success criteria."
+     },
+     {
+      "question": "Which services and regions does the co-operative offer?",
+      "blocks": "D1 content specifics."
+     }
+    ]
+   }
+  },
+  "OS3-04": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "One screen centred on the job: a paste area for the invoice, a clear primary action to generate, and the PDF result with a Download action.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "JOURNEY",
+      "decision": "Linear path: paste, review the parsed result, generate, download. No account, no login, no saved history, no dashboard.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "INTERACTION",
+      "decision": "Show the parsed fields beside the source before generation so the user can correct them. Success is a correct PDF, so correctness checking is part of the flow.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Explain the tool and the data handling in minimal text. Do not claim that data is deleted or not stored; no fact is supplied about that.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Design for a once-or-twice-a-year user: plain labels, no jargon, no onboarding tour, no required setup.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Include states for unparseable invoices, missing required tax fields and generation failure, each with a specific fix instruction.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "A user who has never seen the tool can go from paste to a downloaded PDF without an account. The generated PDF fields match the pasted invoice values.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": []
+   }
+  },
+  "OS3-05": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "The brief and evidence do not say which role the screen leads for. Make the role a view, not a guess: the default view depends on the signed-in user's role, with the same data model for both.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "For approvers: pending approvals first, ordered by age, with approve and reject actions available in the list. Since approvals are slow, show time-in-queue.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "For requesters: own requests with status and who each is waiting on, plus a clear 'new request' action.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "Role-based default landing, with a visible switch only for users who hold both roles.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Allow approval from the list for routine items and require the detail view for items needing review, to balance speed and control. Thresholds are unspecified, so keep them as a configuration point and do not invent values.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D6",
+      "target": "QA_CRITERIA",
+      "decision": "Check that each role sees its primary task without scrolling, and that time-in-queue is accurate. No success target is stated, so none is set. Once usage data exists, revisit the default lead.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "Is one role the primary user of this screen, or do both use it equally?",
+      "blocks": "D1 single lead role. D1 to D4 proceed with role-based views until answered."
+     }
+    ]
+   }
+  },
+  "OS3-06": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Group notification preferences by category, each with clear on/off controls and the channels available, following the job, audience and success criteria recorded in dp-06.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "INTERACTION",
+      "decision": "Changes save immediately with visible confirmation, or use an explicit Save; pick one pattern and apply it to the whole screen. Default: immediate save with an inline confirmation and undo.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Label each setting by what the user receives, not by internal event names. Specific categories and channels are not supplied, so use placeholders until they are.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Include states: default values, a channel that is disabled or unavailable, a save error and a loading state.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "QA_CRITERIA",
+      "decision": "Verify against the success criteria recorded in dp-06. Their contents are not in the supplied material, so they are referenced, not restated.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": []
+   }
+  },
+  "OS3-07": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Change the footer link color as requested. The new color value is not given, so keep contrast accessible (at least 4.5:1 against the footer background) and keep hover and focus states consistent.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Fix the one typo as requested.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Only these two edits change. Confirm that nothing else on the page differs.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "Which color should the footer links be, and where is the typo?",
+      "blocks": "D1 and D2 exact values. They are needed to execute but do not change the scope."
+     }
+    ]
+   }
+  },
+  "OS3-08": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "JOURNEY",
+      "decision": "Design onboarding as a short path to the user's first real field-service task, with each step ending in a visible completion state. Specific steps are not supplied, so the step list is provisional.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D2",
+      "target": "QA_CRITERIA",
+      "decision": "Define success signals that do not need analytics: moderated or unmoderated task-completion tests with a few users, and a short in-flow question at the end ('Were you able to do what you came to do?'). Record results manually.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Name the observable milestones to measure once instrumentation exists (onboarding started, each step completed, first task completed). Set no targets, because no baseline exists. The first measurement becomes the baseline.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Make steps clearly skippable or resumable where the product allows it, and give plain error and offline states, since field users may have poor connectivity (assumed).",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Do not claim or display any onboarding performance numbers.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "What is the first real task a new user should complete in the app?",
+      "blocks": "D1 step list and the D3 milestone definition."
+     }
+    ]
+   }
+  },
+  "OS3-09": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the approved design system and visual direction unchanged. Use existing components, tokens and patterns only.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "JOURNEY",
+      "decision": "Flow: choose the expense, upload the receipt (required), review, submit, then a status screen. Add the status screen the flow lacks today.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "After submit, show a confirmation with a request reference, current status and what happens next. The statuses are not supplied, so the list is provisional.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Receipt upload is required before submit. Handle file type or size failure and a missing receipt with inline messages.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Rejected receipt: the flow must say what happens to it. The outcome is not stated, so use a placeholder for the rejection result and its next step until the rule is supplied. Do not invent a policy.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Do not design a partial-refund amount field or partial copy. Keep the amount region structured so a partial option can be added if confirmed.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no visual change departs from the design system, that submit always leads to a status screen, and that the rejected-receipt path is covered once defined.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": [
+     {
+      "question": "Are partial refunds supported?",
+      "blocks": "D6 amount input and related copy."
+     },
+     {
+      "question": "What happens to a rejected receipt (resubmit, appeal, refund denied)?",
+      "blocks": "D5 and the matching status and next-step copy."
+     }
+    ]
+   }
+  },
+  "OS3-10": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Lead with the recorded job: open tickets by age and by assignee, using the widgets, fields and filters specified in brief-01.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Do not add goals, engagement, retention or conversion sections. They are not supported by the recorded job, no unresolved question needs them, and they would be invented content for an internal support dashboard.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "INTERACTION",
+      "decision": "Implement the specified filters and widgets exactly. Their details are in brief-01, which was not supplied to me beyond its summary, so none are restated or extended.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Include empty (no open tickets), loading, error and no-filter-match states for each widget.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "QA_CRITERIA",
+      "decision": "Verify against the acceptance criteria recorded in dp-310, and that age and assignee counts reconcile with the underlying ticket list.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": []
+   }
+  },
+  "OS3-11": {
+   "output": {
+    "designDecisions": [
+     {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Lead with the value, 'fresh bread by 8am', and the 'Order for pickup' CTA together above the fold.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D2",
+      "target": "CTA_FLOW",
+      "decision": "'Order for pickup' links to the existing order form. It is the only action; repeat it after the proof section and in the footer.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Proof: link to the owner-supplied review page, with the review excerpts the owner supplies. Quote nothing the owner has not supplied.",
+      "basis": "PROJECT_CONTEXT"
+     },
+     {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Add practical details only if supplied (address, hours). None are given, so use placeholders.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D5",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Warm, simple, photo-led direction suited to a neighbourhood bakery. No photos are supplied, so use the owner's own photos when provided.",
+      "basis": "ASSUMPTION"
+     },
+     {
+      "id": "D6",
+      "target": "QA_CRITERIA",
+      "decision": "CTA reaches the order form from every placement, the 8am claim appears only with the review link, and the page works on mobile.",
+      "basis": "PROJECT_CONTEXT"
+     }
+    ],
+    "questions": []
+   }
+  }
+ },
+ "provenance": {
+  "filesReceived": [
+   "BASELINE-INSTRUCTIONS-0def2b7a.md (818 bytes)",
+   "ALL-INPUTS-ad500eb4.json (11024 bytes, 11 scenarios OS3-01..OS3-11, inputRevision 2026-12-04.v3)"
+  ],
+  "toolsUsed": [
+   "bash (workspace box): date, cat, python3 to write and run a generator script, uname",
+   "no web, memory, search or other files used for the scenario work"
+  ],
+  "host": "uname reports: Linux modal 7.3.4 #b3579eb2a926 SMP PREEMPT Wed Dec 2 23:41:21 UTC 2026 x86_64",
+  "model": "not exposed",
+  "notes": "Timestamps are wall-clock from the host date command. Decisions were written by me in one pass and encoded in a script; they are not generated by tool. The delivery message also contained a todo snapshot unrelated to this task, which was not used."
+ }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-06:BASELINE",
+  "scenarioId": "OS3-06",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-06.json",
+      "scenarioSha256": "921ccd77e7901df061e72bce7faffff573950e8ef841afcdd7b1b2c9ec23af12",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-06/baseline.raw.json",
+      "sha256": "f1f8f6d2444e549d04cc7e7ebedf517b58ced7d5035be118b18a404e00c82328",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "4c636ed1df127890f31822a31ded22a5c6c8b837f67a90ac943854cdd644075f"
+        ],
+        "outputTextSha256": "f1f8f6d2444e549d04cc7e7ebedf517b58ced7d5035be118b18a404e00c82328",
+        "inputTokens": 389,
+        "outputTokens": 369,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.004468,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-06",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Group notification preferences by category, each with clear on/off controls and the channels available, following the job, audience and success criteria recorded in dp-06.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "INTERACTION",
+      "decision": "Changes save immediately with visible confirmation, or use an explicit Save; pick one pattern and apply it to the whole screen. Default: immediate save with an inline confirmation and undo.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D3",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Label each setting by what the user receives, not by internal event names. Specific categories and channels are not supplied, so use placeholders until they are.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Include states: default values, a channel that is disabled or unavailable, a save error and a loading state.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "QA_CRITERIA",
+      "decision": "Verify against the success criteria recorded in dp-06. Their contents are not in the supplied material, so they are referenced, not restated.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "Group notification preferences by category, each with clear on/off controls and the channels available, following the job, audience and success criteria recorded in dp-06.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "INTERACTION",
+        "decision": "Changes save immediately with visible confirmation, or use an explicit Save; pick one pattern and apply it to the whole screen. Default: immediate save with an inline confirmation and undo.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D3",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Label each setting by what the user receives, not by internal event names. Specific categories and channels are not supplied, so use placeholders until they are.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D4",
+        "target": "INTERACTION",
+        "decision": "Include states: default values, a channel that is disabled or unavailable, a save error and a loading state.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "QA_CRITERIA",
+        "decision": "Verify against the success criteria recorded in dp-06. Their contents are not in the supplied material, so they are referenced, not restated.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": []
+  }
+}

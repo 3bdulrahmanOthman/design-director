@@ -20,6 +20,9 @@
     ],
     "OS2-08:CANDIDATE": [
       "activation:active-without-basis"
+    ],
+    "OS3-02:CANDIDATE": [
+      "evidence:valueProposition-without-refs"
     ]
   }
 }

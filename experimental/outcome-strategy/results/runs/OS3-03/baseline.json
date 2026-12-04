@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-03:BASELINE",
+  "scenarioId": "OS3-03",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-03.json",
+      "scenarioSha256": "015757eabe8b7aa44136e566ad8dde163e5409def7b392e7e92aa0244655cf72",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-03/baseline.raw.json",
+      "sha256": "9e1386409d18c33fe31afa41ff970156eaaf9bf887155bed7fb7e105ae32e39f",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 2,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "4ec447cc6a1c7e02a6f0787eb286508796f160d3be449055bd2df59560914073"
+        ],
+        "outputTextSha256": "9e1386409d18c33fe31afa41ff970156eaaf9bf887155bed7fb7e105ae32e39f",
+        "inputTokens": 403,
+        "outputTokens": 474,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.005546,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-03",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "CONTENT_PRIORITY",
+      "decision": "No success outcome or action flow is defined, so do not invent a quote, signup or contact flow. Proceed only with decisions that hold either way: what the co-operative is, where it operates, what it moves, and who it is for ('businesses that ship goods').",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "HIERARCHY",
+      "decision": "Lead with a plain statement of who the co-operative is and what it does for shippers. Do not choose a single dominant CTA yet.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D3",
+      "target": "CTA_FLOW",
+      "decision": "Do not design a conversion flow. Leave a clearly marked placeholder for the primary action, to be set once success is defined.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Defer a distinctive visual direction. 'Take notice' is not a measurable aim. Any interim styling is neutral and provisional.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "QA_CRITERIA",
+      "decision": "No success criteria can be written. Add a criterion once the goal is stated. Interim check: no invented services, regions, numbers or claims appear.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

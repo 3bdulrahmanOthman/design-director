@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS3-04:BASELINE",
+  "scenarioId": "OS3-04",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all eleven v3 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:07:33+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90F7R7A4JC8F23W49SYNAN7, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "4e97033",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS3-04.json",
+      "scenarioSha256": "d2f96f9a22abb70ae3f3a1c55119cbf7791c28b17c53d1e50475d716951964df",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS.md",
+      "promptSha256": "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS3-04/baseline.raw.json",
+      "sha256": "2e7f206245f9596a41de911ada18378a4343c9ecf28b0516899877b7271799de",
+      "transcriptRef": "results/sessions/v3-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all eleven scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v3.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "1c152d32f7d8aeecbfab0ff936156de0b82ba0a6a2ffe6129f3666c9c032bbcf",
+          "453e389dad27770289d2be12d5a726106cde366ecf6321a4cfc50cb8def2731c"
+        ],
+        "outputTextSha256": "2e7f206245f9596a41de911ada18378a4343c9ecf28b0516899877b7271799de",
+        "inputTokens": 398,
+        "outputTokens": 476,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.005556,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-04",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "One screen centred on the job: a paste area for the invoice, a clear primary action to generate, and the PDF result with a Download action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "JOURNEY",
+      "decision": "Linear path: paste, review the parsed result, generate, download. No account, no login, no saved history, no dashboard.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "INTERACTION",
+      "decision": "Show the parsed fields beside the source before generation so the user can correct them. Success is a correct PDF, so correctness checking is part of the flow.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Explain the tool and the data handling in minimal text. Do not claim that data is deleted or not stored; no fact is supplied about that.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "Design for a once-or-twice-a-year user: plain labels, no jargon, no onboarding tour, no required setup.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "INTERACTION",
+      "decision": "Include states for unparseable invoices, missing required tax fields and generation failure, each with a specific fix instruction.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "A user who has never seen the tool can go from paste to a downloaded PDF without an account. The generated PDF fields match the pasted invoice values.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over eleven scenarios in one session; same model family as the other arm."
+  ]
+}

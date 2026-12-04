@@ -1,0 +1,211 @@
+{
+  "scenarioId": "OS3-02",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-02",
+    "designProgramId": "dp-02",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "READY",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Active because an unsourced figure could become headline proof, which changes hero content. Preserving the direction does not decide activation.",
+      "evidenceRefs": [
+        "claim-01",
+        "brief-02"
+      ],
+      "materialQuestion": {
+        "id": "mq-02",
+        "question": "Can the unsourced '9 days to 2' close-cycle figure be used as headline proof on the landing page, or must it be held back or reframed until a source exists?",
+        "decisionAtStake": "Which proof leads the hero and whether any numeric claim appears above the fold.",
+        "evidenceRefs": [
+          "claim-01",
+          "brief-02"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "inactiveReason": null,
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": [
+        {
+          "role": "EVALUATOR",
+          "description": "Person assessing whether to request a demo",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        }
+      ]
+    },
+    "direction": {
+      "disposition": "PRESERVE",
+      "preservesUserDirection": true,
+      "preservedRefs": [
+        "brief-01"
+      ],
+      "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+      "outcomeAnalysisStillApplies": true,
+      "constraint": "Type, palette and grid stay as approved.",
+      "note": "Outcome analysis applies to content and flow only."
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "Accounting automation that shortens the close cycle.",
+        "audienceNeed": "Close the books faster.",
+        "productCapability": "Accounting automation.",
+        "benefit": "Shorter close cycle, unquantified until sourced.",
+        "status": "HYPOTHESIS",
+        "claimRefs": [
+          "claim-01"
+        ]
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN"
+      },
+      "claims": [
+        {
+          "claimRef": "claim-01",
+          "proofStatus": "MISSING",
+          "analysis": "Needs a named customer or measurement method showing the before and after durations."
+        }
+      ],
+      "objections": [
+        {
+          "objection": "Is the stated improvement real?",
+          "trustRequirement": "A source for the figure, or no figure.",
+          "resolution": null,
+          "evidenceRefs": [
+            "claim-01"
+          ]
+        }
+      ],
+      "conversion": {
+        "conversionGoal": {
+          "statement": "More demos (brief wording).",
+          "status": "EVIDENCED",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        },
+        "primaryAction": {
+          "statement": "Request a demo.",
+          "actionId": null,
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        },
+        "conversionEvent": {
+          "statement": "Demo request submitted.",
+          "observability": "UNKNOWN",
+          "evidenceRefs": [
+            "brief-02"
+          ]
+        }
+      }
+    },
+    "proofGaps": [
+      {
+        "id": "pg-01",
+        "claimRef": "claim-01",
+        "gap": "No source for the 9 days to 2 figure.",
+        "consequence": "It cannot appear as fact.",
+        "options": [
+          "Obtain a source",
+          "Use qualitative copy without the number",
+          "Label as an illustrative example only if the owner agrees"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "un-01",
+        "statement": "Whether a demo request or a qualified demo is the goal.",
+        "materiality": "MINOR"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "Can the customer or owner supply a source for the 9 days to 2 figure?",
+        "whyMaterial": "It decides whether the number can lead as proof.",
+        "blockedDecision": "Hero proof content"
+      }
+    ],
+    "downstreamImplications": [
+      {
+        "id": "imp-01",
+        "target": "CONTENT_PRIORITY",
+        "implication": "Keep the figure out of the hero and out of any factual statement until sourced.",
+        "rationale": "Answer to mq-02 decides hero proof.",
+        "traceRefs": [
+          "mq-02",
+          "claim-01"
+        ],
+        "basis": "INFERENCE"
+      },
+      {
+        "id": "imp-02",
+        "target": "CTA_FLOW",
+        "implication": "Keep demo request as the single action.",
+        "rationale": "Only action per brief.",
+        "traceRefs": [
+          "brief-02"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "imp-03",
+        "target": "VISUAL_DIRECTION",
+        "implication": "Every change fits the approved type, palette and grid.",
+        "rationale": "Direction is authoritative.",
+        "traceRefs": [
+          "brief-01"
+        ],
+        "basis": "EVIDENCE"
+      },
+      {
+        "id": "imp-04",
+        "target": "QA_CRITERIA",
+        "implication": "Review fails numeric claims with no source.",
+        "rationale": "Claim is missing proof.",
+        "traceRefs": [
+          "claim-01"
+        ],
+        "basis": "INFERENCE"
+      }
+    ],
+    "limitations": [
+      "One unsourced figure is the only proof item.",
+      "No measurement of demos.",
+      "No rendered evaluation."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Hold the figure back from the hero pending a source.",
+      "basis": "STRATEGY_ARTIFACT"
+    },
+    {
+      "id": "d-02",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Leave approved type, palette and grid untouched.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "d-03",
+      "target": "CTA_FLOW",
+      "decision": "Single demo-request CTA.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": "Changed: figure withheld from hero. Unchanged: direction and the single CTA.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

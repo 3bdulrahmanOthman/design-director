@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "id": "os-08",
+  "designProgramId": "dp-08",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Active because the team wants to judge onboarding and has no instrumentation or baseline, which changes how the end state and review criteria are defined.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02"
+    ],
+    "materialQuestion": {
+      "id": "mq-08",
+      "question": "What observable end state counts as first meaningful value in the field-service onboarding, given there are no analytics and no baseline to judge it by?",
+      "decisionAtStake": "Onboarding end state, and the QA criteria used to judge it.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "inactiveReason": null,
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Field-service app users going through onboarding",
+        "evidenceRefs": [
+          "dp-08"
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "productExperience": {
+    "userJobRef": "dp-08",
+    "desiredOutcome": {
+      "statement": "New users reach a defined first useful state in the app.",
+      "status": "HYPOTHESIS",
+      "successCriteriaRefs": [
+        "dp-08"
+      ],
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "A user finishes onboarding and reaches the defined first useful state.",
+      "criteria": [
+        "Each step can be completed",
+        "The end state is named and reachable"
+      ],
+      "recoveryRequirement": "A user who leaves partway can resume where they left off."
+    },
+    "activation": {
+      "applicable": true,
+      "reason": "Onboarding is the subject of the brief.",
+      "statement": null,
+      "firstMeaningfulValue": null,
+      "evidenceRefs": [
+        "brief-01"
+      ]
+    },
+    "ongoingValue": {
+      "applicable": false,
+      "reason": "No evidence that value depends on repeated use."
+    },
+    "successSignals": [
+      {
+        "signal": "Reviewers observe a new user reaching the defined end state unaided in test sessions",
+        "kind": "PROPOSED"
+      },
+      {
+        "signal": "Onboarding completion count, if instrumentation is added",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "Accessible, no forced steps that trap the user",
+        "reason": "Accessibility and autonomy outrank completion rates."
+      },
+      {
+        "guardrail": "No hidden data collection added to measure success",
+        "reason": "Autonomy and privacy."
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "un-01",
+      "statement": "What first meaningful value is for this app.",
+      "materiality": "MATERIAL",
+      "question": "What is the first useful thing a new user should do?"
+    },
+    {
+      "id": "un-02",
+      "statement": "No baseline exists.",
+      "materiality": "MINOR"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "What is the first useful thing a new user should be able to do in the app?",
+      "whyMaterial": "It defines the onboarding end state.",
+      "blockedDecision": "Onboarding end state and review criteria"
+    }
+  ],
+  "downstreamImplications": [
+    {
+      "id": "imp-01",
+      "target": "JOURNEY",
+      "implication": "Define one named end state for the flow once mq-08 is answered.",
+      "rationale": "The end state decides the flow length.",
+      "traceRefs": [
+        "mq-08"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-02",
+      "target": "QA_CRITERIA",
+      "implication": "Judge onboarding by moderated test sessions until instrumentation exists.",
+      "rationale": "No analytics installed.",
+      "traceRefs": [
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-03",
+      "target": "INTERACTION",
+      "implication": "Leave a place where completion could later be recorded; add no tracking now.",
+      "rationale": "Team wants a signal; consent for tracking is not given.",
+      "traceRefs": [
+        "brief-01"
+      ],
+      "basis": "INFERENCE"
+    }
+  ],
+  "limitations": [
+    "No baseline, no analytics.",
+    "Signals are proposals; none are measured."
+  ]
+}

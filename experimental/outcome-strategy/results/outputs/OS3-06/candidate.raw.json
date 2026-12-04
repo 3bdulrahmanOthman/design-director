@@ -1,0 +1,42 @@
+{
+  "scenarioId": "OS3-06",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-06",
+    "designProgramId": "dp-06",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "NO_MATERIAL_OUTCOME_QUESTION",
+        "EXISTING_EVIDENCE_SUFFICIENT"
+      ],
+      "note": "Job, audience and success criteria are already recorded and the brief adds no outcome question. Nothing here changes a downstream decision."
+    },
+    "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "Evidence is the Design Program only."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "INTERACTION",
+      "decision": "Follow the recorded job and success criteria in the Design Program.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": "No decision changed by a strategy record.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

@@ -1,0 +1,43 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "HIERARCHY",
+        "decision": "Lead with the value, 'fresh bread by 8am', and the 'Order for pickup' CTA together above the fold.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "CTA_FLOW",
+        "decision": "'Order for pickup' links to the existing order form. It is the only action; repeat it after the proof section and in the footer.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Proof: link to the owner-supplied review page, with the review excerpts the owner supplies. Quote nothing the owner has not supplied.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Add practical details only if supplied (address, hours). None are given, so use placeholders.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D5",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Warm, simple, photo-led direction suited to a neighbourhood bakery. No photos are supplied, so use the owner's own photos when provided.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D6",
+        "target": "QA_CRITERIA",
+        "decision": "CTA reaches the order form from every placement, the 8am claim appears only with the review link, and the page works on mobile.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": []
+  }
+}

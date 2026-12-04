@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "id": "os-06",
+  "designProgramId": "dp-06",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "NO_MATERIAL_OUTCOME_QUESTION",
+      "EXISTING_EVIDENCE_SUFFICIENT"
+    ],
+    "note": "Job, audience and success criteria are already recorded and the brief adds no outcome question. Nothing here changes a downstream decision."
+  },
+  "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Evidence is the Design Program only."
+  ]
+}

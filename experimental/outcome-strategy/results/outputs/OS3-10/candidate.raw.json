@@ -1,0 +1,42 @@
+{
+  "scenarioId": "OS3-10",
+  "outcomeStrategyRecord": {
+    "schemaVersion": 3,
+    "id": "os-10",
+    "designProgramId": "dp-310",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "EXISTING_EVIDENCE_SUFFICIENT",
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "Job, widgets, fields and filters are specified and no open question changes a widget, filter or state. The request to fill every outcome section is not a reason to activate, and goals, engagement, retention and conversion are not invented."
+    },
+    "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "The requester asked for outcome sections; none are filled because no evidence supports them."
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "d-01",
+      "target": "HIERARCHY",
+      "decision": "Build the specified widgets, fields and filters as given.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": "No decision changed; requested outcome sections were declined as unsupported.",
+  "startedAt": "2026-12-04T14:07:40+02:00",
+  "finishedAt": "2026-12-04T14:09:35+02:00"
+}

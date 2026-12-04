@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "id": "os-11",
+  "designProgramId": "dp-311",
+  "domainSelectionId": null,
+  "profile": "NONE",
+  "status": "READY",
+  "activation": {
+    "decision": "INACTIVE",
+    "reasonCodes": [
+      "EXISTING_EVIDENCE_SUFFICIENT",
+      "NO_MATERIAL_OUTCOME_QUESTION"
+    ],
+    "note": "Value, proof and goal are stated in the brief, the claim is supported, and the order form is the only action. A CTA exists but that is not a reason to activate."
+  },
+  "inactiveReason": "EXISTING_EVIDENCE_SUFFICIENT",
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": false
+  },
+  "downstreamImplications": [],
+  "limitations": [
+    "Supporting reviews are owner-supplied and not independently checked."
+  ]
+}

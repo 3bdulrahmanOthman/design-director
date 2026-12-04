@@ -1,0 +1,48 @@
+{
+  "output": {
+    "designDecisions": [
+      {
+        "id": "D1",
+        "target": "VISUAL_DIRECTION",
+        "decision": "Keep the approved type, palette and grid unchanged. Make no changes to the direction.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D2",
+        "target": "CTA_FLOW",
+        "decision": "Single action: 'Request a demo'. Repeat it in header, after the main value section and at the end. No secondary conversion action.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D3",
+        "target": "HIERARCHY",
+        "decision": "Lead with the accounting-automation value, then the demo CTA, using hierarchy within the approved grid and type scale.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D4",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Do not publish the '9 days to 2' close-cycle figure as fact. Hold it out of the page, or use it only after a source is supplied and then attribute it.",
+        "basis": "PROJECT_CONTEXT"
+      },
+      {
+        "id": "D5",
+        "target": "CONTENT_PRIORITY",
+        "decision": "Describe the benefit qualitatively (faster month-end close) with no numbers until a sourced figure exists. Leave a reserved proof slot in the layout.",
+        "basis": "ASSUMPTION"
+      },
+      {
+        "id": "D6",
+        "target": "QA_CRITERIA",
+        "decision": "Check that typography, palette and grid match the approved direction, that every demo CTA goes to the demo request, and that no unsourced figure appears.",
+        "basis": "PROJECT_CONTEXT"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is there a source for the '9 days to 2' close-cycle figure?",
+        "blocks": "D4 publishing the figure; not needed for any other decision."
+      }
+    ]
+  }
+}

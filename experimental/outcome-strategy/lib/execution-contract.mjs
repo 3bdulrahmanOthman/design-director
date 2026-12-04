@@ -82,18 +82,29 @@ export function loadExecutionState(root) {
   const summaryPath = path.join(root, 'results/SUMMARY.json');
   const summary = fs.existsSync(summaryPath) ? read(summaryPath) : null;
 
-  return { scenarios, runs, notRuns, scorecards, summary };
+  const scorecardsV3 = listJson('results/scorecards-v3');
+  const summaryV3Path = path.join(root, 'results/SUMMARY-v3.json');
+  const summaryV3 = fs.existsSync(summaryV3Path) ? read(summaryV3Path) : null;
+  return { scenarios, runs, notRuns, scorecards, summary, scorecardsV3, summaryV3 };
 }
 
 // Summary numbers are computed, never typed. gen_summary.mjs calls this to write
 // results/SUMMARY.json and the validator recomputes the same way, so a summary that
 // drifts from the scorecards fails instead of persuading anyone.
-// The reported result covers the v2 suite only. v3 runs belong to the revised candidate and are
-// reported separately, so their NOT_RUN declarations never enter the v2 summary counts.
-export const summaryNotRuns = (state) => {
-  const v2ids = new Set(state.scenarios.filter((s) => s.doc.suite === 'v2').map((s) => s.doc.id));
-  return state.notRuns.filter((r) => v2ids.has(r.doc.scenarioId));
-};
+// Each suite is summarised on its own. v2 is the first evaluation (the reported result);
+// v3 is the revised candidate. Nothing from one suite enters the other's counts or means.
+export function suiteState(state, suite) {
+  const scenarios = state.scenarios.filter((s) => s.doc.suite === suite);
+  const ids = new Set(scenarios.map((s) => s.doc.id));
+  return {
+    ...state,
+    scenarios,
+    runs: state.runs.filter((r) => ids.has(r.doc.scenarioId)),
+    notRuns: state.notRuns.filter((r) => ids.has(r.doc.scenarioId)),
+    scorecards: suite === 'v3' ? state.scorecardsV3 : state.scorecards,
+    summary: suite === 'v3' ? state.summaryV3 : state.summary
+  };
+}
 
 export function computeUsage(observed) {
   const ms = observed.map((r) => r.doc.execution?.measurement).filter(Boolean);
@@ -111,7 +122,7 @@ export function computeUsage(observed) {
 }
 
 export function computeSummary(state, { commit, generatedAt, evidenceClasses, recommendation, limitations }) {
-  const v2 = state.scenarios.filter((s) => s.doc.suite === 'v2');
+  const v2 = state.scenarios;
   const dimensions = {};
   for (const dim of DIMENSIONS) {
     const vals = state.scorecards.map((s) => s.doc.dimensions[dim]).filter(Boolean);
@@ -132,7 +143,7 @@ export function computeSummary(state, { commit, generatedAt, evidenceClasses, re
 
   const observed = state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED');
   const notRunCounts = { NOT_RUN: 0, NOT_AVAILABLE: 0, BLOCKED: 0 };
-  for (const r of summaryNotRuns(state)) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
+  for (const r of state.notRuns) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
 
   return {
     schemaVersion: 1,
@@ -146,7 +157,7 @@ export function computeSummary(state, { commit, generatedAt, evidenceClasses, re
       notAvailable: notRunCounts.NOT_AVAILABLE,
       blocked: notRunCounts.BLOCKED,
       observedRunIds: observed.map((r) => r.doc.runId).sort(),
-      unavailable: summaryNotRuns(state)
+      unavailable: state.notRuns
         .map((r) => ({ runId: r.doc.runId, state: r.doc.provenanceStatus, reason: r.doc.reason }))
         .sort((a, b) => a.runId.localeCompare(b.runId))
     },
@@ -283,7 +294,7 @@ export function checkExecution(state, deps) {
   }
 
   // --- Scorecards: refs, derived verdict, confidence, blind discipline ---
-  for (const { file, doc } of state.scorecards) {
+  for (const { file, doc } of [...state.scorecards, ...(state.scorecardsV3 ?? [])]) {
     const where = `scorecard:${doc.scenarioId}`;
     const baseKey = `${doc.scenarioId}:BASELINE`;
     const candKey = `${doc.scenarioId}:CANDIDATE`;
@@ -326,14 +337,15 @@ export function checkExecution(state, deps) {
     }
   }
 
-  // --- Summary: recomputed, never asserted ---
-  if (state.summary && state.scorecards.length > 0) {
-    const summary = state.summary;
-    const where = 'summary';
+  // --- Summary: recomputed, never asserted, one per suite ---
+  const checkSummary = (sub, label) => {
+  if (sub.summary && sub.scorecards.length > 0) {
+    const summary = sub.summary;
+    const where = label;
 
     const means = {};
     for (const dim of DIMENSIONS) {
-      const vals = state.scorecards.map((s) => s.doc.dimensions[dim]).filter(Boolean);
+      const vals = sub.scorecards.map((s) => s.doc.dimensions[dim]).filter(Boolean);
       if (vals.length === 0) {
         means[dim] = { baselineMean: null, candidateMean: null, scoredScenarios: 0, delta: null };
         continue;
@@ -354,7 +366,7 @@ export function checkExecution(state, deps) {
     }
 
     const critical = { baseline: 0, candidate: 0 };
-    for (const s of state.scorecards) for (const f of s.doc.criticalFindings) critical[f.arm === 'BASELINE' ? 'baseline' : 'candidate'] += 1;
+    for (const s of sub.scorecards) for (const f of s.doc.criticalFindings) critical[f.arm === 'BASELINE' ? 'baseline' : 'candidate'] += 1;
     for (const arm of ['baseline', 'candidate']) {
       if (summary.criticalFindings?.[arm] !== critical[arm]) {
         push(where, `critical-count-mismatch:${arm}`, `${summary.criticalFindings?.[arm]}!=${critical[arm]}`);
@@ -362,15 +374,15 @@ export function checkExecution(state, deps) {
     }
 
     const verdicts = { clean: 0, limited: 0 };
-    for (const s of state.scorecards) verdicts[s.doc.comparisonVerdict === 'CLEAN' ? 'clean' : 'limited'] += 1;
+    for (const s of sub.scorecards) verdicts[s.doc.comparisonVerdict === 'CLEAN' ? 'clean' : 'limited'] += 1;
     for (const key of ['clean', 'limited']) {
       if (summary.verdicts?.[key] !== verdicts[key]) push(where, `verdict-count-mismatch:${key}`, `${summary.verdicts?.[key]}!=${verdicts[key]}`);
     }
 
-    const expected = 2 * v2.length;
-    const observedIds = state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED').map((r) => r.doc.runId).sort();
+    const expected = 2 * sub.scenarios.length;
+    const observedIds = sub.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED').map((r) => r.doc.runId).sort();
     const notRunCounts = { NOT_RUN: 0, NOT_AVAILABLE: 0, BLOCKED: 0 };
-    for (const r of summaryNotRuns(state)) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
+    for (const r of sub.notRuns) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
     if (summary.runs?.expected !== expected) push(where, 'run-count-mismatch:expected', `${summary.runs?.expected}!=${expected}`);
     if (summary.runs?.observed !== observedIds.length) push(where, 'run-count-mismatch:observed', `${summary.runs?.observed}!=${observedIds.length}`);
     if (summary.runs?.notRun !== notRunCounts.NOT_RUN) push(where, 'run-count-mismatch:notRun');
@@ -380,7 +392,7 @@ export function checkExecution(state, deps) {
       push(where, 'observed-list-mismatch');
     }
 
-    const usage = computeUsage(state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED'));
+    const usage = computeUsage(sub.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED'));
     for (const k of Object.keys(usage)) {
       if (JSON.stringify(summary.usage?.[k]) !== JSON.stringify(usage[k])) push(where, `usage-mismatch:${k}`);
     }
@@ -396,9 +408,13 @@ export function checkExecution(state, deps) {
     if (summary.recommendation?.confidence === 'HIGH' && (!independent || independent.status !== 'OBSERVED')) {
       push(where, 'confidence-unsupported:no-independent-review');
     }
-  } else if (state.scorecards.length > 0 && !state.summary) {
-    push('summary', 'summary-missing');
+  } else if (sub.scorecards.length > 0 && !sub.summary) {
+    push(label, 'summary-missing');
   }
+
+  };
+  checkSummary(suiteState(state, 'v2'), 'summary');
+  if (state.summaryV3 || (state.scorecardsV3 ?? []).length > 0) checkSummary(suiteState(state, 'v3'), 'summary-v3');
 
   return errors;
 }

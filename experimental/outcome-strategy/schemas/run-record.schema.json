@@ -329,7 +329,7 @@
               "required": [
                 "status",
                 "notBillingTelemetry",
-                "tokenizer",
+                "counting",
                 "inputTextSha256",
                 "outputTextSha256",
                 "inputTokens",
@@ -342,29 +342,6 @@
                 },
                 "notBillingTelemetry": {
                   "const": true
-                },
-                "tokenizer": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "name",
-                    "version",
-                    "encoding"
-                  ],
-                  "properties": {
-                    "name": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "version": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "encoding": {
-                      "type": "string",
-                      "minLength": 1
-                    }
-                  }
                 },
                 "inputTextSha256": {
                   "type": "array",
@@ -441,6 +418,33 @@
                           ]
                         }
                       }
+                    }
+                  }
+                },
+                "counting": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "method",
+                    "version",
+                    "approximate",
+                    "description"
+                  ],
+                  "properties": {
+                    "method": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "approximate": {
+                      "const": true
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   }
                 }

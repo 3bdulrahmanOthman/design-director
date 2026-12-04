@@ -99,7 +99,7 @@ export function computeUsage(observed) {
     computedCostUsd: Math.round(ms.reduce((a, m) => a + m.computed.cost.amount, 0) * 1e6) / 1e6,
     latencyObservedRuns: lat.length,
     latencySecondsTotal: Math.round(lat.reduce((a, m) => a + m.latency.seconds, 0) * 1000) / 1000,
-    basis: 'COMPUTED_FROM_TEXT with a proxy tokenizer and a reference price; not host billing telemetry. Latency is OBSERVED wall-clock around the run as recorded in each scope field.'
+    basis: 'COMPUTED_FROM_TEXT with an approximate character-based count and a reference price; not host billing telemetry. Latency is OBSERVED wall-clock around the run as recorded in each scope field.'
   };
 }
 

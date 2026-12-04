@@ -103,12 +103,12 @@ Usage, cost, and latency are recorded in `execution.measurement` under three lab
 | Label | Meaning | May be reported as |
 |---|---|---|
 | `HOST_REPORTED` | Token or billing usage the host exposed for the run. | Usage. Currently `NOT_AVAILABLE`: the host does not expose it. It is never filled from a computed figure. |
-| `COMPUTED_FROM_TEXT` | Tokens counted from the actual input and output files with an open-source tokenizer (`measure/measure_run.py`, tiktoken, version recorded), and cost computed as tokens times a reference price. | A text-derived figure. It is not host billing telemetry. |
+| `COMPUTED_FROM_TEXT` | Token counts approximated from the actual input and output files by `measure/measure-run.mjs` (ceil of characters / 4, a stated rule of thumb with no dependencies), and cost computed as those counts times a reference price. The script writes the result straight into the run record. | A text-derived figure. It is not host billing telemetry. |
 | `OBSERVED` (latency) | Wall-clock seconds between two timestamps taken around the run by the party that ran it. | Elapsed time for the stated scope only. |
 
 Rules that hold for every computed figure:
 
-- The tokenizer is a proxy. The model identity is not known, so its own tokenizer is not known, and counts can differ from what a host would bill. The tokenizer name, version, and encoding are recorded.
+- The count is an approximation, flagged `approximate: true` with its method and version recorded. The model identity is not known, so its own tokenizer is not known, and counts can differ from what a host would bill.
 - Input text hashes and the output text hash are recorded. The output hash must equal the raw output hash, so the count is tied to the file the run produced.
 - The price carries its label, source URL, retrieval date, and an applicability value. While the model identity is `NOT_AVAILABLE`, applicability must be `REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN`: the cost is what this text would cost at that published price, not what the run cost. `PUBLISHED_PRICE_OF_OBSERVED_MODEL` is refused unless the model identity is observed.
 - Cost arithmetic is rechecked by the validator from the recorded tokens and price.

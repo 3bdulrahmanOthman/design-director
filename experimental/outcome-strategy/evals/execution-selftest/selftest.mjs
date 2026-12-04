@@ -74,7 +74,7 @@ export function runExecutionSelfTest({ artifactDoc, validateArtifact }) {
       computed: {
         status: 'COMPUTED_FROM_TEXT',
         notBillingTelemetry: true,
-        tokenizer: { name: 'tiktoken', version: 'fixture', encoding: 'o200k_base' },
+        counting: { method: 'chars-div-4', version: '1', approximate: true, description: 'fixture' },
         inputTextSha256: [hashes.scenario],
         outputTextSha256: rawSha,
         inputTokens: 1000,

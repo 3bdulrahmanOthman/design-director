@@ -8,6 +8,7 @@ import { validateSchema } from '../../../scripts/validate-runtime-artifact.mjs';
 import { applyChanges } from './lib/apply-changes.mjs';
 import { verifyPassB } from './lib/verify-v5.mjs';
 import { verifyPartAArtifact, verifyPassBProvenance, hashJson } from './lib/artifact.mjs';
+import { ingestPartA, ingestPassB, buildRunSet, verifyRunSet, deriveFrozen } from './lib/runset.mjs';
 import { leakScan } from './lib/leakscan.mjs';
 import { decisionIndex, recordsOnlyPack, randomisedPairing, blindCheck } from './lib/packs.mjs';
 import { validateLedger, metricsByArm, scoreControls, CLASSES } from './lib/invention.mjs';
@@ -88,6 +89,61 @@ expectFail('artifact:visibility', bad((a) => { a.strategyVisibleInPass = true; }
 expectFail('artifact:time-order', bad((a) => { a.session.receivedAt = '2026-12-04T09:00:00Z'; }), 'artifact:session-time-order');
 expectFail('artifact:prompt-hash', verifyPartAArtifact(base, { promptHash: 'c'.repeat(64) }), 'artifact:prompt-hash-mismatch');
 expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.repeat(64) }), 'artifact:input-hash-mismatch');
+
+// 3b. Run set: runIndex, the frozen flag and the freeze rule (synthetic FX data, never evidence).
+{
+  const runSchema = J('schemas/part-a-artifact.v5.schema.json');
+  const ih = 'a'.repeat(64), ph = 'b'.repeat(64);
+  const mkDecisions = (n) => { const d = clone(base.decisions); if (n > 1) d[0].decision += ` (sample ${n})`; return d; };
+  const sess = (id, t0) => ({ agentId: id, spawnedAt: `2026-12-04T10:${t0}:00Z`, receivedAt: `2026-12-04T10:${t0}:30Z`, model: 'NOT_AVAILABLE' });
+  const mkSet = () => {
+    const arts = [];
+    let k = 10;
+    for (const arm of ['BASELINE', 'CANDIDATE']) for (const runIndex of [1, 2]) {
+      // a session that claims to be frozen changes nothing: frozen is derived inside ingest.
+      arts.push(ingestPartA({ scenarioId: 'FX-01', arm, runIndex, inputHash: ih, promptHash: ph, decisions: mkDecisions(runIndex), session: sess(`agent-fx-${arm}-${runIndex}`, k++), createdAt: '2026-12-04T10:30:00Z' }));
+    }
+    const fz = arts.find((a) => a.frozen);
+    const passB = ingestPassB({ frozenArtifact: fz, record: {}, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
+    return buildRunSet({ scenarioId: 'FX-01', freezePlan: { rule: 'CANDIDATE_RUN_1', recordedAt: '2026-12-04T09:59:00Z' }, artifacts: arts, passB, apply: { appliedFromPartAHash: fz.outputHash, finalHash: 'c'.repeat(64) }, frozenPartAAfterPassB: clone(fz.decisions) });
+  };
+  const good = mkSet();
+  expectClean('runset:clean', verifyRunSet(good, { inputHash: ih, promptHash: ph }));
+  for (const a of good.partARuns) expectClean(`runset:schema:${a.arm}#${a.runIndex}`, validateSchema(repoRoot, a, runSchema));
+  checks++; if (good.partARuns.filter((a) => a.frozen).length !== 1 || !deriveFrozen('CANDIDATE', 1) || deriveFrozen('BASELINE', 1) || deriveFrozen('CANDIDATE', 2)) fail('runset', 'freeze-rule-derivation');
+  const mut = (f) => { const r = clone(good); f(r); return verifyRunSet(r, { inputHash: ih, promptHash: ph }); };
+  const cand = (r, i) => r.partARuns.find((a) => a.arm === 'CANDIDATE' && a.runIndex === i);
+  const base1 = (r) => r.partARuns.find((a) => a.arm === 'BASELINE' && a.runIndex === 1);
+  // The three owner-named mutations.
+  expectFail('runset:no-runIndex', mut((r) => { delete cand(r, 2).runIndex; }), 'runset:run-index-missing-or-invalid:CANDIDATE');
+  expectFail('runset:no-runIndex-artifact', mut((r) => { delete cand(r, 2).runIndex; }), 'artifact:bad-runIndex');
+  expectFail('runset:no-runIndex-schema', [...validateSchema(repoRoot, (() => { const a = clone(cand(good, 2)); delete a.runIndex; return a; })(), runSchema)], 'runIndex');
+  expectFail('runset:two-frozen', mut((r) => { cand(r, 2).frozen = true; }), 'runset:frozen-count:CANDIDATE:2');
+  expectFail('runset:frozen-rewritten', mut((r) => { r.frozenPartAAfterPassB[0].decision += ' (edited by pass B)'; }), 'runset:frozen-part-a-rewritten-after-pass-b');
+  // Further rules.
+  expectFail('runset:flag-mismatch', mut((r) => { cand(r, 2).frozen = true; }), 'runset:frozen-flag-mismatch:CANDIDATE#2');
+  expectFail('runset:no-frozen', mut((r) => { cand(r, 1).frozen = false; }), 'runset:frozen-count:CANDIDATE:0');
+  expectFail('runset:baseline-frozen', mut((r) => { base1(r).frozen = true; }), 'runset:baseline-frozen');
+  expectFail('runset:frozen-missing-flag', mut((r) => { delete cand(r, 1).frozen; }), 'artifact:bad-frozen');
+  expectFail('runset:one-run-only', mut((r) => { r.partARuns = r.partARuns.filter((a) => !(a.arm === 'BASELINE' && a.runIndex === 2)); }), 'runset:fewer-than-two-runs:BASELINE');
+  expectFail('runset:duplicate-index', mut((r) => { const c2 = cand(r, 2); c2.runIndex = 1; c2.frozen = false; }), 'runset:duplicate-run-index:CANDIDATE');
+  expectFail('runset:gap-index', mut((r) => { cand(r, 2).runIndex = 3; }), 'runset:run-index-not-contiguous:CANDIDATE');
+  expectFail('runset:session-reused', mut((r) => { cand(r, 2).session.agentId = cand(r, 1).session.agentId; }), 'runset:part-a-session-reused');
+  expectFail('runset:prompt-differs', mut((r) => { base1(r).promptHash = 'd'.repeat(64); }), 'runset:prompt-hash-differs-between-runs');
+  expectFail('runset:freeze-plan-late', mut((r) => { r.freezePlan.recordedAt = '2026-12-04T10:45:00Z'; }), 'runset:freeze-plan-after-first-spawn');
+  expectFail('runset:freeze-plan-missing', mut((r) => { delete r.freezePlan; }), 'runset:freeze-plan-missing');
+  expectFail('runset:freeze-plan-rule', mut((r) => { r.freezePlan.rule = 'BEST_OF_TWO'; }), 'runset:freeze-plan-missing');
+  expectFail('runset:passB-on-run-2', mut((r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; r.passB.partARunIndex = 2; }), 'runset:passB-not-on-run-1');
+  expectFail('runset:passB-on-non-frozen', mut((r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; }), 'runset:passB-on-non-frozen-run:CANDIDATE#2');
+  expectFail('runset:passB-hash', mut((r) => { r.passB.partAOutputHash = 'e'.repeat(64); }), 'passB:part-a-hash-mismatch');
+  expectFail('runset:passB-contains-list', mut((r) => { r.passB.designDecisions = []; }), 'passB:contains-final-list');
+  expectFail('runset:passB-same-session', mut((r) => { r.passB.session.agentId = cand(r, 2).session.agentId; }), 'runset:passB-session-is-a-part-a-session');
+  expectFail('runset:passB-before-part-a', mut((r) => { r.passB.session.spawnedAt = '2026-12-04T09:00:00Z'; }), 'passB:spawned-before-part-a-completed');
+  expectFail('runset:apply-wrong-base', mut((r) => { r.apply.appliedFromPartAHash = cand(r, 2).outputHash; }), 'runset:apply-not-from-frozen-part-a');
+  expectFail('runset:no-snapshot', mut((r) => { delete r.frozenPartAAfterPassB; }), 'runset:frozen-snapshot-after-pass-b-missing');
+  expectFail('runset:frozen-hash-edited', mut((r) => { cand(r, 1).decisions[0].decision += ' x'; }), 'artifact:output-hash-mismatch');
+  expectFail('runset:scenario-mismatch', mut((r) => { cand(r, 2).scenarioId = 'FX-02'; }), 'runset:scenario-mismatch');
+}
 const pb = (mut) => { const p = { partAOutputHash: base.outputHash, inputHash: base.inputHash, session: { agentId: 'agent-fixture-b', spawnedAt: '2026-12-04T10:02:00Z', receivedAt: '2026-12-04T10:03:00Z' }, outcomeStrategyRecord: {} }; mut(p); return verifyPassBProvenance(p, base); };
 expectClean('passB:valid', pb(() => {}));
 expectFail('passB:hash', pb((p) => { p.partAOutputHash = 'd'.repeat(64); }), 'passB:part-a-hash-mismatch');

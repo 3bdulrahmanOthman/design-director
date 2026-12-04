@@ -12,6 +12,8 @@ export function verifyPartAArtifact(a, expected) {
   const errors = [];
   if (a?.schemaVersion !== 5 || a?.kind !== 'PART_A') errors.push('artifact:wrong-kind');
   if (!['BASELINE', 'CANDIDATE'].includes(a?.arm)) errors.push('artifact:bad-arm');
+  if (!Number.isInteger(a?.runIndex) || a.runIndex < 1) errors.push('artifact:bad-runIndex');
+  if (typeof a?.frozen !== 'boolean') errors.push('artifact:bad-frozen');
   for (const k of ['inputHash', 'promptHash', 'outputHash']) if (!hex.test(a?.[k] ?? '')) errors.push(`artifact:bad-${k}`);
   if (!Array.isArray(a?.decisions) || a.decisions.length === 0) errors.push('artifact:no-decisions');
   else {

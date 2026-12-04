@@ -6,11 +6,17 @@ Frame from the owner: v5 is a simple, verifiable contract that shows whether the
 
 Each item names where the conflict is, why it matters, and what resolves it. Nothing here was resolved by editing v1-v4.
 
-## C1. v4 run records and ingest model one session per arm
-- Where: `schemas/run-record.schema.json` (isolation enum, one `execution` block per arm), `lib/execution-contract.mjs`, `measure/ingest-sessions-v4.py`, `EVALUATION-PLAN.md` ("one pass per arm").
-- Conflict: v5 has three stages (Pass A, Pass B, apply) and a Part A artifact with its own hashes and session. No v5 run record, ingest script or contract checker exists.
-- Impact: v5 sessions could not be recorded by the current tooling.
-- Resolution needed before any session: add a v5 run record and ingest under `v5/`, validated by `validate-v5.mjs`. Not built.
+## C1. Run record and ingest for the three-stage flow (decided and built, static only)
+- Built: `lib/runset.mjs` (`ingestPartA`, `ingestPassB`, `buildRunSet`, `verifyRunSet`), `runIndex` and `frozen` in `schemas/part-a-artifact.v5.schema.json`, and the checks in `lib/artifact.mjs`. `frozen` is derived from the freeze rule (CANDIDATE run 1), never taken from a session. Each rule is exercised by mutation in `validate-v5.mjs` (missing runIndex, two frozen runs, a frozen Part A rewritten after Pass B, and 20 more).
+- The v4 run record, execution contract and ingest are untouched. v5 does not reuse them, so a v5 run is not a v4 run record.
+- What this does NOT establish (all remain NOT_ESTABLISHED):
+  - That a real session received only what the protocol says. Provenance (agent id, times, model) is whatever the session or the coordinator reports. The hashes prove content, not who saw what.
+  - That the freeze rule was fixed before outputs were read. The freeze plan has a timestamp, checked against the first spawn time, but both times come from the coordinator's own clock and records.
+  - That the read-back snapshot after Pass B is honest. `frozenPartAAfterPassB` is supplied by the harness from the stored artifact. If the same party wrote both, the check proves consistency only.
+  - Reviewer independence. It stays NOT_ESTABLISHED and confidence REDUCED.
+  - That any file loads into a real run. No v5 run set exists from a real session, and the ingest has been exercised only on synthetic FX data, which is never evidence.
+  - Model identity and host usage: NOT_AVAILABLE unless a session reports them.
+  - Persisting a run set on disk (a `results/` layout and file ingest) is not designed. `ingestPartA` and `buildRunSet` work on in-memory objects.
 
 ## C2. v4 documents describe v4 only, and are pinned (decided: v5 stays in v5/, README pointer only)
 - Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.

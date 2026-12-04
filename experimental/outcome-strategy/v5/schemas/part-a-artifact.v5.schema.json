@@ -7,6 +7,8 @@
     "schemaVersion",
     "kind",
     "arm",
+    "runIndex",
+    "frozen",
     "scenarioId",
     "inputHash",
     "promptHash",
@@ -149,6 +151,16 @@
           }
         }
       }
+    },
+    "runIndex": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "Position in the spawn plan for this arm and scenario. Assigned by the experiment owner, never by the session."
+    },
+    "frozen": {
+      "type": "boolean",
+      "description": "Derived: true only for CANDIDATE run 1 (the freeze rule). Verified against the rule by lib/runset.mjs; a session's own claim is not trusted."
     }
   }
 }

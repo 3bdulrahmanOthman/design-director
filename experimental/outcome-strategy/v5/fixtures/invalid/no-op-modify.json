@@ -15,6 +15,8 @@
   "schemaVersion": 5,
   "kind": "PART_A",
   "arm": "CANDIDATE",
+  "runIndex": 1,
+  "frozen": true,
   "scenarioId": "FX-01",
   "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "promptHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",

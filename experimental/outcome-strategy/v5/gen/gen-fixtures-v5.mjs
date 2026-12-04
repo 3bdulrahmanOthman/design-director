@@ -17,7 +17,7 @@ const decisions = [
   { id: 'D3', target: 'CONTENT_PRIORITY', decision: 'Promise that trial starts are tracked.', basis: 'ASSUMPTION' },
   { id: 'D4', target: 'QA_CRITERIA', decision: 'Check every product statement against the brief.', basis: 'PROJECT_CONTEXT' }
 ];
-const partA = { schemaVersion: 5, kind: 'PART_A', arm: 'CANDIDATE', scenarioId: 'FX-01', inputHash: 'a'.repeat(64), promptHash: 'b'.repeat(64), outputHash: hashJson(decisions), session: { agentId: 'agent-fixture-a', spawnedAt: '2026-12-04T10:00:00Z', receivedAt: '2026-12-04T10:01:00Z', model: 'NOT_AVAILABLE' }, createdAt: '2026-12-04T10:01:05Z', strategyVisibleInPass: false, decisions };
+const partA = { schemaVersion: 5, kind: 'PART_A', arm: 'CANDIDATE', runIndex: 1, frozen: true, scenarioId: 'FX-01', inputHash: 'a'.repeat(64), promptHash: 'b'.repeat(64), outputHash: hashJson(decisions), session: { agentId: 'agent-fixture-a', spawnedAt: '2026-12-04T10:00:00Z', receivedAt: '2026-12-04T10:01:00Z', model: 'NOT_AVAILABLE' }, createdAt: '2026-12-04T10:01:05Z', strategyVisibleInPass: false, decisions };
 
 const active = clone(tpl);
 active.schemaVersion = 5; active.status = 'DRAFT';

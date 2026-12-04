@@ -1,0 +1,183 @@
+{
+  "plan": {
+    "schemaVersion": 1,
+    "id": "VEP-fieldnote-launch",
+    "designProgramId": "DP-fieldnote",
+    "status": "DRAFT",
+    "activation": {
+      "status": "PLANNED",
+      "reason": "Public launch page where visual identity affects the decision"
+    },
+    "basis": {
+      "visualWorldId": "VW-fieldnote",
+      "creativeBriefId": "CB-fieldnote",
+      "visualConceptId": "VC-fieldnote-b",
+      "assetPlanId": "AP-fieldnote",
+      "screenMapRef": "JSM-fieldnote"
+    },
+    "ambition": {
+      "class": "EXPRESSIVE",
+      "rationale": "Campaign story; typography and image lead, no product components"
+    },
+    "page": {
+      "narrative": "From the scheduling problem, to the product answering it, to proof and the next step",
+      "focalSequence": "Hero product view, then the route diagram, then the integration map, then the plan comparison",
+      "rhythm": {
+        "repeatedGrammar": false,
+        "justification": null
+      },
+      "antiGenericMoves": [
+        "No uniform feature card grid",
+        "Hero shows the real scheduling view, not an abstract gradient"
+      ]
+    },
+    "sections": [
+      {
+        "id": "SEC-opening",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-home"
+        ],
+        "purpose": "Purpose of the opening section for the visitor's task",
+        "dominantIdea": "A single large line of type over one photograph",
+        "compositionPattern": "editorial narrative",
+        "focalAnchor": "Primary visual in the opening section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [],
+        "effects": [],
+        "iconography": [
+          {
+            "id": "IC-opening-1",
+            "kind": "PHOTOGRAPHY",
+            "role": "SEMANTIC",
+            "family": "outline-24",
+            "strokeFill": "NOT_APPLICABLE",
+            "sizing": "24px on a 4px grid, optical center aligned",
+            "accessibleName": "Crew loading a van at dawn",
+            "encodes": null,
+            "rtlBehavior": "Mirrors only when the glyph implies direction",
+            "assetRef": null
+          }
+        ],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-opening-1",
+            "criterion": "The opening section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-story",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-how"
+        ],
+        "purpose": "Purpose of the story section for the visitor's task",
+        "dominantIdea": "Three short chapters with one image each",
+        "compositionPattern": "long-form sequence",
+        "focalAnchor": "Primary visual in the story section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [],
+        "effects": [],
+        "iconography": [],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-story-1",
+            "criterion": "The story section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      }
+    ],
+    "ledger": [],
+    "board": {
+      "status": "INTERNAL",
+      "userChoice": {
+        "asked": false,
+        "answer": "NONE",
+        "source": null
+      },
+      "artifactRefs": [
+        "ART-board-1"
+      ],
+      "inspectionRefs": [
+        "UNIT-hero-1440"
+      ],
+      "limitation": null
+    },
+    "limitations": [
+      "Rendered evidence is not attached; all acceptance items are PLANNED"
+    ]
+  },
+  "context": {
+    "records": {
+      "visualWorldIds": [
+        "VW-fieldnote"
+      ],
+      "creativeBriefIds": [
+        "CB-fieldnote"
+      ],
+      "visualConceptIds": [
+        "VC-fieldnote-b"
+      ],
+      "referenceAnalysisIds": [],
+      "screenMapIds": [
+        "JSM-fieldnote"
+      ],
+      "assetPlanIds": [
+        "AP-fieldnote"
+      ],
+      "mediumStrategyIds": []
+    },
+    "sourceIds": [
+      "SCR-home",
+      "SCR-how",
+      "SCR-integrations",
+      "SCR-pricing"
+    ],
+    "assetIds": [
+      "ASSET-hero-ui",
+      "ASSET-route-line",
+      "ASSET-integration-map"
+    ],
+    "interactionIds": [
+      "IX-schedule-drag"
+    ],
+    "motionFamilies": [
+      "route-draw"
+    ],
+    "evidenceIds": [
+      "EV-styleframe-hero",
+      "EV-render-hero-1440"
+    ],
+    "inspectionUnitIds": [
+      "UNIT-hero-1440"
+    ],
+    "artifacts": [
+      {
+        "id": "ART-board-1",
+        "retrieved": true
+      }
+    ],
+    "taskComplexity": "COMPLEX",
+    "explicitBoardRequest": false,
+    "priorBoardQuestions": 0
+  }
+}

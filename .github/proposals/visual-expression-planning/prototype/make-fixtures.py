@@ -235,6 +235,61 @@ def insp_unbuilt(b):
     p = b["plan"]["board"]; p["status"] = "NOT_USED"; p["artifactRefs"] = []
 add("inspection-on-unbuilt-board", "board:inspection-on-unbuilt-board", insp_unbuilt)
 
+# ---- scenario variants (VEP-4): valid bundles for the general scenarios that need their own shape
+def ve02(b):
+    p = b["plan"]
+    p["page"]["narrative"] = "One continuous pass from the field problem to the launch moment"
+    sec(b, 0)["iconography"].append(icon("hero-3", kind="THREE_D_OR_PROCEDURAL", role="DECORATIVE"))
+    p["ledger"].append({"id": "DEC-hero-3d", "sectionId": "SEC-hero", "selected": "One procedural route object as the signature moment",
+                        "rejected": [{"option": "Full 3D scene", "reason": "Adds load time without carrying the product value"}],
+                        "rationale": "A single object carries the signature; static fallback is the same object as a still", "evidenceRefs": ["EV-styleframe-hero"]})
+valid["ve-02-experiential-launch"] = mk(ve02)
+def ve03(b):
+    p = b["plan"]
+    p["sections"] += [section("proof", "editorial narrative", "One customer route told as a short story with real numbers", "SCR-home"),
+                      section("security", "ecosystem map", "Where data lives and who can see it, drawn as a map", "SCR-home")]
+    b["context"]["sourceIds"].append("SCR-home")
+valid["ve-03-feature-site-varied"] = mk(ve03)
+def ve04(b):
+    p = b["plan"]
+    p["ambition"] = {"class": "FUNCTIONAL", "rationale": "Operational analytics dashboard; scan speed and accurate data outrank atmosphere"}
+    p["sections"] = [section("kpis", "data-rich dashboard", "Four numbers a dispatcher checks first, ordered by urgency", "SCR-home",
+                             effects=[effect("kpi-feedback", "FEEDBACK", "FEEDBACK", "Selected KPI tile")]),
+                     section("jobs", "data table", "Dense jobs table with inline status and one primary action", "SCR-how")]
+    p["ledger"] = []; p["board"] = {"status": "NOT_USED", "userChoice": {"asked": False, "answer": "NONE", "source": None}, "artifactRefs": [], "inspectionRefs": [], "limitation": None}
+    b["context"]["taskComplexity"] = "STANDARD"
+valid["ve-04-ops-dashboard-functional"] = mk(ve04)
+def ve06(b):
+    p = b["plan"]
+    p["ambition"] = {"class": "EXPRESSIVE", "rationale": "Campaign story; typography and image lead, no product components"}
+    p["sections"] = [section("opening", "editorial narrative", "A single large line of type over one photograph", "SCR-home", iconography=[icon("opening-1", kind="PHOTOGRAPHY", role="SEMANTIC", name="Crew loading a van at dawn")]),
+                     section("story", "long-form sequence", "Three short chapters with one image each", "SCR-how")]
+    p["ledger"] = []
+valid["ve-06-editorial-campaign"] = mk(ve06)
+def ve10(b):
+    p = b["plan"]
+    p["ledger"].append({"id": "DEC-system", "sectionId": "PAGE", "selected": "Keep the existing component set and change composition and imagery",
+                        "rejected": [{"option": "Replace the component set", "reason": "The identity anchor in the brief requires the existing system"}],
+                        "rationale": "New direction lives in composition and assets, not in new components", "evidenceRefs": []})
+valid["ve-10-existing-system-new-direction"] = mk(ve10)
+def ve11(b):
+    ic = icon("hero-rtl", name="Next job"); ic["rtlBehavior"] = "Arrow mirrors in RTL; calendar glyph does not"
+    sec(b, 0)["iconography"].append(ic)
+    sec(b, 0)["responsive"] = "Recomposes into one column; reading path mirrors in RTL and the visual stays first"
+valid["ve-11-rtl-page"] = mk(ve11)
+def ve12(b):
+    sec(b, 2)["compositionPattern"] = "data-rich section"
+    sec(b, 2)["iconography"] = [icon("int-1", kind="DIAGRAM", name="Jobs per crew chart", encodes="Completed jobs per crew per week, with a label for the longest crew name")]
+valid["ve-12-data-rich-section"] = mk(ve12)
+
+# ---- scenario negatives that reuse existing codes on a different defect
+def no_rm(b): del sec(b, 0)["effects"][0]["reducedMotion"]
+add("effect-without-reduced-motion", "schema.sections[0].effects[0]:missing:reducedMotion", no_rm)
+def empty_resp(b): sec(b, 1)["responsive"] = ""
+add("empty-responsive", "schema.sections[1].responsive:minLength", empty_resp)
+def empty_a11y(b): sec(b, 1)["accessibility"] = ""
+add("empty-accessibility", "schema.sections[1].accessibility:minLength", empty_a11y)
+
 root = "fixtures"
 for d in ("valid", "invalid"):
     os.makedirs(f"{root}/{d}", exist_ok=True)

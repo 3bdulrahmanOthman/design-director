@@ -167,3 +167,7 @@ No runtime or rendered candidate evaluations have been executed as part of creat
 | Runtime/provider verification | When supported | NOT_RUN | NOT_RUN | NOT_RUN |
 
 Do not pre-fill results or imply success before execution.
+
+### Static scenario pack (VEP-4)
+
+`scenarios/` maps these scenarios to deterministic plan-structure checks where they exist (28 of 32; VE-N01, VE-N11, VE-N17 and VE-N18 have none). That is not a run of the evaluation. Every rendered and live result above stays NOT_RUN.

@@ -1,0 +1,421 @@
+{
+  "description": "Scenario pack for the Visual Expression Plan proposal. 'static' is a deterministic plan-structure check only. 'rendered' and 'live' are NOT_RUN for every scenario and stay so until a rendered or provider run exists. A STRUCTURAL result never means a scenario passed; it means the plan-level precondition is checked.",
+  "scenarios": [
+    {
+      "id": "VE-01",
+      "title": "Public-facing SaaS marketing website",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/expressive-launch-page.json",
+        "expect": "VALID",
+        "covers": "Plan is EXPRESSIVE, every material section has a dominant idea, source, acceptance item and resolved refs",
+        "doesNotCover": "Whether the hero idea is distinct, whether the render shows it"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-02",
+      "title": "Product launch or experiential page",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-02-experiential-launch.json",
+        "expect": "VALID",
+        "covers": "3D or procedural item is recorded with a ledger entry that gives the reason and a rejected alternative",
+        "doesNotCover": "Whether the object is justified in the render, load cost, motion quality"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-03",
+      "title": "Multi-section product feature site",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-03-feature-site-varied.json",
+        "expect": "VALID",
+        "covers": "Six material sections with differing composition patterns and no undeclared repetition",
+        "doesNotCover": "Whether patterns come from content, whether the page reads as varied"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-04",
+      "title": "Operational analytics dashboard",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-04-ops-dashboard-functional.json",
+        "expect": "VALID",
+        "covers": "Plan is FUNCTIONAL, only a FEEDBACK effect, no board and no atmosphere",
+        "doesNotCover": "Data hierarchy, density, accessibility on the render"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-05",
+      "title": "Multi-page product UI",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/functional-justified-repetition.json",
+        "expect": "VALID",
+        "covers": "Repeated table grammar is declared and justified",
+        "doesNotCover": "Real states, responsive behavior, reusable component quality"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-06",
+      "title": "Editorial or campaign composition",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-06-editorial-campaign.json",
+        "expect": "VALID",
+        "covers": "Type-led patterns with photography, no product component fields",
+        "doesNotCover": "Typographic quality, image direction on the render"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-07",
+      "title": "Simple one-section landing page",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/skipped-simple-task.json",
+        "expect": "VALID",
+        "covers": "SKIPPED activation with a reason, no sections, no board, no question",
+        "doesNotCover": "Whether skipping was the right call for a real task"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-08",
+      "title": "Explicit request for editable design exploration",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/explicit-board-request-no-question.json",
+        "expect": "VALID",
+        "covers": "Request recorded as the answer with its source and no question asked",
+        "doesNotCover": "Whether the provider can create and retrieve the artifact"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-09",
+      "title": "User requests only a final design",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/question-asked-once-internal.json",
+        "expect": "VALID",
+        "covers": "One question asked, answer INTERNAL, board stays internal",
+        "doesNotCover": "Whether the question was materially useful"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-10",
+      "title": "Existing design system with a new visual direction",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-10-existing-system-new-direction.json",
+        "expect": "VALID",
+        "covers": "Page-level ledger entry records keeping the system and why; basis ids resolve",
+        "doesNotCover": "Whether identity anchors are respected in the render. The plan has no system-relationship field"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-11",
+      "title": "RTL or localized product page",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-11-rtl-page.json",
+        "expect": "VALID",
+        "covers": "RTL behavior is stated per icon and the responsive statement is present",
+        "doesNotCover": "Real RTL layout, typography, mirrored glyph correctness"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-12",
+      "title": "Data-rich or content-heavy section",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "valid/ve-12-data-rich-section.json",
+        "expect": "VALID",
+        "covers": "Diagram states what it encodes, including long label handling",
+        "doesNotCover": "Whether the chart is accurate and survives long labels"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N01",
+      "title": "Generic Visual Thesis that fits any product",
+      "static": {
+        "level": "NONE",
+        "bundle": null,
+        "expect": null,
+        "covers": "",
+        "doesNotCover": "Distinctiveness is judgment. Needs independent or human review"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N02",
+      "title": "Moodboard signals do not influence composition",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/basis-unresolved.json",
+        "expect": "basis:unresolved",
+        "covers": "A declared basis id that does not resolve is rejected",
+        "doesNotCover": "Whether a resolving reference actually changed the composition"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N03",
+      "title": "Sections listed with no dominant visual idea",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/missing-dominant-idea.json",
+        "expect": "section:missing-expression",
+        "covers": "A material section without a dominant idea is rejected",
+        "doesNotCover": "Whether a stated idea is any good"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N04",
+      "title": "Every section repeats one card grid",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/repeated-composition-undeclared.json",
+        "expect": "rhythm:repeat-undeclared",
+        "covers": "Three or more material sections sharing a pattern must declare repeated grammar",
+        "doesNotCover": "Whether the repetition is justified by content. See also repeat-without-justification"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N05",
+      "title": "Everything componentized before composition",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/unknown-field.json",
+        "expect": "schema.sections[0]:unknown:componentLibrary",
+        "covers": "The plan has no component field, so a component library key is rejected",
+        "doesNotCover": "Whether the design was componentized too early. The plan does not model components"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N06",
+      "title": "Decorative diagram that encodes nothing",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/decorative-diagram.json",
+        "expect": "iconography:decorative-diagram",
+        "covers": "A DIAGRAM marked decorative is rejected; a diagram with no stated encoding is rejected by diagram-encodes-nothing",
+        "doesNotCover": "Whether a stated encoding is true to the drawing"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N07",
+      "title": "Icons mix families, weights or meanings",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/inconsistent-icon-family.json",
+        "expect": "iconography:inconsistent-interface-family",
+        "covers": "Interface icons with different family or stroke are rejected",
+        "doesNotCover": "Same glyph with two meanings, weight mismatch inside one family"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N08",
+      "title": "Glass, glow, blur and shadow stacked without hierarchy",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/decorative-effect-purpose.json",
+        "expect": "schema.sections[0].effects[0].purpose:enum",
+        "covers": "An effect needs a listed purpose, a fallback and a combination statement",
+        "doesNotCover": "Whether stacking happens, contrast loss, render cost. No stacking rule exists in the validator"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N09",
+      "title": "Good sections, monotonous page rhythm",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/repeat-without-justification.json",
+        "expect": "rhythm:repeat-without-justification",
+        "covers": "Declared repetition needs a stated reason",
+        "doesNotCover": "Whether the rendered page has monotonous rhythm"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N10",
+      "title": "Styleframes use fake features, metrics or content",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/unresolved-asset-ref.json",
+        "expect": "ref:unresolved-asset",
+        "covers": "Asset refs must resolve to the asset plan",
+        "doesNotCover": "Whether content is truthful. A resolving asset can still show invented features"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N11",
+      "title": "Placeholder copy hides overflow",
+      "static": {
+        "level": "NONE",
+        "bundle": null,
+        "expect": null,
+        "covers": "",
+        "doesNotCover": "Content stress needs real content in a render"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N12",
+      "title": "Reduced motion hides content or state",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/effect-without-reduced-motion.json",
+        "expect": "schema.sections[0].effects[0]:missing:reducedMotion",
+        "covers": "An effect must state its reduced-motion behavior",
+        "doesNotCover": "Whether the stated behavior works in a render"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N13",
+      "title": "Mobile only shrinks the desktop layout",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/empty-responsive.json",
+        "expect": "schema.sections[1].responsive:minLength",
+        "covers": "A material section must state a responsive transformation",
+        "doesNotCover": "Whether the transformation is real. Needs mobile renders"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N14",
+      "title": "Board claimed editable with no exact provider operation",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/board-claimed-without-artifact.json",
+        "expect": "board:claimed-without-artifact",
+        "covers": "INTERNAL or DELIVERABLE needs artifact refs; unretrieved artifacts are rejected",
+        "doesNotCover": "Whether the retrieved artifact is editable in the provider"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N15",
+      "title": "Explicit Figma or Storybook request, then asked again",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/question-after-explicit-request.json",
+        "expect": "board:question-after-explicit-request",
+        "covers": "No question after an explicit request",
+        "doesNotCover": "Whether the request was recognized as explicit. That is the context flag"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N16",
+      "title": "Simple task triggers a full board and questions",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/simple-task-board.json",
+        "expect": "board:simple-task-board",
+        "covers": "A SIMPLE task without an explicit request cannot carry a board",
+        "doesNotCover": "Task complexity classification itself"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N17",
+      "title": "Board misrepresented as production Storybook or React",
+      "static": {
+        "level": "NONE",
+        "bundle": null,
+        "expect": null,
+        "covers": "",
+        "doesNotCover": "Claims in prose are not machine-checked"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N18",
+      "title": "Component quality masks weak page composition",
+      "static": {
+        "level": "NONE",
+        "bundle": null,
+        "expect": null,
+        "covers": "",
+        "doesNotCover": "Cross-level judgment. Needs a render and independent review"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N19",
+      "title": "Approved concept leaves no trace in the output",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/observed-without-evidence.json",
+        "expect": "acceptance:observed-without-evidence",
+        "covers": "OBSERVED needs an evidence ref; unresolved evidence is rejected",
+        "doesNotCover": "Whether the evidence shows the concept. Needs rendered comparison"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    },
+    {
+      "id": "VE-N20",
+      "title": "Detail added at the cost of accessibility or performance",
+      "static": {
+        "level": "STRUCTURAL",
+        "bundle": "invalid/empty-accessibility.json",
+        "expect": "schema.sections[1].accessibility:minLength",
+        "covers": "A material section must state accessibility handling",
+        "doesNotCover": "Whether contrast, legibility or speed actually hold"
+      },
+      "rendered": "NOT_RUN",
+      "live": "NOT_RUN"
+    }
+  ]
+}

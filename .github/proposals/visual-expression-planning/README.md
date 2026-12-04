@@ -38,6 +38,10 @@ The proposed solution is not “add more effects” or “generate more componen
 | [CONTRACT-MAP.md](CONTRACT-MAP.md) | Current source-of-truth ownership and exact gaps to verify |
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | Checkpoints, candidate files, sequencing, release boundaries |
 | [EVALUATION-PLAN.md](EVALUATION-PLAN.md) | Scenarios, negative cases, baseline/candidate comparison, evidence rules |
+| [prototype/](prototype/README.md) | VEP-2: schema, template, standalone validator, fixtures (not wired into npm test) |
+| [guidance/](guidance/README.md) | VEP-3: draft guidance for ambition, composition, effects, iconography and the board lifecycle |
+| [scenarios/](scenarios/README.md) | VEP-4: static scenario pack; rendered and live results are NOT_RUN |
+| [RECOMMENDATION.md](RECOMMENDATION.md) | Draft recommendation for the maintainer |
 
 ## Non-runtime boundary
 

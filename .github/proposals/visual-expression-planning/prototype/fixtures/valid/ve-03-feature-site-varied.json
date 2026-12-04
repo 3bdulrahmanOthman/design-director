@@ -1,0 +1,369 @@
+{
+  "plan": {
+    "schemaVersion": 1,
+    "id": "VEP-fieldnote-launch",
+    "designProgramId": "DP-fieldnote",
+    "status": "DRAFT",
+    "activation": {
+      "status": "PLANNED",
+      "reason": "Public launch page where visual identity affects the decision"
+    },
+    "basis": {
+      "visualWorldId": "VW-fieldnote",
+      "creativeBriefId": "CB-fieldnote",
+      "visualConceptId": "VC-fieldnote-b",
+      "assetPlanId": "AP-fieldnote",
+      "screenMapRef": "JSM-fieldnote"
+    },
+    "ambition": {
+      "class": "EXPRESSIVE",
+      "rationale": "Public launch page for a new product; the first impression decides trial sign-ups"
+    },
+    "page": {
+      "narrative": "From the scheduling problem, to the product answering it, to proof and the next step",
+      "focalSequence": "Hero product view, then the route diagram, then the integration map, then the plan comparison",
+      "rhythm": {
+        "repeatedGrammar": false,
+        "justification": null
+      },
+      "antiGenericMoves": [
+        "No uniform feature card grid",
+        "Hero shows the real scheduling view, not an abstract gradient"
+      ]
+    },
+    "sections": [
+      {
+        "id": "SEC-hero",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-home"
+        ],
+        "purpose": "Purpose of the hero section for the visitor's task",
+        "dominantIdea": "The day's route is the product: a live schedule layered over a map",
+        "compositionPattern": "layered product showcase",
+        "focalAnchor": "Primary visual in the hero section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [
+          "ASSET-hero-ui"
+        ],
+        "effects": [
+          {
+            "id": "FX-hero-depth",
+            "purpose": "DEPTH",
+            "family": "DEPTH",
+            "target": "Schedule panel over the map",
+            "treatment": "Single matte layer with a 1px inner border at low opacity",
+            "intensity": "Low; one layer, no blur",
+            "combination": "Used alone on this target; not combined with another surface effect",
+            "contrastImpact": "Text on the surface keeps at least the base contrast ratio",
+            "performanceCost": "Static, no repaint on scroll",
+            "staticFallback": "Flat fill with the same border color",
+            "reducedMotion": "NOT_APPLICABLE: no motion in this effect"
+          }
+        ],
+        "iconography": [
+          {
+            "id": "IC-hero-1",
+            "kind": "INTERFACE_ICON",
+            "role": "SEMANTIC",
+            "family": "outline-24",
+            "strokeFill": "STROKE",
+            "sizing": "24px on a 4px grid, optical center aligned",
+            "accessibleName": "Open schedule",
+            "encodes": null,
+            "rtlBehavior": "Mirrors only when the glyph implies direction",
+            "assetRef": null
+          },
+          {
+            "id": "IC-hero-2",
+            "kind": "INTERFACE_ICON",
+            "role": "SEMANTIC",
+            "family": "outline-24",
+            "strokeFill": "STROKE",
+            "sizing": "24px on a 4px grid, optical center aligned",
+            "accessibleName": "Add job",
+            "encodes": null,
+            "rtlBehavior": "Mirrors only when the glyph implies direction",
+            "assetRef": null
+          }
+        ],
+        "interactionRefs": [
+          "IX-schedule-drag"
+        ],
+        "motionRefs": [
+          "route-draw"
+        ],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-hero-1",
+            "criterion": "The hero section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-how",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-how"
+        ],
+        "purpose": "Purpose of the how section for the visitor's task",
+        "dominantIdea": "Three steps shown as one continuous route line",
+        "compositionPattern": "narrative sequence",
+        "focalAnchor": "Primary visual in the how section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [
+          "ASSET-route-line"
+        ],
+        "effects": [],
+        "iconography": [],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-how-1",
+            "criterion": "The how section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-integrations",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-integrations"
+        ],
+        "purpose": "Purpose of the integrations section for the visitor's task",
+        "dominantIdea": "Fieldnote sits between the dispatcher and the tools the crew already uses",
+        "compositionPattern": "architecture diagram",
+        "focalAnchor": "Primary visual in the integrations section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [
+          "ASSET-integration-map"
+        ],
+        "effects": [],
+        "iconography": [
+          {
+            "id": "IC-int-1",
+            "kind": "DIAGRAM",
+            "role": "SEMANTIC",
+            "family": "outline-24",
+            "strokeFill": "NOT_APPLICABLE",
+            "sizing": "24px on a 4px grid, optical center aligned",
+            "accessibleName": "Integration map",
+            "encodes": "Data flow between the scheduler, accounting and messaging tools",
+            "rtlBehavior": "Mirrors only when the glyph implies direction",
+            "assetRef": null
+          }
+        ],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-integrations-1",
+            "criterion": "The integrations section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-pricing",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-pricing"
+        ],
+        "purpose": "Purpose of the pricing section for the visitor's task",
+        "dominantIdea": "Plans compared on the one question that separates them: crew size",
+        "compositionPattern": "comparison table",
+        "focalAnchor": "Primary visual in the pricing section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [],
+        "effects": [],
+        "iconography": [],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-pricing-1",
+            "criterion": "The pricing section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-proof",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-home"
+        ],
+        "purpose": "Purpose of the proof section for the visitor's task",
+        "dominantIdea": "One customer route told as a short story with real numbers",
+        "compositionPattern": "editorial narrative",
+        "focalAnchor": "Primary visual in the proof section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [],
+        "effects": [],
+        "iconography": [],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-proof-1",
+            "criterion": "The proof section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      },
+      {
+        "id": "SEC-security",
+        "materiality": "MATERIAL",
+        "materialityReason": "Carries a decision the visitor must make or understand",
+        "sourceRefs": [
+          "SCR-home"
+        ],
+        "purpose": "Purpose of the security section for the visitor's task",
+        "dominantIdea": "Where data lives and who can see it, drawn as a map",
+        "compositionPattern": "ecosystem map",
+        "focalAnchor": "Primary visual in the security section",
+        "readingPath": "Headline, then the primary visual, then the supporting copy",
+        "textVisualBalance": "Visual leads, copy supports",
+        "assetRefs": [],
+        "effects": [],
+        "iconography": [],
+        "interactionRefs": [],
+        "motionRefs": [],
+        "responsive": "Recomposes into a single column with the visual first, not a shrunken desktop layout",
+        "accessibility": "Visual has a text alternative; focus order follows the reading path",
+        "performance": "Primary visual under the page weight budget",
+        "acceptance": [
+          {
+            "id": "ACC-security-1",
+            "criterion": "The security section shows its dominant idea at 375px and 1440px",
+            "status": "PLANNED",
+            "evidenceRef": null
+          }
+        ]
+      }
+    ],
+    "ledger": [
+      {
+        "id": "DEC-hero-composition",
+        "sectionId": "SEC-hero",
+        "selected": "Layered product showcase",
+        "rejected": [
+          {
+            "option": "Full-bleed lifestyle photo",
+            "reason": "Hides the product and reads as generic field-service stock imagery"
+          }
+        ],
+        "rationale": "The product view is the strongest proof available and no photography is licensed",
+        "evidenceRefs": [
+          "EV-styleframe-hero"
+        ]
+      }
+    ],
+    "board": {
+      "status": "INTERNAL",
+      "userChoice": {
+        "asked": false,
+        "answer": "NONE",
+        "source": null
+      },
+      "artifactRefs": [
+        "ART-board-1"
+      ],
+      "inspectionRefs": [
+        "UNIT-hero-1440"
+      ],
+      "limitation": null
+    },
+    "limitations": [
+      "Rendered evidence is not attached; all acceptance items are PLANNED"
+    ]
+  },
+  "context": {
+    "records": {
+      "visualWorldIds": [
+        "VW-fieldnote"
+      ],
+      "creativeBriefIds": [
+        "CB-fieldnote"
+      ],
+      "visualConceptIds": [
+        "VC-fieldnote-b"
+      ],
+      "referenceAnalysisIds": [],
+      "screenMapIds": [
+        "JSM-fieldnote"
+      ],
+      "assetPlanIds": [
+        "AP-fieldnote"
+      ],
+      "mediumStrategyIds": []
+    },
+    "sourceIds": [
+      "SCR-home",
+      "SCR-how",
+      "SCR-integrations",
+      "SCR-pricing",
+      "SCR-home"
+    ],
+    "assetIds": [
+      "ASSET-hero-ui",
+      "ASSET-route-line",
+      "ASSET-integration-map"
+    ],
+    "interactionIds": [
+      "IX-schedule-drag"
+    ],
+    "motionFamilies": [
+      "route-draw"
+    ],
+    "evidenceIds": [
+      "EV-styleframe-hero",
+      "EV-render-hero-1440"
+    ],
+    "inspectionUnitIds": [
+      "UNIT-hero-1440"
+    ],
+    "artifacts": [
+      {
+        "id": "ART-board-1",
+        "retrieved": true
+      }
+    ],
+    "taskComplexity": "COMPLEX",
+    "explicitBoardRequest": false,
+    "priorBoardQuestions": 0
+  }
+}

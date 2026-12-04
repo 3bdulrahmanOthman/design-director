@@ -16,3 +16,5 @@ Run:
 Scope: deterministic structure only (references resolve, ids are unique, evidence matches status, board gating, question-once rules). It cannot judge whether a composition is distinctive or a render shows the intended idea. Rendered and live evaluation are NOT_RUN.
 
 Each negative fixture targets a rule the schema does not already enforce, so the validator code is what fires.
+
+Scenario pack: see `../scenarios/` (VEP-4).

@@ -1,6 +1,6 @@
 # Outcome Strategy — Experimental Capability
 
-> **Status: PROPOSED / EXPERIMENTAL — NOT RUNTIME-ACTIVE**
+> **Status: PROPOSED / EXPERIMENTAL — NOT RUNTIME-ACTIVE. Recommendation: REVISE (confidence REDUCED). Not complete and not ready for integration.**
 
 Related work: [Issue #27](https://github.com/3bdulrahmanOthman/design-director/issues/27)  
 Experiment branch: `experiment/outcome-strategy`
@@ -41,30 +41,49 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 ## Current decision
 
-**REVISE** (2026-12-04, confidence REDUCED). Sixteen runs from separate sessions and one blind independent-reviewer pass (independence not established, same model family) preferred the candidate in 7 of 8 scenarios, at about 4x the computed cost and with contract violations in its own records. Nothing was rendered. The 2026-12-03 evaluation is superseded: see [results/historical-2026-12-03/](results/historical-2026-12-03/) and its classification. Current evidence: [results/FINAL-REPORT.md](results/FINAL-REPORT.md). No runtime integration is approved, and none of this directory is loaded by the runtime.
+**REVISE**, confidence REDUCED. Reviewer independence is NOT_ESTABLISHED. The experiment has not shown that Outcome Strategy improves design decisions or downstream artifacts enough to justify integration. No runtime integration is approved, and nothing in this directory is loaded by the normal Design Director workflow.
 
-### Revision 2026-12-04 (after the first evaluation)
+## Current evidence status
 
-D1 (mixed outcomes: one primary profile plus bounded secondary constraints) and D2 (direction is independent of activation) were approved. The over-activation defect (6 of 8 active candidate records had no recorded activation basis) is treated as significant and corrected in schema v3 by requiring a specific material question. Static validation and fixtures cover all three. The revised candidate was then evaluated separately (22 observed runs, decisions-only blind review, reviewer independence not established): the baseline was preferred in 11 of 11 scenarios, the activation defect was fixed in the observed outputs with one contract finding remaining, and the review did not see the strategy records. The two evaluations are not comparable. The first evaluation's result (candidate preferred in 7 of 8, with its limits) stands as reported and does not prove the revised design.
+| Item | Status |
+|---|---|
+| Latest observed evaluation | Evaluation 3 (schema v4, 12 scenarios). See [results/CURRENT-REPORT.md](results/CURRENT-REPORT.md). |
+| Evaluations 1 and 2 | Earlier, separate, not comparable to Evaluation 3 or to each other. Kept unchanged as history. |
+| v5 | The next protocol: design and static validation only. **No v5 session has run and no v5 model output exists.** |
+| Static validation and mutation testing | Show the files and checks agree with each other. They are not evidence that the capability has value. |
+| Rendered artifacts | NOT_RUN |
+| Host token and billing data | NOT_AVAILABLE. Costs are computed from text at a reference price. |
+| Owner-review gate | In force. No real v5 session may run before the owner reviews the v5 package and approves explicitly. |
 
-### Revision 2026-12-04, v4 (after the second evaluation)
+## Evaluation 3 in short (three separate tracks, never one score)
 
-The owner's review of the v3 report found a prompt contract problem: Outcome Strategy and the base design work were fused, so `NONE` shrank ordinary design decisions. Version 4 splits them (ARCHITECTURE-DECISIONS.md D4), rewrites the OS3-04 scenario as OS4-04 so its recoverability gap is visible, adds a control scenario (OS4-12), and plans three separate tracks (decision quality, record utility, downstream utility). The v4 candidate and its checks are built; no v4 session has run. Status of each evaluation is kept separate in `results/FINAL-REPORT.md` and EVALUATION-PLAN.md.
+- Track A, decisions only: baseline preferred in 9 of 12, candidate in 0, no clear difference in 3. Candidate critical findings 4, baseline 0.
+- Track B, records only: activation judged correct in 11 of 12 (OS4-08 marginal), the five NONE records clean, 15 critical findings across seven active records. The reviewer was not blind to the method.
+- Track C, downstream plans: record side better in 1, no-record side better in 2, no clear difference in 6. Three plan texts leaked record wording. No demonstrated general downstream benefit.
+- Computed cost at a reference price: baseline $0.0623, candidate $0.2746 (about 4.4x). Not billing and not host telemetry.
+
+## Where to read more
+
+| Need | File |
+|---|---|
+| Current status and decision (primary entry point): Evaluation 3 first, earlier evaluations separate | [results/CURRENT-REPORT.md](results/CURRENT-REPORT.md) |
+| Preserved historical detail of Evaluations 1 to 3 (unmodified, hash-pinned; its opening and its PR #30 wording are historical) | [results/FINAL-REPORT.md](results/FINAL-REPORT.md) |
+| Evaluation plan | [EVALUATION-PLAN.md](EVALUATION-PLAN.md) |
+| Architecture decisions | [ARCHITECTURE-DECISIONS.md](ARCHITECTURE-DECISIONS.md) |
+| v5 package index | [v5/PACKAGE.md](v5/PACKAGE.md) |
+| v5 protocol, open contradictions, mutation report | [v5/PROTOCOL.md](v5/PROTOCOL.md), [v5/CONTRADICTIONS.md](v5/CONTRADICTIONS.md), [v5/MUTATION-REPORT.md](v5/MUTATION-REPORT.md) |
+| v5 readiness review (owner review and real-session readiness decided separately) | [v5/READINESS-REVIEW.md](v5/READINESS-REVIEW.md) |
+
+The v4 template `templates/outcome-strategy.json` is READY with an open MATERIAL unknown. v5 readiness rules reject that shape. Do not copy it as a model; v5 examples are in `v5/fixtures/valid` (see C3 in `v5/CONTRADICTIONS.md`).
 
 ## How to work on this experiment
 
 1. Read [SPEC.md](SPEC.md), [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md), and [EVALUATION-PLAN.md](EVALUATION-PLAN.md).
-2. Run `node validate.mjs` from this directory for the static contract checks.
+2. Run `node validate.mjs` from this directory for the static contract checks. It also runs `v5/validate-v5.mjs`, so a v5 failure fails this gate.
 3. Regenerate scenarios, fixtures, or run records with the scripts in `evals/` when the contract changes; they are deterministic.
 4. Map every proposed datum to an existing canonical contract before adding a new field.
-5. Run baseline and candidate on equivalent scenario inputs.
-6. Record observed outputs, runtime/provider, tool calls, context/resource cost, reviewer evidence, and limitations.
-7. Make an explicit `INTEGRATE`, `REVISE`, or `REJECT` recommendation.
+5. Record observed outputs, runtime/provider, tool calls, context/resource cost, reviewer evidence, and limitations. Generated or synthetic data is never evidence.
+6. Do not start a v5 session without explicit owner approval.
+7. Make an explicit `INTEGRATE`, `REVISE`, or `REJECT` recommendation from observed evidence only.
 
 Do not create an ADR while the decision is still proposed. If integration is accepted and materially changes architecture or contract boundaries, create an ADR in the canonical `docs/decisions/` location as required by repository governance.
-
-### v4 results (evaluation 3)
-Tracks A (decisions only), B (records only) and C (downstream plans) are separate results in `results/FINAL-REPORT.md` (Evaluation 3). Per-scenario scorecards are in `results/scorecards-v4/`, the computed summary in `results/SUMMARY-v4.json` (built by `measure/gen-scorecards-v4.py`), and the raw reviewer and execution outputs, A/B mappings and packs as sent in `results/review-v4/`. Recommendation: REVISE, confidence REDUCED. CI ran and passed on this branch (runs #65, #66).
-
-### v5 (contract and design only, nothing run)
-v5 is a separate evaluation in `v5/`: Part A and Part B as separate fresh sessions, a deterministic apply step, required change provenance, null statements for UNKNOWN, a direct invention track and a redesigned downstream test. Read `v5/PROTOCOL.md` and `v5/CONTRADICTIONS.md`; run `node v5/validate-v5.mjs` (also run by `validate.mjs`). v1-v4 files, results and the REVISE decision are unchanged. The static validator checks that the v5 files agree with each other; it is not evidence about the strategy. No v5 session has run.

@@ -75,6 +75,7 @@ run('rendered-evidence-gate', 'scripts/validate-rendered-evidence.mjs', ['--harn
 run('architecture-coverage', 'scripts/validate-architecture-coverage.mjs');
 run('behavior-contract', 'scripts/validate-behavior.mjs');
 run('checkpoints', 'scripts/run-checkpoints.mjs');
+run('experimental-boundary', 'tests/experimental-boundary.test.mjs');
 run('reconciliation', 'scripts/validate-reconciliation.mjs');
 run('benchmark', 'scripts/run-clean-benchmark.mjs');
 run('evaluation-isolation', 'scripts/validate-evaluation-isolation.mjs');

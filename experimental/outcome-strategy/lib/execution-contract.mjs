@@ -88,6 +88,21 @@ export function loadExecutionState(root) {
 // Summary numbers are computed, never typed. gen_summary.mjs calls this to write
 // results/SUMMARY.json and the validator recomputes the same way, so a summary that
 // drifts from the scorecards fails instead of persuading anyone.
+export function computeUsage(observed) {
+  const ms = observed.map((r) => r.doc.execution?.measurement).filter(Boolean);
+  const lat = ms.filter((m) => m.latency.status === 'OBSERVED');
+  return {
+    hostReportedRuns: ms.filter((m) => m.hostReported.status === 'HOST_REPORTED').length,
+    computedRuns: ms.length,
+    computedInputTokens: ms.reduce((a, m) => a + m.computed.inputTokens, 0),
+    computedOutputTokens: ms.reduce((a, m) => a + m.computed.outputTokens, 0),
+    computedCostUsd: Math.round(ms.reduce((a, m) => a + m.computed.cost.amount, 0) * 1e6) / 1e6,
+    latencyObservedRuns: lat.length,
+    latencySecondsTotal: Math.round(lat.reduce((a, m) => a + m.latency.seconds, 0) * 1000) / 1000,
+    basis: 'COMPUTED_FROM_TEXT with a proxy tokenizer and a reference price; not host billing telemetry. Latency is OBSERVED wall-clock around the run as recorded in each scope field.'
+  };
+}
+
 export function computeSummary(state, { commit, generatedAt, evidenceClasses, recommendation, limitations }) {
   const v2 = state.scenarios.filter((s) => s.doc.suite === 'v2');
   const dimensions = {};
@@ -129,6 +144,7 @@ export function computeSummary(state, { commit, generatedAt, evidenceClasses, re
         .sort((a, b) => a.runId.localeCompare(b.runId))
     },
     dimensions,
+    usage: computeUsage(observed),
     criticalFindings,
     verdicts,
     recommendation,
@@ -179,6 +195,30 @@ export function checkExecution(state, deps) {
     const rawSha = sha256File(rawAbs);
     if (rawSha === null) push(where, 'raw-output-missing', doc.execution.rawOutput.path);
     else if (rawSha !== doc.execution.rawOutput.sha256) push(where, 'raw-output-hash-mismatch');
+
+    const m = doc.execution.measurement;
+    if (m) {
+      const c = m.computed;
+      const price = c.cost.referencePrice;
+      const expected = Math.round((c.inputTokens / 1e6 * price.inputPerMTok + c.outputTokens / 1e6 * price.outputPerMTok) * 1e6) / 1e6;
+      if (Math.abs(expected - c.cost.amount) > 1e-6) push(where, 'cost-arithmetic-mismatch', `${c.cost.amount}!=${expected}`);
+      if (c.outputTextSha256 !== doc.execution.rawOutput.sha256) push(where, 'computed-output-hash-mismatch');
+      if (m.hostReported.status === 'NOT_AVAILABLE' && (m.hostReported.inputTokens != null || m.hostReported.outputTokens != null)) {
+        push(where, 'host-usage-guessed');
+      }
+      if (m.hostReported.status === 'HOST_REPORTED' && (m.hostReported.inputTokens == null || m.hostReported.outputTokens == null)) {
+        push(where, 'host-usage-empty');
+      }
+      if (doc.execution.model.status === 'NOT_AVAILABLE' && price.applicability === 'PUBLISHED_PRICE_OF_OBSERVED_MODEL') {
+        push(where, 'price-claims-unobserved-model');
+      }
+      if (m.latency.status === 'OBSERVED') {
+        const secs = (Date.parse(m.latency.endedAt) - Date.parse(m.latency.startedAt)) / 1000;
+        if (!Number.isFinite(secs) || Math.abs(secs - m.latency.seconds) > 0.01) push(where, 'latency-arithmetic-mismatch');
+      } else if (m.latency.seconds != null) {
+        push(where, 'latency-value-without-observation');
+      }
+    }
 
     if (doc.execution.model.status === 'OBSERVED' && !doc.execution.model.value) {
       push(where, 'model-identity-empty');
@@ -333,6 +373,11 @@ export function checkExecution(state, deps) {
       push(where, 'observed-list-mismatch');
     }
 
+    const usage = computeUsage(state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED'));
+    for (const k of Object.keys(usage)) {
+      if (JSON.stringify(summary.usage?.[k]) !== JSON.stringify(usage[k])) push(where, `usage-mismatch:${k}`);
+    }
+
     // The recommendation cannot outrun the evidence it claims to rest on.
     const independent = (summary.evidenceClasses ?? []).find((c) => c.class === 'INDEPENDENT_REVIEW');
     const observedClass = (summary.evidenceClasses ?? []).find((c) => c.class === 'OBSERVED_RUNS');
@@ -381,6 +426,27 @@ export function executionNegativeFixtures(state, deps) {
     add('raw output hash mismatch', 'raw-output-hash-mismatch', (s) => {
       const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
       r.doc.execution.rawOutput.sha256 = '0'.repeat(64);
+    });
+    add('cost arithmetic drift', 'cost-arithmetic-mismatch', (s) => {
+      const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
+      r.doc.execution.measurement.computed.cost.amount += 1;
+    });
+    add('host usage guessed', 'host-usage-guessed', (s) => {
+      const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
+      r.doc.execution.measurement.hostReported = { status: 'NOT_AVAILABLE', reason: 'x', inputTokens: 10, outputTokens: 10 };
+    });
+    add('price claiming an unobserved model', 'price-claims-unobserved-model', (s) => {
+      const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
+      r.doc.execution.model = { status: 'NOT_AVAILABLE', value: null, settings: 'x' };
+      r.doc.execution.measurement.computed.cost.referencePrice.applicability = 'PUBLISHED_PRICE_OF_OBSERVED_MODEL';
+    });
+    add('computed output hash not matching the raw output', 'computed-output-hash-mismatch', (s) => {
+      const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
+      r.doc.execution.measurement.computed.outputTextSha256 = '1'.repeat(64);
+    });
+    add('latency without timestamps adding up', 'latency-arithmetic-mismatch', (s) => {
+      const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
+      r.doc.execution.measurement.latency = { status: 'OBSERVED', startedAt: '2026-12-04T12:00:00+02:00', endedAt: '2026-12-04T12:00:05+02:00', seconds: 99, scope: 'x' };
     });
     add('observed without execution', 'observed-without-execution', (s) => {
       const r = s.runs.find((x) => x.doc.runId === firstRun.doc.runId);
@@ -449,6 +515,9 @@ export function executionNegativeFixtures(state, deps) {
   }
 
   if (state.summary && state.scorecards.length > 0) {
+    add('summary usage drift', 'usage-mismatch', (s) => {
+      s.summary.usage.computedCostUsd += 1;
+    });
     add('summary mean drift', 'mean-mismatch', (s) => {
       const dim = DIMENSIONS[0];
       s.summary.dimensions[dim].candidateMean = (s.summary.dimensions[dim].candidateMean ?? 0) + 1;

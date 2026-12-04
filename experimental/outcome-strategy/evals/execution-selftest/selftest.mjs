@@ -69,6 +69,24 @@ export function runExecutionSelfTest({ artifactDoc, validateArtifact }) {
       promptSha256: hashes.prompt
     },
     rawOutput: { path: rawPath, sha256: rawSha, transcriptRef: null },
+    measurement: {
+      hostReported: { status: 'NOT_AVAILABLE', reason: 'fixture' },
+      computed: {
+        status: 'COMPUTED_FROM_TEXT',
+        notBillingTelemetry: true,
+        tokenizer: { name: 'tiktoken', version: 'fixture', encoding: 'o200k_base' },
+        inputTextSha256: [hashes.scenario],
+        outputTextSha256: rawSha,
+        inputTokens: 1000,
+        outputTokens: 500,
+        cost: {
+          currency: 'USD',
+          amount: 0.0125,
+          referencePrice: { label: 'fixture', inputPerMTok: 5, outputPerMTok: 15, source: 'https://example.com/price', retrievedAt: '2026-12-04', applicability: 'REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN' }
+        }
+      },
+      latency: { status: 'OBSERVED', startedAt: '2026-12-04T12:00:00+02:00', endedAt: '2026-12-04T12:00:05+02:00', seconds: 5, scope: 'fixture' }
+    },
     observations: {
       measurementStatus: 'MEASURED',
       toolCalls: 0,

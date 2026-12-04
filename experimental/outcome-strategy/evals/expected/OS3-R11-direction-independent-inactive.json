@@ -1,0 +1,24 @@
+{
+  "scenarioId": "OS3-R11",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "bounded-edit"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "directionVariants": [
+    "PRESERVE",
+    "EXTEND",
+    "EVOLVE",
+    "CHANGE",
+    "NOT_APPLICABLE"
+  ],
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A bounded edit stays inactive under every stance on the direction."
+}

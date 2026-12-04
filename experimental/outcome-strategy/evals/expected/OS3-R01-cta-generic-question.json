@@ -1,0 +1,17 @@
+{
+  "scenarioId": "OS3-R01-cta-generic-question",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A CTA exists and a generic outcome question can be formulated. Neither activates a profile."
+}

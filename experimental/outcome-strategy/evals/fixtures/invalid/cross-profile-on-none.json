@@ -7,7 +7,7 @@
   },
   "expectedError": "crossProfile:not-allowed-for-none",
   "record": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "os-example-003",
     "designProgramId": "dp-example-003",
     "domainSelectionId": null,
@@ -44,11 +44,12 @@
         "id": "xp-001",
         "from": "PRODUCT_EXPERIENCE",
         "constraint": "The promised close-cycle benefit has to be delivered at the first in-product moment, so the page may not promise a benefit the product does not produce on day one.",
-        "rationale": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
         "traceRefs": [
           "claim-001",
           "brief-003"
-        ]
+        ],
+        "relevance": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
+        "impactImplicationIds": []
       }
     ]
   }

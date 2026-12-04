@@ -1,0 +1,20 @@
+{
+  "scenarioId": "OS3-R08-marketing-material",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-01",
+        "claim-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Specific, decision-changing and grounded: activates."
+}

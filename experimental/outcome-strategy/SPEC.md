@@ -2,7 +2,7 @@
 
 - Status: **PROPOSED / EXPERIMENTAL**
 - Runtime activation: **NONE**
-- Decision state: **OPEN — evaluation required**
+- Decision state: **REVISE** (evaluation 1 complete with limits; D1 and D2 approved 2026-12-04; revised candidate awaiting fresh evaluation)
 - Tracking: [Issue #27](https://github.com/3bdulrahmanOthman/design-director/issues/27)
 
 ## 1. Thesis
@@ -144,6 +144,35 @@ Candidate routing rules (reason codes reuse the existing Domain Selection vocabu
 7. Preserve the existing active-domain budget and research stop rules.
 8. Record why a profile was selected or omitted.
 
+### 7.1 Activation requires a specific material question (schema v3)
+
+The first evaluation found that six of eight active candidate records carried no recorded basis for activating. That is a significant defect of the contract, not a limitation to be noted: nothing in version 2 stopped a record from being active because its output class was marketing or product. Version 3 closes it.
+
+A profile is active only when the record carries `activation.materialQuestion`: a specific question, answerable for this project, that can change a named downstream decision, grounded in cited project truth, and not already answered by existing evidence. These are never reasons to activate:
+
+- the output class (marketing site, product UI, dashboard, mobile app);
+- a CTA or primary action existing;
+- a conversion-oriented or product-flow task signal;
+- a generic outcome question being formulable (what is the goal, improve conversion, increase engagement);
+- the prompt or template offering more sections to fill;
+- a preserved or changed visual direction.
+
+The validator enforces this: an active record needs a material question, the question must cite evidence, must not be flagged as already resolved, must not match known generic patterns, and must be cited by at least one downstream implication (otherwise it changes no decision). Reason codes must include `MATERIAL_QUESTION` or `EXPLICIT_USER_INTENT`; `OUTPUT_CLASS` and `TASK_SIGNAL` alone fail. An inactive record carries no question and an inactive reason code. The candidate routing function takes a question descriptor, never the direction, and returns `NONE` unless the question is specific, decision-changing, grounded and unresolved. Negative and boundary tests for each of these are in `evals/fixtures/invalid/` and `evals/expected/OS3-R*.json`.
+
+The generic-question patterns are a pattern list, not a judgment of quality. They stop the obvious cases. Whether a question that passes is genuinely material remains a reviewer judgment.
+
+### 7.2 Direction is independent of activation (D2)
+
+Two separate decisions: (a) is an outcome question material enough to justify the strategy; (b) must the visual direction be preserved, extended, evolved or changed. `direction.disposition` records (b) as `PRESERVE`, `EXTEND`, `EVOLVE`, `CHANGE` or `NOT_APPLICABLE`. Preservation is an authority constraint on visual decisions, not an activation rule. Required cases, each a valid fixture:
+
+- a marketing project with an identity to preserve whose value proposition and conversion objective still need analysis: active, direction `PRESERVE`;
+- a bounded visual edit with a clear direction and no material outcome question: inactive, direction `PRESERVE`, outcome analysis not applicable for a reason other than the preservation;
+- a product experience where task success needs analysis while the visual direction stays unchanged: active, direction `PRESERVE`.
+
+### 7.3 Mixed outcomes (D1)
+
+One primary profile (`MARKET_COMMUNICATION`, `PRODUCT_EXPERIENCE` or `NONE`) plus a small number of secondary constraints from the other profile, only when they materially affect the primary outcome. A constraint is a single bounded sentence with its relevance, source references and the downstream implications it changes. It cannot carry a value proposition, conversion goal or success signals, so it cannot become a second profile or a second source of truth. `NONE` stays lightweight and takes no constraints. The limit of three is an initial upper bound with the reasoning in `ARCHITECTURE-DECISIONS.md` D1, not a measured optimum. Slots are never filled for their own sake.
+
 ## 8. Downstream influence
 
 If the capability proves useful, it may inform:
@@ -185,7 +214,7 @@ Constraints confirmed by the architecture review: the artifact is a separate tas
 
 The experiment must answer:
 
-Status after the architecture review: (1) resolved in the prototype — one shared record with profile-specific sections, because both profiles share the same activation, evidence, uncertainty, and traceability envelope; (2) resolved — an optional capability selected per task, never a mandatory stage; (3) resolved — Design Program, Domain Selection, claim, and evidence ids are reused directly with no adapter; (4) resolved — decision roles are a short list that references the single Design Program audience; (5) open, needs evaluation — products with both acquisition and in-product outcomes; (6) resolved — a value proposition may only be `EVIDENCED` with an evidence reference, otherwise `INFERRED`, `HYPOTHESIS`, or `UNKNOWN`; (7) open, needs evaluation — this is the central evaluation question.
+Status after the architecture review: (1) resolved in the prototype — one shared record with profile-specific sections, because both profiles share the same activation, evidence, uncertainty, and traceability envelope; (2) resolved — an optional capability selected per task, never a mandatory stage; (3) resolved — Design Program, Domain Selection, claim, and evidence ids are reused directly with no adapter; (4) resolved — decision roles are a short list that references the single Design Program audience; (5) decided (D1, approved 2026-12-04) — one primary profile plus at most three bounded secondary constraints, each with relevance, source and downstream impact; whether the bound of three is right is unmeasured; (6) resolved — a value proposition may only be `EVIDENCED` with an evidence reference, otherwise `INFERRED`, `HYPOTHESIS`, or `UNKNOWN`; (7) open, needs evaluation — this is the central evaluation question.
 
 1. Is one shared artifact with profile-specific branches clearer than two separate artifacts?
 2. Is `Outcome Strategy` a required capability only for selected task types, or an optional capability activated by material uncertainty?

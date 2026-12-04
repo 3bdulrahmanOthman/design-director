@@ -1,0 +1,17 @@
+{
+  "scenarioId": "OS3-R09-signal-without-question",
+  "input": {
+    "outputClass": "UNKNOWN_CLASS",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "A conversion-oriented task signal alone never activates."
+}

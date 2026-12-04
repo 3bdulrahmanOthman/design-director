@@ -1,0 +1,19 @@
+{
+  "scenarioId": "OS3-R07-product-material",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "Specific, decision-changing and grounded: activates."
+}

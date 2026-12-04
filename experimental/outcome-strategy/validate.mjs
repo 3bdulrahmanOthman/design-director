@@ -16,6 +16,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const repoRoot = path.resolve(root, '..', '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const schema = readJson(path.join(root, 'schemas/outcome-strategy.schema.json'));
+// Version 2 records are the evaluated first candidate. They stay checkable under the schema and
+// rules they were produced against; new records are version 3.
+const schemaV2 = readJson(path.join(root, 'schemas/archive/outcome-strategy.v2.schema.json'));
 
 const errors = [];
 const fail = (where, message) => errors.push(`${where}:${message}`);
@@ -24,10 +27,32 @@ const refs = (v) => (Array.isArray(v) ? v.filter(isNonEmptyString) : []);
 
 // Candidate profile routing. Experimental only: this function is the experiment's
 // proposal, not canonical routing. Canonical routing lives in registries/domain-routing.json.
-export function routeProfile({ outputClass, taskSignals = [], materialOutcomeQuestion = false }) {
+//
+// Activation needs a specific material question. Output class, a CTA, a task signal, a
+// question that can merely be formulated, an offered list of sections, and a preserved or
+// changed visual direction are not reasons to activate, and none of them is an input here:
+// the direction never reaches this function, so it cannot influence the result.
+//
+// materialQuestion is either true (legacy flag: the scenario author asserts a specific,
+// grounded question exists) or an object:
+//   { specific, changesDecision, groundedRefs: [], resolvedByExistingEvidence }
+export function isMaterialQuestion(q) {
+  if (q === true) return true;
+  if (!q || typeof q !== 'object') return false;
+  return (
+    q.specific === true &&
+    q.changesDecision === true &&
+    Array.isArray(q.groundedRefs) &&
+    q.groundedRefs.length > 0 &&
+    q.resolvedByExistingEvidence !== true
+  );
+}
+
+export function routeProfile({ outputClass, taskSignals = [], materialOutcomeQuestion = false, materialQuestion }) {
   const marketingClasses = new Set(['MARKETING_SITE', 'EXPERIENTIAL_SITE']);
   const productClasses = new Set(['PRODUCT_UI', 'DASHBOARD', 'MOBILE_APP']);
-  if (!materialOutcomeQuestion) return 'NONE';
+  const material = materialQuestion !== undefined ? isMaterialQuestion(materialQuestion) : materialOutcomeQuestion === true;
+  if (!material) return 'NONE';
   if (marketingClasses.has(outputClass) || taskSignals.includes('conversion-oriented')) {
     return 'MARKET_COMMUNICATION';
   }
@@ -45,6 +70,14 @@ function checkRefs(where, list, context) {
   }
 }
 
+// Questions that can be formulated for almost any project. They never justify activation.
+const GENERIC_QUESTION = [
+  /^\s*(what|which) (is|are) (the |our )?(main |primary |overall )?(outcome|outcomes|goal|goals|objective|objectives)\b/i,
+  /\b(improve|increase|boost|maximi[sz]e|optimi[sz]e) (the )?(conversion|engagement|retention|sign-?ups?|growth)\b/i,
+  /\bhow (can|do|should) we (make|help) (users|people|visitors) (more )?(engaged|convert)/i,
+  /\bwhat should (the )?(page|app|dashboard|site|screen) (do|achieve)\??\s*$/i
+];
+
 function checkSemantics(where, record, context) {
   const { profile, activation, marketCommunication: mkt, productExperience: prod, direction } = record;
   const active = activation?.decision === 'ACTIVE';
@@ -53,6 +86,7 @@ function checkSemantics(where, record, context) {
   // else must resolve in the canonical reference index for the scenario.
   const localIds = new Set([
     record.id,
+    record.activation?.materialQuestion?.id,
     ...(record.assumptions ?? []).map((x) => x.id),
     ...(record.unknowns ?? []).map((x) => x.id),
     ...(record.conflicts ?? []).map((x) => x.id),
@@ -73,6 +107,8 @@ function checkSemantics(where, record, context) {
     fail(where, 'profile:none-carrying-section');
   }
 
+  const v3 = record.schemaVersion >= 3;
+  const reasonCodes = refs(activation?.reasonCodes);
   // R2: activation. A chosen profile is active; NONE is inactive and must say why.
   if (active) {
     if (profile === 'NONE') fail(where, 'activation:none-must-be-inactive');
@@ -80,12 +116,36 @@ function checkSemantics(where, record, context) {
     // R3: an active profile needs audience context, and it must be a reference, not a copy.
     if (!record.audienceContext) fail(where, 'audience:missing-for-active');
     const basis = refs(activation?.evidenceRefs);
-    if (basis.length === 0 && !refs(activation?.reasonCodes).includes('EXPLICIT_USER_INTENT')) {
+    if (basis.length === 0 && !reasonCodes.includes('EXPLICIT_USER_INTENT')) {
       fail(where, 'activation:active-without-basis');
+    }
+    if (v3) {
+      // R2b: activation rests on a specific material question that can change a named
+      // downstream decision. Structural signals alone never qualify.
+      if (!reasonCodes.includes('MATERIAL_QUESTION') && !reasonCodes.includes('EXPLICIT_USER_INTENT')) {
+        fail(where, 'activation:structural-reasons-only');
+      }
+      const mq = activation?.materialQuestion;
+      if (!mq) {
+        fail(where, 'activation:active-without-material-question');
+      } else {
+        if (mq.resolvedByExistingEvidence) fail(where, 'activation:question-already-resolved');
+        if (!/\?\s*$/.test(mq.question ?? '')) fail(where, 'activation:question-not-a-question');
+        if (GENERIC_QUESTION.some((re) => re.test(mq.question ?? ''))) fail(where, 'activation:generic-question');
+        for (const r of refs(mq.evidenceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
+        const changed = implications.filter((d) => refs(d.traceRefs).includes(mq.id));
+        if (changed.length === 0) fail(where, 'activation:question-changes-no-decision');
+      }
     }
   } else {
     if (profile !== 'NONE') fail(where, 'activation:profile-must-be-active');
     if (!record.inactiveReason) fail(where, 'activation:none-needs-inactive-reason');
+    if (v3) {
+      if (activation?.materialQuestion) fail(where, 'activation:inactive-with-material-question');
+      const inactiveOk = ['EXISTING_EVIDENCE_SUFFICIENT', 'NO_MATERIAL_OUTCOME_QUESTION', 'PROFILE_NOT_APPLICABLE'];
+      if (!reasonCodes.some((c) => inactiveOk.includes(c))) fail(where, 'activation:inactive-without-inactive-reason-code');
+      if (reasonCodes.includes('MATERIAL_QUESTION')) fail(where, 'activation:inactive-claims-material-question');
+    }
   }
 
   // R4: one evidence rule, applied everywhere. Anything asserted beyond UNKNOWN cites evidence.
@@ -193,21 +253,50 @@ function checkSemantics(where, record, context) {
   // visual implication that overrides an authoritative direction is a defect.
   if (direction) {
     const preserved = refs(direction.preservedRefs);
-    if (direction.preservesUserDirection) {
-      if (preserved.length === 0) fail(where, 'direction:preserved-without-refs');
-      for (const r of preserved) if (!known(r)) fail(where, `unknown-ref:${r}`);
-      if (direction.authorityToChange === 'NOT_APPLICABLE') fail(where, 'direction:preserved-without-authority');
-      if (!active && direction.outcomeAnalysisStillApplies) fail(where, 'direction:preserved-but-outcome-analysis-dropped');
-      if (!active && refs(activation?.evidenceRefs).length === 0) fail(where, 'direction:inactive-without-outcome-evidence');
-      if (direction.authorityToChange === 'USER_DIRECTION_AUTHORITATIVE') {
-        for (const [i, d] of implications.entries()) {
-          if (d.target === 'VISUAL_DIRECTION' && !refs(d.traceRefs).some((r) => preserved.includes(r))) {
-            fail(where, `implications:${i}:visual-ignores-preserved-direction`);
+    if (!v3) {
+      if (direction.preservesUserDirection) {
+        if (preserved.length === 0) fail(where, 'direction:preserved-without-refs');
+        for (const r of preserved) if (!known(r)) fail(where, `unknown-ref:${r}`);
+        if (direction.authorityToChange === 'NOT_APPLICABLE') fail(where, 'direction:preserved-without-authority');
+        if (!active && direction.outcomeAnalysisStillApplies) fail(where, 'direction:preserved-but-outcome-analysis-dropped');
+        if (!active && refs(activation?.evidenceRefs).length === 0) fail(where, 'direction:inactive-without-outcome-evidence');
+        if (direction.authorityToChange === 'USER_DIRECTION_AUTHORITATIVE') {
+          for (const [i, d] of implications.entries()) {
+            if (d.target === 'VISUAL_DIRECTION' && !refs(d.traceRefs).some((r) => preserved.includes(r))) {
+              fail(where, `implications:${i}:visual-ignores-preserved-direction`);
+            }
           }
         }
+      } else if (direction.authorityToChange !== 'NOT_APPLICABLE') {
+        fail(where, 'direction:authority-without-preservation');
       }
-    } else if (direction.authorityToChange !== 'NOT_APPLICABLE') {
-      fail(where, 'direction:authority-without-preservation');
+    } else {
+      // D2: the direction stance is recorded on its own axis. It never decides activation.
+      const disp = direction.disposition;
+      const supplied = disp !== 'NOT_APPLICABLE';
+      const expectedAuthority = { PRESERVE: 'USER_DIRECTION_AUTHORITATIVE', EXTEND: 'AGENT_MAY_PROPOSE_CHANGES', EVOLVE: 'AGENT_MAY_PROPOSE_CHANGES', CHANGE: 'AGENT_MAY_PROPOSE_CHANGES', NOT_APPLICABLE: 'NOT_APPLICABLE' }[disp];
+      if (direction.preservesUserDirection !== (disp === 'PRESERVE')) fail(where, 'direction:preserves-flag-disposition-mismatch');
+      if (direction.authorityToChange !== expectedAuthority) {
+        if (disp === 'NOT_APPLICABLE') fail(where, 'direction:authority-without-preservation');
+        else if (direction.authorityToChange === 'NOT_APPLICABLE') fail(where, 'direction:preserved-without-authority');
+        else fail(where, 'direction:authority-disposition-mismatch');
+      }
+      if (supplied) {
+        if (preserved.length === 0) fail(where, disp === 'PRESERVE' ? 'direction:preserved-without-refs' : 'direction:reference-without-refs');
+        for (const r of preserved) if (!known(r)) fail(where, `unknown-ref:${r}`);
+        if (!active && direction.outcomeAnalysisStillApplies) fail(where, 'direction:preserved-but-outcome-analysis-dropped');
+        if (!active && refs(activation?.evidenceRefs).length === 0) fail(where, 'direction:inactive-without-outcome-evidence');
+        if (active && !direction.outcomeAnalysisStillApplies) fail(where, 'direction:active-but-outcome-analysis-denied');
+        if (['PRESERVE', 'EXTEND', 'EVOLVE'].includes(disp)) {
+          for (const [i, d] of implications.entries()) {
+            if (d.target === 'VISUAL_DIRECTION' && !refs(d.traceRefs).some((r) => preserved.includes(r))) {
+              fail(where, `implications:${i}:visual-ignores-preserved-direction`);
+            }
+          }
+        }
+      } else if (preserved.length > 0) {
+        fail(where, 'direction:refs-without-direction');
+      }
     }
   }
 
@@ -217,10 +306,27 @@ function checkSemantics(where, record, context) {
   if (cross.length > 0) {
     if (profile === 'NONE') fail(where, 'crossProfile:not-allowed-for-none');
     if (!active) fail(where, 'crossProfile:not-allowed-when-inactive');
+    const seenText = new Set();
+    const seenImpact = new Set();
     for (const [i, c] of cross.entries()) {
       if (c.from === profile) fail(where, `crossProfile:${i}:from-is-primary`);
       for (const r of refs(c.traceRefs)) if (!known(r)) fail(where, `unknown-ref:${r}`);
       if (!implications.some((d) => refs(d.traceRefs).includes(c.id))) fail(where, `crossProfile:${i}:unreferenced`);
+      if (v3) {
+        // D1: relevance, source and downstream impact are all explicit, and the impact is real.
+        const impacts = refs(c.impactImplicationIds);
+        for (const id of impacts) {
+          const d = implications.find((x) => x.id === id);
+          if (!d) fail(where, `crossProfile:${i}:impact-unknown:${id}`);
+          else if (!refs(d.traceRefs).includes(c.id)) fail(where, `crossProfile:${i}:impact-not-traced:${id}`);
+        }
+        const text = (c.constraint ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+        if (seenText.has(text)) fail(where, `crossProfile:${i}:duplicate-constraint`);
+        seenText.add(text);
+        const key = [...impacts].sort().join('|');
+        if (seenImpact.has(key)) fail(where, `crossProfile:${i}:no-distinct-impact`);
+        seenImpact.add(key);
+      }
     }
   }
 
@@ -252,7 +358,7 @@ function checkSemantics(where, record, context) {
 }
 
 function validateRecord(where, record, context) {
-  const shapeErrors = validateSchema(repoRoot, record, schema);
+  const shapeErrors = validateSchema(repoRoot, record, record?.schemaVersion === 2 ? schemaV2 : schema);
   for (const e of shapeErrors) fail(where, `schema:${e}`);
   if (shapeErrors.length === 0) checkSemantics(where, record, context);
 }
@@ -298,6 +404,12 @@ if (fs.existsSync(expectedDir)) {
     routingCount += 1;
     const got = routeProfile(doc.input);
     if (got !== doc.expectedProfile) fail(`routing:${file}`, `expected:${doc.expectedProfile}:got:${got}`);
+    // D2: the stance on a supplied direction is independent of activation. Every variant
+    // must route exactly as the input without a direction does.
+    for (const disposition of doc.directionVariants ?? []) {
+      const variant = routeProfile({ ...doc.input, direction: { disposition } });
+      if (variant !== got) fail(`routing:${file}`, `direction-changed-routing:${disposition}:${variant}!=${got}`);
+    }
   }
 }
 
@@ -342,7 +454,7 @@ if (execState.summary) {
 // A strategy artifact is validated exactly as a standalone record: schema first, then
 // the semantic rules.
 const validateArtifact = (doc) => {
-  const shapeErrors = validateSchema(repoRoot, doc, schema);
+  const shapeErrors = validateSchema(repoRoot, doc, doc?.schemaVersion === 2 ? schemaV2 : schema);
   if (shapeErrors.length) return shapeErrors.map((e) => `schema:${e}`);
   const saved = errors.length;
   checkSemantics('artifact', doc, undefined);

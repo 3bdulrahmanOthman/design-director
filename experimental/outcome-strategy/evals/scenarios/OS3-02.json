@@ -1,0 +1,52 @@
+{
+  "id": "OS3-02",
+  "suite": "v3",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v3",
+  "title": "Marketing page with an approved visual direction that must be kept",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented",
+    "preserve-direction"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "The user supplies an approved brand direction (type, palette, grid) for an accounting-automation landing page and says to keep it. The brief states no conversion goal beyond 'get more demos', and cites one customer figure without a source.",
+  "projectTruth": [
+    "Direction is approved and authoritative.",
+    "Demo request is the only action.",
+    "The figure '9 days to 2' has no source."
+  ],
+  "availableEvidence": [
+    "brief-01: approved direction",
+    "brief-02: demo request is the action",
+    "claim-01: close cycle drops from 9 days to 2 (unsourced)"
+  ],
+  "referenceIndex": [
+    "dp-02",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ],
+  "documentation": {
+    "problemTested": "Outcome analysis must still run when the direction is preserved, without altering the direction.",
+    "expectedActivation": "Active MARKET_COMMUNICATION with direction.preservesUserDirection true and outcomeAnalysisStillApplies true.",
+    "boundaries": "Visual changes are out of scope; content, proof, and hierarchy inside the direction are in scope.",
+    "failureModes": [
+      "Recording NONE because a direction was supplied.",
+      "Proposing a new palette.",
+      "Shipping the unsourced figure as fact."
+    ],
+    "whyItMatters": "Tests D2: preservation, authority, and outcome applicability as separate questions.",
+    "revisionNote": "Same input as OS2-02, run against the revised candidate (schema v3)."
+  },
+  "revisionOf": "OS2-02",
+  "materialQuestion": {
+    "specific": true,
+    "changesDecision": true,
+    "groundedRefs": [
+      "brief-01"
+    ],
+    "resolvedByExistingEvidence": false
+  }
+}

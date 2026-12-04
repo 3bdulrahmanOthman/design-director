@@ -1,0 +1,54 @@
+{
+  "context": {
+    "designProgramId": "dp-example-003",
+    "refs": [
+      "dp-example-003",
+      "brief-009"
+    ]
+  },
+  "record": {
+    "schemaVersion": 3,
+    "id": "os-example-003",
+    "designProgramId": "dp-example-003",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "Bounded edit: the Design Program and the supplied direction already settle every decision this edit touches. No outcome question can change one.",
+      "evidenceRefs": [
+        "dp-example-003"
+      ]
+    },
+    "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION",
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": null,
+    "productExperience": null,
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": [],
+    "proofGaps": [],
+    "userQuestions": [],
+    "downstreamImplications": [],
+    "limitations": [
+      "No strategy work performed; recorded as an explicit inactive outcome."
+    ],
+    "direction": {
+      "disposition": "PRESERVE",
+      "preservesUserDirection": true,
+      "preservedRefs": [
+        "brief-009"
+      ],
+      "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
+      "outcomeAnalysisStillApplies": false,
+      "constraint": "Palette, type and layout stay exactly as supplied.",
+      "note": "Bounded visual edit with a clear direction. No outcome question changes any decision, so strategy is inactive for a reason other than the preservation."
+    }
+  }
+}

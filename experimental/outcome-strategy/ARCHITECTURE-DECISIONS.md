@@ -6,6 +6,8 @@ the reasoning, the trade-off accepted, and what the validator now enforces. Neit
 decision changes canonical runtime schemas: this is an experiment, and the artifact
 stays inside `experimental/`.
 
+**Status: D1 and D2 approved by the repository owner on 2026-12-04. They apply to this experiment only; no runtime schema changes.**
+
 ## D1. Mixed acquisition and in-product outcomes
 
 ### The problem
@@ -60,6 +62,10 @@ conversion goal, or a signal, because the schema does not have a place for them.
   design decision touches is decoration, and it fails validation rather than looking
   like diligence.
 
+### Why three, and what that number is not
+
+Three is an initial upper bound and has not been measured. It is chosen because a secondary side that needs more than three bounded constraints is probably a second analysis in disguise, and the right response then is to split the record by output class, not to raise the limit. It also keeps the secondary side cheap to read. In the first evaluation one scenario used one constraint, so the data say nothing about whether three is too many or too few. Revisit with observed counts. The bound is never a target: each constraint states its relevance, its source references and the implications it changes, and the validator rejects duplicates, constraints with no distinct downstream impact, and impacts that do not trace back to the constraint.
+
 ### Trade-off accepted
 
 A single artifact that genuinely serves two output classes, such as one page that is
@@ -103,6 +109,10 @@ The three questions are recorded separately, and only question 1 decides activat
   despite the preservation.
 
 An active record with a preserved direction is a normal, expected state.
+
+### Version 3: the stance on direction
+
+`direction.disposition` is now explicit: `PRESERVE`, `EXTEND`, `EVOLVE`, `CHANGE` or `NOT_APPLICABLE`. The routing function never receives it, and the validator runs every disposition through routing for the same outcome question and requires the same profile. An active record must keep `outcomeAnalysisStillApplies` true. An inactive record that keeps a direction must be inactive for a reason other than the direction. `PRESERVE` implies user authority; the other stances imply the agent may propose changes and the user decides. Visual implications under `PRESERVE`, `EXTEND` and `EVOLVE` must cite the preserved reference.
 
 ### What the validator enforces
 
@@ -154,3 +164,11 @@ These follow from the brief's list and are covered by fixtures:
 - **One evidence rule.** Anything asserted beyond `UNKNOWN` cites evidence, and every
   reference resolves against the scenario's canonical reference index or a
   record-local id. The per-field exceptions in version 1 are gone.
+
+## D3. Activation needs a specific material question (over-activation correction)
+
+Of eight candidate records in the first evaluation, six were active with no recorded basis for activation. That is a significant defect. Version 2 let a record be active on output class or a task signal alone, and a CTA or an offered list of sections was enough to look like a reason.
+
+Decision: version 3 requires a `materialQuestion` for every active record (specific, answerable, naming the decision it can change, grounded in cited evidence, not already resolved) and bans structural reasons as the only reason. The full list and the enforcement are in `SPEC.md` 7.1. Trade-off accepted: a legitimately active project that cannot yet state its question as one specific sentence is recorded inactive until it can. The cost of that is a missed analysis; the cost it avoids is analysis on every marketing site and dashboard.
+
+What is not claimed: that the validator can tell a good question from a plausible one. It rejects the generic and unreferenced ones. Quality is a reviewer judgment, and the revised candidate has not yet been evaluated.

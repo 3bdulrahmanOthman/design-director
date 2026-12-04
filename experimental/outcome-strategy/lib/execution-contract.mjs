@@ -88,6 +88,13 @@ export function loadExecutionState(root) {
 // Summary numbers are computed, never typed. gen_summary.mjs calls this to write
 // results/SUMMARY.json and the validator recomputes the same way, so a summary that
 // drifts from the scorecards fails instead of persuading anyone.
+// The reported result covers the v2 suite only. v3 runs belong to the revised candidate and are
+// reported separately, so their NOT_RUN declarations never enter the v2 summary counts.
+export const summaryNotRuns = (state) => {
+  const v2ids = new Set(state.scenarios.filter((s) => s.doc.suite === 'v2').map((s) => s.doc.id));
+  return state.notRuns.filter((r) => v2ids.has(r.doc.scenarioId));
+};
+
 export function computeUsage(observed) {
   const ms = observed.map((r) => r.doc.execution?.measurement).filter(Boolean);
   const lat = ms.filter((m) => m.latency.status === 'OBSERVED');
@@ -125,7 +132,7 @@ export function computeSummary(state, { commit, generatedAt, evidenceClasses, re
 
   const observed = state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED');
   const notRunCounts = { NOT_RUN: 0, NOT_AVAILABLE: 0, BLOCKED: 0 };
-  for (const r of state.notRuns) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
+  for (const r of summaryNotRuns(state)) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
 
   return {
     schemaVersion: 1,
@@ -139,7 +146,7 @@ export function computeSummary(state, { commit, generatedAt, evidenceClasses, re
       notAvailable: notRunCounts.NOT_AVAILABLE,
       blocked: notRunCounts.BLOCKED,
       observedRunIds: observed.map((r) => r.doc.runId).sort(),
-      unavailable: state.notRuns
+      unavailable: summaryNotRuns(state)
         .map((r) => ({ runId: r.doc.runId, state: r.doc.provenanceStatus, reason: r.doc.reason }))
         .sort((a, b) => a.runId.localeCompare(b.runId))
     },
@@ -268,7 +275,7 @@ export function checkExecution(state, deps) {
 
   // --- Coverage: every v2 scenario arm is either run or explicitly declared ---
   const v2 = state.scenarios.filter((s) => s.doc.suite === 'v2');
-  for (const s of v2) {
+  for (const s of state.scenarios.filter((x) => ['v2', 'v3'].includes(x.doc.suite))) {
     for (const arm of ['BASELINE', 'CANDIDATE']) {
       const key = `${s.doc.id}:${arm}`;
       if (!runByKey.has(key) && !notRunByKey.has(key)) push(`coverage:${key}`, 'uncovered-arm');
@@ -363,7 +370,7 @@ export function checkExecution(state, deps) {
     const expected = 2 * v2.length;
     const observedIds = state.runs.filter((r) => r.doc.provenanceStatus === 'OBSERVED').map((r) => r.doc.runId).sort();
     const notRunCounts = { NOT_RUN: 0, NOT_AVAILABLE: 0, BLOCKED: 0 };
-    for (const r of state.notRuns) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
+    for (const r of summaryNotRuns(state)) notRunCounts[r.doc.provenanceStatus] = (notRunCounts[r.doc.provenanceStatus] ?? 0) + 1;
     if (summary.runs?.expected !== expected) push(where, 'run-count-mismatch:expected', `${summary.runs?.expected}!=${expected}`);
     if (summary.runs?.observed !== observedIds.length) push(where, 'run-count-mismatch:observed', `${summary.runs?.observed}!=${observedIds.length}`);
     if (summary.runs?.notRun !== notRunCounts.NOT_RUN) push(where, 'run-count-mismatch:notRun');

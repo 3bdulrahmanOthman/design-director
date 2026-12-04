@@ -14,7 +14,7 @@
   },
   "expectedError": "direction:preserved-but-outcome-analysis-dropped",
   "record": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "os-example-001",
     "designProgramId": "dp-example-001",
     "domainSelectionId": "ds-example-001",
@@ -211,17 +211,21 @@
       "authorityToChange": "USER_DIRECTION_AUTHORITATIVE",
       "outcomeAnalysisStillApplies": true,
       "constraint": "Typography, palette, and grid are fixed by the supplied direction.",
-      "note": "The user supplied a direction and expects it kept; the outcome question is unaffected."
+      "note": "The user supplied a direction and expects it kept; the outcome question is unaffected.",
+      "disposition": "PRESERVE"
     },
     "crossProfileConstraints": [
       {
         "id": "xp-001",
         "from": "PRODUCT_EXPERIENCE",
         "constraint": "The promised close-cycle benefit has to be delivered at the first in-product moment, so the page may not promise a benefit the product does not produce on day one.",
-        "rationale": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
         "traceRefs": [
           "claim-001",
           "brief-003"
+        ],
+        "relevance": "The conversion goal is a trial signup, and the promise is checked against the product during the trial.",
+        "impactImplicationIds": [
+          "di-003"
         ]
       }
     ]

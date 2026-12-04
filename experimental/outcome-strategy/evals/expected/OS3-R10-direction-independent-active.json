@@ -1,0 +1,26 @@
+{
+  "scenarioId": "OS3-R10",
+  "input": {
+    "outputClass": "MARKETING_SITE",
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "directionVariants": [
+    "PRESERVE",
+    "EXTEND",
+    "EVOLVE",
+    "CHANGE",
+    "NOT_APPLICABLE"
+  ],
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "expectedBoundary": "Whatever the stance on the visual direction, activation follows the outcome question alone."
+}

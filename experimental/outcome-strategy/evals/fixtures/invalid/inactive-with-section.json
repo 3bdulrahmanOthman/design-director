@@ -7,7 +7,7 @@
   },
   "expectedError": "profile:none-carrying-section",
   "record": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "os-example-003",
     "designProgramId": "dp-example-003",
     "domainSelectionId": null,

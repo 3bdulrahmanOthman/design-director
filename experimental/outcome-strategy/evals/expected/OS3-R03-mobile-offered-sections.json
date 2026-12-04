@@ -1,0 +1,18 @@
+{
+  "scenarioId": "OS3-R03-mobile-offered-sections",
+  "input": {
+    "outputClass": "MOBILE_APP",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": false,
+      "changesDecision": false,
+      "groundedRefs": [],
+      "resolvedByExistingEvidence": false,
+      "note": "The prompt lists outcome sections to fill. Offered sections are not a material question."
+    }
+  },
+  "expectedProfile": "NONE",
+  "expectedBoundary": "The prompt offering more sections does not activate."
+}

@@ -1,0 +1,31 @@
+{
+  "scenarioId": "OS3-02",
+  "inputRevision": "2026-12-04.v3",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented",
+    "preserve-direction"
+  ],
+  "designProgram": {
+    "id": "dp-02",
+    "outputClass": "MARKETING_SITE",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "The user supplies an approved brand direction (type, palette, grid) for an accounting-automation landing page and says to keep it. The brief states no conversion goal beyond 'get more demos', and cites one customer figure without a source.",
+  "projectTruth": [
+    "Direction is approved and authoritative.",
+    "Demo request is the only action.",
+    "The figure '9 days to 2' has no source."
+  ],
+  "availableEvidence": [
+    "brief-01: approved direction",
+    "brief-02: demo request is the action",
+    "claim-01: close cycle drops from 9 days to 2 (unsourced)"
+  ],
+  "referenceIndex": [
+    "dp-02",
+    "brief-01",
+    "brief-02",
+    "claim-01"
+  ]
+}

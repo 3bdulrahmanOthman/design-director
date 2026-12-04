@@ -160,3 +160,16 @@ Create new run records under `results/` only from actual execution. Do not pre-f
 - [GOV.UK — Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)
 - [Rodden, Hutchinson & Fu — HEART, CHI 2010](https://doi.org/10.1145/1753326.1753687)
 - [FTC — Bringing Dark Patterns to Light](https://www.ftc.gov/reports/bringing-dark-patterns-light)
+
+## Evaluation 2: the revised candidate (schema v3)
+
+Evaluation 1 above stays the reported experimental result with all its limits. It does not describe the revised candidate and its scores are not reused for it.
+
+Suite v3 (`evals/scenarios/OS3-01..11.json`, arm inputs in `evals/arm-inputs-v3/`):
+
+- OS3-01..08: the exact inputs of OS2-01..08, so the revised candidate meets the same material. OS3-01 and OS3-02 cover the mixed-outcome and preserved-direction cases, OS3-03/04/05/08 the activations that had no recorded basis, OS3-06/07 the inactive cases.
+- OS3-09: a product flow with an unchanged visual direction and an open task-success question (D2 case 3).
+- OS3-10: a dashboard whose request offers every outcome section but only generic questions exist (over-activation).
+- OS3-11: a marketing page with a CTA whose evidence already settles the outcome (over-activation).
+
+Status: every v3 arm is NOT_RUN, declared in `results/not-run/`. They need fresh, separate sessions for the baseline, the revised candidate and a blind reviewer. Same limits as evaluation 1 apply unless the sessions change them, and a second review pass with a reviewer of established independence is still open.

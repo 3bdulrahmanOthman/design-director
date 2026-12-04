@@ -43,6 +43,10 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 **REVISE** (2026-12-04, confidence REDUCED). Sixteen runs from separate sessions and one blind independent-reviewer pass (independence not established, same model family) preferred the candidate in 7 of 8 scenarios, at about 4x the computed cost and with contract violations in its own records. Nothing was rendered. The 2026-12-03 evaluation is superseded: see [results/historical-2026-12-03/](results/historical-2026-12-03/) and its classification. Current evidence: [results/FINAL-REPORT.md](results/FINAL-REPORT.md). No runtime integration is approved, and none of this directory is loaded by the runtime.
 
+### Revision 2026-12-04 (after the first evaluation)
+
+D1 (mixed outcomes: one primary profile plus bounded secondary constraints) and D2 (direction is independent of activation) were approved. The over-activation defect (6 of 8 active candidate records had no recorded activation basis) is treated as significant and corrected in schema v3 by requiring a specific material question. Static validation and fixtures cover all three. The revised candidate has not been evaluated: the v3 runs are NOT_RUN. The first evaluation's result (candidate preferred in 7 of 8, with its limits) stands as reported and does not prove the revised design.
+
 ## How to work on this experiment
 
 1. Read [SPEC.md](SPEC.md), [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md), and [EVALUATION-PLAN.md](EVALUATION-PLAN.md).

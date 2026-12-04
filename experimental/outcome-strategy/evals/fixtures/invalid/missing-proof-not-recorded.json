@@ -14,7 +14,7 @@
   },
   "expectedError": "claims:claim-002:missing-proof-not-recorded",
   "record": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "os-example-001",
     "designProgramId": "dp-example-001",
     "domainSelectionId": "ds-example-001",
@@ -29,7 +29,16 @@
       "note": "Marketing site with an unresolved value-proposition and proof question; the Design Program records the audience and job but not the decision the page must support.",
       "evidenceRefs": [
         "dp-example-001"
-      ]
+      ],
+      "materialQuestion": {
+        "id": "mq-001",
+        "question": "Is trial start tracked as an event we can read?",
+        "decisionAtStake": "The hierarchy decision for this task changes with the answer.",
+        "evidenceRefs": [
+          "dp-example-001"
+        ],
+        "resolvedByExistingEvidence": false
+      }
     },
     "inactiveReason": null,
     "audienceContext": {
@@ -164,7 +173,8 @@
         "rationale": "The evidenced value proposition is the time saved, and the evaluator is checking cycle time.",
         "traceRefs": [
           "claim-001",
-          "dp-example-001"
+          "dp-example-001",
+          "mq-001"
         ],
         "basis": "EVIDENCE"
       },
@@ -188,7 +198,8 @@
       "authorityToChange": "NOT_APPLICABLE",
       "outcomeAnalysisStillApplies": true,
       "constraint": null,
-      "note": "No visual direction was supplied with the request."
+      "note": "No visual direction was supplied with the request.",
+      "disposition": "NOT_APPLICABLE"
     }
   }
 }

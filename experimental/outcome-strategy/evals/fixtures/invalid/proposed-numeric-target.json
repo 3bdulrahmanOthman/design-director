@@ -8,7 +8,7 @@
   },
   "expectedError": "signals:0:proposed-numeric-target",
   "record": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "os-example-002",
     "designProgramId": "dp-example-002",
     "domainSelectionId": null,
@@ -23,7 +23,16 @@
       "note": "Dashboard where the definition of a successful morning decision is not recorded in the Design Program.",
       "evidenceRefs": [
         "dp-example-002"
-      ]
+      ],
+      "materialQuestion": {
+        "id": "mq-001",
+        "question": "Which task outcome must the primary flow protect, given the success criteria already recorded in the Design Program?",
+        "decisionAtStake": "The hierarchy decision for this task changes with the answer.",
+        "evidenceRefs": [
+          "dp-example-002"
+        ],
+        "resolvedByExistingEvidence": false
+      }
     },
     "inactiveReason": null,
     "audienceContext": {
@@ -109,7 +118,8 @@
         "implication": "Lead the dashboard with coverage gaps, not with queue volume totals.",
         "rationale": "The desired outcome is a coverage decision, so the unanswered question must sit at the top.",
         "traceRefs": [
-          "dp-example-002"
+          "dp-example-002",
+          "mq-001"
         ],
         "basis": "EVIDENCE"
       }

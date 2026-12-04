@@ -92,3 +92,13 @@ D1 (mixed profile: one primary plus bounded constraints) and D2 (direction prese
 - Cost is computed from text at a reference price, not billed cost.
 - Reviewer scores are one blind opinion; ties on OS2-03 and OS2-07 are near.
 - No rendered artifact exists.
+
+## Revision after review (2026-12-04, after owner decisions)
+
+The result above is unchanged and remains the reported experimental result with every limit visible: candidate preferred in 7 of 8 (baseline in OS2-07), one reviewer of unestablished independence, same model family, one pass per arm covering all 8 scenarios, an output-shape asymmetry that favours the record-heavy candidate, about 4x the computed cost, and **6 of 8 active candidate records with no recorded basis for activation** (OS2-01, 02, 03, 04, 05, 08). That last item is a significant defect of the version 2 contract, not a minor note.
+
+Decisions approved by the owner: D1 (one primary profile plus a bounded number of secondary constraints, each with relevance, source and downstream impact) and D2 (direction preservation is independent of activation). Schema v3 implements both and corrects over-activation by requiring a specific, grounded, decision-changing material question for every active record.
+
+What exists now (static evidence only): 48 fixtures including three required D2 cases and 20 new negative fixtures, 12 new routing expectations including negative and boundary cases for unjustified activation and direction independence, and 11 v3 scenarios. `node validate.mjs` passes. Static validation shows the contract rejects the failures it was written for. It does not show that a revised candidate behaves better.
+
+Not yet done: the v3 runs. All 22 v3 arms are NOT_RUN, awaiting fresh separate sessions. The original scores are not reused for the revised candidate and the 7 of 8 result does not support the revised architecture. Recommendation: REVISE, unchanged.

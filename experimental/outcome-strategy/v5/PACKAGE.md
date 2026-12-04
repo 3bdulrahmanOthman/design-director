@@ -12,7 +12,7 @@ Gate: `node experimental/outcome-strategy/v5/validate-v5.mjs` (also run by `vali
 | PROTOCOL.md | Three stages, change provenance, UNKNOWN and readiness rules, measures kept apart, noise floor (Part A exactly twice per arm), freeze rule, run set on disk, stop gates | validator checks required wording, the two-run rule and the layout section is present |
 | CONTRADICTIONS.md | Eleven open items, C1, C2, C6 marked decided | not a rule file |
 | PACKAGE.md | this list | n/a |
-| PRESERVED-HASHES.txt | sha256 of 479 git-tracked files outside v5/, validate.mjs and README.md | persisted: editing one v4 file fails the validator (also one-off) |
+| PRESERVED-HASHES.txt | sha256 of 479 git-tracked files outside v5/, validate.mjs and README.md. Two entries, `results/FINAL-REPORT.md` and `results/README.md`, were each re-baselined once on the owner's authorization (see "Authorized one-time re-baselines" below) | persisted: editing one pinned file fails the validator (also one-off) |
 
 ## Schemas
 | File | Enforces | Proved |
@@ -82,3 +82,14 @@ None of these prove what a session received at runtime.
 2. The worktree check is described everywhere as "tracked files clean" (`git status --untracked-files=no`); untracked files are not checked. It was not extended.
 3. Run count wording is "exactly twice" in PROTOCOL.md, PACKAGE.md, the rubric and `lib/runset.mjs`; the validator now fails if the old "at least" repeat wording appears in PROTOCOL.md or PACKAGE.md.
 4. Mutation report added (above).
+
+## Authorized one-time re-baselines (two hash entries)
+The owner authorized two one-time re-baselines of hash entries in `PRESERVED-HASHES.txt`. Each applies to one entry only.
+1. `results/FINAL-REPORT.md`. The reason: make Evaluation 3 the current and primary report while preserving the historical evaluation records. Its historical sections are preserved as they were, below the new current-status sections.
+2. `results/README.md`. The reason: description consistency. Its row for `FINAL-REPORT.md` said every number in the report is traceable to a scorecard and a run, which is no longer accurate now that the report also states repository and release metadata (the PR #30 merge commit, 1117 payload files, 1118 packaged entries). Only that one table row was reworded. This was not an unintended change.
+- Exactly two hash entries changed. The paths are unchanged.
+- The other 477 pins are byte-for-byte unchanged. The total remains 479 pinned files. No entry was added or removed, and the file was not regenerated.
+- `validate-v5.mjs` was not changed. No check was weakened and no exclusion was added.
+- Both files are protected by their updated hashes. Neither is excluded or unprotected.
+- These are not ongoing exemptions. Any later change to either file, like a change to any other pinned file, fails the preserved-file check unless it is separately authorized and re-baselined.
+- `results/CURRENT-REPORT.md` is not pinned and is now only a pointer to `results/FINAL-REPORT.md`.

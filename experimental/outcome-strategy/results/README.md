@@ -8,7 +8,7 @@ Every directory here declares what kind of evidence it holds. Nothing in this tr
 | `runs/` | Genuine run records, one directory per scenario, one file per arm, each with raw output, hashes, and provenance states. | Yes, to the extent each record is `OBSERVED`. |
 | `scorecards/` | Per-scenario scores, each referencing the two run ids it scored. | Yes, as review output, with the reviewer identity recorded. |
 | `SUMMARY.json` | Recomputed from the scorecards by `validate.mjs`; a mismatch between the file and the recomputation fails validation. | Yes, as a derived artifact. |
-| `FINAL-REPORT.md` | The report. Every number in it is traceable to a scorecard and a run. | It is a summary, not evidence. |
+| `FINAL-REPORT.md` | Primary experiment report: the current Evaluation 3 assessment comes first, followed by the preserved historical evaluations. Experiment figures are traceable to scorecards and run records; repository and release metadata is sourced separately. | It is a summary, not evidence. |
 
 ## Rules
 

@@ -47,8 +47,9 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 | Item | Status |
 |---|---|
-| Latest observed evaluation | Evaluation 3 (schema v4, 12 scenarios). See [results/CURRENT-REPORT.md](results/CURRENT-REPORT.md). |
-| Evaluations 1 and 2 | Earlier, separate, not comparable to Evaluation 3 or to each other. Kept unchanged as history. |
+| Latest observed evaluation | Evaluation 3 (schema v4, 12 scenarios). See [results/FINAL-REPORT.md](results/FINAL-REPORT.md), the primary report. |
+| Evaluations 1 and 2 | Historical and non-comparable: earlier, separate, not comparable to Evaluation 3 or to each other. Preserved as they were in FINAL-REPORT.md. |
+| Recommendation | REVISE, confidence REDUCED. |
 | v5 | The next protocol: design and static validation only. **No v5 session has run and no v5 model output exists.** |
 | Static validation and mutation testing | Show the files and checks agree with each other. They are not evidence that the capability has value. |
 | Rendered artifacts | NOT_RUN |
@@ -66,8 +67,8 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 | Need | File |
 |---|---|
-| Current status and decision (primary entry point): Evaluation 3 first, earlier evaluations separate | [results/CURRENT-REPORT.md](results/CURRENT-REPORT.md) |
-| Preserved historical detail of Evaluations 1 to 3 (unmodified, hash-pinned; its opening and its PR #30 wording are historical) | [results/FINAL-REPORT.md](results/FINAL-REPORT.md) |
+| Primary report: current status and decision with Evaluation 3 first, then the full historical records of Evaluations 1 to 3 (hash-pinned; the PR #30 "Draft" wording inside the historical Evaluation 3 record is historical, PR #30 was merged at `caf37bd`) | [results/FINAL-REPORT.md](results/FINAL-REPORT.md) |
+| Pointer only (compatibility entry, no figures; points to FINAL-REPORT.md) | [results/CURRENT-REPORT.md](results/CURRENT-REPORT.md) |
 | Evaluation plan | [EVALUATION-PLAN.md](EVALUATION-PLAN.md) |
 | Architecture decisions | [ARCHITECTURE-DECISIONS.md](ARCHITECTURE-DECISIONS.md) |
 | v5 package index | [v5/PACKAGE.md](v5/PACKAGE.md) |

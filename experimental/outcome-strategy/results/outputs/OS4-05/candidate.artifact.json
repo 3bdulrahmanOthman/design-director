@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-05",
+  "designProgramId": "dp-05",
+  "domainSelectionId": null,
+  "profile": "PRODUCT_EXPERIENCE",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The two named roles pull the default hierarchy in different directions.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02"
+    ],
+    "materialQuestion": {
+      "id": "mq-05-lead",
+      "question": "Which role should the default screen lead for, requesters who want speed or approvers who want control, when approvals are slow and there is no usage data?",
+      "decisionAtStake": "Hierarchy of the default view and the default of the role switch.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-05-wait",
+      "target": "HIERARCHY",
+      "implication": "Make time-waiting visible on both views, since slow approvals are the only stated problem.",
+      "rationale": "brief-02 says approvals are slow.",
+      "traceRefs": [
+        "mq-05-lead",
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Requester who wants speed.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      {
+        "role": "APPROVER",
+        "description": "Approver who wants control.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    ]
+  },
+  "productExperience": {
+    "userJobRef": "dp-05",
+    "desiredOutcome": {
+      "statement": "Faster approvals without losing approver control.",
+      "status": "INFERRED",
+      "successCriteriaRefs": [
+        "dp-05"
+      ],
+      "evidenceRefs": [
+        "brief-02"
+      ]
+    },
+    "taskSuccess": {
+      "statement": "A requester sees where a request stands; an approver decides without hunting.",
+      "criteria": [
+        "Status and age visible",
+        "Approver can decide in place"
+      ],
+      "recoveryRequirement": "Rejection returns a reason to the requester; the resubmission mechanics are not in the input."
+    },
+    "activation": {
+      "applicable": false,
+      "reason": "Onboarding is not part of the brief."
+    },
+    "ongoingValue": {
+      "applicable": false,
+      "reason": "No evidence that value depends on a return pattern; usage data is absent."
+    },
+    "successSignals": [
+      {
+        "signal": "Time from submission to decision shortens.",
+        "kind": "PROPOSED"
+      }
+    ],
+    "guardrails": [
+      {
+        "guardrail": "Approver control is not weakened for speed.",
+        "reason": "Approvers want control."
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "u-05-role",
+      "statement": "Which role the default view should lead for.",
+      "materiality": "MATERIAL",
+      "question": "Which role should open the dashboard first, or should it follow the user's role?"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "Should the default view lead for requesters, approvers, or follow the signed-in role?",
+      "whyMaterial": "No usage data decides it.",
+      "blockedDecision": "D1 hierarchy"
+    }
+  ]
+}

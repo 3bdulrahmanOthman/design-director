@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-07:CANDIDATE",
+  "scenarioId": "OS4-07",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJDEDJ9JDMFBPNVWY5N5M, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-07.json",
+      "scenarioSha256": "028a53f3c9156c13260df90ef5b40f6f53e6a35c5c707cfc33df07fdeca98a5f",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-07/candidate.raw.json",
+      "sha256": "13eb5d2c6063f777ba1eea43b696c5652b98049890e343b3138b7d07e9d2d214",
+      "transcriptRef": "results/sessions/v4-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c",
+          "84aad9c1f1e435573b25fa845da32e078ea8c47bfa4ef1cc4a9c79ce9bccc586"
+        ],
+        "outputTextSha256": "13eb5d2c6063f777ba1eea43b696c5652b98049890e343b3138b7d07e9d2d214",
+        "inputTokens": 3235,
+        "outputTokens": 656,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.01303,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "brief-01",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Change the footer link color as requested; keep contrast accessible against the footer background.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Fix the one typo; change no other copy.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "QA_CRITERIA",
+      "decision": "Check only the footer link color and the typo; confirm nothing else on the page changed.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS4-07/candidate.artifact.json",
+    "sha256": "9d06e222767ce2e44e06594cd74025c1e443536249ffe2cee9dfce97b6c456e2",
+    "recordId": "os-os4-07"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-12:BASELINE",
+  "scenarioId": "OS4-12",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-12.json",
+      "scenarioSha256": "da8b2f1f6ea7e76f451b94cb316e040fc4f3107990e665e2a7768cd7074726fe",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-12/baseline.raw.json",
+      "sha256": "8ab02896a79c172523242e889a25410b5fdca6e0889b1e43b9b54f0fc05b7233",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "262f0e125b65be62bf30053aab3cdf7f80c178a49414a40f708b89bdbf214eb1"
+        ],
+        "outputTextSha256": "8ab02896a79c172523242e889a25410b5fdca6e0889b1e43b9b54f0fc05b7233",
+        "inputTokens": 782,
+        "outputTokens": 325,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.004814,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-412",
+  "designDecisions": [
+    {
+      "id": "OS4-12-d1",
+      "target": "HIERARCHY",
+      "decision": "Group the 14 existing settings into sections and label each section, using the current labels listed in the brief as the source for each setting's placement.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "No setting is added, removed or renamed beyond the grouping and section labels; the 14 settings and their current labels are authoritative.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Keep the existing desktop app's visual direction; only the section grouping and labels are new visual structure.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-12-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: all 14 settings appear, each in a labeled section, and every setting still behaves as before. The 'sync failed' defect is out of scope for this page: it is a server-side timeout with a server-side fix shipping next week, the settings page does not show or depend on sync status, and no client UI change is made for it.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

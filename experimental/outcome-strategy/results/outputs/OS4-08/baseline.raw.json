@@ -1,0 +1,31 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-08-d1",
+      "target": "JOURNEY",
+      "decision": "Onboarding is a short linear flow ending in a defined completion point, so whether onboarding works can be judged by users reaching that point; the input does not describe setup steps, so none are invented.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-08-d2",
+      "target": "INTERACTION",
+      "decision": "Record step-entry and completion events at each step of the flow (minimal instrumentation), so the team has a success signal despite no installed analytics and no baseline.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-08-d3",
+      "target": "HIERARCHY",
+      "decision": "The flow leads toward the user's first meaningful task in the app; the input does not state what that task is.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-08-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: the flow can be completed end to end, completion is recorded as an event, and per-step drop-off is measurable once instrumentation is in place.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What is the first meaningful action in the field-service app that onboarding should lead to (e.g. creating a first job)? This blocks designing the flow's final step."
+  ]
+}

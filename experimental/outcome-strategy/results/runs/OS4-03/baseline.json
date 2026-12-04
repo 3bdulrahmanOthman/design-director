@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-03:BASELINE",
+  "scenarioId": "OS4-03",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-03.json",
+      "scenarioSha256": "e6b2aa81981b9a24482388ad5fe57af30c236adb995c1559a365df5f617eb591",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-03/baseline.raw.json",
+      "sha256": "6886342e54e9d6a65fcc80dc2ffb1dd418a696496f6b7e2702565ee2cc17af4c",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 2,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "148d397f273b4c21a2cd7ac463267d5b714c7292c7cf86a4b660d7c85cd01d25"
+        ],
+        "outputTextSha256": "6886342e54e9d6a65fcc80dc2ffb1dd418a696496f6b7e2702565ee2cc17af4c",
+        "inputTokens": 631,
+        "outputTokens": 397,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.005232,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-03",
+  "designDecisions": [
+    {
+      "id": "OS4-03-d1",
+      "target": "HIERARCHY",
+      "decision": "Structure the site as an awareness page: what the regional logistics co-operative is, what it does, and who it serves ('businesses that ship goods').",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Content is limited to describing the co-operative and its service; no signup, quote or contact flow is added, since none exists in the project.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Use a neutral, professional visual direction appropriate for a logistics co-operative; the input specifies none.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-03-d4",
+      "target": "NAVIGATION",
+      "decision": "Keep navigation minimal (about, services); no account or conversion areas exist to link to.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d5",
+      "target": "QA_CRITERIA",
+      "decision": "Site passes QA if a visitor from the stated audience can understand what the co-operative is and does, and no unsupported claims or invented actions appear.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

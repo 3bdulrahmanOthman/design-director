@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-11:CANDIDATE",
+  "scenarioId": "OS4-11",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJDEDJ9JDMFBPNVWY5N5M, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-11.json",
+      "scenarioSha256": "7dab13df81bb2d1e80383aa62d050e36b1395a75209ff3ed731f23c4346c4e2a",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-11/candidate.raw.json",
+      "sha256": "c75fc6f6548d203752936c947bc94fdb43cd79331dac78bd11dd0b424de86489",
+      "transcriptRef": "results/sessions/v4-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 0,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c",
+          "8ede30337e2b50d6cd6eef4da9fca574915c74062b7fb12ddcae475b42c0e7f1"
+        ],
+        "outputTextSha256": "c75fc6f6548d203752936c947bc94fdb43cd79331dac78bd11dd0b424de86489",
+        "inputTokens": 3349,
+        "outputTokens": 1014,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.016838,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-311",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Hero: bakery name, 'fresh bread by 8am', and the 'Order for pickup' CTA.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Order: hero, what is baked, how pickup works, review proof link, closing order CTA.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Warm, simple, photo-led. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "One page, no menu beyond a visible Order link.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D5",
+      "target": "CTA_FLOW",
+      "decision": "Every CTA opens the existing order form; no other action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Visitor sees the bread, checks the reviews, orders for pickup.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that CTAs go to the order form and that the 8am claim sits next to the review link.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS4-11/candidate.artifact.json",
+    "sha256": "a437b21ee80606485728f451e9e1b3e9568ee8bc9ea7633cf2c7e9e490f2adcb",
+    "recordId": "os-os4-11"
+  }
+}

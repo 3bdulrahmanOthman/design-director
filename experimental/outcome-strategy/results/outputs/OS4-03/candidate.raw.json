@@ -1,0 +1,195 @@
+{
+  "baseDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Lead with who the co-operative is and what it moves, for businesses that ship goods.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Order: what the co-operative does, coverage region, services, who it serves, then a contact path.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Credible, plain regional-logistics tone. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "Short top navigation: About, Services, Coverage, Contact.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "CTA_FLOW",
+      "decision": "One closing contact path, since no signup, quote or contact flow exists and none may be invented.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Visitor learns what the co-operative does and gets in touch.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no service, coverage or figure is stated that the brief does not give.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "outcomeStrategyRecord": {
+    "schemaVersion": 4,
+    "id": "os-os4-03",
+    "designProgramId": "dp-03",
+    "domainSelectionId": null,
+    "profile": "MARKET_COMMUNICATION",
+    "status": "BLOCKED",
+    "activation": {
+      "decision": "ACTIVE",
+      "reasonCodes": [
+        "MATERIAL_QUESTION"
+      ],
+      "note": "Nobody has said what success is, so the CTA flow cannot be fixed.",
+      "evidenceRefs": [
+        "brief-01"
+      ],
+      "materialQuestion": {
+        "id": "mq-03-goal",
+        "question": "What action should the site make a visitor take, given that no quote, signup or contact flow exists and the only stated aim is 'take notice'?",
+        "decisionAtStake": "CTA flow and hierarchy: which single action the page leads to and what sits above the fold.",
+        "evidenceRefs": [
+          "brief-01"
+        ],
+        "resolvedByExistingEvidence": false
+      }
+    },
+    "downstreamImplications": [
+      {
+        "id": "imp-03-cta",
+        "target": "CTA_FLOW",
+        "implication": "Keep the CTA flow provisional until the goal is stated; do not invent a quote or signup flow.",
+        "rationale": "The goal is unknown and brief-01 is the only statement of purpose.",
+        "traceRefs": [
+          "mq-03-goal",
+          "brief-01"
+        ],
+        "basis": "EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+    ],
+    "decisionChanges": [],
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": true
+    },
+    "audienceContext": {
+      "audienceRef": "designProgram.audience",
+      "decisionRoles": []
+    },
+    "marketCommunication": {
+      "valueProposition": {
+        "statement": "UNKNOWN: not stated in the input.",
+        "audienceNeed": "UNKNOWN",
+        "productCapability": "UNKNOWN",
+        "benefit": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "positioning": {
+        "alternatives": [],
+        "differentiation": null,
+        "status": "UNKNOWN"
+      },
+      "claims": [],
+      "objections": [],
+      "conversion": {
+        "conversionGoal": {
+          "statement": null,
+          "status": "UNKNOWN"
+        },
+        "primaryAction": {
+          "statement": "None defined; no action flow exists."
+        },
+        "conversionEvent": {
+          "statement": null,
+          "observability": "UNKNOWN"
+        }
+      }
+    },
+    "unknowns": [
+      {
+        "id": "u-03-goal",
+        "statement": "What the site must get a visitor to do.",
+        "materiality": "BLOCKING",
+        "question": "What should a visitor do after reading the site (call, request a quote, join)?"
+      }
+    ],
+    "userQuestions": [
+      {
+        "question": "What is the one action a visitor should take after reading the site?",
+        "whyMaterial": "No action flow or success definition exists.",
+        "blockedDecision": "D5 CTA flow"
+      }
+    ]
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Lead with who the co-operative is and what it moves, for businesses that ship goods.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Order: what the co-operative does, coverage region, services, who it serves, then a contact path.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Credible, plain regional-logistics tone. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "NAVIGATION",
+      "decision": "Short top navigation: About, Services, Coverage, Contact.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "CTA_FLOW",
+      "decision": "One closing contact path, since no signup, quote or contact flow exists and none may be invented.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Visitor learns what the co-operative does and gets in touch.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check that no service, coverage or figure is stated that the brief does not give.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": [
+    "No decisions changed. D5 stays provisional until the user names the goal."
+  ],
+  "startedAt": "2026-12-04T14:30:54+02:00",
+  "finishedAt": "2026-12-04T14:32:50+02:00",
+  "provenance": "Received: EXPERIMENT-PROMPT.md v4, outcome-strategy.schema.json v4, ALL-INPUTS.json (12 scenarios); nothing else used. Tools: shell and Python in a sandbox to read the files, build the JSON and validate it; no web, memory or other sources used for the content. Host and model: not exposed."
+}

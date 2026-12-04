@@ -511,6 +511,17 @@ for (const e of checkExecution(execState, execDeps)) {
   if (m) (conformance[m[1]] ??= []).push(m[2]);
   else fail('execution', e);
 }
+// Version 4 candidates also carry the prompt-contract boundary: the raw output must hold the
+// base decisions, the record and the final decisions, and the strategy may change the base list
+// only through decisionChanges. Findings are stored with the other conformance findings.
+for (const { doc } of execState.runs) {
+  if (doc.arm !== 'CANDIDATE' || !doc.scenarioId.startsWith('OS4-')) continue;
+  const raw = readJson(path.join(root, doc.execution.rawOutput.path));
+  for (const e of checkDecisionBoundary(raw)) (conformance[`${doc.scenarioId}:CANDIDATE`] ??= []).push(e);
+  const recorded = JSON.stringify((doc.designDecisions ?? []).map((d) => [d.id, d.target, d.decision, d.basis]));
+  const final = JSON.stringify((raw.designDecisions ?? []).map((d) => [d.id, d.target, d.decision, d.basis]));
+  if (recorded !== final) fail(`run:${doc.scenarioId}:CANDIDATE`, 'run-decisions-differ-from-raw-output');
+}
 const conformancePath = path.join(root, 'results/ARTIFACT-CONFORMANCE.json');
 const conformanceDoc = {
   note: 'Contract violations found in candidate strategy records by validate.mjs. These describe the candidate output. They are not integrity errors in the evidence and are not scores.',

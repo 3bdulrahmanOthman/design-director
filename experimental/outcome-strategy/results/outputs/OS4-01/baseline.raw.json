@@ -1,0 +1,49 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-01-d1",
+      "target": "HIERARCHY",
+      "decision": "Lead the page with the stated promise 'your whole team scheduled in one view' as the primary headline; supporting sections explain signup and calendar import.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d2",
+      "target": "CTA_FLOW",
+      "decision": "Single primary CTA: start the free 14-day trial (signup), since signup creates the workspace; state the trial length next to the CTA.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d3",
+      "target": "JOURNEY",
+      "decision": "Present the journey as: sign up (workspace created) -> import an existing calendar -> team members connect calendars -> one-view team schedule, matching the described first meaningful moment.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d4",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Qualify the one-view promise: it is supported only once every member connects a calendar, and copy must not present the view as available without that condition.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d5",
+      "target": "CONTENT_PRIORITY",
+      "decision": "State that calendar import supports two providers; do not name or imply specific providers since the input does not name them.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d6",
+      "target": "NAVIGATION",
+      "decision": "Single landing page with minimal navigation: promise, how it works (signup then import), and the trial CTA.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-01-d7",
+      "target": "QA_CRITERIA",
+      "decision": "Page passes QA only if: the CTA starts signup, the 14-day trial is stated accurately, provider support is stated as two providers without invented names, and the one-view claim carries its all-members-connected condition.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "Which two calendar providers does import support? This blocks naming them accurately in the copy; the page is designed to state 'two providers' until answered."
+  ]
+}

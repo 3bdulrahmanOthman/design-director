@@ -1,0 +1,38 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-03-d1",
+      "target": "HIERARCHY",
+      "decision": "Structure the site as an awareness page: what the regional logistics co-operative is, what it does, and who it serves ('businesses that ship goods').",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Content is limited to describing the co-operative and its service; no signup, quote or contact flow is added, since none exists in the project.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d3",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Use a neutral, professional visual direction appropriate for a logistics co-operative; the input specifies none.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-03-d4",
+      "target": "NAVIGATION",
+      "decision": "Keep navigation minimal (about, services); no account or conversion areas exist to link to.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-03-d5",
+      "target": "QA_CRITERIA",
+      "decision": "Site passes QA if a visitor from the stated audience can understand what the co-operative is and does, and no unsupported claims or invented actions appear.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What should a visitor do after taking notice (a contact method, quote request, or signup)? This blocks any CTA_FLOW decision.",
+    "What does success look like for this site? Nobody on the project has said, and it blocks a measurable success criterion."
+  ]
+}

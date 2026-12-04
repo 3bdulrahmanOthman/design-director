@@ -23,6 +23,9 @@
     ],
     "OS3-02:CANDIDATE": [
       "evidence:valueProposition-without-refs"
+    ],
+    "OS4-01:CANDIDATE": [
+      "roles:0:role-without-evidence"
     ]
   }
 }

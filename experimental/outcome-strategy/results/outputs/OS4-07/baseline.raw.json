@@ -1,0 +1,26 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-07-d1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Change the footer link color as the single visual edit; no other visual change.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-07-d2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Fix the one typo as the single copy edit; no other copy change.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-07-d3",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if exactly two changes are present - the footer link color and the typo fix - and a diff of the page shows nothing else changed.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What target color should the footer links change to? The input does not name a color, and it blocks the edit.",
+    "Which typo, and where on the page? The input does not identify it, and it blocks the edit."
+  ]
+}

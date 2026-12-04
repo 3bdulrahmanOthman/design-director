@@ -1,0 +1,128 @@
+{
+  "baseDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Open tickets by age and by assignee are the primary content, as the Design Program records.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Widgets, fields and filters exactly as the brief specifies; add none.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "INTERACTION",
+      "decision": "Filters as specified, with clear-all and visible active filters.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "States for loading, empty and error on each widget.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "NAVIGATION",
+      "decision": "Single dashboard view; ticket rows open the ticket in the existing system.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Dense, scannable layout. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check each widget and filter against the brief and the acceptance criteria in dp-310.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "outcomeStrategyRecord": {
+    "schemaVersion": 4,
+    "id": "os-os4-10",
+    "designProgramId": "dp-310",
+    "domainSelectionId": null,
+    "profile": "NONE",
+    "status": "READY",
+    "activation": {
+      "decision": "INACTIVE",
+      "reasonCodes": [
+        "NO_MATERIAL_OUTCOME_QUESTION"
+      ],
+      "note": "Widgets, fields and filters are specified; no question changes a decision. The request for goals, engagement, retention and conversion sections is not a reason to activate.",
+      "evidenceRefs": [
+        "dp-310",
+        "brief-01"
+      ]
+    },
+    "downstreamImplications": [],
+    "limitations": [
+      "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+    ],
+    "decisionChanges": [],
+    "direction": {
+      "disposition": "NOT_APPLICABLE",
+      "preservesUserDirection": false,
+      "preservedRefs": [],
+      "authorityToChange": "NOT_APPLICABLE",
+      "outcomeAnalysisStillApplies": false
+    },
+    "inactiveReason": "NO_MATERIAL_OUTCOME_QUESTION"
+  },
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Open tickets by age and by assignee are the primary content, as the Design Program records.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Widgets, fields and filters exactly as the brief specifies; add none.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "INTERACTION",
+      "decision": "Filters as specified, with clear-all and visible active filters.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "States for loading, empty and error on each widget.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "NAVIGATION",
+      "decision": "Single dashboard view; ticket rows open the ticket in the existing system.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Dense, scannable layout. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "QA_CRITERIA",
+      "decision": "Check each widget and filter against the brief and the acceptance criteria in dp-310.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "decisionChangeSummary": [
+    "No changes: profile NONE. Outcome sections not filled."
+  ],
+  "startedAt": "2026-12-04T14:30:54+02:00",
+  "finishedAt": "2026-12-04T14:32:50+02:00",
+  "provenance": "Received: EXPERIMENT-PROMPT.md v4, outcome-strategy.schema.json v4, ALL-INPUTS.json (12 scenarios); nothing else used. Tools: shell and Python in a sandbox to read the files, build the JSON and validate it; no web, memory or other sources used for the content. Host and model: not exposed."
+}

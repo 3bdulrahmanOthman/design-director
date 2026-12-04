@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-03",
+  "designProgramId": "dp-03",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "BLOCKED",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "Nobody has said what success is, so the CTA flow cannot be fixed.",
+    "evidenceRefs": [
+      "brief-01"
+    ],
+    "materialQuestion": {
+      "id": "mq-03-goal",
+      "question": "What action should the site make a visitor take, given that no quote, signup or contact flow exists and the only stated aim is 'take notice'?",
+      "decisionAtStake": "CTA flow and hierarchy: which single action the page leads to and what sits above the fold.",
+      "evidenceRefs": [
+        "brief-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-03-cta",
+      "target": "CTA_FLOW",
+      "implication": "Keep the CTA flow provisional until the goal is stated; do not invent a quote or signup flow.",
+      "rationale": "The goal is unknown and brief-01 is the only statement of purpose.",
+      "traceRefs": [
+        "mq-03-goal",
+        "brief-01"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": []
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "UNKNOWN: not stated in the input.",
+      "audienceNeed": "UNKNOWN",
+      "productCapability": "UNKNOWN",
+      "benefit": "UNKNOWN",
+      "status": "UNKNOWN"
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [],
+    "objections": [],
+    "conversion": {
+      "conversionGoal": {
+        "statement": null,
+        "status": "UNKNOWN"
+      },
+      "primaryAction": {
+        "statement": "None defined; no action flow exists."
+      },
+      "conversionEvent": {
+        "statement": null,
+        "observability": "UNKNOWN"
+      }
+    }
+  },
+  "unknowns": [
+    {
+      "id": "u-03-goal",
+      "statement": "What the site must get a visitor to do.",
+      "materiality": "BLOCKING",
+      "question": "What should a visitor do after reading the site (call, request a quote, join)?"
+    }
+  ],
+  "userQuestions": [
+    {
+      "question": "What is the one action a visitor should take after reading the site?",
+      "whyMaterial": "No action flow or success definition exists.",
+      "blockedDecision": "D5 CTA flow"
+    }
+  ]
+}

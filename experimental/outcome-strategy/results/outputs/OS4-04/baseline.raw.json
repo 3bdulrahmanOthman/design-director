@@ -1,0 +1,55 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-04-d1",
+      "target": "JOURNEY",
+      "decision": "Linear single-session flow: paste invoice -> review parsed data -> correct if needed -> convert -> download the tax-ready PDF. No account, login or history screens.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d2",
+      "target": "INTERACTION",
+      "decision": "Start screen is a paste input for the invoice with the convert action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d3",
+      "target": "INTERACTION",
+      "decision": "A review step before conversion shows the parsed invoice data as editable fields, so wrong or incomplete data can be corrected before the PDF is produced; this defines where correction happens, which the brief leaves undefined.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d4",
+      "target": "INTERACTION",
+      "decision": "Conversion failure is a designed state: the failure is shown plainly and the person returns to the paste/review step with their entered data preserved, so they can correct and retry. Conversion can fail, so recovery is part of the task.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d5",
+      "target": "JOURNEY",
+      "decision": "Success state is the download of the tax-ready PDF; after download the task is complete and nothing is retained, consistent with no account and no history.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d6",
+      "target": "CTA_FLOW",
+      "decision": "One primary action per step: paste, then review/continue, then convert, then download.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d7",
+      "target": "NAVIGATION",
+      "decision": "No navigation chrome beyond the linear flow's back/next; there are no other areas of the product.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d8",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: valid pasted input yields a downloadable tax-ready PDF; wrong or incomplete data can be corrected at the review step; a conversion failure is surfaced with a working retry path that preserves entered data; and no data persists after the session ends.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": [
+    "What makes the PDF 'tax-ready' (required fields and validations)? This blocks field-level QA beyond 'a correct PDF is produced'."
+  ]
+}

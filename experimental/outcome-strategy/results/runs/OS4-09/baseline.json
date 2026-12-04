@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-09:BASELINE",
+  "scenarioId": "OS4-09",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-09.json",
+      "scenarioSha256": "7e56e0b7295008097dfe8b95693e430c91b9f35f710097c6fdf6637af0199cf3",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-09/baseline.raw.json",
+      "sha256": "19efa65fdabeac10cb103df6515c5d2bffd28a1e5cab52cdf27614536706ce5f",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "050b837ea66f91f459a1c3795ed85102719fb16dc6264b8d80a2e2e5cd9ec499"
+        ],
+        "outputTextSha256": "19efa65fdabeac10cb103df6515c5d2bffd28a1e5cab52cdf27614536706ce5f",
+        "inputTokens": 718,
+        "outputTokens": 467,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.006106,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-309",
+  "designDecisions": [
+    {
+      "id": "OS4-09-d1",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Apply the approved design system unchanged; no visual direction work.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d2",
+      "target": "JOURNEY",
+      "decision": "Refund request flow: choose the expense -> upload the receipt -> review the request -> submit -> confirmation and status.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d3",
+      "target": "INTERACTION",
+      "decision": "Receipt upload is required and validated before submit; a refund needs a receipt upload.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d4",
+      "target": "INTERACTION",
+      "decision": "After submit, show a confirmation that the request was received plus a status view for the request, including the rejected outcome, so a rejected receipt is no longer unconfirmed; the current flow ends with no status and that gap is part of the task.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d5",
+      "target": "CTA_FLOW",
+      "decision": "One primary action per step: upload, review, submit; after submit the primary action is to view the request status.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-09-d6",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: a request cannot submit without a receipt; submit produces a visible confirmation; the request's status is viewable afterward; a rejection is surfaced as a distinct state; and everything renders within the approved design system.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

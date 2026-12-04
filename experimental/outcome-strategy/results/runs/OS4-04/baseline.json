@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-04:BASELINE",
+  "scenarioId": "OS4-04",
+  "arm": "BASELINE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJCDPM9X17VZ8413Q976A, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-04.json",
+      "scenarioSha256": "d2c299910c6f4e4426796fa485e6674c9073e50bf0f178e3b09ecbb288232b0b",
+      "promptRef": "prompts/BASELINE-INSTRUCTIONS-V4.md",
+      "promptSha256": "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-04/baseline.raw.json",
+      "sha256": "85b1ebb43ae8a338345d86ad458b94abc5b22d66bcfd9f7cb610bece2dac3570",
+      "transcriptRef": "results/sessions/v4-baseline-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 0
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "9b39e5ab8c23fe6239656c7aeb8862e34334a553f8e5b4bbc4b523b6e0c0ee56",
+          "03557c36844b9212a8b8714b65ca7d6ae180443df84fdaef9ee838725dc3f099"
+        ],
+        "outputTextSha256": "85b1ebb43ae8a338345d86ad458b94abc5b22d66bcfd9f7cb610bece2dac3570",
+        "inputTokens": 836,
+        "outputTokens": 618,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.007852,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-04",
+  "designDecisions": [
+    {
+      "id": "OS4-04-d1",
+      "target": "JOURNEY",
+      "decision": "Linear single-session flow: paste invoice -> review parsed data -> correct if needed -> convert -> download the tax-ready PDF. No account, login or history screens.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d2",
+      "target": "INTERACTION",
+      "decision": "Start screen is a paste input for the invoice with the convert action.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d3",
+      "target": "INTERACTION",
+      "decision": "A review step before conversion shows the parsed invoice data as editable fields, so wrong or incomplete data can be corrected before the PDF is produced; this defines where correction happens, which the brief leaves undefined.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d4",
+      "target": "INTERACTION",
+      "decision": "Conversion failure is a designed state: the failure is shown plainly and the person returns to the paste/review step with their entered data preserved, so they can correct and retry. Conversion can fail, so recovery is part of the task.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d5",
+      "target": "JOURNEY",
+      "decision": "Success state is the download of the tax-ready PDF; after download the task is complete and nothing is retained, consistent with no account and no history.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d6",
+      "target": "CTA_FLOW",
+      "decision": "One primary action per step: paste, then review/continue, then convert, then download.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d7",
+      "target": "NAVIGATION",
+      "decision": "No navigation chrome beyond the linear flow's back/next; there are no other areas of the product.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-04-d8",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: valid pasted input yields a downloadable tax-ready PDF; wrong or incomplete data can be corrected at the review step; a conversion failure is surfaced with a working retry path that preserves entered data; and no data persists after the session ends.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ]
+}

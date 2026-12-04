@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 4,
+  "id": "os-os4-01",
+  "designProgramId": "dp-01",
+  "domainSelectionId": null,
+  "profile": "MARKET_COMMUNICATION",
+  "status": "DRAFT",
+  "activation": {
+    "decision": "ACTIVE",
+    "reasonCodes": [
+      "MATERIAL_QUESTION"
+    ],
+    "note": "The promise outruns its stated condition, which changes hero copy and flow decisions.",
+    "evidenceRefs": [
+      "brief-01",
+      "brief-02",
+      "claim-01"
+    ],
+    "materialQuestion": {
+      "id": "mq-01-promise",
+      "question": "Can the hero promise 'your whole team scheduled in one view' be shown as an unconditional signup outcome, when the one-view schedule needs every member to connect a calendar and import supports only two providers?",
+      "decisionAtStake": "Hero promise wording, how-it-works step order, and whether the CTA flow tells the signer that teammates must connect too.",
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02",
+        "claim-01"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "downstreamImplications": [
+    {
+      "id": "imp-01-qualify",
+      "target": "CONTENT_PRIORITY",
+      "implication": "State the condition (every member connects a calendar) in the how-it-works step, not only in fine print.",
+      "rationale": "claim-01 is supported only after all members connect.",
+      "traceRefs": [
+        "mq-01-promise",
+        "claim-01",
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    },
+    {
+      "id": "imp-01-invite",
+      "target": "CTA_FLOW",
+      "implication": "After the first import, route the signer to invite teammates to connect, since the team view depends on it.",
+      "rationale": "The first meaningful moment is the signer's own import, but the promise needs all members.",
+      "traceRefs": [
+        "mq-01-promise",
+        "brief-01",
+        "claim-01"
+      ],
+      "basis": "INFERENCE"
+    },
+    {
+      "id": "imp-01-providers",
+      "target": "INTERACTION",
+      "implication": "Disclose the two supported providers before signup.",
+      "rationale": "Import supports two providers only, so a visitor on another provider would hit a dead end after signing up.",
+      "traceRefs": [
+        "mq-01-promise",
+        "brief-02"
+      ],
+      "basis": "EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "Experimental record, manual invocation only. Built only from the supplied brief, project truth and evidence index; no research was done."
+  ],
+  "decisionChanges": [
+    {
+      "decisionId": "D6",
+      "action": "MODIFY",
+      "reason": "Add the invite-teammates step, because the one-view promise holds only after all members connect.",
+      "ref": "imp-01-invite"
+    },
+    {
+      "decisionId": "D9",
+      "action": "ADD",
+      "reason": "New CONTENT_PRIORITY decision: hero or how-it-works copy states that the team view needs every member to connect a calendar.",
+      "ref": "imp-01-qualify"
+    },
+    {
+      "decisionId": "D7",
+      "action": "MODIFY",
+      "reason": "Provider disclosure is placed before signup, not only in the how-it-works step.",
+      "ref": "imp-01-providers"
+    }
+  ],
+  "direction": {
+    "disposition": "NOT_APPLICABLE",
+    "preservesUserDirection": false,
+    "preservedRefs": [],
+    "authorityToChange": "NOT_APPLICABLE",
+    "outcomeAnalysisStillApplies": true
+  },
+  "audienceContext": {
+    "audienceRef": "designProgram.audience",
+    "decisionRoles": [
+      {
+        "role": "END_USER",
+        "description": "Team member who connects a calendar."
+      },
+      {
+        "role": "BUYER",
+        "description": "Person who signs up and creates the workspace.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      }
+    ]
+  },
+  "marketCommunication": {
+    "valueProposition": {
+      "statement": "Team scheduling in one view, once members connect calendars.",
+      "audienceNeed": "See the whole team's schedule in one place.",
+      "productCapability": "Shared team schedule built from imported calendars.",
+      "benefit": "One view instead of checking each calendar.",
+      "status": "EVIDENCED",
+      "claimRefs": [
+        "claim-01"
+      ],
+      "evidenceRefs": [
+        "brief-01",
+        "brief-02"
+      ]
+    },
+    "positioning": {
+      "alternatives": [],
+      "differentiation": null,
+      "status": "UNKNOWN"
+    },
+    "claims": [
+      {
+        "claimRef": "claim-01",
+        "proofStatus": "PARTIAL",
+        "proofRefs": [
+          "brief-01"
+        ],
+        "analysis": "Holds only when all members have connected a calendar; the page must carry that condition."
+      }
+    ],
+    "objections": [
+      {
+        "objection": "My team uses a calendar provider that is not supported.",
+        "trustRequirement": "Name the two supported providers before signup.",
+        "evidenceRefs": [
+          "brief-02"
+        ]
+      }
+    ],
+    "conversion": {
+      "conversionGoal": {
+        "statement": "A signed-up workspace that imports a calendar.",
+        "status": "EVIDENCED",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "primaryAction": {
+        "statement": "Start free signup.",
+        "evidenceRefs": [
+          "brief-01"
+        ]
+      },
+      "conversionEvent": {
+        "statement": null,
+        "observability": "UNKNOWN"
+      }
+    }
+  },
+  "unknowns": [
+    {
+      "id": "u-01-team",
+      "statement": "Whether teammates are expected to connect during the same visit or later.",
+      "materiality": "MINOR"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS4-05:CANDIDATE",
+  "scenarioId": "OS4-05",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "OBSERVED",
+  "reason": "One scenario slice of a single separate-session pass over all twelve v4 scenarios; the session is the unit of execution and the slice is unedited.",
+  "execution": {
+    "executedAt": "2026-12-04T14:30:50+02:00",
+    "isolation": "INDEPENDENT_SESSION",
+    "agentHost": "Separate task-agent session agent-01M90GJDEDJ9JDMFBPNVWY5N5M, spawned by the coordinating agent with attachments only and no repository access. Host as reported by the session: Linux x86_64 sandbox; model and provider not exposed.",
+    "model": {
+      "status": "NOT_AVAILABLE",
+      "value": null,
+      "settings": "Not exposed by the host; defaults. Same model family as the other arm and the reviewer is a setup fact stated by the coordinator, not an observed model identity."
+    },
+    "contextBudget": "Not exposed by the host.",
+    "toolPermissions": [
+      "bash (date, cat, local scripting) with no repository, network, or other material"
+    ],
+    "repository": {
+      "commit": "befee5f",
+      "branch": "experiment/outcome-strategy"
+    },
+    "inputs": {
+      "scenarioRef": "evals/scenarios/OS4-05.json",
+      "scenarioSha256": "b9c9361dfe6e9636bbb5e37ea8e328d171700728c544dd59a7caa0c8f36affe3",
+      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptSha256": "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c"
+    },
+    "rawOutput": {
+      "path": "results/outputs/OS4-05/candidate.raw.json",
+      "sha256": "1968223f7935394e0b79e933d28e27e68877ad6b0433e55ac9cea7ee6f3c3c14",
+      "transcriptRef": "results/sessions/v4-candidate-session.json"
+    },
+    "observations": {
+      "measurementStatus": "NOT_AVAILABLE",
+      "toolCalls": null,
+      "researchActions": null,
+      "userQuestions": 1,
+      "humanInterventions": 0,
+      "artifactsWritten": 1
+    },
+    "limitations": [
+      "The session handled all twelve scenarios in one pass, so scenarios within an arm are not isolated from each other.",
+      "The arm saw ALL-INPUTS.json, which is derived from the scenario file without its expected-profile and documentation fields; scenarioSha256 hashes the full scenario file.",
+      "Tool-call and research counts are not exposed by the host.",
+      "Latency is recorded at session level in results/sessions/SESSIONS-v4.json, not per scenario."
+    ],
+    "measurement": {
+      "hostReported": {
+        "status": "NOT_AVAILABLE",
+        "reason": "The host does not expose token or billing usage for this run."
+      },
+      "computed": {
+        "status": "COMPUTED_FROM_TEXT",
+        "notBillingTelemetry": true,
+        "counting": {
+          "method": "chars-div-4",
+          "version": "1",
+          "approximate": true,
+          "description": "ceil(Unicode characters / 4) over the text. A rule of thumb, not the model tokenizer; counts can differ from host billing."
+        },
+        "inputTextSha256": [
+          "0f342009e55e1b5d95f9ccb40be8851a24e243b22ad4dfe9415a939c172c203c",
+          "269e706a5bb11d9b3aa51ccc346d0b478260189fbcea7d154965716821cf0814"
+        ],
+        "outputTextSha256": "1968223f7935394e0b79e933d28e27e68877ad6b0433e55ac9cea7ee6f3c3c14",
+        "inputTokens": 3294,
+        "outputTokens": 1957,
+        "cost": {
+          "currency": "USD",
+          "amount": 0.026158,
+          "referencePrice": {
+            "label": "Claude Sonnet 5.5 published API price, reference only (model identity unknown)",
+            "inputPerMTok": 2,
+            "outputPerMTok": 10,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "retrievedAt": "2026-12-04",
+            "applicability": "REFERENCE_PRICE_MODEL_IDENTITY_UNKNOWN"
+          }
+        }
+      },
+      "latency": {
+        "status": "NOT_AVAILABLE",
+        "startedAt": null,
+        "endedAt": null,
+        "seconds": null,
+        "scope": "no timestamps captured around the run"
+      }
+    }
+  },
+  "designProgramId": "dp-05",
+  "designDecisions": [
+    {
+      "id": "D1",
+      "target": "HIERARCHY",
+      "decision": "Open on a request list with status and age, with summary counts above it, for both roles.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D2",
+      "target": "CONTENT_PRIORITY",
+      "decision": "Per request: item, amount, requester, current approver, status, time waiting. Slow approvals surface as waiting time.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "D3",
+      "target": "NAVIGATION",
+      "decision": "Role switch between My requests and Awaiting my approval; default view follows the signed-in user's role.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D4",
+      "target": "INTERACTION",
+      "decision": "Requester: create, track, nudge. Approver: review detail and approve or reject in place with a reason on reject.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D5",
+      "target": "INTERACTION",
+      "decision": "States: empty, loading, error, and request details that are incomplete.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D6",
+      "target": "JOURNEY",
+      "decision": "Requester submits and tracks; approver reviews the queue oldest first.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D7",
+      "target": "VISUAL_DIRECTION",
+      "decision": "Dense, scannable table with clear status. No direction supplied.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "D8",
+      "target": "QA_CRITERIA",
+      "decision": "Check both roles reach their main task in few steps and that waiting time is visible.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "limitations": [
+    "Single pass over twelve scenarios in one session; same model family as the other arm."
+  ],
+  "strategyArtifact": {
+    "path": "results/outputs/OS4-05/candidate.artifact.json",
+    "sha256": "534ab19edc14711e0d9d682a96a6fb9721266f580a23b53a4ade7fad49ec6e1f",
+    "recordId": "os-os4-05"
+  }
+}

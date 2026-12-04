@@ -1,0 +1,29 @@
+{
+  "designDecisions": [
+    {
+      "id": "OS4-06-d1",
+      "target": "HIERARCHY",
+      "decision": "Notification preferences screen organized by notification category, per the job recorded in the Design Program.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-06-d2",
+      "target": "INTERACTION",
+      "decision": "Each notification type has a toggle; the user's current preference state is shown accurately on load.",
+      "basis": "PROJECT_CONTEXT"
+    },
+    {
+      "id": "OS4-06-d3",
+      "target": "INTERACTION",
+      "decision": "Changes apply immediately with a visible confirmation; the input does not specify a save model.",
+      "basis": "ASSUMPTION"
+    },
+    {
+      "id": "OS4-06-d4",
+      "target": "QA_CRITERIA",
+      "decision": "Passes QA only if: every preference can be changed, every change persists, and the displayed state matches the stored state on reload; the success criteria recorded in the Design Program remain the acceptance bar.",
+      "basis": "PROJECT_CONTEXT"
+    }
+  ],
+  "questions": []
+}

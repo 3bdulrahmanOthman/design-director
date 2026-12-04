@@ -68,3 +68,28 @@ Do not assume these changes require a new capability registry entry. Prefer an o
 - No mandatory VEB for simple tasks.
 - No VEB-as-Storybook conflation.
 - No new universal score or separate Judge unless evaluation shows the existing review contracts cannot express a necessary decision.
+
+## Verification against main a26c20e (VEP-1, phase A)
+
+Checked against the actual schemas, validators, registries and guidance on main at a26c20e, not against file descriptions. The experiment branch has the same merge base as main and carries no change outside this directory.
+
+Confirmed:
+- `creative/section-contract.md` is guidance only (13 lines). No schema models a page section except IA nodes, `visual-comp` (page-level strings), `whole-page-review` (a scale enum) and `model-handoff`. A section-level record does not exist today.
+- `asset-plan` assets carry stable `id`, `role`, `importance`, `finalEligibility` and have no section field. A one-way reference from a section to asset ids needs no change to the asset plan.
+- `design-system` already has `componentContracts` and `patternContracts`. The component and pattern layer exists after direction convergence, so a VEB must not model a second one.
+- `interaction-contract` already references motion through `motionRefs[].motionRef`. This is the precedent for reference-by-id.
+- `generation-result.lineage` has `baseArtifactId` and a `relation` enum (`base | variant | edit | composition | retrieval | degraded-specification`). It covers variant lineage for board artifacts.
+- `design-package.artifacts[]` is a free-typed list (`id`, `type`, `status`, `evidenceRefs`, `provider`, `version`, `path`). A retained board or plan can be listed there with no schema change.
+- `design-package.conceptBinding.distinctiveMoves[]` is the existing traceability precedent: move, rendered artifact id, render attestation id, judge ref, disposition `ABSORBED | DECLINED | DEFERRED | REPLACED_BY_GATE`. It works at concept level only.
+
+Corrections to the map above:
+1. **Motion has no id.** `schemas/motion.schema.json` has no `id` property and rejects additional properties, so a motion record cannot be referenced by id today. The "reference motion records by ID" rule is not satisfiable without either adding an id to the motion contract or referencing a motion family by name through an interaction contract or CDIR `motion`. This is a contract change and needs a maintainer decision before CP6-style binding.
+2. **Generation Brief intake is closed.** `generation-request.inputRefs` is an object with a fixed key set and `additionalProperties: false`. A plan reference cannot ride in `inputRefs` without a schema change. `cdir.references` carries only `id`, `role`, `principle`. `cdir.composition.majorZones` is a list of strings, so section-level detail would be lossy there.
+3. **North-Star composition is page-level.** `visual-comp.focalHierarchy` and `sectionTransitions` are single strings, with no per-section record and no section ids.
+4. **Whole-page review has one status per scale.** `scales[]` records `COMPONENT`, `SECTION` and `WHOLE_PAGE` once each, with no section id, so it cannot say which section failed. Its subject is limited to `VISUAL_COMP | RENDERED_ARTIFACT | DESIGN_ARTIFACT`. Section-level findings would need either per-section scale entries or a reference to a section record.
+5. **Handoff acceptance is free text.** `handoff-record.acceptanceCriteria` and `design-package.handoff.acceptanceCriteria` are string lists. Nothing ties a criterion to a section, so the issue's "material section requirements map to implementation acceptance" cannot be checked today.
+6. **Workbench identifiers are partial.** `capabilities/visual-workbench.md` expects workspace, artifact, version or branch ids and a preview. `generation-result` carries `artifact.{artifactId,locator,preview}`, `lineage`, and `provenance.providerEvidenceRef`. There is no named workspace or branch id field. Whether `providerEvidenceRef` is enough for board lineage is not decided here.
+7. **Visual inspection is unit-addressable.** `visual-inspection-session.units[]` has `id`, `locator`, `purpose`, `status`. A section or styleframe can be an inspection unit without a new schema.
+8. **No release or runtime path touches `.github/`.** `build-release-manifest.mjs` and `validate-cp12-release.mjs` skip `.github/` in both the git and walk paths, so these proposal documents stay out of the payload.
+
+Open items this audit did not close: whether `providerEvidenceRef` can carry board lineage (decision 6 in RFC.md), and whether the motion id gap should be closed in the motion contract (decision 5 in RFC.md).

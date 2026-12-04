@@ -12,7 +12,7 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 - Impact: v5 sessions could not be recorded by the current tooling.
 - Resolution needed before any session: add a v5 run record and ingest under `v5/`, validated by `validate-v5.mjs`. Not built.
 
-## C2. v4 documents describe v4 only, and are pinned
+## C2. v4 documents describe v4 only, and are pinned (decided: v5 stays in v5/, README pointer only)
 - Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.
 - Conflict: v5 preserves every file outside `v5/`, `validate.mjs` and `README.md` by hash (479 files). So v5 cannot add a section to those documents without breaking its own preservation check. The v5 plan lives in `v5/PROTOCOL.md` and the README points to it.
 - Decision for the owner: keep v5 documents inside `v5/` (current), or allow a scoped unpin of the v4 plan documents.
@@ -31,9 +31,9 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 - Where: `v5/prompts/PASS-A-BASE-DESIGN.prompt.txt`.
 - Both arms use this one file, so the prompts are identical by construction, and the validator checks the prompt has no strategy wording. What no file can prove is what a session actually received. Session provenance records the files sent and their hashes, taken from the session's own report, and independence stays NOT_ESTABLISHED.
 
-## C6. Noise floor needs more than one Part A sample
-- Where: `v5/rubric/RUBRIC-1-BASE-DESIGN.json`.
-- The baseline-vs-candidate Part A comparison is the noise floor, since both are the same procedure. With one sample per arm per scenario, the floor is one pair. The protocol asks for three executions only in the downstream track. Decide whether Part A also runs more than once per arm.
+## C6. Noise floor (decided by the owner, built into the protocol)
+- Decision: Part A runs at least twice per scenario per arm (`PROTOCOL.md` section 7). Candidate run 1 is the frozen Part A by index. With two runs the floor is a rough bound, not a variance estimate, and reports must say that.
+- Still open under C1: the run record, artifact schema and ingest do not yet carry `runIndex` and `frozen`.
 
 ## C7. Pass B cannot see which decisions are good, only which exist
 - Where: `v5/lib/apply-changes.mjs`, `v5/lib/verify-v5.mjs`.

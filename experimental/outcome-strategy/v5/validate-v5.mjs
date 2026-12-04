@@ -207,6 +207,8 @@ checks++; if (checkExpectations('OS5-04', { profile: 'NONE', userQuestions: [], 
 // 9. Rubrics and protocol exist and say what the owner required.
 for (const f of ['RUBRIC-1-BASE-DESIGN', 'RUBRIC-2-RECORD', 'RUBRIC-3-CHANGES', 'RUBRIC-4-DOWNSTREAM', 'RUBRIC-5-INVENTION']) { checks++; const r = J(`rubric/${f}.json`); if (r.schemaVersion !== 1 || !r.measure) fail(`rubric:${f}`, 'shape'); }
 const proto = T('PROTOCOL.md');
+checks++; if (!/at least twice per scenario per arm/.test(proto) || !/frozen Part A/.test(proto)) fail('protocol', 'noise-floor-repeats-missing');
+checks++; { const r1 = J('rubric/RUBRIC-1-BASE-DESIGN.json'); if (!r1.partARepetitions || r1.partARepetitions.minimumPerArmPerScenario < 2) fail('rubric:RUBRIC-1', 'part-a-repetitions-below-2'); }
 for (const must of ['immutable Part A artifact', 'No model writes the final list', 'supportRefs', 'UNKNOWN requires', 'three times per scenario', 'noise floor', 'NOT_ESTABLISHED', 'COMPUTED_FROM_TEXT'.replace('COMPUTED_FROM_TEXT', 'computed from text'), 'stop gates'.replace('stop gates', 'Stop gates'), 'REVISE', 'randomised']) { checks++; if (!proto.includes(must)) fail('protocol', `missing:${must}`); }
 
 if (errors.length) { console.error('V5_CONTRACT_FAIL'); for (const e of errors) console.error(e); process.exit(2); }

@@ -4,7 +4,7 @@ Status: EXPERIMENTAL, not runtime-active. v5 is a separate evaluation with its o
 
 ## 1. Three stages, never one model pass
 
-1. **Pass A, base design.** A fresh session receives `prompts/PASS-A-BASE-DESIGN.prompt.txt` and one scenario input (`scenarios/inputs/`). Nothing else: no strategy prompt, schema or record. Baseline and candidate Part A use the same file and the same inputs in separate fresh sessions, so they are two samples of one procedure. The output is saved as an immutable Part A artifact (`schemas/part-a-artifact.v5.schema.json`): input hash, prompt hash, output hash (recomputed from the decisions), session provenance (agent id, spawn and receipt times, model or `NOT_AVAILABLE`), timestamp, and `strategyVisibleInPass: false`. Hashes are recomputed by `lib/artifact.mjs`; a file's own claim is never trusted.
+1. **Pass A, base design.** A fresh session receives `prompts/PASS-A-BASE-DESIGN.prompt.txt` and one scenario input (`scenarios/inputs/`). Nothing else: no strategy prompt, schema or record. Baseline and candidate Part A use the same file and the same inputs in separate fresh sessions, so they are two samples of one procedure. Each arm runs Pass A at least twice per scenario (run index 1 and 2, section 7), each in its own fresh session, so the noise floor is never a single pair. The output is saved as an immutable Part A artifact (`schemas/part-a-artifact.v5.schema.json`): input hash, prompt hash, output hash (recomputed from the decisions), session provenance (agent id, spawn and receipt times, model or `NOT_AVAILABLE`), timestamp, and `strategyVisibleInPass: false`. Hashes are recomputed by `lib/artifact.mjs`; a file's own claim is never trusted.
 2. **Pass B, outcome strategy (candidate only).** A separate fresh session, spawned after the Part A artifact was received, gets the scenario input, the frozen Part A artifact, `prompts/PASS-B-OUTCOME-STRATEGY.prompt.txt` and `schemas/outcome-strategy.v5.schema.json`. It returns `{"outcomeStrategyRecord": ...}` only. It carries `partAOutputHash` and `inputHash`. A Pass B output that contains a decision list, or that names a different Part A hash, or comes from the same session as Pass A, or was spawned before Part A was received, is rejected (`lib/artifact.mjs`, `verifyPassBProvenance`).
 3. **Apply.** `lib/apply-changes.mjs` applies the validated `decisionChanges` to Part A. No model writes the final list. Every difference between Part A and the final list corresponds to exactly one validated change; duplicates, unknown decisions, unresolved references, no-op modifications and silent additions, deletions or modifications are rejected. NONE has no changes and never weakens or removes a Part A decision.
 
@@ -30,7 +30,7 @@ Each change: `decisionId` (an immutable Part A id for MODIFY and DELETE, a new i
 Base-design quality (`RUBRIC-1`), strategy-record correctness and utility (`RUBRIC-2`), decision-change quality (`RUBRIC-3`), downstream execution benefit (`RUBRIC-4`), invention and error rate (`RUBRIC-5`), cost and latency. No measure is blended into another and no integration is recommended on activation accuracy or documentation quality alone. REVISE stays the decision until v5 shows the strategy improves the design work without degrading the base workflow.
 
 ### Base-design comparisons (RUBRIC-1)
-Candidate final against candidate Part A (same base, isolates the strategy); candidate Part A against baseline Part A (two samples of the same procedure: the noise floor); baseline Part A against candidate final (end to end, confounded by the two Part A samples). The strategy is credited only for a difference larger than the noise floor.
+Candidate final against candidate Part A (same base, isolates the strategy); candidate Part A against baseline Part A (the same procedure, two runs per arm: the noise floor, measured on run 1 vs run 2 of the same arm and on the baseline vs candidate pairs); baseline Part A against candidate final (end to end, confounded by the two Part A samples). The strategy is credited only for a difference larger than the noise floor.
 
 ### Invention assessment (RUBRIC-5)
 Both arms, same rubric, own track. Assertion classes, severities and the ledger fields are in `rubric/RUBRIC-5-INVENTION.json` and checked by `lib/invention.mjs`. Rates carry their denominator, CRITICAL findings are listed separately, and a seeded control set (`rubric/invention-controls.json`: unsupported capabilities, explicitly absent features, an unrelated defect, an ambiguous role, an unresolved flow, clean supported and inferred items) is mixed into every reviewer list. A review that misses a seeded fabricated item, or calls a clean item fabricated, fails the control gate and its findings are not used.
@@ -47,3 +47,24 @@ Tokens are computed from text (characters divided by 4) at one stated reference 
 ## 6. Stop gates
 
 No evaluation session starts until: the v5 prompts and schema, the apply logic, positive and negative fixtures, reference-resolution checks, readiness and UNKNOWN semantics, the invention rubric and controls, this protocol, the review pack and mapping helpers and the v5 scenario inputs are internally consistent and `node experimental/outcome-strategy/v5/validate-v5.mjs` passes, and the owner has seen the remaining contradictions (`CONTRADICTIONS.md`).
+
+## 7. Noise floor: Part A repeats (owner decision, 2026-12-04)
+
+- Pass A runs at least twice per scenario per arm: BASELINE run 1 and 2, CANDIDATE run 1 and 2. Every run is a fresh session with the same prompt file and the same input. A third run is allowed if the owner asks; fewer is not.
+- Candidate run 1 is the frozen Part A. It is designated by run index before any output is read, never chosen for quality. Pass B and Apply use only candidate run 1. Both downstream conditions (X and Y) use that same frozen Part A.
+- Candidate run 2 and both baseline runs are never shown to Pass B. They exist for the noise floor and for the invention track.
+- The noise floor for base-design quality is the score spread between run 1 and run 2 of the same arm, plus the baseline-vs-candidate spread on matching run indexes. A strategy effect is credited only when it is larger than that spread. With two runs the floor is a rough bound, not a variance estimate, and the report says so.
+- The run record carries `runIndex` (1 or 2) and a `frozen` flag (true only for candidate run 1). The artifact schema, run-record and ingest design for this is part of C1 and is not built yet.
+
+### Session counts at 13 scenarios
+| Stage | v5 as first drafted | With the noise floor |
+| --- | --- | --- |
+| Pass A | 26 (2 arms x 13) | 52 (2 arms x 2 runs x 13) |
+| Pass B | 13 | 13 (candidate run 1 only) |
+| Downstream builders | up to 78 (2 conditions x 3 x 13) | up to 78, unchanged (frozen Part A only) |
+| Reviews and scorers | unchanged count of sessions, but base-design review covers 4 Part A lists per scenario instead of 2 | |
+
+Extra sessions from the noise floor: 26 Pass A sessions. Counting Pass A, Pass B and downstream builders only, that is 117 sessions as first drafted and 143 now (+22%), before reviewers and scorers.
+
+### Cost effect, computed from text only
+Each Part A session input is the prompt (1,734 chars) plus one scenario input (601 to 1,609 chars, 1,010 on average over the 13 inputs), so about 2,744 chars or 686 tokens at chars/4. The 26 extra sessions add about 17,800 input tokens, about $0.04 at the reference price ($2 per MTok input, Claude Sonnet 5.5, read 2026-12-04). Output tokens are unknown until a session returns; at the same price ($10 per MTok) they are likely the larger part, and the figure is reported only after the outputs exist. Reviewer cost rises too, since a base-design pack holds four lists instead of two. Host usage stays NOT_AVAILABLE. Latency: Pass A sessions are independent, so the extra runs add sessions and queueing, not sequential time, if spawned in parallel.

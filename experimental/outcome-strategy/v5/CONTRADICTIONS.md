@@ -6,7 +6,7 @@ Frame from the owner: v5 is a simple, verifiable contract that shows whether the
 
 Each item names where the conflict is, why it matters, and what resolves it. Nothing here was resolved by editing v1-v4.
 
-## C1. Run record and ingest for the three-stage flow (decided and built, static only)
+## C1. Run record, ingest and on-disk layout for the three-stage flow (decided and built, static only)
 - Built: `lib/runset.mjs` (`ingestPartA`, `ingestPassB`, `buildRunSet`, `verifyRunSet`), `runIndex` and `frozen` in `schemas/part-a-artifact.v5.schema.json`, and the checks in `lib/artifact.mjs`. `frozen` is derived from the freeze rule (CANDIDATE run 1), never taken from a session. Each rule is exercised by mutation in `validate-v5.mjs` (missing runIndex, two frozen runs, a frozen Part A rewritten after Pass B, and 20 more).
 - The v4 run record, execution contract and ingest are untouched. v5 does not reuse them, so a v5 run is not a v4 run record.
 - What this does NOT establish (all remain NOT_ESTABLISHED):
@@ -16,7 +16,7 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
   - Reviewer independence. It stays NOT_ESTABLISHED and confidence REDUCED.
   - That any file loads into a real run. No v5 run set exists from a real session, and the ingest has been exercised only on synthetic FX data, which is never evidence.
   - Model identity and host usage: NOT_AVAILABLE unless a session reports them.
-  - Persisting a run set on disk (a `results/` layout and file ingest) is not designed. `ingestPartA` and `buildRunSet` work on in-memory objects.
+  - Disk layout and file ingest are now designed and built (`lib/runset-disk.mjs`, PROTOCOL section 8). They are tamper evidence only. A file's mtime and the manifest can be rewritten by whoever controls the directory, and a coordinator who writes the freeze plan late can also set its time.
 
 ## C2. v4 documents describe v4 only, and are pinned (decided: v5 stays in v5/, README pointer only)
 - Where: `EVALUATION-PLAN.md`, `ARCHITECTURE-DECISIONS.md`, `SPEC.md`.

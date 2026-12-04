@@ -68,3 +68,21 @@ Extra sessions from the noise floor: 26 Pass A sessions. Counting Pass A, Pass B
 
 ### Cost effect, computed from text only
 Each Part A session input is the prompt (1,734 chars) plus one scenario input (601 to 1,609 chars, 1,010 on average over the 13 inputs), so about 2,744 chars or 686 tokens at chars/4. The 26 extra sessions add about 17,800 input tokens, about $0.04 at the reference price ($2 per MTok input, Claude Sonnet 5.5, read 2026-12-04). Output tokens are unknown until a session returns; at the same price ($10 per MTok) they are likely the larger part, and the figure is reported only after the outputs exist. Reviewer cost rises too, since a base-design pack holds four lists instead of two. Host usage stays NOT_AVAILABLE. Latency: Pass A sessions are independent, so the extra runs add sessions and queueing, not sequential time, if spawned in parallel.
+
+## 8. Run set on disk (layout version 1)
+
+One directory per scenario, deterministic and versioned (`lib/runset-disk.mjs`):
+
+```
+LAYOUT.json                 {layout: outcome-strategy-runset, version: 1}
+freeze-plan.json            written first, before any Part A spawn
+input.json                  the scenario input the sessions received
+part-a/<ARM>-run-<n>.json   {layoutVersion, freezePlanSha256, artifact}
+pass-b/B1.json              Pass B, bound to frozen run 1
+apply.json                  {appliedFromPartAHash, finalHash, final?}
+frozen-readback.json        frozen Part A decisions re-read after Pass B and apply
+MANIFEST.json               sha256 of every other file
+```
+
+Files are serialised with sorted keys, two-space indent and a final newline, so the same run set always gives the same bytes. File ingest (`readRunSet`) re-derives every output hash and every frozen flag and reports a stored value that differs. It rejects an unknown layout version, an unexpected file, a file name that differs from its content, a manifest that is missing an entry, lists a missing file or has a wrong hash, and a Part A file whose `freezePlanSha256` is not the hash of the freeze plan on disk. It checks that the freeze plan file is not newer than any Part A file, and (through `verifyRunSet`) that the plan's recorded time is not after the first Part A spawn. It then runs the same `verifyRunSet` as the in-memory path on the stored data, so disk and memory reject the same cases. The manifest and file times are tamper evidence, not authority: whoever controls the directory controls them.
+

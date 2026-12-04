@@ -1,0 +1,116 @@
+// v5 run set on disk: deterministic, versioned layout, writer and file ingest. Static only; nothing here runs a model.
+//
+// <dir>/                      one directory per scenario
+//   LAYOUT.json               {layout:'outcome-strategy-runset', version:1}
+//   freeze-plan.json          written FIRST, before any Part A spawn
+//   input.json                the scenario input the sessions received
+//   part-a/<ARM>-run-<n>.json {layoutVersion, freezePlanSha256, artifact}   ARM = BASELINE | CANDIDATE
+//   pass-b/B1.json            Pass B ingest object (bound to frozen run 1)
+//   apply.json                {appliedFromPartAHash, finalHash, final?}
+//   frozen-readback.json      the frozen Part A decisions re-read from the stored artifact after Pass B and apply
+//   MANIFEST.json             sha256 of every other file (tamper evidence, not authority)
+//
+// Ingest never trusts a stored hash or frozen flag: it re-derives both, reports any stored value that differs, and then
+// runs the same verifyRunSet the in-memory path uses on the stored data, so disk and memory reject the same cases.
+import fs from 'node:fs';
+import path from 'node:path';
+import { sha256, hashJson } from './artifact.mjs';
+import { verifyRunSet, deriveFrozen, buildRunSet } from './runset.mjs';
+
+export const LAYOUT = { layout: 'outcome-strategy-runset', version: 1 };
+const PART_A_RE = /^(BASELINE|CANDIDATE)-run-([0-9]+)\.json$/;
+const FIXED = new Set(['LAYOUT.json', 'MANIFEST.json', 'freeze-plan.json', 'input.json', 'apply.json', 'frozen-readback.json', 'pass-b/B1.json']);
+
+const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v);
+export const serialize = (v) => `${JSON.stringify(stable(v), null, 2)}\n`;
+export const partAFileName = (arm, runIndex) => `part-a/${arm}-run-${runIndex}.json`;
+
+// Writes the layout. The freeze plan is written first, and every Part A file commits to its hash.
+export function writeRunSet(dir, { runSet, input }, opts = {}) {
+  fs.mkdirSync(path.join(dir, 'part-a'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'pass-b'), { recursive: true });
+  const put = (rel, v) => fs.writeFileSync(path.join(dir, rel), serialize(v));
+  put('LAYOUT.json', LAYOUT);
+  put('freeze-plan.json', { schemaVersion: 5, kind: 'FREEZE_PLAN', scenarioId: runSet.scenarioId, ...runSet.freezePlan });
+  const planHash = sha256(fs.readFileSync(path.join(dir, 'freeze-plan.json')));
+  if (input !== undefined) put('input.json', input);
+  runSet.partARuns.forEach((a, i) => put(opts.fileName ? opts.fileName(a, i) : partAFileName(a.arm, a.runIndex), { layoutVersion: 1, freezePlanSha256: planHash, artifact: a }));
+  if (runSet.passB) put('pass-b/B1.json', runSet.passB);
+  if (runSet.apply) put('apply.json', runSet.apply);
+  if (runSet.frozenPartAAfterPassB) put('frozen-readback.json', runSet.frozenPartAAfterPassB);
+  writeManifest(dir);
+}
+
+const listFiles = (dir) => {
+  const out = [];
+  const walk = (d, rel) => { for (const n of fs.readdirSync(d).sort()) { const p = path.join(d, n); const r = rel ? `${rel}/${n}` : n; fs.statSync(p).isDirectory() ? walk(p, r) : out.push(r); } };
+  walk(dir, '');
+  return out;
+};
+export function writeManifest(dir) {
+  const files = {};
+  for (const r of listFiles(dir)) if (r !== 'MANIFEST.json') files[r] = sha256(fs.readFileSync(path.join(dir, r)));
+  fs.writeFileSync(path.join(dir, 'MANIFEST.json'), serialize({ ...LAYOUT, files }));
+}
+
+// Reads a run set from disk. Returns {errors, runSet (as stored), derived (hashes and frozen re-derived)}.
+export function readRunSet(dir, expected = {}) {
+  const errors = [];
+  const e = (c) => errors.push(`disk:${c}`);
+  const readJ = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')); } catch { e(`unreadable-or-missing:${rel}`); return undefined; } };
+  const present = fs.existsSync(dir) ? listFiles(dir) : [];
+
+  const layout = readJ('LAYOUT.json');
+  if (layout && (layout.layout !== LAYOUT.layout || layout.version !== LAYOUT.version)) e('layout-version-unsupported');
+
+  for (const r of present) if (!FIXED.has(r) && !(r.startsWith('part-a/') && PART_A_RE.test(r.slice(7)))) e(`unexpected-file:${r}`);
+
+  // Manifest: every file listed, none extra, every hash equal.
+  const man = readJ('MANIFEST.json');
+  if (man) {
+    if (man.layout !== LAYOUT.layout || man.version !== LAYOUT.version) e('manifest-layout-mismatch');
+    const listed = man.files ?? {};
+    for (const r of present) if (r !== 'MANIFEST.json') {
+      if (!(r in listed)) e(`manifest-missing-entry:${r}`);
+      else if (listed[r] !== sha256(fs.readFileSync(path.join(dir, r)))) e(`manifest-hash-mismatch:${r}`);
+    }
+    for (const r of Object.keys(listed)) if (!present.includes(r)) e(`manifest-lists-missing-file:${r}`);
+  }
+
+  // Freeze plan: on disk, hash-bound by every Part A file, and not newer than any of them.
+  const planRaw = present.includes('freeze-plan.json') ? fs.readFileSync(path.join(dir, 'freeze-plan.json')) : null;
+  const plan = planRaw ? JSON.parse(planRaw.toString('utf8')) : undefined;
+  if (!plan) e('freeze-plan-file-missing');
+  const planHash = planRaw ? sha256(planRaw) : null;
+  const planMtime = planRaw ? fs.statSync(path.join(dir, 'freeze-plan.json')).mtimeMs : null;
+
+  const stored = [];
+  const derived = [];
+  for (const r of present.filter((x) => x.startsWith('part-a/') && PART_A_RE.test(x.slice(7)))) {
+    const w = readJ(r);
+    if (!w?.artifact) { e(`no-artifact:${r}`); continue; }
+    const a = w.artifact;
+    const m = PART_A_RE.exec(r.slice(7));
+    if (a.arm !== m[1] || String(a.runIndex) !== m[2]) e(`filename-mismatch:${r}`);
+    if (w.layoutVersion !== 1) e(`wrapper-layout-version:${r}`);
+    if (planHash && w.freezePlanSha256 !== planHash) e(`freeze-plan-hash-not-bound:${r}`);
+    if (planMtime !== null && fs.statSync(path.join(dir, r)).mtimeMs < planMtime) e(`freeze-plan-written-after-part-a-file:${r}`);
+    // Re-derive. A stored value is a claim; a different stored value is reported and the derived one is used.
+    const d = { ...a };
+    if (Array.isArray(a.decisions)) { d.outputHash = hashJson(a.decisions); if (a.outputHash !== d.outputHash) e(`stored-output-hash-differs:${r}`); }
+    if (Number.isInteger(a.runIndex)) { d.frozen = deriveFrozen(a.arm, a.runIndex); if (a.frozen !== d.frozen) e(`stored-frozen-differs:${r}`); }
+    stored.push(a); derived.push(d);
+  }
+  if (plan && plan.scenarioId !== stored[0]?.scenarioId && stored.length) e('freeze-plan-scenario-mismatch');
+
+  const passB = present.includes('pass-b/B1.json') ? readJ('pass-b/B1.json') : undefined;
+  const apply = present.includes('apply.json') ? readJ('apply.json') : undefined;
+  const snap = present.includes('frozen-readback.json') ? readJ('frozen-readback.json') : undefined;
+  const mk = (arts) => buildRunSet({ scenarioId: plan?.scenarioId ?? arts[0]?.scenarioId, freezePlan: plan ? { rule: plan.rule, recordedAt: plan.recordedAt } : undefined, artifacts: arts, passB, apply, frozenPartAAfterPassB: snap });
+  if (apply?.final !== undefined && hashJson(apply.final) !== apply.finalHash) e('apply-final-hash-mismatch');
+  const runSet = mk(stored);
+  const derivedSet = mk(derived);
+  // The same verifier as the in-memory path, on the stored data. Disk adds the checks above; it removes none.
+  for (const x of verifyRunSet(runSet, expected)) errors.push(x);
+  return { errors, runSet, derived: derivedSet };
+}

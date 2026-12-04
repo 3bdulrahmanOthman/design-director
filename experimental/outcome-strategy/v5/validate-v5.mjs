@@ -9,6 +9,8 @@ import { applyChanges } from './lib/apply-changes.mjs';
 import { verifyPassB } from './lib/verify-v5.mjs';
 import { verifyPartAArtifact, verifyPassBProvenance, hashJson } from './lib/artifact.mjs';
 import { ingestPartA, ingestPassB, buildRunSet, verifyRunSet, deriveFrozen } from './lib/runset.mjs';
+import { writeRunSet, readRunSet, writeManifest, serialize, partAFileName } from './lib/runset-disk.mjs';
+import os from 'node:os';
 import { leakScan } from './lib/leakscan.mjs';
 import { decisionIndex, recordsOnlyPack, randomisedPairing, blindCheck } from './lib/packs.mjs';
 import { validateLedger, metricsByArm, scoreControls, CLASSES } from './lib/invention.mjs';
@@ -111,38 +113,130 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
   expectClean('runset:clean', verifyRunSet(good, { inputHash: ih, promptHash: ph }));
   for (const a of good.partARuns) expectClean(`runset:schema:${a.arm}#${a.runIndex}`, validateSchema(repoRoot, a, runSchema));
   checks++; if (good.partARuns.filter((a) => a.frozen).length !== 1 || !deriveFrozen('CANDIDATE', 1) || deriveFrozen('BASELINE', 1) || deriveFrozen('CANDIDATE', 2)) fail('runset', 'freeze-rule-derivation');
+  const cases = [];
   const mut = (f) => { const r = clone(good); f(r); return verifyRunSet(r, { inputHash: ih, promptHash: ph }); };
   const cand = (r, i) => r.partARuns.find((a) => a.arm === 'CANDIDATE' && a.runIndex === i);
   const base1 = (r) => r.partARuns.find((a) => a.arm === 'BASELINE' && a.runIndex === 1);
   // The three owner-named mutations.
+  cases.push(['runset:no-runIndex', (r) => { delete cand(r, 2).runIndex; }, 'runset:run-index-missing-or-invalid:CANDIDATE']);
   expectFail('runset:no-runIndex', mut((r) => { delete cand(r, 2).runIndex; }), 'runset:run-index-missing-or-invalid:CANDIDATE');
+  cases.push(['runset:no-runIndex-artifact', (r) => { delete cand(r, 2).runIndex; }, 'artifact:bad-runIndex']);
   expectFail('runset:no-runIndex-artifact', mut((r) => { delete cand(r, 2).runIndex; }), 'artifact:bad-runIndex');
   expectFail('runset:no-runIndex-schema', [...validateSchema(repoRoot, (() => { const a = clone(cand(good, 2)); delete a.runIndex; return a; })(), runSchema)], 'runIndex');
+  cases.push(['runset:two-frozen', (r) => { cand(r, 2).frozen = true; }, 'runset:frozen-count:CANDIDATE:2']);
   expectFail('runset:two-frozen', mut((r) => { cand(r, 2).frozen = true; }), 'runset:frozen-count:CANDIDATE:2');
+  cases.push(['runset:frozen-rewritten', (r) => { r.frozenPartAAfterPassB[0].decision += ' (edited by pass B)'; }, 'runset:frozen-part-a-rewritten-after-pass-b']);
   expectFail('runset:frozen-rewritten', mut((r) => { r.frozenPartAAfterPassB[0].decision += ' (edited by pass B)'; }), 'runset:frozen-part-a-rewritten-after-pass-b');
   // Further rules.
+  cases.push(['runset:flag-mismatch', (r) => { cand(r, 2).frozen = true; }, 'runset:frozen-flag-mismatch:CANDIDATE#2']);
   expectFail('runset:flag-mismatch', mut((r) => { cand(r, 2).frozen = true; }), 'runset:frozen-flag-mismatch:CANDIDATE#2');
+  cases.push(['runset:no-frozen', (r) => { cand(r, 1).frozen = false; }, 'runset:frozen-count:CANDIDATE:0']);
   expectFail('runset:no-frozen', mut((r) => { cand(r, 1).frozen = false; }), 'runset:frozen-count:CANDIDATE:0');
+  cases.push(['runset:baseline-frozen', (r) => { base1(r).frozen = true; }, 'runset:baseline-frozen']);
   expectFail('runset:baseline-frozen', mut((r) => { base1(r).frozen = true; }), 'runset:baseline-frozen');
+  cases.push(['runset:frozen-missing-flag', (r) => { delete cand(r, 1).frozen; }, 'artifact:bad-frozen']);
   expectFail('runset:frozen-missing-flag', mut((r) => { delete cand(r, 1).frozen; }), 'artifact:bad-frozen');
+  cases.push(['runset:one-run-only', (r) => { r.partARuns = r.partARuns.filter((a) => !(a.arm === 'BASELINE' && a.runIndex === 2)); }, 'runset:fewer-than-two-runs:BASELINE']);
   expectFail('runset:one-run-only', mut((r) => { r.partARuns = r.partARuns.filter((a) => !(a.arm === 'BASELINE' && a.runIndex === 2)); }), 'runset:fewer-than-two-runs:BASELINE');
+  cases.push(['runset:duplicate-index', (r) => { const c2 = cand(r, 2); c2.runIndex = 1; c2.frozen = false; }, 'runset:duplicate-run-index:CANDIDATE']);
   expectFail('runset:duplicate-index', mut((r) => { const c2 = cand(r, 2); c2.runIndex = 1; c2.frozen = false; }), 'runset:duplicate-run-index:CANDIDATE');
+  cases.push(['runset:gap-index', (r) => { cand(r, 2).runIndex = 3; }, 'runset:run-index-not-contiguous:CANDIDATE']);
   expectFail('runset:gap-index', mut((r) => { cand(r, 2).runIndex = 3; }), 'runset:run-index-not-contiguous:CANDIDATE');
+  cases.push(['runset:session-reused', (r) => { cand(r, 2).session.agentId = cand(r, 1).session.agentId; }, 'runset:part-a-session-reused']);
   expectFail('runset:session-reused', mut((r) => { cand(r, 2).session.agentId = cand(r, 1).session.agentId; }), 'runset:part-a-session-reused');
+  cases.push(['runset:prompt-differs', (r) => { base1(r).promptHash = 'd'.repeat(64); }, 'runset:prompt-hash-differs-between-runs']);
   expectFail('runset:prompt-differs', mut((r) => { base1(r).promptHash = 'd'.repeat(64); }), 'runset:prompt-hash-differs-between-runs');
+  cases.push(['runset:freeze-plan-late', (r) => { r.freezePlan.recordedAt = '2026-12-04T10:45:00Z'; }, 'runset:freeze-plan-after-first-spawn']);
   expectFail('runset:freeze-plan-late', mut((r) => { r.freezePlan.recordedAt = '2026-12-04T10:45:00Z'; }), 'runset:freeze-plan-after-first-spawn');
+  cases.push(['runset:freeze-plan-missing', (r) => { delete r.freezePlan; }, 'runset:freeze-plan-missing']);
   expectFail('runset:freeze-plan-missing', mut((r) => { delete r.freezePlan; }), 'runset:freeze-plan-missing');
+  cases.push(['runset:freeze-plan-rule', (r) => { r.freezePlan.rule = 'BEST_OF_TWO'; }, 'runset:freeze-plan-missing']);
   expectFail('runset:freeze-plan-rule', mut((r) => { r.freezePlan.rule = 'BEST_OF_TWO'; }), 'runset:freeze-plan-missing');
+  cases.push(['runset:passB-on-run-2', (r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; r.passB.partARunIndex = 2; }, 'runset:passB-not-on-run-1']);
   expectFail('runset:passB-on-run-2', mut((r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; r.passB.partARunIndex = 2; }), 'runset:passB-not-on-run-1');
+  cases.push(['runset:passB-on-non-frozen', (r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; }, 'runset:passB-on-non-frozen-run:CANDIDATE#2']);
   expectFail('runset:passB-on-non-frozen', mut((r) => { r.passB.partAOutputHash = cand(r, 2).outputHash; }), 'runset:passB-on-non-frozen-run:CANDIDATE#2');
+  cases.push(['runset:passB-hash', (r) => { r.passB.partAOutputHash = 'e'.repeat(64); }, 'passB:part-a-hash-mismatch']);
   expectFail('runset:passB-hash', mut((r) => { r.passB.partAOutputHash = 'e'.repeat(64); }), 'passB:part-a-hash-mismatch');
+  cases.push(['runset:passB-contains-list', (r) => { r.passB.designDecisions = []; }, 'passB:contains-final-list']);
   expectFail('runset:passB-contains-list', mut((r) => { r.passB.designDecisions = []; }), 'passB:contains-final-list');
+  cases.push(['runset:passB-same-session', (r) => { r.passB.session.agentId = cand(r, 2).session.agentId; }, 'runset:passB-session-is-a-part-a-session']);
   expectFail('runset:passB-same-session', mut((r) => { r.passB.session.agentId = cand(r, 2).session.agentId; }), 'runset:passB-session-is-a-part-a-session');
+  cases.push(['runset:passB-before-part-a', (r) => { r.passB.session.spawnedAt = '2026-12-04T09:00:00Z'; }, 'passB:spawned-before-part-a-completed']);
   expectFail('runset:passB-before-part-a', mut((r) => { r.passB.session.spawnedAt = '2026-12-04T09:00:00Z'; }), 'passB:spawned-before-part-a-completed');
+  cases.push(['runset:apply-wrong-base', (r) => { r.apply.appliedFromPartAHash = cand(r, 2).outputHash; }, 'runset:apply-not-from-frozen-part-a']);
   expectFail('runset:apply-wrong-base', mut((r) => { r.apply.appliedFromPartAHash = cand(r, 2).outputHash; }), 'runset:apply-not-from-frozen-part-a');
+  cases.push(['runset:no-snapshot', (r) => { delete r.frozenPartAAfterPassB; }, 'runset:frozen-snapshot-after-pass-b-missing']);
   expectFail('runset:no-snapshot', mut((r) => { delete r.frozenPartAAfterPassB; }), 'runset:frozen-snapshot-after-pass-b-missing');
+  cases.push(['runset:frozen-hash-edited', (r) => { cand(r, 1).decisions[0].decision += ' x'; }, 'artifact:output-hash-mismatch']);
   expectFail('runset:frozen-hash-edited', mut((r) => { cand(r, 1).decisions[0].decision += ' x'; }), 'artifact:output-hash-mismatch');
+  cases.push(['runset:scenario-mismatch', (r) => { cand(r, 2).scenarioId = 'FX-02'; }, 'runset:scenario-mismatch']);
   expectFail('runset:scenario-mismatch', mut((r) => { cand(r, 2).scenarioId = 'FX-02'; }), 'runset:scenario-mismatch');
+
+  // 3c. The same run set on disk (real files in a temp directory; FX data is never evidence).
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'v5-runset-'));
+  let nDir = 0;
+  const fresh = () => path.join(tmpRoot, `d${nDir++}`);
+  const names = (a, i) => `part-a/${a.arm}-run-${(i % 2) + 1}.json`;
+  const writeSet = (dir, rs) => { writeRunSet(dir, { runSet: rs, input: { scenarioId: 'FX-01' } }, { fileName: names }); return dir; };
+  const readP = (dir) => readRunSet(dir, { inputHash: ih, promptHash: ph }).errors;
+  const dirGood = writeSet(fresh(), good);
+  expectClean('disk:clean', readP(dirGood));
+  { const r = readRunSet(dirGood, { inputHash: ih, promptHash: ph }); checks++; if (hashJson(r.derived) !== hashJson(r.runSet)) fail('disk', 'derived-differs-from-stored-on-clean-set'); }
+  // Deterministic: same run set, same bytes, same manifest, and the exact file list.
+  { const d2 = writeSet(fresh(), good); const lst = (d) => { const o = []; const w = (x, r) => { for (const n of fs.readdirSync(x).sort()) { const p2 = path.join(x, n); fs.statSync(p2).isDirectory() ? w(p2, `${r}${n}/`) : o.push(`${r}${n}`); } }; w(d, ''); return o; };
+    checks++; if (JSON.stringify(lst(dirGood)) !== JSON.stringify(lst(d2)) || lst(dirGood).some((f) => fs.readFileSync(path.join(dirGood, f), 'utf8') !== fs.readFileSync(path.join(d2, f), 'utf8'))) fail('disk', 'layout-not-deterministic');
+    checks++; if (JSON.stringify(lst(dirGood)) !== JSON.stringify(['LAYOUT.json', 'MANIFEST.json', 'apply.json', 'freeze-plan.json', 'frozen-readback.json', 'input.json', 'part-a/BASELINE-run-1.json', 'part-a/BASELINE-run-2.json', 'part-a/CANDIDATE-run-1.json', 'part-a/CANDIDATE-run-2.json', 'pass-b/B1.json'])) fail('disk', 'layout-file-list'); }
+  // Parity: every in-memory mutation is rejected from real files with the same rule code.
+  for (const [name, f, code] of cases) { const r = clone(good); f(r); expectFail(`disk-parity:${name}`, readP(writeSet(fresh(), r)), code); }
+  // Disk-only mutations, applied to the written files. The manifest is rewritten unless the case is about the manifest.
+  const J2 = (d, rel) => JSON.parse(fs.readFileSync(path.join(d, rel), 'utf8'));
+  const W2 = (d, rel, v) => fs.writeFileSync(path.join(d, rel), serialize(v));
+  const dm = (name, code, f, { keepManifest = false } = {}) => { const d = writeSet(fresh(), good); f(d); if (!keepManifest && fs.existsSync(path.join(d, 'MANIFEST.json'))) writeManifest(d); expectFail(`disk:${name}`, readP(d), code); };
+  dm('layout-version', 'disk:layout-version-unsupported', (d) => { const l = J2(d, 'LAYOUT.json'); l.version = 2; W2(d, 'LAYOUT.json', l); });
+  dm('stored-output-hash', 'disk:stored-output-hash-differs', (d) => { const w = J2(d, 'part-a/CANDIDATE-run-2.json'); w.artifact.outputHash = 'f'.repeat(64); W2(d, 'part-a/CANDIDATE-run-2.json', w); });
+  dm('stored-frozen', 'disk:stored-frozen-differs', (d) => { const w = J2(d, 'part-a/BASELINE-run-1.json'); w.artifact.frozen = true; W2(d, 'part-a/BASELINE-run-1.json', w); });
+  dm('decisions-edited', 'disk:stored-output-hash-differs', (d) => { const w = J2(d, 'part-a/CANDIDATE-run-1.json'); w.artifact.decisions[0].decision += ' edited'; W2(d, 'part-a/CANDIDATE-run-1.json', w); });
+  dm('decisions-edited-manifest', 'disk:manifest-hash-mismatch', (d) => { const w = J2(d, 'part-a/CANDIDATE-run-1.json'); w.artifact.decisions[0].decision += ' edited'; W2(d, 'part-a/CANDIDATE-run-1.json', w); }, { keepManifest: true });
+  dm('extra-file', 'disk:unexpected-file', (d) => fs.writeFileSync(path.join(d, 'notes.txt'), 'x'));
+  dm('extra-part-a-name', 'disk:unexpected-file', (d) => fs.copyFileSync(path.join(d, 'part-a/BASELINE-run-1.json'), path.join(d, 'part-a/BASELINE-best.json')));
+  dm('missing-part-a-file', 'runset:fewer-than-two-runs:BASELINE', (d) => fs.rmSync(path.join(d, 'part-a/BASELINE-run-2.json')));
+  dm('missing-part-a-manifest', 'disk:manifest-lists-missing-file', (d) => fs.rmSync(path.join(d, 'part-a/BASELINE-run-2.json')), { keepManifest: true });
+  dm('freeze-plan-missing', 'disk:freeze-plan-file-missing', (d) => fs.rmSync(path.join(d, 'freeze-plan.json')));
+  dm('freeze-plan-edited-after', 'disk:freeze-plan-hash-not-bound', (d) => { const f = J2(d, 'freeze-plan.json'); f.recordedAt = '2026-12-04T09:58:00Z'; W2(d, 'freeze-plan.json', f); });
+  dm('freeze-plan-newer-than-part-a', 'disk:freeze-plan-written-after-part-a-file', (d) => { const t = new Date(Date.now() + 60000); fs.utimesSync(path.join(d, 'freeze-plan.json'), t, t); });
+  dm('freeze-plan-scenario', 'disk:freeze-plan-scenario-mismatch', (d) => { const f = J2(d, 'freeze-plan.json'); f.scenarioId = 'FX-09'; W2(d, 'freeze-plan.json', f); for (const r of fs.readdirSync(path.join(d, 'part-a'))) { const w = J2(d, `part-a/${r}`); w.freezePlanSha256 = crypto.createHash('sha256').update(fs.readFileSync(path.join(d, 'freeze-plan.json'))).digest('hex'); W2(d, `part-a/${r}`, w); } });
+  dm('manifest-entry-removed', 'disk:manifest-missing-entry', (d) => { const m = J2(d, 'MANIFEST.json'); delete m.files['apply.json']; W2(d, 'MANIFEST.json', m); }, { keepManifest: true });
+  dm('filename-vs-content', 'disk:filename-mismatch', (d) => fs.renameSync(path.join(d, 'part-a/BASELINE-run-2.json'), path.join(d, 'part-a/BASELINE-run-3.json')));
+  dm('readback-edited', 'runset:frozen-part-a-rewritten-after-pass-b', (d) => { const r = J2(d, 'frozen-readback.json'); r[0].decision += ' (pass B)'; W2(d, 'frozen-readback.json', r); });
+  dm('apply-final-tampered', 'disk:apply-final-hash-mismatch', (d) => { const a = J2(d, 'apply.json'); a.final = [{ id: 'D1' }]; W2(d, 'apply.json', a); });
+  dm('garbage-json', 'disk:unreadable-or-missing:part-a/CANDIDATE-run-2.json', (d) => fs.writeFileSync(path.join(d, 'part-a/CANDIDATE-run-2.json'), '{not json'));
+  dm('missing-dir', 'disk:unreadable-or-missing:LAYOUT.json', (d) => { /* directory exists but layout marker removed */ fs.rmSync(path.join(d, 'LAYOUT.json')); });
+  // Fixtures as files: each of the 39 fixtures becomes a run set on disk, is read back, and must give the same result as in memory.
+  {
+    let n = 0;
+    for (const sub of ['valid', 'invalid']) for (const f of fs.readdirSync(path.join(here, `fixtures/${sub}`)).sort()) {
+      const fx = J(`fixtures/${sub}/${f}`); n++;
+      const arts = [];
+      let k = 10;
+      for (const arm of ['BASELINE', 'CANDIDATE']) for (const runIndex of [1, 2]) {
+        if (arm === 'CANDIDATE' && runIndex === 1) { arts.push(fx.partA); continue; }
+        arts.push(ingestPartA({ scenarioId: fx.partA.scenarioId, arm, runIndex, inputHash: fx.partA.inputHash, promptHash: fx.partA.promptHash, decisions: (() => { const d = clone(base.decisions); if (runIndex > 1 || arm === 'BASELINE') d[0].decision += ` (${arm} ${runIndex})`; return d; })(), session: sess(`agent-fx-${arm}-${runIndex}`, k++), createdAt: '2026-12-04T10:30:00Z' }));
+      }
+      const pb = ingestPassB({ frozenArtifact: fx.partA, record: fx.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
+      const rs = buildRunSet({ scenarioId: fx.partA.scenarioId, freezePlan: { rule: 'CANDIDATE_RUN_1', recordedAt: '2026-12-04T09:59:00Z' }, artifacts: arts, passB: pb, apply: { appliedFromPartAHash: fx.partA.outputHash, finalHash: hashJson(fx.suppliedFinal ?? null), ...(fx.suppliedFinal ? { final: fx.suppliedFinal } : {}) }, frozenPartAAfterPassB: clone(fx.partA.decisions) });
+      const d = fresh(); writeRunSet(d, { runSet: rs, input: fx.input });
+      const back = readRunSet(d, {});
+      const frozenBack = back.derived.partARuns.find((a) => a.frozen);
+      const fromDisk = { name: fx.name, expect: fx.expect, input: J2(d, 'input.json'), partA: frozenBack, record: back.derived.passB.record, ...(back.derived.apply?.final ? { suppliedFinal: back.derived.apply.final } : {}) };
+      checks++;
+      if (hashJson(run(fromDisk)) !== hashJson(run(fx))) fail(`disk-fixture:${fx.name}`, 'file-roundtrip-changed-the-result');
+      if (sub === 'valid') expectClean(`disk-fixture-ingest:${fx.name}`, back.errors);
+      else expectFail(`disk-fixture:${fx.name}`, run(fromDisk), fx.expect);
+    }
+    checks++; if (n !== 39) fail('disk-fixture', `expected-39-got-${n}`);
+  }
+  fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
 const pb = (mut) => { const p = { partAOutputHash: base.outputHash, inputHash: base.inputHash, session: { agentId: 'agent-fixture-b', spawnedAt: '2026-12-04T10:02:00Z', receivedAt: '2026-12-04T10:03:00Z' }, outcomeStrategyRecord: {} }; mut(p); return verifyPassBProvenance(p, base); };
 expectClean('passB:valid', pb(() => {}));
@@ -263,6 +357,8 @@ checks++; if (checkExpectations('OS5-04', { profile: 'NONE', userQuestions: [], 
 // 9. Rubrics and protocol exist and say what the owner required.
 for (const f of ['RUBRIC-1-BASE-DESIGN', 'RUBRIC-2-RECORD', 'RUBRIC-3-CHANGES', 'RUBRIC-4-DOWNSTREAM', 'RUBRIC-5-INVENTION']) { checks++; const r = J(`rubric/${f}.json`); if (r.schemaVersion !== 1 || !r.measure) fail(`rubric:${f}`, 'shape'); }
 const proto = T('PROTOCOL.md');
+checks++; if (!/## 8\. Run set on disk/.test(proto) || !proto.includes('LAYOUT.json')) fail('protocol', 'disk-layout-section-missing');
+checks++; if (!fs.existsSync(path.join(here, 'PACKAGE.md'))) fail('package', 'PACKAGE.md-missing');
 checks++; if (!/at least twice per scenario per arm/.test(proto) || !/frozen Part A/.test(proto)) fail('protocol', 'noise-floor-repeats-missing');
 checks++; { const r1 = J('rubric/RUBRIC-1-BASE-DESIGN.json'); if (!r1.partARepetitions || r1.partARepetitions.minimumPerArmPerScenario < 2) fail('rubric:RUBRIC-1', 'part-a-repetitions-below-2'); }
 for (const must of ['immutable Part A artifact', 'No model writes the final list', 'supportRefs', 'UNKNOWN requires', 'three times per scenario', 'noise floor', 'NOT_ESTABLISHED', 'COMPUTED_FROM_TEXT'.replace('COMPUTED_FROM_TEXT', 'computed from text'), 'stop gates'.replace('stop gates', 'Stop gates'), 'REVISE', 'randomised']) { checks++; if (!proto.includes(must)) fail('protocol', `missing:${must}`); }

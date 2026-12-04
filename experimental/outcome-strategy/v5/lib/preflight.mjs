@@ -9,7 +9,7 @@
 //   input       the input file given to the runner equals the declared input hash
 //   fresh       no session report exists yet in the reports directory
 // What it cannot prove: what a session later receives at runtime, that the runner really calls it, that the committer clock is honest,
-// or that the tree stays clean after the call. Post-session ingest re-checks the recorded reports, still as the session's own claim.
+// or that tracked files stay unchanged after the call (untracked files are not checked). Post-session ingest re-checks the recorded reports, still as the session's own claim.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -56,7 +56,7 @@ export function preflight({ planPath, inputPath, repoDir, commit, planRelPath, r
 
     // working tree: what a runner would hand to a session
     const dirty = git(repoDir, ['status', '--porcelain', '--untracked-files=no']).stdout.toString().trim();
-    if (dirty) e('tracked-files-have-uncommitted-changes'); else pass('worktree-clean');
+    if (dirty) e('tracked-files-have-uncommitted-changes'); else pass('tracked-files-clean');
     for (const k of ['partAPrompt', 'passBPrompt', 'passBSchema', 'input']) {
       const f = path.join(repoDir, plan.sourcePaths[k]);
       if (!fs.existsSync(f) || fs.lstatSync(f).isSymbolicLink()) e(`worktree-source-missing-or-symlink:${k}`);
@@ -68,7 +68,9 @@ export function preflight({ planPath, inputPath, repoDir, commit, planRelPath, r
     else pass('input-matches-declared');
 
     // fresh: no session has produced a report yet
-    if (reportsDir && fs.existsSync(reportsDir)) {
+    if (!reportsDir) e('reports-dir-required');
+    else if (!fs.existsSync(reportsDir) || !fs.statSync(reportsDir).isDirectory()) e('reports-dir-missing-or-not-a-directory');
+    else {
       const any = []; const walk = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); fs.statSync(p).isDirectory() ? walk(p) : any.push(p); } }; walk(reportsDir);
       if (any.length) e('session-reports-already-exist'); else pass('no-session-reports-yet');
     }

@@ -600,9 +600,10 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     const mkRepo = (name) => { const dir = path.join(tmpRoot, name); fs.mkdirSync(dir); const gg = mkg(dir); gg(['init', '-q', '-b', 'main']); writeSources(dir); fs.writeFileSync(path.join(dir, 'README.txt'), 'x'); gg(['add', '.']); gg(['commit', '-q', '-m', 'sources'], '2026-12-04T09:50:00Z'); return { dir, g: gg }; };
     const commitFile = (r2, rel, obj, date = '2026-12-04T09:59:30Z') => { fs.mkdirSync(path.dirname(path.join(r2.dir, rel)), { recursive: true }); fs.writeFileSync(path.join(r2.dir, rel), typeof obj === 'string' ? obj : serialize(obj)); r2.g(['add', '.']); r2.g(['commit', '-q', '-m', rel], date); return r2.g(['rev-parse', 'HEAD']).stdout.trim(); };
     const pfRepo = mkRepo('pf-main');
+    const pfReports = path.join(tmpRoot, 'pf-reports-empty'); fs.mkdirSync(pfReports);
     const goodPlan = clone(good.freezePlan);
     const cid = commitFile(pfRepo, 'plans/freeze-plan.json', goodPlan);
-    const base0 = { planPath: path.join(pfRepo.dir, 'plans/freeze-plan.json'), planRelPath: 'plans/freeze-plan.json', commit: cid, inputPath: path.join(pfRepo.dir, SRC_PATHS.input), now: '2026-12-04T10:00:00Z' };
+    const base0 = { planPath: path.join(pfRepo.dir, 'plans/freeze-plan.json'), planRelPath: 'plans/freeze-plan.json', commit: cid, inputPath: path.join(pfRepo.dir, SRC_PATHS.input), reportsDir: pfReports, now: '2026-12-04T10:00:00Z' };
     const okR = pf(base0); expectClean('preflight:clean', okR.errors); checks++; if (!okR.ok || okR.checks.length < 6) fail('preflight:clean', `ok-false-or-too-few-checks:${okR.checks.length}`);
     const pfFail = (name, code, o) => { const r = pf(o); checks++; if (r.ok) fail(`preflight:${name}`, 'accepted'); noInternal(`preflight:${name}`, r.errors); expectFail(`preflight:${name}`, r.errors, code); };
     // invalid plans
@@ -635,9 +636,20 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     { const o = { ...base0 }; const p2 = path.join(tmpRoot, 'pf-input-other.json'); fs.writeFileSync(p2, '{"other":1}\n'); pfFail('input-file-differs', 'preflight:input-file-differs-from-declared', { ...o, inputPath: p2 }); pfFail('input-missing', 'preflight:input-path-missing', { ...o, inputPath: undefined }); }
     { const rep = path.join(tmpRoot, 'pf-reports'); fs.mkdirSync(path.join(rep, 'part-a'), { recursive: true }); expectClean('preflight:empty-reports-dir-ok', pf({ ...base0, reportsDir: rep }).errors); fs.writeFileSync(path.join(rep, 'part-a/BASELINE-run-1.report.json'), '{}'); pfFail('session-reports-already-exist', 'preflight:session-reports-already-exist', { ...base0, reportsDir: rep }); }
     // the executable command: exit 0 and 1, one JSON line
-    { const cli = (o) => spawnSync('node', [path.join(here, 'preflight.mjs'), '--plan', o.planPath ?? '', '--plan-path', o.planRelPath ?? '', '--commit', o.commit ?? '', '--repo', o.repoDir ?? pfRepo.dir, '--input', o.inputPath ?? ''], { encoding: 'utf8' });
-      const a1 = cli(base0); checks++; if (a1.status !== 0 || JSON.parse(a1.stdout).ok !== true) fail('preflight:cli-clean', `status=${a1.status}`);
-      const a2 = cli({ ...base0, commit: 'e'.repeat(40) }); checks++; if (a2.status !== 1 || JSON.parse(a2.stdout).ok !== false) fail('preflight:cli-rejects', `status=${a2.status}`); }
+    // reportsDir is mandatory in the API: absent, nonexistent or not a directory is rejected
+    pfFail('reports-dir-required', 'preflight:reports-dir-required', { ...base0, reportsDir: undefined });
+    pfFail('reports-dir-empty-string', 'preflight:reports-dir-required', { ...base0, reportsDir: '' });
+    pfFail('reports-dir-nonexistent', 'preflight:reports-dir-missing-or-not-a-directory', { ...base0, reportsDir: path.join(tmpRoot, 'no-such-reports') });
+    { const fp2 = path.join(tmpRoot, 'pf-reports-file'); fs.writeFileSync(fp2, 'x'); pfFail('reports-dir-is-a-file', 'preflight:reports-dir-missing-or-not-a-directory', { ...base0, reportsDir: fp2 }); }
+    // the executable command: exit 0 and 1, one JSON line. --reports is mandatory.
+    { const cli = (o, withReports = true) => { const args = [path.join(here, 'preflight.mjs'), '--plan', o.planPath ?? '', '--plan-path', o.planRelPath ?? '', '--commit', o.commit ?? '', '--repo', o.repoDir ?? pfRepo.dir, '--input', o.inputPath ?? '']; if (withReports) args.push('--reports', o.reportsDir ?? ''); return spawnSync('node', args, { encoding: 'utf8' }); };
+      const out = (r2) => { try { return JSON.parse(r2.stdout); } catch { return {}; } };
+      const a0 = cli(base0, false); checks++; if (a0.status !== 1 || out(a0).ok !== false || !out(a0).errors?.includes('preflight:reports-dir-required')) fail('preflight:cli-missing-reports', `status=${a0.status}`);
+      const repF = path.join(tmpRoot, 'pf-cli-reports'); fs.mkdirSync(path.join(repF, 'part-a'), { recursive: true });
+      const a1 = cli({ ...base0, reportsDir: repF }); checks++; if (a1.status !== 0 || out(a1).ok !== true) fail('preflight:cli-empty-reports-succeeds', `status=${a1.status} ${a1.stdout.slice(0, 200)}`);
+      fs.writeFileSync(path.join(repF, 'part-a/BASELINE-run-1.report.json'), '{}');
+      const a3 = cli({ ...base0, reportsDir: repF }); checks++; if (a3.status !== 1 || !out(a3).errors?.includes('preflight:session-reports-already-exist')) fail('preflight:cli-existing-report-rejected', `status=${a3.status}`);
+      const a4 = cli({ ...base0, reportsDir: base0.reportsDir, commit: 'e'.repeat(40) }); checks++; if (a4.status !== 1 || out(a4).ok !== false) fail('preflight:cli-rejects', `status=${a4.status}`); }
     // post-session verification is a separate defense: a plan that preflight would reject is still rejected by ingest and read-back on its own
     { const r2 = clone(good); r2.freezePlan.files.passBPrompt = 'e'.repeat(64); r2.freezePlanSha256 = sha(Buffer.from(serialize(r2.freezePlan))); const c = commitPlan(r2.freezePlan); r2.freezePlanCommit = c;
       expectFail('preflight-skipped:readRunSet-still-rejects', readRunSet(writeSet(fresh(), r2), {}, { repoDir: repo }).errors, 'plancommit:source-hash-differs-from-declared:passBPrompt'); }
@@ -765,7 +777,7 @@ for (const f of ['RUBRIC-1-BASE-DESIGN', 'RUBRIC-2-RECORD', 'RUBRIC-3-CHANGES', 
 const proto = T('PROTOCOL.md');
 checks++; if (!/## 8\. Run set on disk/.test(proto) || !proto.includes('LAYOUT.json')) fail('protocol', 'disk-layout-section-missing');
 checks++; if (!fs.existsSync(path.join(here, 'PACKAGE.md'))) fail('package', 'PACKAGE.md-missing');
-checks++; if (!/at least twice per scenario per arm/.test(proto) || !/frozen Part A/.test(proto)) fail('protocol', 'noise-floor-repeats-missing');
+checks++; if (!/exactly twice per scenario per arm/.test(proto) || /at least twice/i.test(proto) || /at least twice/i.test(fs.readFileSync(path.join(here, 'PACKAGE.md'), 'utf8')) || !/frozen Part A/.test(proto)) fail('protocol', 'noise-floor-repeats-missing');
 checks++; { const r1 = J('rubric/RUBRIC-1-BASE-DESIGN.json'); if (!r1.partARepetitions || r1.partARepetitions.minimumPerArmPerScenario < 2) fail('rubric:RUBRIC-1', 'part-a-repetitions-below-2'); }
 for (const must of ['immutable Part A artifact', 'No model writes the final list', 'supportRefs', 'UNKNOWN requires', 'three times per scenario', 'noise floor', 'NOT_ESTABLISHED', 'COMPUTED_FROM_TEXT'.replace('COMPUTED_FROM_TEXT', 'computed from text'), 'stop gates'.replace('stop gates', 'Stop gates'), 'REVISE', 'randomised']) { checks++; if (!proto.includes(must)) fail('protocol', `missing:${must}`); }
 

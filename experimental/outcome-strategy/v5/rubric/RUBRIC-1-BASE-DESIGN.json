@@ -25,7 +25,7 @@
     "Never average dimensions into one number.",
     "Do not reward length. A decision the input does not support lowers the score.",
     "The strategy is credited only if candidateFinal beats candidatePartA by more than the noise floor shows.",
-    "The noise floor comes from at least two Part A runs per arm. With two runs it is a rough bound, not a variance estimate."
+    "The noise floor comes from exactly two Part A runs per arm (four samples). It is a rough bound, not a variance estimate."
   ],
   "partARepetitions": {
     "minimumPerArmPerScenario": 2,

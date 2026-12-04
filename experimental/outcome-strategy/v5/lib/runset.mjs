@@ -91,7 +91,7 @@ function verifyRunSetInner(rs, expected = {}) {
     for (const x of verifyPartAArtifact(a, expected)) errors.push(`${x}@${a?.arm}#${a?.runIndex}`);
     if (a?.scenarioId !== rs.scenarioId) e(`scenario-mismatch:${a?.arm}#${a?.runIndex}`);
   }
-  // Run indexes: present, unique and contiguous from 1, at least two per arm.
+  // Run indexes: present, unique and contiguous from 1, exactly two per arm.
   for (const arm of ['BASELINE', 'CANDIDATE']) {
     const mine = runs.filter((a) => a?.arm === arm);
     const idx = mine.map((a) => a.runIndex);

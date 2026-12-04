@@ -25,7 +25,7 @@
     "inputs": {
       "scenarioRef": "evals/scenarios/OS3-11.json",
       "scenarioSha256": "c56e4d73a5843fdd35de78fd38488ac65140d31988fcd034b240467832df6e4c",
-      "promptRef": "EXPERIMENT-PROMPT.md",
+      "promptRef": "prompts/archive/EXPERIMENT-PROMPT.v3.md",
       "promptSha256": "5887e16359f7ca362e4abbd571f8412cabc25631096093a77c031bc66d63d183"
     },
     "rawOutput": {

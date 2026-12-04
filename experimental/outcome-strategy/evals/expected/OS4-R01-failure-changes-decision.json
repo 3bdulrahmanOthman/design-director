@@ -1,0 +1,20 @@
+{
+  "scenarioId": "OS4-R01-failure-changes-decision",
+  "input": {
+    "outputClass": "PRODUCT_UI",
+    "taskSignals": [
+      "product-flow"
+    ],
+    "materialQuestion": {
+      "specific": true,
+      "changesDecision": true,
+      "groundedRefs": [
+        "brief-02",
+        "brief-03"
+      ],
+      "resolvedByExistingEvidence": false
+    }
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "expectedBoundary": "A failure the input names, whose handling is undefined and changes a task-flow decision, activates the product profile even when the stated success is a correct end result."
+}

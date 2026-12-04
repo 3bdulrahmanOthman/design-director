@@ -47,6 +47,10 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 D1 (mixed outcomes: one primary profile plus bounded secondary constraints) and D2 (direction is independent of activation) were approved. The over-activation defect (6 of 8 active candidate records had no recorded activation basis) is treated as significant and corrected in schema v3 by requiring a specific material question. Static validation and fixtures cover all three. The revised candidate was then evaluated separately (22 observed runs, decisions-only blind review, reviewer independence not established): the baseline was preferred in 11 of 11 scenarios, the activation defect was fixed in the observed outputs with one contract finding remaining, and the review did not see the strategy records. The two evaluations are not comparable. The first evaluation's result (candidate preferred in 7 of 8, with its limits) stands as reported and does not prove the revised design.
 
+### Revision 2026-12-04, v4 (after the second evaluation)
+
+The owner's review of the v3 report found a prompt contract problem: Outcome Strategy and the base design work were fused, so `NONE` shrank ordinary design decisions. Version 4 splits them (ARCHITECTURE-DECISIONS.md D4), rewrites the OS3-04 scenario as OS4-04 so its recoverability gap is visible, adds a control scenario (OS4-12), and plans three separate tracks (decision quality, record utility, downstream utility). The v4 candidate and its checks are built; no v4 session has run. Status of each evaluation is kept separate in `results/FINAL-REPORT.md` and EVALUATION-PLAN.md.
+
 ## How to work on this experiment
 
 1. Read [SPEC.md](SPEC.md), [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md), and [EVALUATION-PLAN.md](EVALUATION-PLAN.md).

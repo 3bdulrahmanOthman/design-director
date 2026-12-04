@@ -173,3 +173,18 @@ Suite v3 (`evals/scenarios/OS3-01..11.json`, arm inputs in `evals/arm-inputs-v3/
 - OS3-11: a marketing page with a CTA whose evidence already settles the outcome (over-activation).
 
 Status: EXECUTED on 2026-12-04. 22 OBSERVED runs from two fresh separate sessions, reviewed blind on decisions only (strategy records withheld) by one fresh session whose independence is not established. Result and limits: `results/FINAL-REPORT.md` and `results/SUMMARY-v3.json`. Not comparable to evaluation 1. A reviewer of established independence and a review that sees the records remain open.
+
+## Evaluation 3: the v4 prompt contract (schema v4)
+
+Status: built and statically verified; **no session has run**. Everything below is a plan until separate sessions execute it, and no result from v2 or v3 is carried into it.
+
+Scenarios: 12 in `evals/arm-inputs-v4/ALL-INPUTS.json`. OS4-01..03 and OS4-05..11 reuse the v3 inputs unchanged. OS4-04 replaces OS3-04 with an input in which the recoverability gap is visible (a correct PDF is the intended end state; conversion failure and correction of pasted data are not defined) without stating any recovery behaviour or asking a question; ongoing value stays not applicable (used once or twice a year). OS4-12 is the control: a failure signal ("sync failed" since release 2.3) is visible but immaterial, because its cause and fix are server-side with no client change and the page does not show or depend on sync status. Expected NONE. Over-activation is a hard gate, so the control scores discrimination between a material and an immaterial failure, not sensitivity to failure.
+
+Three tracks, each its own result, never blended into one preference:
+- **Track A, decision quality.** Reviewer sees paired decision lists only (A/B randomised, mapping withheld), same criteria for both arms: user-path completeness, task clarity, important-state coverage, evidence soundness, downstream design impact (`evals/rubric/RUBRIC-A-decisions.json`). Decision count is not a criterion.
+- **Track B, record utility and integrity.** A second reviewer sees the candidate records alone with the inputs: correct activation, real material question, reference integrity, reuse of available information, unknowns and constraints (`evals/rubric/RUBRIC-B-records.json`). This reviewer is told the method, so it is not blind to it. Validator results are reported next to it, as a separate class.
+- **Track C, downstream utility.** Two execution sessions build a plan from the same final decisions, X without the record and Y with it; a third session scores the two plans blind (`evals/rubric/RUBRIC-C-downstream.json`). Scope is fixed in advance: every scenario where the candidate record is ACTIVE plus the NONE controls OS4-10 and OS4-12. Added input size for Y is reported as an observed fact.
+
+Sessions: 7 fresh and separate (baseline arm, candidate arm, track A reviewer, track B reviewer, execution X, execution Y, track C scorer). Separate is not independent: reviewer independence stays NOT_ESTABLISHED and confidence REDUCED. Cost is reported per track, labelled "this text at reference price X". Host usage stays NOT_AVAILABLE. Recommendation stays REVISE unless stronger evidence supports another decision.
+
+Session wording: `prompts/SESSION-WORDING-V4.md`. Archived inputs: `prompts/archive/EXPERIMENT-PROMPT.v3.md`, `schemas/archive/outcome-strategy.v3.schema.json`.

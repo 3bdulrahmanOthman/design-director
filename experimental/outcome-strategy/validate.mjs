@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { validateSchema } from '../../scripts/validate-runtime-artifact.mjs';
 import { loadExecutionState, checkExecution, executionNegativeFixtures } from './lib/execution-contract.mjs';
 import { runExecutionSelfTest } from './evals/execution-selftest/selftest.mjs';
+import { checkDecisionBoundary } from './lib/decision-boundary.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const repoRoot = path.resolve(root, '..', '..');
@@ -19,6 +20,9 @@ const schema = readJson(path.join(root, 'schemas/outcome-strategy.schema.json'))
 // Version 2 records are the evaluated first candidate. They stay checkable under the schema and
 // rules they were produced against; new records are version 3.
 const schemaV2 = readJson(path.join(root, 'schemas/archive/outcome-strategy.v2.schema.json'));
+// Version 3 records (the second evaluation) stay checkable under their own archived schema.
+const schemaV3 = readJson(path.join(root, 'schemas/archive/outcome-strategy.v3.schema.json'));
+const schemaFor = (record) => (record?.schemaVersion === 2 ? schemaV2 : record?.schemaVersion === 3 ? schemaV3 : schema);
 
 const errors = [];
 const fail = (where, message) => errors.push(`${where}:${message}`);
@@ -330,6 +334,22 @@ function checkSemantics(where, record, context) {
     }
   }
 
+  // R18 (version 4): the strategy never changes the base decisions silently. Each change is
+  // listed once, names a reason, and points at an implication or the material question of this
+  // record. A profile NONE record changes nothing: NONE stops strategy analysis only.
+  if (record.schemaVersion >= 4) {
+    const changes = record.decisionChanges ?? [];
+    if (profile === 'NONE' && changes.length > 0) fail(where, 'decisionChanges:none-must-be-empty');
+    const changeIds = new Set();
+    const changeRefs = new Set([...(implications.map((d) => d.id)), record.activation?.materialQuestion?.id].filter(Boolean));
+    for (const [i, c] of changes.entries()) {
+      if (changeIds.has(c.decisionId)) fail(where, `decisionChanges:${i}:duplicate-decision`);
+      changeIds.add(c.decisionId);
+      if (!isNonEmptyString(c.reason) || c.reason.trim().length < 12) fail(where, `decisionChanges:${i}:reason-too-thin`);
+      if (!changeRefs.has(c.ref)) fail(where, `decisionChanges:${i}:ref-not-in-record:${c.ref}`);
+    }
+  }
+
   // R15: ids are unique across the record's own lists.
   const ids = [
     ...(record.assumptions ?? []).map((x) => x.id),
@@ -358,7 +378,7 @@ function checkSemantics(where, record, context) {
 }
 
 function validateRecord(where, record, context) {
-  const shapeErrors = validateSchema(repoRoot, record, record?.schemaVersion === 2 ? schemaV2 : schema);
+  const shapeErrors = validateSchema(repoRoot, record, schemaFor(record));
   for (const e of shapeErrors) fail(where, `schema:${e}`);
   if (shapeErrors.length === 0) checkSemantics(where, record, context);
 }
@@ -391,6 +411,26 @@ for (const kind of ['valid', 'invalid']) {
         errors.length = before;
       }
     }
+  }
+}
+
+// 2b) Version 4 output-boundary fixtures: { output: {baseDecisions, outcomeStrategyRecord, designDecisions} }.
+// The record is validated as a record first; the boundary rules then run on the whole output.
+let boundaryCount = 0;
+for (const kind of ['valid', 'invalid']) {
+  const dir = path.join(root, 'evals/fixtures-v4', kind);
+  if (!fs.existsSync(dir)) continue;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+    boundaryCount += 1;
+    const where = `fixture-v4:${kind}/${file}`;
+    const doc = readJson(path.join(dir, file));
+    const before = errors.length;
+    validateRecord(where, doc.output.outcomeStrategyRecord, doc.context);
+    for (const e of checkDecisionBoundary(doc.output)) fail(where, e);
+    const got = errors.splice(before);
+    if (kind === 'valid') { for (const e of got) errors.push(e); continue; }
+    if (got.length === 0) fail(where, 'expected-an-error-but-output-passed');
+    else if (!got.some((e) => e.includes(doc.expectedError))) fail(where, `wrong-error:expected:${doc.expectedError}:got:${got.join('|')}`);
   }
 }
 
@@ -454,7 +494,7 @@ if (execState.summary) {
 // A strategy artifact is validated exactly as a standalone record: schema first, then
 // the semantic rules.
 const validateArtifact = (doc) => {
-  const shapeErrors = validateSchema(repoRoot, doc, doc?.schemaVersion === 2 ? schemaV2 : schema);
+  const shapeErrors = validateSchema(repoRoot, doc, schemaFor(doc));
   if (shapeErrors.length) return shapeErrors.map((e) => `schema:${e}`);
   const saved = errors.length;
   checkSemantics('artifact', doc, undefined);
@@ -511,5 +551,5 @@ if (errors.length) {
   process.exit(2);
 }
 console.log(
-  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} routing=${routingCount} scenarios=${scenarioCount} execution=${execState.runs.length + execState.notRuns.length + execState.scorecards.length} negative=${negativeCount}`
+  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} boundary=${boundaryCount} routing=${routingCount} scenarios=${scenarioCount} execution=${execState.runs.length + execState.notRuns.length + execState.scorecards.length} negative=${negativeCount}`
 );

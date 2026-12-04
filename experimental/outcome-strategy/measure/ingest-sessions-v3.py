@@ -20,7 +20,7 @@ arms = {
  'BASELINE': dict(session='results/sessions/v3-baseline-session.json', prompt='prompts/BASELINE-INSTRUCTIONS.md',
                   spawned='2026-12-04T14:07:33+02:00', received='2026-12-04T14:08:22+02:00',
                   own=('14:07:37', '14:08:18'), agent='agent-01M90F7R7A4JC8F23W49SYNAN7'),
- 'CANDIDATE': dict(session='results/sessions/v3-candidate-session.json', prompt='EXPERIMENT-PROMPT.md',
+ 'CANDIDATE': dict(session='results/sessions/v3-candidate-session.json', prompt='prompts/archive/EXPERIMENT-PROMPT.v3.md',
                    spawned='2026-12-04T14:07:36+02:00', received='2026-12-04T14:09:42+02:00',
                    own=('14:07:40', '14:09:35'), agent='agent-01M90F7TYHGP7J50GC90RDM1A2'),
 }

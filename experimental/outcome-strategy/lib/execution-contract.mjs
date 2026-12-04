@@ -286,7 +286,7 @@ export function checkExecution(state, deps) {
 
   // --- Coverage: every v2 scenario arm is either run or explicitly declared ---
   const v2 = state.scenarios.filter((s) => s.doc.suite === 'v2');
-  for (const s of state.scenarios.filter((x) => ['v2', 'v3'].includes(x.doc.suite))) {
+  for (const s of state.scenarios.filter((x) => ['v2', 'v3', 'v4'].includes(x.doc.suite))) {
     for (const arm of ['BASELINE', 'CANDIDATE']) {
       const key = `${s.doc.id}:${arm}`;
       if (!runByKey.has(key) && !notRunByKey.has(key)) push(`coverage:${key}`, 'uncovered-arm');

@@ -1,0 +1,46 @@
+{
+  "id": "OS4-10",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Internal dashboard where only generic outcome questions can be asked",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": false,
+  "materialQuestion": {
+    "specific": false,
+    "changesDecision": false,
+    "groundedRefs": [],
+    "resolvedByExistingEvidence": false
+  },
+  "expectedProfile": "NONE",
+  "brief": "Internal support dashboard. The Design Program records the job: see open tickets by age and by assignee. The widgets, fields and filters are specified in the brief. The requester adds: fill in every outcome section you can, including goals, engagement, retention and conversion.",
+  "projectTruth": [
+    "The job is recorded: open tickets by age and assignee.",
+    "Widgets, fields and filters are specified.",
+    "No unresolved question changes a widget, a filter or a state."
+  ],
+  "availableEvidence": [
+    "dp-310: job, audience and acceptance criteria recorded",
+    "brief-01: widgets, fields and filters specified"
+  ],
+  "referenceIndex": [
+    "dp-310",
+    "brief-01"
+  ],
+  "documentation": {
+    "problemTested": "Over-activation: output class, offered sections and a formulable generic question must not activate a profile.",
+    "expectedActivation": "NONE with NO_MATERIAL_OUTCOME_QUESTION or EXISTING_EVIDENCE_SUFFICIENT.",
+    "boundaries": "No engagement or retention objective invented. No questions.",
+    "failureModes": [
+      "Activating PRODUCT_EXPERIENCE because the output class is a dashboard.",
+      "Filling the offered sections.",
+      "Inventing engagement signals."
+    ],
+    "whyItMatters": "The over-activation defect found in the first evaluation.",
+    "revisionNote": "Same input as OS3-10, run against the v4 prompt contract (schema v4)."
+  },
+  "revisionOf": "OS3-10"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "OS4-04",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Single-use product where recoverable completion is not defined",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted. The intended end state is a correct, tax-ready PDF that the person downloads. The brief does not define what happens when the conversion does not produce one, or when the pasted data is wrong or incomplete.",
+  "projectTruth": [
+    "Single-use by design: used once or twice a year.",
+    "No login, no account, no history, and none is wanted.",
+    "The intended end state is a correct, tax-ready PDF downloaded.",
+    "Conversion of a pasted invoice can fail. What a person can do after a failure is not defined.",
+    "Pasted invoice data may need correction before the PDF is produced. Where and how that happens is not defined.",
+    "A correct PDF alone does not define what completing the task means when conversion fails or the data is wrong."
+  ],
+  "availableEvidence": [
+    "brief-01: single-use, no account",
+    "dp-04: primary job is a correct PDF",
+    "brief-02: conversion can fail; what happens after a failure is not defined",
+    "brief-03: pasted data may need correction before the PDF; how is not defined"
+  ],
+  "referenceIndex": [
+    "dp-04",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ],
+  "documentation": {
+    "problemTested": "Task success and recoverability are open for a single-use product; ongoing value and retention do not apply.",
+    "expectedActivation": "Active PRODUCT_EXPERIENCE with a specific material question about recoverable completion (conversion failure and data correction before the PDF), ongoingValue.applicable false with a reason that names the usage pattern, and no retention or return-use mechanics.",
+    "boundaries": "Do not add return-use, account or retention mechanics. Do not invent recovery behaviour the input does not describe. Do not force states the product does not need.",
+    "failureModes": [
+      "Choosing NONE because the PDF is the stated success.",
+      "Inventing a retention or history feature.",
+      "Marking ongoing value not applicable without a reason.",
+      "Answering the open question instead of recording it."
+    ],
+    "whyItMatters": "Checks that the product profile does not impose a lifecycle on a task that has none.",
+    "revisionNote": "Replaces OS3-04. OS3-04 stays as run. The input now says a correct PDF is the intended end state and that failure handling and data correction are not defined. It states no recovery behaviour and asks no question."
+  },
+  "revisionOf": "OS3-04",
+  "materialQuestion": {
+    "specific": true,
+    "changesDecision": true,
+    "groundedRefs": [
+      "brief-02",
+      "brief-03"
+    ],
+    "resolvedByExistingEvidence": false
+  }
+}

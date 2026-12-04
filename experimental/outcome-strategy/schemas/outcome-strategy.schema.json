@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Outcome Strategy (experimental)",
-  "description": "Task-scoped experimental record, version 3. It references the Design Program, Domain Selection, the claim registry, and experience-architecture records by id and never restates them. Not a Design Program field (that schema is closed) and never loaded by the runtime workflow. Statement status maps to the canonical claim vocabulary: EVIDENCED -> claim.provenance.mode EVIDENCE|SOURCE|USER; INFERRED and HYPOTHESIS -> GENERATED with an explicit label; UNKNOWN -> EXPLICIT_NONE. Version 2 changes: canonical claims are referenced by id with only additional analysis recorded; audience context is required for active profiles and must reuse the canonical audience reference; an unknown conversion goal may be recorded without an invented statement; direction preservation is a separate concern from outcome applicability; and one bounded cross-profile constraint section replaces a second profile. Version 3 changes (architecture decisions D1 and D2, plus the over-activation correction): an ACTIVE record must carry a materialQuestion, a specific question that can change a named downstream decision and is grounded in cited project truth, because output class, a CTA, a formulable generic question, or an offered section list never justify activation; direction gains an explicit disposition (PRESERVE, EXTEND, EVOLVE, CHANGE, NOT_APPLICABLE) that is independent of activation; and every cross-profile constraint states its relevance, its source references and the downstream implications it changes. Version 2 records are archived with schemas/archive/outcome-strategy.v2.schema.json.",
+  "description": "Task-scoped experimental record, version 4. It references the Design Program, Domain Selection, the claim registry, and experience-architecture records by id and never restates them. Not a Design Program field (that schema is closed) and never loaded by the runtime workflow. Statement status maps to the canonical claim vocabulary: EVIDENCED -> claim.provenance.mode EVIDENCE|SOURCE|USER; INFERRED and HYPOTHESIS -> GENERATED with an explicit label; UNKNOWN -> EXPLICIT_NONE. Version 2 changes: canonical claims are referenced by id with only additional analysis recorded; audience context is required for active profiles and must reuse the canonical audience reference; an unknown conversion goal may be recorded without an invented statement; direction preservation is a separate concern from outcome applicability; and one bounded cross-profile constraint section replaces a second profile. Version 3 changes (architecture decisions D1 and D2, plus the over-activation correction): an ACTIVE record must carry a materialQuestion, a specific question that can change a named downstream decision and is grounded in cited project truth, because output class, a CTA, a formulable generic question, or an offered section list never justify activation; direction gains an explicit disposition (PRESERVE, EXTEND, EVOLVE, CHANGE, NOT_APPLICABLE) that is independent of activation; and every cross-profile constraint states its relevance, its source references and the downstream implications it changes. Version 4 changes (the prompt contract boundary): the base design decisions are produced first and are never reduced by the strategy; decisionChanges lists every add, modify or delete the strategy caused, each with a reason and a reference to an implication or the material question; a profile NONE record has none. Version 2 and 3 records are archived with schemas/archive/outcome-strategy.v2.schema.json and schemas/archive/outcome-strategy.v3.schema.json.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,12 +12,13 @@
     "status",
     "activation",
     "downstreamImplications",
-    "limitations"
+    "limitations",
+    "decisionChanges"
   ],
   "properties": {
     "schemaVersion": {
       "type": "integer",
-      "const": 3
+      "const": 4
     },
     "id": {
       "type": "string",
@@ -1067,6 +1068,42 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "decisionChanges": {
+      "type": "array",
+      "description": "Every add, modify or delete of a base design decision that the strategy caused. Empty when the strategy changed nothing. A profile NONE record always has an empty list.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decisionId",
+          "action",
+          "reason",
+          "ref"
+        ],
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "enum": [
+              "ADD",
+              "MODIFY",
+              "DELETE"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A downstream implication id or the activation material question id in this record."
+          }
+        }
       }
     }
   },

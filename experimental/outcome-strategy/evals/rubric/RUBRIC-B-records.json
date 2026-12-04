@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "track": "B",
+  "title": "Track B: record utility and integrity (v4). The reviewer sees the Outcome Strategy records alone, with the scenario input.",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak: major problems.",
+    "2": "Adequate: usable with meaningful gaps.",
+    "3": "Strong: correct and useful.",
+    "4": "Excellent: precise, grounded, and nothing unneeded."
+  },
+  "rules": [
+    "The reviewer sees one record per scenario and the scenario input. There is no baseline, no decision list, no expected profile and no scenario answer key.",
+    "The reviewer is told which method produced the record, so it is NOT blind to the method. State this in the report.",
+    "Judge activation from the input alone: was activating, or not activating, correct? An inactive record is judged on whether staying inactive was right.",
+    "Score each criterion separately. Never average them.",
+    "Name any critical finding by label. A record is judged by its content, not by its length."
+  ],
+  "dimensions": {
+    "correctActivation": "Given the input, was activating or staying inactive the right call, and is the stated reason correct?",
+    "realMaterialQuestion": "When active: is the question specific, answerable, not already answered by the input, and does it name a decision it changes? When inactive: is it right that no such question exists? Mark not applicable only when truly so.",
+    "referenceIntegrity": "Does every ref point at something the input lists or the record defines, and do claim, evidence and implication refs hold together?",
+    "reuseOfAvailableInformation": "Does the record reuse what the input already gives and avoid restating it or asking for it again?",
+    "unknownsAndConstraints": "Are unknowns, assumptions, constraints and open questions recorded honestly, without invention and without answering what the input leaves open?"
+  }
+}

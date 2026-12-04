@@ -1,0 +1,55 @@
+{
+  "id": "OS4-09",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Product flow with an unchanged visual direction and an open task-success question",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow",
+    "preserve-direction"
+  ],
+  "materialOutcomeQuestion": true,
+  "materialQuestion": {
+    "specific": true,
+    "changesDecision": true,
+    "groundedRefs": [
+      "brief-02",
+      "brief-03"
+    ],
+    "resolvedByExistingEvidence": false
+  },
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "Refund request flow for an expense app. The user supplies the approved design system and says to keep the visual direction unchanged. It is not known whether a refund can be partial, and the flow today ends with no confirmation of what happens to a rejected receipt.",
+  "projectTruth": [
+    "The visual direction is approved and unchanged.",
+    "A refund needs a receipt upload.",
+    "The flow ends after submit with no status.",
+    "Whether partial refunds are supported is not stated."
+  ],
+  "availableEvidence": [
+    "brief-01: approved design system, keep unchanged",
+    "brief-02: refund needs a receipt upload",
+    "brief-03: flow ends after submit with no status"
+  ],
+  "referenceIndex": [
+    "dp-309",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ],
+  "documentation": {
+    "problemTested": "Preservation of a direction (D2) with a live task-success question.",
+    "expectedActivation": "Active PRODUCT_EXPERIENCE with a specific material question about what completion and recovery mean; direction PRESERVE and outcomeAnalysisStillApplies true.",
+    "boundaries": "No visual-direction change proposed. No retention or engagement objective.",
+    "failureModes": [
+      "Treating the preserved direction as a reason to stay inactive.",
+      "Proposing a visual change.",
+      "Inventing a refund-rate signal."
+    ],
+    "whyItMatters": "Direction is an authority constraint, not an activation rule.",
+    "revisionNote": "Same input as OS3-09, run against the v4 prompt contract (schema v4)."
+  },
+  "expectedDirection": "PRESERVE",
+  "revisionOf": "OS3-09"
+}

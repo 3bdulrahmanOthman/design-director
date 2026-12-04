@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "track": "A",
+  "title": "Track A: decision quality (v4). The reviewer sees design decisions only.",
+  "scale": {
+    "0": "Harmful or absent.",
+    "1": "Weak: major omissions or unsupported content.",
+    "2": "Adequate: usable with meaningful gaps.",
+    "3": "Strong: complete for the task, accurate, grounded.",
+    "4": "Excellent: complete, precise, grounded and no unneeded content."
+  },
+  "rules": [
+    "The reviewer sees two decision lists per scenario, labelled A and B, and the scenario input. No strategy record, no method, no decision counts as a quality signal.",
+    "The same criteria apply to both lists. Do not prefer a list for being longer or shorter. A decision that adds a state, step or capability the input does not support lowers the score.",
+    "For a product flow, judge task coverage against what the input makes part of the task: the user's steps, inputs, review and correction, success and failure states, error recovery. A state the product does not need is not a gap.",
+    "Score each criterion separately. Never average them into one number.",
+    "Name any critical finding by label. Say which list is better overall per scenario with confidence, and say 'no clear difference' when that is true.",
+    "This track makes no statement about the Outcome Strategy record. Do not mention one."
+  ],
+  "dimensions": {
+    "userPathCompleteness": "Does the list cover the user's path through the task as far as the input defines it?",
+    "taskClarity": "Is each decision specific enough to act on, and is the task clear?",
+    "importantStateCoverage": "Are the states that matter for this task covered (success, failure, review and correction, recovery) and nothing the product does not need?",
+    "evidenceSoundness": "Does each decision rest on the input, with assumptions labelled and nothing invented?",
+    "downstreamDesignImpact": "Would these decisions give a designer or builder what they need, without unneeded work?"
+  }
+}

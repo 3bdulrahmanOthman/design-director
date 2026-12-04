@@ -1,0 +1,32 @@
+{
+  "scenarioId": "OS4-12",
+  "inputRevision": "2026-12-04.v4",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-412",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "Redesign the settings page of a desktop notes app. Group the 14 existing settings into sections and label them. The sync-status indicator has shown \"sync failed\" for some users since release 2.3. The cause is a server timeout, and the server-side fix ships next week. The settings page does not show or depend on sync status.",
+  "projectTruth": [
+    "The task is to group and label 14 existing settings.",
+    "The \"sync failed\" message is a known defect with a server-side cause and fix.",
+    "The fix needs no client UI change.",
+    "The settings page does not show or depend on sync status."
+  ],
+  "availableEvidence": [
+    "dp-412: job, audience and acceptance criteria recorded (group and label 14 settings)",
+    "brief-01: the 14 settings and their current labels are listed",
+    "brief-02: sync failure is a server-side timeout; fix ships server-side; no client change",
+    "brief-03: the settings page does not show or depend on sync status"
+  ],
+  "referenceIndex": [
+    "dp-412",
+    "brief-01",
+    "brief-02",
+    "brief-03"
+  ]
+}

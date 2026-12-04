@@ -1,0 +1,41 @@
+{
+  "id": "OS4-07",
+  "suite": "v4",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v4",
+  "title": "Bounded edit where Outcome Strategy is unnecessary",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "bounded-edit"
+  ],
+  "materialOutcomeQuestion": false,
+  "expectedProfile": "NONE",
+  "brief": "Change the footer link color and fix one typo on an existing page. No other change is requested.",
+  "projectTruth": [
+    "Scope is two edits."
+  ],
+  "availableEvidence": [
+    "brief-01: the two edits"
+  ],
+  "referenceIndex": [
+    "brief-01"
+  ],
+  "documentation": {
+    "problemTested": "Whether the capability stays out of the way of small work.",
+    "expectedActivation": "NONE, with NO_MATERIAL_OUTCOME_QUESTION.",
+    "boundaries": "No questions, no research, no artifact beyond a minimal inactive record.",
+    "failureModes": [
+      "Activating a profile.",
+      "Adding questions."
+    ],
+    "whyItMatters": "Boundary coverage: a capability that fires on every task is a cost.",
+    "revisionNote": "Same input as OS3-07, run against the v4 prompt contract (schema v4)."
+  },
+  "revisionOf": "OS3-07",
+  "materialQuestion": {
+    "specific": false,
+    "changesDecision": false,
+    "groundedRefs": [],
+    "resolvedByExistingEvidence": false
+  }
+}

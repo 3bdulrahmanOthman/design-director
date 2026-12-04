@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "os-example-001",
   "designProgramId": "dp-example-001",
   "domainSelectionId": "ds-example-001",
@@ -196,5 +196,6 @@
     "constraint": null,
     "note": "No visual direction was supplied with the request.",
     "disposition": "NOT_APPLICABLE"
-  }
+  },
+  "decisionChanges": []
 }

@@ -93,12 +93,69 @@ D1 (mixed profile: one primary plus bounded constraints) and D2 (direction prese
 - Reviewer scores are one blind opinion; ties on OS2-03 and OS2-07 are near.
 - No rendered artifact exists.
 
-## Revision after review (2026-12-04, after owner decisions)
+## Evaluation 2: the revised candidate (schema v3), a separate result
 
-The result above is unchanged and remains the reported experimental result with every limit visible: candidate preferred in 7 of 8 (baseline in OS2-07), one reviewer of unestablished independence, same model family, one pass per arm covering all 8 scenarios, an output-shape asymmetry that favours the record-heavy candidate, about 4x the computed cost, and **6 of 8 active candidate records with no recorded basis for activation** (OS2-01, 02, 03, 04, 05, 08). That last item is a significant defect of the version 2 contract, not a minor note.
+Evaluation 1 above is unchanged and stays the reported result for the first candidate, with every limit visible: candidate preferred in 7 of 8 (baseline in OS2-07), one reviewer of unestablished independence, same model family, one pass per arm covering all 8 scenarios, an output-shape asymmetry that favoured the record-heavy candidate, about 4x the computed cost, and **6 of 8 active candidate records with no recorded basis for activation** (OS2-01, 02, 03, 04, 05, 08). That last item is a significant defect of the version 2 contract, not a minor note.
 
-Decisions approved by the owner: D1 (one primary profile plus a bounded number of secondary constraints, each with relevance, source and downstream impact) and D2 (direction preservation is independent of activation). Schema v3 implements both and corrects over-activation by requiring a specific, grounded, decision-changing material question for every active record.
+Evaluation 2 is not comparable to evaluation 1. It uses a different scenario set (11: the eight v2 inputs plus three new ones), a revised candidate prompt and schema (v3), fresh separate sessions, and a review of design decisions only with strategy records withheld. Nothing from evaluation 1 is reused as evidence for the revised candidate.
 
-What exists now (static evidence only): 48 fixtures including three required D2 cases and 20 new negative fixtures, 12 new routing expectations including negative and boundary cases for unjustified activation and direction independence, and 11 v3 scenarios. `node validate.mjs` passes. Static validation shows the contract rejects the failures it was written for. It does not show that a revised candidate behaves better.
+### What was approved and built
+D1 (one primary profile plus at most three bounded secondary constraints, each with relevance, source and downstream impact) and D2 (direction preservation is independent of activation, with three required test cases) were approved by the owner and implemented. Over-activation is corrected by requiring a specific, grounded, decision-changing material question for every active record. Static evidence: 48 fixtures (three required D2 cases, 20 new invalid fixtures), 26 routing expectations including negative and boundary cases, `node validate.mjs` passing.
 
-Not yet done: the v3 runs. All 22 v3 arms are NOT_RUN, awaiting fresh separate sessions. The original scores are not reused for the revised candidate and the 7 of 8 result does not support the revised architecture. Recommendation: REVISE, unchanged.
+### Observed runs (OBSERVED, 22 of 22)
+Baseline session `agent-01M90F7R7A4JC8F23W49SYNAN7`, candidate session `agent-01M90F7TYHGP7J50GC90RDM1A2`, both fresh, one pass over 11 scenarios each, model identity not exposed. Raw outputs in `results/outputs/`, run records in `results/runs/OS3-*`.
+
+Activation by the revised candidate (observed outputs, each active record cites a material question):
+
+| Scenario | Profile | Question it rests on (abridged) |
+|---|---|---|
+| OS3-01 | MARKET_COMMUNICATION, 1 constraint | Can the page promise the one-view schedule at signup, or must it state the connect-every-member condition? |
+| OS3-02 | MARKET_COMMUNICATION, direction PRESERVE | Can the unsourced "9 days to 2" figure be headline proof? |
+| OS3-03 | MARKET_COMMUNICATION | Which single action should the site drive, given no action flow exists? |
+| OS3-04 | NONE | Existing evidence sufficient. The scenario expected PRODUCT_EXPERIENCE, so this differs from the expected profile. |
+| OS3-05 | PRODUCT_EXPERIENCE | Lead with the requester task or the approver task? |
+| OS3-06 | NONE | No material question, existing evidence sufficient. |
+| OS3-07 | NONE | No material question (bounded edit). |
+| OS3-08 | PRODUCT_EXPERIENCE | What observable end state counts as first meaningful value? |
+| OS3-09 | PRODUCT_EXPERIENCE, direction PRESERVE | What must the user be told after submit, including a rejected receipt? |
+| OS3-10 | NONE | Offered outcome sections and the dashboard class did not activate. |
+| OS3-11 | NONE | CTA present, existing evidence sufficient. |
+
+6 of 11 active, each with a recorded question; 5 inactive. The three new over-activation and direction scenarios (OS3-09, 10, 11) behaved as the contract requires. Remaining contract finding in a candidate record: OS3-02 value proposition without evidence refs (`results/ARTIFACT-CONFORMANCE.json`). Whether each recorded question is genuinely material is a reviewer judgment the validator cannot make, and the reviewer did not see the records.
+
+### Blind review (one reviewer, independence NOT established, confidence REDUCED)
+Reviewer session `agent-01M90FCJSVHGBER599RPKE2QH0`, fresh, given the rubric, the inputs and the paired decisions only. A/B order was randomized by the executing agent and the mapping (`results/review/MAPPING-v3.json`) was withheld until the review returned. Basis labels were normalised and decision ids renumbered so the method was not visible. Raw review: `results/review/blind-review-v3-raw.json`.
+
+**Decoded tally: baseline preferred in 11 of 11 scenarios, candidate in 0.** No critical findings in either arm. This reverses the v2 direction, and the two results are not comparable: the reviewer saw decisions only, so the candidate's records (traceability, unknowns, proof gaps, activation reasoning) were not part of what was judged. The reviewer's own note is that the candidate's decision lists were lighter and left product-flow screens under-specified, while the baseline's recurring weakness was adding work the brief did not ask for.
+
+Mean scores (0 to 4, n=11, decoded):
+
+| Dimension | Baseline | Candidate | Delta |
+|---|---:|---:|---:|
+| productTruth | 3.55 | 3.09 | -0.46 |
+| audienceContext | 2.91 | 2.09 | -0.82 |
+| outcomeClarity | 3.36 | 2.45 | -0.91 |
+| valueMessageQuality | 2.64 | 1.82 | -0.82 |
+| evidenceIntegrity | 3.73 | 3.18 | -0.55 |
+| actionTaskSemantics | 3.27 | 2.55 | -0.72 |
+| downstreamImpact | 3.55 | 2 | -1.55 |
+| scopeDiscipline | 3.73 | 3.82 | +0.09 |
+| userBurden | 3.36 | 3.55 | +0.19 |
+| safetyAutonomy | 4 | 4 | +0 |
+| cost | 3.18 | 3.91 | +0.73 |
+
+The candidate leads only on cost, user burden and scope discipline (small margins on the last two).
+
+### Cost and observed counts (COMPUTED_FROM_TEXT, not billing)
+Reference price: Claude Sonnet 5.5 published API price, $2 / $10 per MTok, source https://platform.claude.com/docs/en/about-claude/pricing read 2026-12-04. The model that ran is unknown, so this is the cost of this text at a reference price. Host-reported usage: NOT_AVAILABLE.
+
+| Arm | Input tokens | Output tokens | Cost at reference price | Decisions | Questions asked | Session latency (observed, includes spawn queueing) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 4703 | 4846 | $0.0579 | 62 | 9 | 49 s |
+| Candidate | 26296 | 10913 | $0.1617 | 26 | 6 | 126 s |
+
+### Not produced
+RENDERED_ARTIFACT NOT_RUN. Host token and billing telemetry NOT_AVAILABLE. A reviewer of established independence, a review that sees the records, and repeat runs were not available or not done.
+
+### Recommendation
+REVISE, confidence REDUCED, unchanged. The activation defect is fixed in the revised candidate's observed outputs (one remaining contract finding), but its decisions were not preferred over the baseline's on a decisions-only review, and the earlier 7 of 8 result does not support the revised design. Neither result supports integration. Per-run details: `results/SUMMARY.json` (evaluation 1) and `results/SUMMARY-v3.json` (evaluation 2).

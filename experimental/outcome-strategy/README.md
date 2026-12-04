@@ -45,7 +45,7 @@ The profiles are alternatives selected by task context, not two mandatory stages
 
 ### Revision 2026-12-04 (after the first evaluation)
 
-D1 (mixed outcomes: one primary profile plus bounded secondary constraints) and D2 (direction is independent of activation) were approved. The over-activation defect (6 of 8 active candidate records had no recorded activation basis) is treated as significant and corrected in schema v3 by requiring a specific material question. Static validation and fixtures cover all three. The revised candidate has not been evaluated: the v3 runs are NOT_RUN. The first evaluation's result (candidate preferred in 7 of 8, with its limits) stands as reported and does not prove the revised design.
+D1 (mixed outcomes: one primary profile plus bounded secondary constraints) and D2 (direction is independent of activation) were approved. The over-activation defect (6 of 8 active candidate records had no recorded activation basis) is treated as significant and corrected in schema v3 by requiring a specific material question. Static validation and fixtures cover all three. The revised candidate was then evaluated separately (22 observed runs, decisions-only blind review, reviewer independence not established): the baseline was preferred in 11 of 11 scenarios, the activation defect was fixed in the observed outputs with one contract finding remaining, and the review did not see the strategy records. The two evaluations are not comparable. The first evaluation's result (candidate preferred in 7 of 8, with its limits) stands as reported and does not prove the revised design.
 
 ## How to work on this experiment
 

@@ -2,7 +2,7 @@
 
 - Status: **PROPOSED / EXPERIMENTAL**
 - Runtime activation: **NONE**
-- Decision state: **REVISE** (evaluation 1 complete with limits; D1 and D2 approved 2026-12-04; revised candidate awaiting fresh evaluation)
+- Decision state: **REVISE** (evaluation 1 complete with limits; D1 and D2 approved 2026-12-04; revised candidate evaluated 2026-12-04: baseline preferred on decisions only, records not reviewed)
 - Tracking: [Issue #27](https://github.com/3bdulrahmanOthman/design-director/issues/27)
 
 ## 1. Thesis

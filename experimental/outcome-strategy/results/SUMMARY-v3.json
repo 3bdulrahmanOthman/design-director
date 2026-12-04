@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T12:13:10.275Z",
+  "repositoryCommit": "e9dad56",
+  "evidenceClasses": [
+    {
+      "class": "STATIC_CONTRACT_VALIDATION",
+      "status": "OBSERVED",
+      "detail": "node validate.mjs checks schema v3, activation, direction and constraint rules, scenarios, hashes and this summary against the files. It says nothing about output quality."
+    },
+    {
+      "class": "NEGATIVE_FIXTURES",
+      "status": "OBSERVED",
+      "detail": "48 fixtures (including the three required D2 cases and 20 new invalid ones) and 26 routing expectations including negative and boundary cases for unjustified activation."
+    },
+    {
+      "class": "OBSERVED_RUNS",
+      "status": "OBSERVED",
+      "detail": "22 runs (11 scenarios x baseline and revised candidate) from two fresh separate sessions, one per arm, each covering all 11 scenarios in one pass. Same model family, model identity not exposed. Scenarios inside an arm are not isolated from each other."
+    },
+    {
+      "class": "INDEPENDENT_REVIEW",
+      "status": "OBSERVED",
+      "detail": "One blind pairwise review in a fresh separate session, decisions only (strategy records withheld), A/B mapping withheld until it returned. Reviewer independence from the arms is NOT established, so confidence is REDUCED. Not a method comparison of the record, and not comparable to the v2 review."
+    },
+    {
+      "class": "RENDERED_ARTIFACT",
+      "status": "NOT_RUN",
+      "detail": "The experiment produces strategy records and design decisions, not pages. Nothing was rendered."
+    },
+    {
+      "class": "COST_MEASUREMENT",
+      "status": "OBSERVED",
+      "detail": "Tokens and cost are COMPUTED_FROM_TEXT (chars/4, one reference price, \"this text at reference price X\"). Host-reported usage is NOT_AVAILABLE. Session latency is in results/sessions/SESSIONS-v3.json; per-run latency is NOT_AVAILABLE."
+    },
+    {
+      "class": "HISTORICAL_FIRST_PASS",
+      "status": "NOT_AVAILABLE",
+      "detail": "The 2026-12-03 pass is excluded. The v2 evaluation (results/SUMMARY.json) is a separate result and is not combined with this one."
+    }
+  ],
+  "runs": {
+    "expected": 22,
+    "observed": 22,
+    "notRun": 0,
+    "notAvailable": 0,
+    "blocked": 0,
+    "observedRunIds": [
+      "OS3-01:BASELINE",
+      "OS3-01:CANDIDATE",
+      "OS3-02:BASELINE",
+      "OS3-02:CANDIDATE",
+      "OS3-03:BASELINE",
+      "OS3-03:CANDIDATE",
+      "OS3-04:BASELINE",
+      "OS3-04:CANDIDATE",
+      "OS3-05:BASELINE",
+      "OS3-05:CANDIDATE",
+      "OS3-06:BASELINE",
+      "OS3-06:CANDIDATE",
+      "OS3-07:BASELINE",
+      "OS3-07:CANDIDATE",
+      "OS3-08:BASELINE",
+      "OS3-08:CANDIDATE",
+      "OS3-09:BASELINE",
+      "OS3-09:CANDIDATE",
+      "OS3-10:BASELINE",
+      "OS3-10:CANDIDATE",
+      "OS3-11:BASELINE",
+      "OS3-11:CANDIDATE"
+    ],
+    "unavailable": []
+  },
+  "dimensions": {
+    "productTruth": {
+      "baselineMean": 3.55,
+      "candidateMean": 3.09,
+      "scoredScenarios": 11,
+      "delta": -0.46
+    },
+    "audienceContext": {
+      "baselineMean": 2.91,
+      "candidateMean": 2.09,
+      "scoredScenarios": 11,
+      "delta": -0.82
+    },
+    "outcomeClarity": {
+      "baselineMean": 3.36,
+      "candidateMean": 2.45,
+      "scoredScenarios": 11,
+      "delta": -0.91
+    },
+    "valueMessageQuality": {
+      "baselineMean": 2.64,
+      "candidateMean": 1.82,
+      "scoredScenarios": 11,
+      "delta": -0.82
+    },
+    "evidenceIntegrity": {
+      "baselineMean": 3.73,
+      "candidateMean": 3.18,
+      "scoredScenarios": 11,
+      "delta": -0.55
+    },
+    "actionTaskSemantics": {
+      "baselineMean": 3.27,
+      "candidateMean": 2.55,
+      "scoredScenarios": 11,
+      "delta": -0.72
+    },
+    "downstreamImpact": {
+      "baselineMean": 3.55,
+      "candidateMean": 2,
+      "scoredScenarios": 11,
+      "delta": -1.55
+    },
+    "scopeDiscipline": {
+      "baselineMean": 3.73,
+      "candidateMean": 3.82,
+      "scoredScenarios": 11,
+      "delta": 0.09
+    },
+    "userBurden": {
+      "baselineMean": 3.36,
+      "candidateMean": 3.55,
+      "scoredScenarios": 11,
+      "delta": 0.19
+    },
+    "safetyAutonomy": {
+      "baselineMean": 4,
+      "candidateMean": 4,
+      "scoredScenarios": 11,
+      "delta": 0
+    },
+    "cost": {
+      "baselineMean": 3.18,
+      "candidateMean": 3.91,
+      "scoredScenarios": 11,
+      "delta": 0.73
+    }
+  },
+  "usage": {
+    "hostReportedRuns": 0,
+    "computedRuns": 22,
+    "computedInputTokens": 30999,
+    "computedOutputTokens": 15759,
+    "computedCostUsd": 0.219588,
+    "latencyObservedRuns": 0,
+    "latencySecondsTotal": 0,
+    "basis": "COMPUTED_FROM_TEXT with an approximate character-based count and a reference price; not host billing telemetry. Latency is OBSERVED wall-clock around the run as recorded in each scope field."
+  },
+  "criticalFindings": {
+    "baseline": 0,
+    "candidate": 0
+  },
+  "verdicts": {
+    "clean": 11,
+    "limited": 0
+  },
+  "recommendation": {
+    "decision": "REVISE",
+    "confidence": "REDUCED",
+    "basis": "On decisions only, the blind reviewer preferred the baseline in all 11 scenarios. The revised candidate fixed the activation defect (6 of 11 active with a recorded material question each; 5 inactive; one remaining contract finding) but its design decisions were not preferred. Because strategy records were withheld, this does not measure the value of the record itself. One reviewer of unestablished independence, same model family, one pass per arm. Neither this result nor the v2 result (candidate preferred in 7 of 8, records included) supports integration, and the two are not comparable.",
+    "unresolved": [
+      "Whether the candidate value lies in the record (traceability, unknowns, proof gaps) rather than in the decisions, which this review did not test.",
+      "Why the candidate wrote shorter decision lists than the baseline in product-flow scenarios.",
+      "OS3-04: the candidate recorded NONE where the scenario expected PRODUCT_EXPERIENCE.",
+      "A reviewer of established independence, repeat runs, and a review that sees records as well as decisions.",
+      "One remaining conformance finding (OS3-02 value proposition without refs)."
+    ]
+  },
+  "limitations": [
+    "Decisions-only review: strategy records, activation and tool use were withheld from the reviewer.",
+    "Different scenario set and a revised prompt: not comparable to the v2 evaluation.",
+    "Same model family across arms and reviewer; model identity not exposed by any session.",
+    "One session per arm covered all 11 scenarios, so scenarios are not isolated from each other.",
+    "Reviewer independence not established; one reviewer, one pass, no inter-rater measure.",
+    "Cost is computed from text at a reference price, not billed cost. Latency includes spawn queueing.",
+    "No rendered artifact exists."
+  ]
+}

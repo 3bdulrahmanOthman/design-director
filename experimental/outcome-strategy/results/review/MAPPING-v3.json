@@ -1,0 +1,49 @@
+{
+  "note": "Held by the executing agent. Not sent to the reviewer.",
+  "mapping": {
+    "OS3-01": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-02": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-03": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS3-04": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-05": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-06": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS3-07": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS3-08": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-09": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    },
+    "OS3-10": {
+      "A": "BASELINE",
+      "B": "CANDIDATE"
+    },
+    "OS3-11": {
+      "A": "CANDIDATE",
+      "B": "BASELINE"
+    }
+  }
+}

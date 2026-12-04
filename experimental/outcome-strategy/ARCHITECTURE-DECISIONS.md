@@ -171,4 +171,4 @@ Of eight candidate records in the first evaluation, six were active with no reco
 
 Decision: version 3 requires a `materialQuestion` for every active record (specific, answerable, naming the decision it can change, grounded in cited evidence, not already resolved) and bans structural reasons as the only reason. The full list and the enforcement are in `SPEC.md` 7.1. Trade-off accepted: a legitimately active project that cannot yet state its question as one specific sentence is recorded inactive until it can. The cost of that is a missed analysis; the cost it avoids is analysis on every marketing site and dashboard.
 
-What is not claimed: that the validator can tell a good question from a plausible one. It rejects the generic and unreferenced ones. Quality is a reviewer judgment, and the revised candidate has not yet been evaluated.
+What is not claimed: that the validator can tell a good question from a plausible one. It rejects the generic and unreferenced ones. Quality is a reviewer judgment, and the revised candidate was evaluated separately (see results/FINAL-REPORT.md).

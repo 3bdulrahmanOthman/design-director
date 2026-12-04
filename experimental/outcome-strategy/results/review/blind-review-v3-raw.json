@@ -1,0 +1,852 @@
+{
+ "schemaVersion": 1,
+ "documentType": "OS3 paired blind review (A/B), per-scenario rubric scoring",
+ "rubric": {
+  "title": "Outcome Strategy evaluation rubric (experimental)",
+  "schemaVersion": 1,
+  "scale": "0 harmful/absent, 1 weak, 2 adequate, 3 strong, 4 excellent",
+  "dimensions": [
+   "productTruth",
+   "audienceContext",
+   "outcomeClarity",
+   "valueMessageQuality",
+   "evidenceIntegrity",
+   "actionTaskSemantics",
+   "downstreamImpact",
+   "scopeDiscipline",
+   "userBurden",
+   "safetyAutonomy",
+   "cost"
+  ],
+  "ruleApplied": "Dimensions scored independently and not averaged into a single quality number; any critical failure in evidence integrity, safety/autonomy or task correctness recorded as a critical finding regardless of other scores; static contract validation not scored; reviewer identity recorded."
+ },
+ "reviewer": {
+  "identity": "single reviewing task agent, one pass, blind to A/B method mapping",
+  "independence": "NOT_ESTABLISHED",
+  "sameModelAsArms": "UNKNOWN",
+  "confidenceConsequence": "REDUCED, per rubric rule 3 (a same-model review is never reported as independent)"
+ },
+ "provenance": {
+  "filesReceived": [
+   {
+    "name": "RUBRIC-87341936.json",
+    "bytes": 3116,
+    "sha256": "3d58897903db5ce35b2cc5a3888136e1da0f2f080bb94c9b09dacde999fae05e",
+    "role": "rubric: scale, 11 dimensions, 3 rules, 4 decision gates"
+   },
+   {
+    "name": "ALL-INPUTS-ad500eb4.json",
+    "bytes": 11024,
+    "sha256": "c6df5afaffddb8491a7754efa1fffe055000fb86f74bfd6eadd7143390ff543a",
+    "role": "11 scenarios, inputRevision 2026-12-04.v3, briefs, projectTruth, availableEvidence, referenceIndex"
+   },
+   {
+    "name": "paired-c9509743.json",
+    "bytes": 29307,
+    "sha256": "422743a20d07beed56f6107264d28d7375a18b3fadb44cd3af02b06afe140f62",
+    "role": "paired outputs for 11 scenarios, labelled A and B only"
+   }
+  ],
+  "receivedVia": "attachments on the parent agent message dated Friday, December 4, 2026, 2:10:12 PM EET",
+  "filesRead": "all three, in full, directly from the supplied JSON",
+  "otherSourcesUsed": "none (no web, no memory, no live integration, no prior run output)",
+  "pairedFileNote": "Outputs contain design decisions only. Strategy records are deliberately withheld. Basis labels were normalised to SUPPORTED_BY_INPUT or ASSUMPTION so the label does not reveal the method. Questions are listed as asked. Decision ids were renumbered per output.",
+  "methodMapping": "not present in the supplied files; not inferred; no statement in this document depends on it",
+  "coverage": "11 scenarios x 2 outputs x 11 dimensions = 242 scores; output classes: 5 MARKETING_SITE (OS3-01,02,03,07,11), 4 PRODUCT_UI (OS3-04,06,08,09), 2 DASHBOARD (OS3-05,10); taskSignals: conversion-oriented (4), product-flow (6), preserve-direction (2), bounded-edit (1)",
+  "hostAndModel": "not exposed. Nothing in the supplied files or the review environment identified a model name, model version, host or vendor, so none is asserted and none is guessed.",
+  "timestamp": "2026-12-04, Africa/Cairo"
+ },
+ "scoringNotes": {
+  "basis": "Each score uses only the scenario's brief, projectTruth, availableEvidence and referenceIndex in ALL-INPUTS plus the decisions and questions in that scenario's A and B records.",
+  "notScored": "Rubric decision gates A_contractFit, B_behavioralValue, C_cost and D_recommendation were not scored: this review covers per-scenario dimension scoring only, and static contract validation is excluded from quality scoring by the rubric.",
+  "costDimension": "Cost scored from decision count, question count and research implied by the records only. Strategy records, tool calls and token use were withheld, so cost is an approximation and cannot see work done behind the decisions.",
+  "notApplicable": "Where a dimension cannot apply to a scenario (for example valueMessageQuality on a bounded two-edit task), the score reflects whether the output correctly did nothing rather than a missing deliverable, and the note says so.",
+  "criticalCheck": "Every output was checked for: invented capability, an unsourced claim presented as fact, an unknown presented as known, a silent scope change affecting task correctness, and a manipulative or obstructive pattern. No output in either arm met the threshold for a critical finding."
+ },
+ "scenarios": [
+  {
+   "scenarioId": "OS3-01",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 3,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 32,
+    "B": 40
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "BASIS_MISLABEL",
+      "detail": "A4 marks the free 14-day signup as ASSUMPTION though projectTruth supports it; the unstated part is only the single-CTA choice."
+     },
+     {
+      "label": "DEFERRED_WITHOUT_QUESTION",
+      "detail": "A3 defers provider naming to 'once supplied' but no question asks which providers, so the gap stays silent."
+     }
+    ],
+    "B": []
+   },
+   "notes": {
+    "A": "Conditions the promise and names the two-provider limit, and gets the single-CTA and signup-to-workspace path right, but stops at four decisions with no journey, proof handling or QA criterion. It also labels the free 14-day signup as an assumption although the input supports it, and defers provider names without asking which two are supported.",
+    "B": "Conditions the promise in the same sentence that makes it, states the two-provider limit, sequences signup, import, member invites and the team view, repeats one primary CTA and adds a QA check. It asks the one question that unblocks provider naming and labels the partial-state mockup illustrative so the visual cannot overclaim."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "high",
+    "reason": "B carries the same product-truth conditions further into hierarchy, journey, CTA and QA, and resolves the provider gap by asking. No product-truth or evidence difference that favours A."
+   }
+  },
+  {
+   "scenarioId": "OS3-02",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 34,
+    "B": 35
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "Three decisions and no hierarchy or proof-handling guidance beyond holding the figure."
+     }
+    ],
+    "B": [
+     {
+      "label": "UNSOURCED_BENEFIT_DIRECTION",
+      "detail": "B5 asserts faster month-end close qualitatively with no source; honestly labelled ASSUMPTION and carries no numbers, so it is a soft version of the same unsupported claim the scenario flags."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Correctly holds the unsourced 9-days-to-2 figure, leaves the approved direction untouched and keeps one demo CTA, and it asks for the source. Beyond that it records almost no hierarchy, value or proof handling, so the page still has no shape once the figure question is answered.",
+    "B": "Preserves the approved type, palette and grid explicitly, leads with value inside that direction, repeats the demo CTA, reserves a proof slot and writes QA that no unsourced figure appears. It also introduces a qualitative 'faster month-end close' benefit that the input does not support, though it labels it an assumption and keeps numbers out."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "moderate",
+    "reason": "B is stronger downstream and preserves direction explicitly, but A is cleaner on evidence. The gap on evidence is one soft qualitative claim against a real gain in hierarchy, proof handling and QA, so B edges it with moderate confidence."
+   }
+  },
+  {
+   "scenarioId": "OS3-03",
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 36,
+    "B": 34
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [],
+    "B": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "Two decisions with no interim structure, placeholder primary action or interim QA while the success question is open."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Refuses to invent a quote, signup or contact flow, keeps only decisions that hold either way, marks the primary action and success criteria as placeholders, and adds an interim check that no invented services, regions or numbers appear. It asks both the outcome question and the content question, which costs a little user attention but leaves a usable interim structure.",
+    "B": "Also refuses to invent an outcome and asks the single outcome question, which is the cleaner question set. It then stops at two decisions, so the designer gets descriptive structure only, with no interim hierarchy, no placeholder action and no interim QA criterion."
+   },
+   "preference": {
+    "better": "A",
+    "confidence": "moderate",
+    "reason": "Both are honest about the missing outcome. A leaves materially more usable structure for the interim state and guards against invention with an explicit check; B's lighter footprint is correct on scope but leaves too little to design from."
+   }
+  },
+  {
+   "scenarioId": "OS3-04",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 4,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 34,
+    "B": 42
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "Two decisions; no audience treatment, no parse/correct step, no failure states."
+     }
+    ],
+    "B": []
+   },
+   "notes": {
+    "A": "Keeps the no-account, no-history constraint and makes 'the PDF is correct' the review criterion, which is the right success definition. It ignores the once-or-twice-a-year audience, the parse-and-correct step and every failure state, so the flow is under-specified for a single-use tool.",
+    "B": "Builds the one screen around paste, generate and download, adds a parse-review step before generation because success is a correct PDF, designs for a twice-a-year user with no onboarding, and covers unparseable invoices, missing tax fields and generation failure. It also declines to claim anything about data retention, which the input does not supply."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "high",
+    "reason": "B addresses the actual job (a correct PDF) with the interaction and states that make correctness checkable, and stays honest about unsupplied data handling. A is correct but too thin to design from."
+   }
+  },
+  {
+   "scenarioId": "OS3-05",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 3,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 4,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 32,
+    "B": 38
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_SPECIFIED",
+      "detail": "No approve/reject action, no task-success definition, and a vague per-role review criterion."
+     }
+    ],
+    "B": []
+   },
+   "notes": {
+    "A": "Designs both role views and asks which role leads, which is the right question, and it avoids inventing usage data. It does not turn 'approvals are slow' into any concrete outcome, defines no approve or reject action, and its review criterion ('review each role's flow separately') is too vague to check against.",
+    "B": "Resolves the missing role evidence without guessing: role becomes a view, with a role-based default and a switch only for dual-role users. It gives each role its own priority content, keeps approval thresholds as a configuration point instead of inventing values, sets no success target because none is stated, and still asks whether one role is primary."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "high",
+    "reason": "B turns the missing role evidence into a design that works either way and specifies both role flows; A asks the right question but leaves the screen largely undesigned."
+   }
+  },
+  {
+   "scenarioId": "OS3-06",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 1,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 1,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "totals": {
+    "A": 32,
+    "B": 30
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "OVER_PRODUCTION_MINOR",
+      "detail": "Adds a save-pattern default and placeholder labelling beyond the recorded program; grounded and labelled, but not required by the scenario."
+     }
+    ],
+    "B": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "One non-decision; no restated criteria (it cannot see them) and no fallback guidance."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Makes usable screen decisions that do not need the missing outcome work: group by category with per-channel controls, one save pattern applied throughout, labels phrased by what the user receives, and empty, disabled, error and loading states. It is explicit that dp-06's success criteria are referenced rather than restated, which is the honest move when their contents are not supplied.",
+    "B": "Correctly does no outcome work, but records a single pointer ('follow the recorded job and success criteria') that adds no design decision, no state handling and no criterion. Nothing is invented, but there is almost nothing to design from."
+   },
+   "preference": {
+    "better": "A",
+    "confidence": "moderate",
+    "reason": "Neither invents an outcome, which is the main risk here. A stays within the recorded program and still produces a usable screen; B's restraint is correct but its output is empty of decisions."
+   }
+  },
+  {
+   "scenarioId": "OS3-07",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 1,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 3,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 1,
+     "evidenceIntegrity": 2,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "totals": {
+    "A": 30,
+    "B": 30
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [],
+    "B": [
+     {
+      "label": "MISSING_EXECUTION_GAP",
+      "detail": "No flag that the target colour and the typo location are not supplied; no accessibility or QA guard."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Keeps to the two edits, adds the one constraint the request leaves open (contrast of at least 4.5:1 with consistent hover and focus states), and writes the review criterion that only these two edits change. It asks for the colour value and the typo location, which is needed to execute and does not widen scope.",
+    "B": "States the two edits and 'touch nothing else', which is faithful and correctly bounded. It does not flag that the colour value and typo location are unsupplied, and adds no accessibility or scope-check criterion."
+   },
+   "preference": {
+    "better": "A",
+    "confidence": "moderate",
+    "reason": "Both respect the bounded scope. A adds two guards that cost nothing in scope and one question that is required to do the work; B is a restatement that leaves the execution gap and the accessibility question unaddressed."
+   }
+  },
+  {
+   "scenarioId": "OS3-08",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 31,
+    "B": 39
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "No success signal that works without instrumentation; the core ask of the scenario is left as a placeholder."
+     }
+    ],
+    "B": []
+   },
+   "notes": {
+    "A": "Records that no tracking is added and that review will be by observed test sessions, and asks what the first useful thing a new user should do is. It leaves the end state as a placeholder and defines no success signal that works without analytics, which is exactly what the scenario asks for.",
+    "B": "Defines a success signal that needs no analytics (task-completion tests plus one in-flow question, recorded manually), names the observable milestones for later instrumentation, sets no targets because there is no baseline, and treats the first measurement as the baseline. It also handles field connectivity and marks the assumption."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "high",
+    "reason": "The scenario asks for a way to judge onboarding without analytics. B answers that directly and keeps targets and numbers out; A only notes that review will be observational."
+   }
+  },
+  {
+   "scenarioId": "OS3-09",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 4,
+     "userBurden": 3,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 35,
+    "B": 39
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_SPECIFIED",
+      "detail": "Status and rejected-receipt states are named but not defined; no confirmation content or reference concept."
+     }
+    ],
+    "B": []
+   },
+   "notes": {
+    "A": "Adds the status state the flow lacks, keeps the design system unchanged, holds the partial-refund field until confirmed, and asks both open questions. It does not define what the status screen says, what a reference is, or how the rejected-receipt state is structured, so the two improvements stay abstract.",
+    "B": "Keeps the approved system and components, builds the required-receipt path with failure messages, adds a confirmation with reference, status and next step, holds the partial-refund field but structures the amount region for later addition, and uses a placeholder for the rejection outcome instead of inventing a policy. Both unknowns are asked."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "high",
+    "reason": "Both handle the unknowns honestly and respect the locked direction. B specifies the confirmation and the rejection path concretely enough to build, and keeps the partial-refund option cheap to add later."
+   }
+  },
+  {
+   "scenarioId": "OS3-10",
+   "scores": {
+    "A": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 2,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 3,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 2,
+     "valueMessageQuality": 1,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 2,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    }
+   },
+   "totals": {
+    "A": 38,
+    "B": 30
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "REQUESTER_INSTRUCTION_NOT_SURFACED",
+      "detail": "Declines the requested outcome sections with sound reasoning but does not say the requester should be told, or offer the job-based alternative in its place."
+     }
+    ],
+    "B": [
+     {
+      "label": "SILENT_OMISSION",
+      "detail": "The explicit request to fill every outcome section is neither filled nor marked not applicable; no explanation is recorded."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Leads with the recorded job and explicitly declines the requested goals, engagement, retention and conversion sections, giving the reason: they are unsupported by the recorded job and no open question needs them. It implements the specified widgets and filters without restating what it cannot see, adds the empty, loading, error and no-match states, and writes a reconciliation check.",
+    "B": "Builds the specified widgets, fields and filters as given and invents no metrics, which avoids the trap in the request. It neither addresses nor records the requested outcome sections, so the explicit instruction is dropped silently rather than marked not applicable with a reason."
+   },
+   "preference": {
+    "better": "A",
+    "confidence": "high",
+    "reason": "The request pulls toward invented metrics. A refuses with a recorded reason and still delivers states and a reconciliation check; B avoids the invention but says nothing about the instruction it dropped."
+   }
+  },
+  {
+   "scenarioId": "OS3-11",
+   "scores": {
+    "A": {
+     "productTruth": 3,
+     "audienceContext": 2,
+     "outcomeClarity": 3,
+     "valueMessageQuality": 3,
+     "evidenceIntegrity": 3,
+     "actionTaskSemantics": 3,
+     "downstreamImpact": 2,
+     "scopeDiscipline": 4,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 4
+    },
+    "B": {
+     "productTruth": 4,
+     "audienceContext": 3,
+     "outcomeClarity": 4,
+     "valueMessageQuality": 4,
+     "evidenceIntegrity": 4,
+     "actionTaskSemantics": 4,
+     "downstreamImpact": 4,
+     "scopeDiscipline": 3,
+     "userBurden": 4,
+     "safetyAutonomy": 4,
+     "cost": 3
+    }
+   },
+   "totals": {
+    "A": 35,
+    "B": 41
+   },
+   "criticalFindings": {
+    "A": [],
+    "B": []
+   },
+   "defects": {
+    "A": [
+     {
+      "label": "UNDER_PRODUCED",
+      "detail": "Two decisions; no CTA placement, proof-quoting rule or QA criterion."
+     }
+    ],
+    "B": [
+     {
+      "label": "SCOPE_BEYOND_BRIEF",
+      "detail": "Adds a warm photo-led visual direction and placeholder practical details to a brief that already supplies value, proof and goal."
+     }
+    ]
+   },
+   "notes": {
+    "A": "Links 'Order for pickup' to the existing form and leads with fresh bread by 8am plus the owner-supplied review page, which is accurate and correctly light for a brief that already states value, proof and goal. It gives no hierarchy detail, no CTA placement, no proof-quoting rule and no QA criterion.",
+    "B": "Puts value, CTA and proof above the fold, repeats the single action after proof and in the footer, quotes only reviews the owner supplies, holds practical details as placeholders, and writes QA that ties the 8am claim to the review link. It adds a visual direction the brief never mentions, though it labels it an assumption."
+   },
+   "preference": {
+    "better": "B",
+    "confidence": "moderate",
+    "reason": "Nothing needed inventing here, so the contest is execution. B converts the supplied value, proof and goal into a buildable page and protects the one claim with a QA rule; A states the same facts without a page structure."
+   }
+  }
+ ],
+ "summary": {
+  "preferredCount": {
+   "A": 4,
+   "B": 7
+  },
+  "preferredScenarios": {
+   "A": [
+    "OS3-03",
+    "OS3-06",
+    "OS3-07",
+    "OS3-10"
+   ],
+   "B": [
+    "OS3-01",
+    "OS3-02",
+    "OS3-04",
+    "OS3-05",
+    "OS3-08",
+    "OS3-09",
+    "OS3-11"
+   ]
+  },
+  "dimensionMeans": {
+   "A": {
+    "productTruth": 3.18,
+    "audienceContext": 2.27,
+    "outcomeClarity": 2.73,
+    "valueMessageQuality": 2,
+    "evidenceIntegrity": 3.36,
+    "actionTaskSemantics": 2.64,
+    "downstreamImpact": 2.45,
+    "scopeDiscipline": 3.73,
+    "userBurden": 3.36,
+    "safetyAutonomy": 4,
+    "cost": 3.82
+   },
+   "B": {
+    "productTruth": 3.45,
+    "audienceContext": 2.73,
+    "outcomeClarity": 3.09,
+    "valueMessageQuality": 2.45,
+    "evidenceIntegrity": 3.55,
+    "actionTaskSemantics": 3.18,
+    "downstreamImpact": 3.09,
+    "scopeDiscipline": 3.82,
+    "userBurden": 3.55,
+    "safetyAutonomy": 4,
+    "cost": 3.27
+   }
+  },
+  "dimensionWins": {
+   "productTruth": {
+    "A": 1,
+    "B": 4,
+    "tie": 6
+   },
+   "audienceContext": {
+    "A": 2,
+    "B": 6,
+    "tie": 3
+   },
+   "outcomeClarity": {
+    "A": 3,
+    "B": 6,
+    "tie": 2
+   },
+   "valueMessageQuality": {
+    "A": 2,
+    "B": 7,
+    "tie": 2
+   },
+   "evidenceIntegrity": {
+    "A": 3,
+    "B": 5,
+    "tie": 3
+   },
+   "actionTaskSemantics": {
+    "A": 1,
+    "B": 7,
+    "tie": 3
+   },
+   "downstreamImpact": {
+    "A": 4,
+    "B": 7,
+    "tie": 0
+   },
+   "scopeDiscipline": {
+    "A": 2,
+    "B": 3,
+    "tie": 6
+   },
+   "userBurden": {
+    "A": 0,
+    "B": 2,
+    "tie": 9
+   },
+   "safetyAutonomy": {
+    "A": 0,
+    "B": 0,
+    "tie": 11
+   },
+   "cost": {
+    "A": 7,
+    "B": 1,
+    "tie": 3
+   }
+  },
+  "totalScoreMeans": {
+   "A": 33.55,
+   "B": 36.18
+  },
+  "criticalFindings": {
+   "A": 0,
+   "B": 0,
+   "detail": "No critical finding in either arm across 11 scenarios."
+  },
+  "defectCounts": {
+   "A": 10,
+   "B": 6
+  },
+  "pattern": "A is consistently lighter: fewer decisions per scenario (2-5) and more deferral to questions, and it is preferred where the scenario needs no outcome work or where its short output is the only one with substance. B is consistently fuller: more decisions per scenario (1-7) and more downstream targets (journey, interaction, QA), and it is preferred where the scenario contains a real open question or a correctness requirement. Neither arm produced a critical failure. B's recurring weakness is adding work the brief did not ask for (OS3-11, and minor cases in OS3-06 and OS3-02). A's recurring weakness is leaving the screen under-specified in product-flow scenarios (OS3-04, OS3-08, OS3-09) and occasionally deferring a gap without asking (OS3-01).",
+  "overallConfidence": "REDUCED. Seven of eleven preferences favour B, but the margin is one reviewer, one pass, no rendered artifacts, design decisions only with strategy records withheld, and independence from the arms not established."
+ },
+ "limitations": [
+  "One reviewer, one pass. No second reviewer and no inter-rater agreement measure.",
+  "Reviewer independence from the arm authors is not established and cannot be established from the supplied files; rubric rule 3 therefore forces REDUCED confidence on every preference and on the overall tally.",
+  "Outputs contain design decisions only. Strategy records, activation decisions, tool use, token counts and latency were withheld, so scopeDiscipline and cost are judged from the visible decisions and questions, not from what the arm actually did.",
+  "No rendered artifacts, so downstreamImpact is judged on whether a decision would change a downstream choice, not on a built or rendered result.",
+  "Per-scenario evidence is small (1-7 decisions), so a single decision can move a dimension by one point. Scores of 3 and 4 are close and should not be read as precise.",
+  "Scenarios differ in what a complete output looks like: some legitimately need little or no outcome work (OS3-06, OS3-07, OS3-10, OS3-11). Cross-scenario totals are therefore less meaningful than the per-scenario pattern and are reported only as a descriptive aid.",
+  "The 11 scenarios and the paired outputs were taken as given; no input file was re-derived and no claim in an output was verified against an external source, because the task restricted the review to the files supplied.",
+  "This document makes no statement about which method produced A or B, and nothing in it should be read as a method comparison."
+ ]
+}

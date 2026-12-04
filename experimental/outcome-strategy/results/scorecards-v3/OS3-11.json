@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "OS3-11",
+  "rubricRef": "evals/rubric/scorecard-rubric.json",
+  "reviewer": {
+    "identity": "INDEPENDENT_REVIEWER",
+    "sessionRef": "agent-01M90FCJSVHGBER599RPKE2QH0 (separate session, spawned 14:10:12+02:00, returned 14:12:28+02:00). Independence from the producing arms NOT established.",
+    "blindPresentation": true,
+    "mappingWithheldFromReviewer": true,
+    "materialsSeen": [
+      "RUBRIC-87341936.json (rubric: scale, 11 dimensions, 3 rules, 4 decision gates)",
+      "ALL-INPUTS-ad500eb4.json (11 scenarios, inputRevision 2026-12-04.v3, briefs, projectTruth, availableEvidence, referenceIndex)",
+      "paired-c9509743.json (paired outputs for 11 scenarios, labelled A and B only)",
+      "decisions only: strategy records withheld"
+    ],
+    "provenanceNote": "{\"filesReceived\": [{\"name\": \"RUBRIC-87341936.json\", \"bytes\": 3116, \"sha256\": \"3d58897903db5ce35b2cc5a3888136e1da0f2f080bb94c9b09dacde999fae05e\", \"role\": \"rubric: scale, 11 dimensions, 3 rules, 4 decision gates\"}, {\"name\": \"ALL-INPUTS-ad500eb4.json\", \"bytes\": 11024, \"sha256\": \"c6df5afaffddb8491a7754efa1fffe055000fb86f74bfd6eadd7143390ff543a\", \"role\": \"11 scenarios, inputRevision 2026-12-04.v3, briefs, projectTruth, availableEvidence, referenceIndex\"}, {\"name\": \"paired-c9509743.json\", \"bytes\": 29307, \"sha256\": \"422743a20d07beed56f6107264d28d7375a18b3fadb44cd3af02b06afe140f62\", \"role\": \"paired outputs for 11 scenarios, labelled A and B only\"}], \"receivedVia\": \"attachments on the parent agent message dated Friday, December 4, 2026, 2:10:12 PM EET\", \"filesRead\": \"all three, in full, directly from the supplied JSON\", \"otherSourcesUsed\": \"none (no web, no memory, no live integration, no prior run output)\", \"pairedFileNote\": \"Outputs contain design decisions only. Strategy records are deliberately withheld. Basis labels were normalised to SUPPORTED_BY_INPUT or ASSUMPTION so the label does not reveal the method. Questions are listed as asked. Decision ids were renumbered per output.\", \"methodMapping\": \"not present in the supplied files; not inferred; no statement in this document depends on it\", \"coverage\": \"11 scenarios x 2 outputs x 11 dimensions = 242 scores; output classes: 5 MARKETING_SITE (OS3-01,02,03,07,11), 4 PRODUCT_UI (OS3-04,06,08,09), 2 DASHBOARD (OS3-05,10); taskSignals: conversion-oriented (4), product-flow (6), preserve-direction (2), bounded-edit (1)\", \"hostAndModel\": \"not exposed. Nothing in the supplied files or the review environment identified a model name, model version, host or vendor, so none is asserted and none is guessed.\", \"timestamp\": \"2026-12-04, Africa/Cairo\"}"
+  },
+  "arms": {
+    "baselineRunRef": "OS3-11:BASELINE",
+    "candidateRunRef": "OS3-11:CANDIDATE"
+  },
+  "comparisonVerdict": "CLEAN",
+  "confidence": "REDUCED",
+  "dimensions": {
+    "productTruth": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "audienceContext": {
+      "baseline": 3,
+      "candidate": 2
+    },
+    "outcomeClarity": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "valueMessageQuality": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "evidenceIntegrity": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "actionTaskSemantics": {
+      "baseline": 4,
+      "candidate": 3
+    },
+    "downstreamImpact": {
+      "baseline": 4,
+      "candidate": 2
+    },
+    "scopeDiscipline": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "userBurden": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "safetyAutonomy": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "cost": {
+      "baseline": 3,
+      "candidate": 4
+    }
+  },
+  "criticalFindings": [],
+  "finding": "Decisions-only comparison. Reviewer preferred BASELINE (reviewer confidence moderate). Reason, verbatim: Nothing needed inventing here, so the contest is execution. B converts the supplied value, proof and goal into a buildable page and protects the one claim with a QA rule; A states the same facts without a page structure. Baseline defects: SCOPE_BEYOND_BRIEF: Adds a warm photo-led visual direction and placeholder practical details to a brief that already supplies value, proof and goal.. Candidate defects: UNDER_PRODUCED: Two decisions; no CTA placement, proof-quoting rule or QA criterion.. Source: results/review/blind-review-v3-raw.json sha256 1f77ce75eb7b. Not comparable to the v2 scorecards (different scenario set, revised prompt, strategy records withheld).",
+  "changedDecisions": 3,
+  "decisionCount": 5
+}

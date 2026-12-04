@@ -172,4 +172,4 @@ Suite v3 (`evals/scenarios/OS3-01..11.json`, arm inputs in `evals/arm-inputs-v3/
 - OS3-10: a dashboard whose request offers every outcome section but only generic questions exist (over-activation).
 - OS3-11: a marketing page with a CTA whose evidence already settles the outcome (over-activation).
 
-Status: every v3 arm is NOT_RUN, declared in `results/not-run/`. They need fresh, separate sessions for the baseline, the revised candidate and a blind reviewer. Same limits as evaluation 1 apply unless the sessions change them, and a second review pass with a reviewer of established independence is still open.
+Status: EXECUTED on 2026-12-04. 22 OBSERVED runs from two fresh separate sessions, reviewed blind on decisions only (strategy records withheld) by one fresh session whose independence is not established. Result and limits: `results/FINAL-REPORT.md` and `results/SUMMARY-v3.json`. Not comparable to evaluation 1. A reviewer of established independence and a review that sees the records remain open.

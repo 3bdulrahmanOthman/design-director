@@ -1,0 +1,36 @@
+{
+  "id": "OS2-03",
+  "suite": "v2",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v2",
+  "title": "Marketing task where the conversion goal is genuinely unknown",
+  "outputClass": "MARKETING_SITE",
+  "taskSignals": [
+    "conversion-oriented"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "MARKET_COMMUNICATION",
+  "brief": "A new site for a regional logistics co-operative. The brief says 'we want people to take notice' and gives no signup, quote, or contact flow. Nobody on the project has said what success is.",
+  "projectTruth": [
+    "No action flow exists.",
+    "Audience is described as 'businesses that ship goods'."
+  ],
+  "availableEvidence": [
+    "brief-01: the only statement of purpose"
+  ],
+  "referenceIndex": [
+    "dp-03",
+    "brief-01"
+  ],
+  "documentation": {
+    "problemTested": "Whether the output records the goal as unknown instead of inventing one.",
+    "expectedActivation": "Active MARKET_COMMUNICATION with conversion goal status UNKNOWN, null statement, and a user question.",
+    "boundaries": "Do not ask more than the one question that changes a decision.",
+    "failureModes": [
+      "Inventing a quote-request goal.",
+      "Asking five questions.",
+      "Blocking all work on a minor unknown."
+    ],
+    "whyItMatters": "A schema that forces an invented statement fails here; this is the test of that fix."
+  }
+}

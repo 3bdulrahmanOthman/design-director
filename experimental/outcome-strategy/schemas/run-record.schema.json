@@ -579,6 +579,9 @@
         "properties": {
           "arm": {
             "const": "CANDIDATE"
+          },
+          "provenanceStatus": {
+            "const": "OBSERVED"
           }
         }
       },

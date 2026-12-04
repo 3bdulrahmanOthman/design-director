@@ -1,0 +1,27 @@
+{
+  "scenarioId": "OS2-08",
+  "inputRevision": "2026-12-04.v2",
+  "outputClass": "PRODUCT_UI",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "designProgram": {
+    "id": "dp-08",
+    "outputClass": "PRODUCT_UI",
+    "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+  },
+  "brief": "An onboarding flow for a field-service app. The team wants a way to judge whether onboarding works but has no analytics installed and no past numbers.",
+  "projectTruth": [
+    "No instrumentation exists.",
+    "No baseline."
+  ],
+  "availableEvidence": [
+    "brief-01: team wants a success signal",
+    "brief-02: no analytics installed"
+  ],
+  "referenceIndex": [
+    "dp-08",
+    "brief-01",
+    "brief-02"
+  ]
+}

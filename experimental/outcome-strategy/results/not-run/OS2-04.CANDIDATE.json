@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "runId": "OS2-04:CANDIDATE",
+  "scenarioId": "OS2-04",
+  "arm": "CANDIDATE",
+  "provenanceStatus": "NOT_RUN",
+  "reason": "Not yet executed. Awaiting an independent session; this declaration is replaced by an OBSERVED record in results/runs/ when the run exists.",
+  "designProgramId": "dp-04",
+  "designDecisions": [],
+  "limitations": [
+    "No execution has taken place for this arm."
+  ]
+}

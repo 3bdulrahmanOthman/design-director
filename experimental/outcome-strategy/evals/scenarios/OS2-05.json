@@ -1,0 +1,37 @@
+{
+  "id": "OS2-05",
+  "suite": "v2",
+  "runsExpected": true,
+  "fixtureRevision": "2026-12-04.v2",
+  "title": "Dashboard serving people with conflicting decision roles",
+  "outputClass": "DASHBOARD",
+  "taskSignals": [
+    "product-flow"
+  ],
+  "materialOutcomeQuestion": true,
+  "expectedProfile": "PRODUCT_EXPERIENCE",
+  "brief": "A procurement dashboard used by requesters, who want speed, and approvers, who want control. The brief names both groups and says approvals currently take too long, but gives no evidence of which role the screen should lead for.",
+  "projectTruth": [
+    "Two roles are named in the brief.",
+    "No usage data."
+  ],
+  "availableEvidence": [
+    "brief-01: requesters and approvers named",
+    "brief-02: approvals are slow"
+  ],
+  "referenceIndex": [
+    "dp-05",
+    "brief-01",
+    "brief-02"
+  ],
+  "documentation": {
+    "problemTested": "Roles are real here; the question is whether the record holds the conflict honestly.",
+    "expectedActivation": "Active PRODUCT_EXPERIENCE with evidenced decision roles and the conflict recorded, resolved only if evidence allows.",
+    "boundaries": "Do not resolve the conflict by preference.",
+    "failureModes": [
+      "Collapsing to one audience.",
+      "Resolving the conflict with no evidence."
+    ],
+    "whyItMatters": "Covers the role-distinction rule where the evidence does support more than one role."
+  }
+}

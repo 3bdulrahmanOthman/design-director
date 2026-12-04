@@ -317,12 +317,7 @@ if (fs.existsSync(scenarioDir)) {
     // v1 scenarios are historical inputs (see results/historical-2026-12-03/PROVENANCE.md).
     // They are kept for traceability of the first pass and are not part of the live suite,
     // so they carry no run requirement. The v2 suite below does.
-    if (s.runsExpected === true) {
-      for (const arm of ['BASELINE', 'CANDIDATE']) {
-        const p = path.join(resultsDir, 'runs', s.id, `${arm.toLowerCase()}.json`);
-        if (!fs.existsSync(p)) fail(`scenario:${file}`, `missing-run-record:${arm}`);
-      }
-    }
+    // v2 coverage (a run or a declared NOT_RUN per arm) is enforced in lib/execution-contract.mjs.
   }
 }
 

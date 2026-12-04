@@ -42,7 +42,7 @@ The proposed solution is not “add more effects” or “generate more componen
 | [guidance/](guidance/README.md) | VEP-3: draft guidance for ambition, composition, effects, iconography and the board lifecycle |
 | [scenarios/](scenarios/README.md) | VEP-4: static scenario pack; rendered and live results are NOT_RUN |
 | [DECISION-REVIEW-BRIEF.md](DECISION-REVIEW-BRIEF.md) | Brief for RFC decisions 5 to 9: alternatives, recommendation, consequences, approvals needed |
-| [VEB-CONTENTS-OUTLINE.md](VEB-CONTENTS-OUTLINE.md) | Draft outline of board contents and order. Not a mockup; no delivery format is approved |
+| [VEB-CONTENTS-OUTLINE.md](VEB-CONTENTS-OUTLINE.md) | Approved outline of board contents and order (Dec 4), with the delivery-format policy. Not a mockup; no board is built |
 | [RECOMMENDATION.md](RECOMMENDATION.md) | Draft recommendation for the maintainer |
 
 ## Non-runtime boundary

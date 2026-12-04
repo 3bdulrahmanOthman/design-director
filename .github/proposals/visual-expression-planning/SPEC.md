@@ -330,7 +330,7 @@ A delivered VEB is not production code. A production React component library or 
 If the exact visual workbench operation or permission is unavailable:
 - do not claim a native editable board;
 - use an allowed alternative only with explicit fidelity/quality impact;
-- otherwise provide a bounded specification-only path or escalate the required capability.
+- otherwise the board state is BLOCKED. A text specification is not an equivalent substitute. An alternative may be offered, and is not adopted without the user's agreement (maintainer decision of Dec 4, recorded in RFC.md section 9; it supersedes the original wording of this bullet).
 
 ## 15. Provider-neutral integration
 
@@ -346,7 +346,7 @@ Choose providers by exact operation and task fit:
 - structured editable component/variable/layout work may require an editable design workspace;
 - code-based component stories/testing are downstream implementation tooling, not a replacement for design exploration.
 
-No specific vendor is mandatory. Do not use project HTML as the default substitute for a native visual workspace. A rendered prototype is a degraded path only when the task permits it and the loss is recorded.
+No specific vendor is mandatory. Do not use project HTML as the default substitute for a native visual workspace. A rendered prototype is an alternative that may be offered with its loss stated. It is not adopted in place of the request without the user's agreement (RFC.md section 9, Dec 4).
 
 ## 16. Generation and handoff binding
 

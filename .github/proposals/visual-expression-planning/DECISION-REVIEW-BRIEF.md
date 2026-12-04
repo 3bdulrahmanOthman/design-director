@@ -88,7 +88,7 @@ RFC decision 7 recommended "per-section entries only if a section id is genuinel
 **Consequences.**
 - Architecture: A keeps the workbench as the owner of artifact identity.
 - Implementation: A needs nothing. The static fixture test would be a validator plus fixtures inside the proposal directory.
-- Limit of A: `locator` format is provider-defined, so lineage identity across providers is not deterministic. A BLOCKED board would map to relation `degraded-specification`; that mapping should be verified against the generation validator before it is relied on.
+- Limit of A: `locator` format is provider-defined, so lineage identity across providers is not deterministic. A BLOCKED board would map to relation `degraded-specification`; that mapping should be verified against the generation validator before it is relied on. (Note, Dec 4: this brief predates the delivery-format decision. A BLOCKED board claims no board, and a text specification is not an equivalent substitute; see RFC.md section 9. Any use of `degraded-specification` for a board needs that rule checked first.)
 - Schema: none under A. B adds two optional strings.
 - Guidance: `veb-lifecycle.md` already says no lineage field until evidence needs one.
 - Board lifecycle: selection and rejection stay in `plan.ledger`; variants stay in lineage.

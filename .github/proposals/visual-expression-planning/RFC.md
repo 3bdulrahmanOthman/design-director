@@ -127,7 +127,21 @@ Three further items, also decided on Dec 4:
 - System relationship: the plan references the existing system-relationship record by id, in the experimental schema only. It never copies its data.
 - Board delivery format: no approved mockups. Start from issue #29 and the current design system. Before any final delivery format is approved, the board contents and ordering are laid out in VEB-CONTENTS-OUTLINE.md.
 
-Still open: design mocks (none exist), and what the rendered evaluation must prove before it runs.
+Board outline and delivery decisions, Dec 4 (the answers to the seven approval questions; detail in VEB-CONTENTS-OUTLINE.md sections 2, 4 and 6):
+
+| # | Decision |
+|---|---|
+| B1 | Composition options come before components. Composition and space are defined first, then the components they need. |
+| B2 | Decision-first reading order: cover and summary; decision ledger; foundations and style tiles; composition options; components; patterns; treatments; styleframes; page assembly preview; content and responsive stress. The summary links to evidence. Details are not front-loaded. |
+| B3 | Foundations and style tiles stay one part, with the definition separated from the application to real content. |
+| B4 | Content and responsive stress stays its own part 9, linking to the affected parts. |
+| B5 | A delivered board carries a derived short ledger. The approved original stays in the plan and the design package. |
+| B6 | Delivery follows the request: Figma board means a native, editable, retrievable Figma file; a design library is a separate explicit scope; a React library or Storybook is a separate implementation scope. If no provider can create and retrieve the requested format the state is BLOCKED, a text specification is not an equivalent substitute, and an alternative is offered but not adopted without the user's agreement. If no format is named, issue #29's optional question applies. |
+| B7 | No approved mockups exist and none is invented. The outline is the informational reference. A later approved mockup wins where they conflict, and only those points change. |
+
+Verification status: `npm test` is NOT_CONFIRMED_LOCALLY. The renderer-security test fails on a screenshot timeout in the sandbox browser, and fails the same way on a clean checkout of main (a26c20e), so this is not shown to be a regression from this branch. It must run in an environment with a real browser before any integration.
+
+Still open: design mocks (none exist), and what the rendered evaluation must prove before it runs. Not approved: building the board, and any runtime integration.
 
 ## 10. Next phases (this stage)
 

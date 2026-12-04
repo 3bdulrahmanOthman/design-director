@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema } from '../../scripts/validate-runtime-artifact.mjs';
+import { loadExecutionState, checkExecution, executionNegativeFixtures } from './lib/execution-contract.mjs';
+import { runExecutionSelfTest } from './evals/execution-selftest/selftest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const repoRoot = path.resolve(root, '..', '..');
@@ -242,21 +244,56 @@ if (fs.existsSync(scenarioDir)) {
   }
 }
 
-// 5) Provenance guards: generated or unverified records may never sit in results/runs/,
-// and historical material may never be referenced as a run.
-const runsRoot = path.join(resultsDir, 'runs');
-if (fs.existsSync(runsRoot)) {
-  for (const scenarioDir of fs.readdirSync(runsRoot)) {
-    const dir = path.join(runsRoot, scenarioDir);
-    if (!fs.statSync(dir).isDirectory()) continue;
-    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-      const rec = readJson(path.join(dir, file));
-      const where = `runs:${scenarioDir}/${file}`;
-      if (rec.provenanceStatus !== 'OBSERVED') {
-        fail(where, `provenanceStatus:${rec.provenanceStatus}:only-OBSERVED-belongs-in-runs`);
-      }
-      if (!rec.rawOutput || !rec.rawOutput.sha256) fail(where, 'rawOutput:missing');
-    }
+// 5) Execution evidence: shape first, then the rules that connect scenario -> run ->
+// raw output -> strategy artifact -> scorecard -> summary. The rules live in
+// lib/execution-contract.mjs and are themselves tested by negative fixtures below.
+const execState = loadExecutionState(root);
+const runSchema = readJson(path.join(root, 'schemas/run-record.schema.json'));
+const scorecardSchema = readJson(path.join(root, 'schemas/scorecard.schema.json'));
+const summarySchema = readJson(path.join(root, 'schemas/summary.schema.json'));
+
+for (const { file, doc } of [...execState.runs, ...execState.notRuns]) {
+  for (const e of validateSchema(repoRoot, doc, runSchema)) fail(file, `schema:${e}`);
+}
+for (const { file, doc } of execState.scorecards) {
+  for (const e of validateSchema(repoRoot, doc, scorecardSchema)) fail(file, `schema:${e}`);
+}
+if (execState.summary) {
+  for (const e of validateSchema(repoRoot, execState.summary, summarySchema)) fail('results/SUMMARY.json', `schema:${e}`);
+}
+
+// A strategy artifact is validated exactly as a standalone record: schema first, then
+// the semantic rules.
+const validateArtifact = (doc) => {
+  const shapeErrors = validateSchema(repoRoot, doc, schema);
+  if (shapeErrors.length) return shapeErrors.map((e) => `schema:${e}`);
+  const saved = errors.length;
+  checkSemantics('artifact', doc, undefined);
+  return errors.splice(saved).map((e) => e.replace(/^artifact:/, ''));
+};
+const execDeps = { root, validateArtifact };
+for (const e of checkExecution(execState, execDeps)) fail('execution', e);
+
+// 6) The execution rules are exercised against deliberately broken copies of the real
+// state. A rule that stops firing on its own breakage fails the suite.
+let negativeCount = 0;
+const selfTest = runExecutionSelfTest({
+  artifactDoc: readJson(path.join(root, 'templates/outcome-strategy.json')),
+  validateArtifact
+});
+for (const e of selfTest.validErrors) fail('execution-selftest:valid-state', e);
+for (const e of selfTest.summaryErrors) fail('execution-selftest:summary', e);
+for (const c of selfTest.cases) {
+  negativeCount += 1;
+  if (!c.errors.some((e) => e.includes(c.code))) {
+    fail(`execution-fixture:${c.name}`, `rule-did-not-fire:${c.code}`);
+  }
+}
+// The same fixtures against the real state, so the rules keep firing as real runs land.
+for (const c of executionNegativeFixtures(execState, execDeps)) {
+  negativeCount += 1;
+  if (!c.errors.some((e) => e.includes(c.code))) {
+    fail(`execution-fixture:${c.name}`, `rule-did-not-fire:${c.code}`);
   }
 }
 
@@ -266,5 +303,5 @@ if (errors.length) {
   process.exit(2);
 }
 console.log(
-  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} routing=${routingCount} scenarios=${scenarioCount}`
+  `OUTCOME_STRATEGY_CONTRACT_OK fixtures=${fixtureCount} routing=${routingCount} scenarios=${scenarioCount} execution=${execState.runs.length + execState.notRuns.length + execState.scorecards.length} negative=${negativeCount}`
 );

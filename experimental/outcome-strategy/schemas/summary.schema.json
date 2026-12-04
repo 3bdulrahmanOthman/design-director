@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outcome Strategy experiment summary",
+  "description": "The derived summary. Every number in it is recomputed from the scorecards by the validator, and a disagreement between this file and the recomputation fails validation. The recommendation is a field here so that it cannot float free of the evidence classes: an INTEGRATE decision requires an observed, cleanly isolated comparison and at least one independent review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "repositoryCommit",
+    "evidenceClasses",
+    "runs",
+    "dimensions",
+    "criticalFindings",
+    "verdicts",
+    "recommendation",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "repositoryCommit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "evidenceClasses": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["class", "status", "detail"],
+        "properties": {
+          "class": {
+            "enum": [
+              "STATIC_CONTRACT_VALIDATION",
+              "NEGATIVE_FIXTURES",
+              "OBSERVED_RUNS",
+              "INDEPENDENT_REVIEW",
+              "RENDERED_ARTIFACT",
+              "COST_MEASUREMENT",
+              "HISTORICAL_FIRST_PASS"
+            ]
+          },
+          "status": { "enum": ["OBSERVED", "NOT_RUN", "NOT_AVAILABLE", "BLOCKED"] },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "runs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected", "observed", "notRun", "notAvailable", "blocked", "observedRunIds", "unavailable"],
+      "properties": {
+        "expected": { "type": "integer", "minimum": 0 },
+        "observed": { "type": "integer", "minimum": 0 },
+        "notRun": { "type": "integer", "minimum": 0 },
+        "notAvailable": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "observedRunIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "unavailable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["runId", "state", "reason"],
+            "properties": {
+              "runId": { "type": "string", "minLength": 1 },
+              "state": { "enum": ["NOT_RUN", "NOT_AVAILABLE", "BLOCKED"] },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productTruth",
+        "audienceContext",
+        "outcomeClarity",
+        "valueMessageQuality",
+        "evidenceIntegrity",
+        "actionTaskSemantics",
+        "downstreamImpact",
+        "scopeDiscipline",
+        "userBurden",
+        "safetyAutonomy",
+        "cost"
+      ],
+      "properties": {
+        "productTruth": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "audienceContext": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "outcomeClarity": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "valueMessageQuality": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "evidenceIntegrity": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "actionTaskSemantics": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "downstreamImpact": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "scopeDiscipline": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "userBurden": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "safetyAutonomy": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } },
+        "cost": { "type": "object", "additionalProperties": false, "required": ["baselineMean", "candidateMean", "scoredScenarios", "delta"], "properties": { "baselineMean": { "type": ["number", "null"] }, "candidateMean": { "type": ["number", "null"] }, "scoredScenarios": { "type": "integer", "minimum": 0 }, "delta": { "type": ["number", "null"] } } }
+      }
+    },
+    "criticalFindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate"],
+      "properties": {
+        "baseline": { "type": "integer", "minimum": 0 },
+        "candidate": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "verdicts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clean", "limited"],
+      "properties": {
+        "clean": { "type": "integer", "minimum": 0 },
+        "limited": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "confidence", "basis", "unresolved"],
+      "properties": {
+        "decision": { "enum": ["INTEGRATE", "REVISE", "REJECT"] },
+        "confidence": { "enum": ["HIGH", "REDUCED", "LOW"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "unresolved": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  }
+}

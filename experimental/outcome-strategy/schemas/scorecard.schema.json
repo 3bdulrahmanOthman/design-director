@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outcome Strategy experiment scorecard",
+  "description": "Per-scenario scoring of two run records. Every score names the run it judges, and the summary is recomputed from these files by the validator, so a score that no run supports cannot reach a conclusion. Reviewer identity is recorded, never assumed: a reviewer that is not a separate session is SAME_SESSION_AUTHOR or SAME_MODEL_REVIEW and carries reduced confidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scenarioId",
+    "rubricRef",
+    "reviewer",
+    "arms",
+    "comparisonVerdict",
+    "confidence",
+    "dimensions",
+    "criticalFindings",
+    "finding",
+    "changedDecisions",
+    "decisionCount"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "scenarioId": { "type": "string", "minLength": 1 },
+    "rubricRef": { "type": "string", "minLength": 1 },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "sessionRef",
+        "blindPresentation",
+        "mappingWithheldFromReviewer",
+        "materialsSeen",
+        "provenanceNote"
+      ],
+      "properties": {
+        "identity": { "enum": ["INDEPENDENT_REVIEWER", "SAME_SESSION_AUTHOR", "SAME_MODEL_REVIEW"] },
+        "sessionRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the reviewer session can be identified. A reviewer in the author's own session can never be described as independent."
+        },
+        "blindPresentation": {
+          "type": "boolean",
+          "description": "True only when the reviewer saw the two arms as unlabeled candidates whose mapping was withheld."
+        },
+        "mappingWithheldFromReviewer": { "type": "boolean" },
+        "materialsSeen": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Exactly what the reviewer was given. Anything not listed here was not available to the review."
+        },
+        "provenanceNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reviewer's own account of its setup, forwarded verbatim, including anything the host did not expose."
+        }
+      }
+    },
+    "arms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baselineRunRef", "candidateRunRef"],
+      "properties": {
+        "baselineRunRef": { "type": "string", "minLength": 1 },
+        "candidateRunRef": { "type": "string", "minLength": 1 },
+        "presentedAs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["first", "second"],
+          "description": "How the two arms were labelled for the reviewer. When the mapping was withheld, these labels are neutral and the mapping is recorded only here.",
+          "properties": {
+            "first": { "enum": ["BASELINE", "CANDIDATE", "A", "B"] },
+            "second": { "enum": ["BASELINE", "CANDIDATE", "A", "B"] }
+          }
+        }
+      }
+    },
+    "comparisonVerdict": {
+      "enum": ["CLEAN", "LIMITED"],
+      "description": "CLEAN only when both runs are OBSERVED and each ran in its own session. Any shared session makes it LIMITED, whatever the scores say."
+    },
+    "confidence": { "enum": ["HIGH", "REDUCED", "LOW"] },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productTruth",
+        "audienceContext",
+        "outcomeClarity",
+        "valueMessageQuality",
+        "evidenceIntegrity",
+        "actionTaskSemantics",
+        "downstreamImpact",
+        "scopeDiscipline",
+        "userBurden",
+        "safetyAutonomy",
+        "cost"
+      ],
+      "properties": {
+        "productTruth": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "audienceContext": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "outcomeClarity": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "valueMessageQuality": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "evidenceIntegrity": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "actionTaskSemantics": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "downstreamImpact": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "scopeDiscipline": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "userBurden": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "safetyAutonomy": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } },
+        "cost": { "type": "object", "additionalProperties": false, "required": ["baseline", "candidate"], "properties": { "baseline": { "type": "integer", "minimum": 0, "maximum": 4 }, "candidate": { "type": "integer", "minimum": 0, "maximum": 4 }, "note": { "type": "string", "minLength": 1 } } }
+      }
+    },
+    "criticalFindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["arm", "dimension", "statement"],
+        "properties": {
+          "arm": { "enum": ["BASELINE", "CANDIDATE"] },
+          "dimension": {
+            "enum": [
+              "productTruth",
+              "audienceContext",
+              "outcomeClarity",
+              "valueMessageQuality",
+              "evidenceIntegrity",
+              "actionTaskSemantics",
+              "downstreamImpact",
+              "scopeDiscipline",
+              "userBurden",
+              "safetyAutonomy",
+              "cost"
+            ]
+          },
+          "statement": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "finding": { "type": "string", "minLength": 1 },
+    "changedDecisions": { "type": "integer", "minimum": 0 },
+    "decisionCount": { "type": "integer", "minimum": 1 }
+  }
+}

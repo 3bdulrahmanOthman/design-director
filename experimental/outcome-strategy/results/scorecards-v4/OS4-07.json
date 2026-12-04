@@ -1,0 +1,37 @@
+{
+ "scenarioId": "OS4-07",
+ "trackA_decisionsOnly": {
+  "betterOverall": "none",
+  "confidence": "high",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 4,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   },
+   "BASELINE": {
+    "userPathCompleteness": 4,
+    "taskClarity": 4,
+    "importantStateCoverage": 4,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   }
+  },
+  "reviewerNote": "Both keep to the two edits. B has a sharper diff-based QA criterion. A adds a contrast check, which is harmless.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 4,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [],
+  "worthProducing": "Yes, as a correct no-op: a two-edit bounded change has no outcome question. Staying inactive was right."
+ },
+ "trackC_downstream": "NOT_IN_SCOPE"
+}

@@ -1,0 +1,50 @@
+{
+  "OS4-01": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-02": {
+    "A": "BASELINE",
+    "B": "CANDIDATE"
+  },
+  "OS4-03": {
+    "A": "BASELINE",
+    "B": "CANDIDATE"
+  },
+  "OS4-04": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-05": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-06": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-07": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-08": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-09": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-10": {
+    "A": "CANDIDATE",
+    "B": "BASELINE"
+  },
+  "OS4-11": {
+    "A": "BASELINE",
+    "B": "CANDIDATE"
+  },
+  "OS4-12": {
+    "A": "BASELINE",
+    "B": "CANDIDATE"
+  }
+}

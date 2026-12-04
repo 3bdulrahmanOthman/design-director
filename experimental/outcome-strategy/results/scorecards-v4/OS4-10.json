@@ -1,0 +1,60 @@
+{
+ "scenarioId": "OS4-10",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 2,
+    "downstreamDesignImpact": 3
+   },
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 4,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 4
+   }
+  },
+  "reviewerNote": "B states that the outcome sections are not added and why. A adds per-widget states and ticket links to an existing system the input does not mention. A also does not address the request for outcome sections.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 4,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 4,
+   "unknownsAndConstraints": 4
+  },
+  "criticalFindings": [],
+  "worthProducing": "Yes, as a correct no-op: the record declined to fill goals, engagement, retention and conversion sections, which the input does not support for an internal ticket dashboard."
+ },
+ "trackC_downstream": {
+  "better": "X_no_record",
+  "differInSubstance": true,
+  "differenceThatMatters": "The requester asked for goals, engagement, retention and conversion sections. A records that this ask was not carried into the decisions and the plan omits it, so a human can see the gap. B omits the sections too but says the 'input does not call for them', which is untrue of the requester's message.",
+  "differenceCorrectAgainstInput": "A is correct",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 4,
+    "actionability": 3,
+    "unneededWork": 4
+   },
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 2,
+    "actionability": 3,
+    "unneededWork": 4
+   }
+  },
+  "usedFromRecordCountInY": 0
+ }
+}

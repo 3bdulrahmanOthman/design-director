@@ -1,0 +1,100 @@
+{
+ "mapping": {
+  "OS4-01": {
+   "A": "Y",
+   "B": "X"
+  },
+  "OS4-02": {
+   "A": "Y",
+   "B": "X"
+  },
+  "OS4-03": {
+   "A": "X",
+   "B": "Y"
+  },
+  "OS4-04": {
+   "A": "Y",
+   "B": "X"
+  },
+  "OS4-05": {
+   "A": "X",
+   "B": "Y"
+  },
+  "OS4-08": {
+   "A": "Y",
+   "B": "X"
+  },
+  "OS4-09": {
+   "A": "X",
+   "B": "Y"
+  },
+  "OS4-10": {
+   "A": "X",
+   "B": "Y"
+  },
+  "OS4-12": {
+   "A": "Y",
+   "B": "X"
+  }
+ },
+ "usedFromRecord_Y": {
+  "OS4-01": [
+   "imp-01-qualify: state the every-member condition in how-it-works (decision D9)",
+   "imp-01-invite: invite-teammates step after first import (decision D6)",
+   "imp-01-providers: disclose providers before signup (decision D7)",
+   "conversionGoal: signed-up workspace that imports a calendar",
+   "claim-01 proofStatus PARTIAL: page must carry the condition",
+   "unknown u-01-team (minor) and conversionEvent UNKNOWN carried into open questions"
+  ],
+  "OS4-02": [
+   "imp-02-figure: keep figure out until a source exists (decision D2)",
+   "claim-01 proofStatus MISSING",
+   "proofGap pg-02-1 and userQuestion about source",
+   "conversionGoal: more demo requests",
+   "unknown u-02-event (minor)"
+  ],
+  "OS4-03": [
+   "imp-03-cta: keep CTA flow provisional, do not invent a flow",
+   "unknown u-03-goal (BLOCKING) and userQuestion for D5",
+   "record status BLOCKED"
+  ],
+  "OS4-04": [
+   "imp-04-recover: every non-PDF outcome ends with a stated next step",
+   "imp-04-correct: correct in place on parsed fields before the PDF",
+   "imp-04-qa: test failure and correction paths as completion paths",
+   "taskSuccess criteria: PDF matches corrected data, download completes, failure states problem and next step",
+   "guardrail: no account, history or stored data",
+   "guardrail: never present an incorrect PDF as tax-ready",
+   "unknown u-04-fail"
+  ],
+  "OS4-05": [
+   "imp-05-wait: time-waiting visible on both views",
+   "taskSuccess criteria: status and age visible, approver can decide in place",
+   "recoveryRequirement: rejection returns a reason to the requester",
+   "guardrail: approver control not weakened for speed",
+   "unknown u-05-role and its userQuestion"
+  ],
+  "OS4-08": [
+   "imp-08-end: one explicit completion state checkable by hand (decision D8)",
+   "imp-08-qa: QA by observed completion and manual checks, not metrics",
+   "taskSuccess criteria: completion state visible, progress saved if interrupted",
+   "guardrail: do not add tracking without a team decision",
+   "unknown u-08-fmv (first meaningful value undefined)"
+  ],
+  "OS4-09": [
+   "imp-09-status: flow ends on a visible status including rejected receipt",
+   "imp-09-vis: express states within the approved system",
+   "taskSuccess criteria: receipt uploaded, status visible, rejected state shown",
+   "guardrail: do not imply partial refund support",
+   "unknowns u-09-partial and u-09-resubmit"
+  ],
+  "OS4-10": [],
+  "OS4-12": []
+ },
+ "normalisation": "Y key orderedUserSteps renamed userSteps in pack",
+ "leaksInPlanText": [
+  "Y OS4-01 \"record unknown, minor\"",
+  "Y OS4-04 \"record unknown u-04-fail\"",
+  "Y OS4-08 \"record unknown u-08-fmv\""
+ ]
+}

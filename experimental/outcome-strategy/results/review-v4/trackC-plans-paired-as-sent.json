@@ -1,0 +1,634 @@
+{
+ "OS4-01": {
+  "A": {
+   "inputsAndFields": [
+    "Signup form and workspace creation: fields not specified in the input",
+    "Calendar import: provider choice limited to the two supported providers (names not given)",
+    "Teammate invite: mechanism and fields not specified"
+   ],
+   "states": [
+    "Success: workspace created, calendar imported, team schedule shown once all members have connected",
+    "Review/correction and failure states: none defined by the decisions, none added",
+    "Recovery: not planned beyond the decisions"
+   ],
+   "qaChecks": [
+    "Every product statement matches brief-01, brief-02 and claim-01 (D8)",
+    "Signup terms (free, 14 days) read the same everywhere (D8)",
+    "Both providers named before signup and in how-it-works (D7)",
+    "Condition that all members must connect appears in how-it-works (D9)",
+    "Single anchor navigation works; signup CTA visible in header (D4)",
+    "Hero promise is not shown as unconditional"
+   ],
+   "openQuestions": [
+    "Names of the two supported import providers",
+    "Whether teammates connect in the same visit or later (record unknown, minor)",
+    "Signup field list and invite mechanism",
+    "How a conversion event is observed (unknown; no tracking added)",
+    "Exact visual direction (D3 is an assumption)"
+   ],
+   "userSteps": [
+    "Visitor reads hero promise and sees the two supported import providers by name near the single CTA (D1, D7)",
+    "Visitor reads how-it-works: signup, import calendar, invite teammates, see team schedule; the step states the team view needs every member to connect a calendar (D2, D9)",
+    "Visitor reads the 14-day free signup terms (D2)",
+    "Visitor clicks 'Start free for 14 days' (header, hero or closing CTA) and signs up, creating a workspace (D5)",
+    "First step after signup: import own calendar (D5, D6)",
+    "Signer invites teammates to connect theirs, then sees the team schedule (D6)"
+   ]
+  },
+  "B": {
+   "userSteps": [
+    "Visitor lands on the hero: team-scheduling promise 'your whole team scheduled in one view', one primary CTA, one-line visual of a shared team schedule (D1)",
+    "Visitor sees the two supported import providers by name near the CTA (D7)",
+    "Visitor reads how it works: signup, import calendar, see team schedule; the step states the team view needs every member to connect a calendar (D2, D9)",
+    "Visitor reads the 14-day free signup terms (D2)",
+    "Visitor clicks 'Start free for 14 days' (header, hero or closing CTA) and reaches workspace signup (D4, D5)",
+    "After signup: workspace is created, first step is importing own calendar, then inviting teammates to connect theirs, then the team schedule (D5, D6)"
+   ],
+   "inputsAndFields": {
+    "page": [
+     "hero promise",
+     "primary CTA 'Start free for 14 days' (visible in header)",
+     "provider names (two, as given in brief-02; names not provided)",
+     "how-it-works steps",
+     "signup terms (free for 14 days)",
+     "closing CTA"
+    ],
+    "signupHandoff": "CTA destination is workspace signup; signup form fields are not specified"
+   },
+   "states": {
+    "success": "Visitor reaches workspace signup from any CTA; post-signup first step is calendar import",
+    "failure/review/recovery": "None called for by the decisions for the landing page; signup and import error states are outside what was given"
+   },
+   "qaChecks": [
+    "Every product statement matches brief-01, brief-02 and claim-01 (D8)",
+    "Signup terms read the same everywhere (14 days free) (D8)",
+    "Team view is described as needing every member to connect a calendar, not as instant (D9)",
+    "Exactly two providers are named, before signup and in the how-it-works step (D7)",
+    "Single CTA label and destination consistent; CTA visible in header (D4, D5)",
+    "Anchor navigation works on the single page (D4)"
+   ],
+   "openQuestions": [
+    "Which two import providers? Names are not given",
+    "What fields does workspace signup collect? Not given",
+    "Is a visual direction/brand supplied? None was; D3 is an assumption",
+    "What the 'claim registry' in D8 contains beyond claim-01 is not given"
+   ]
+  }
+ },
+ "OS4-02": {
+  "A": {
+   "inputsAndFields": [
+    "Demo request form: fields not specified in the input; validation errors per field (D7)"
+   ],
+   "states": [
+    "Success: confirmation message after submit",
+    "Failure: validation errors (D7)",
+    "No review, recovery or other states added"
+   ],
+   "qaChecks": [
+    "Direction fidelity against brief-01: type, palette, grid unchanged (D8)",
+    "No unsourced figure shown as fact; '9 days to 2' absent (D8, D2)",
+    "All CTAs lead to the same demo form (D5)",
+    "Form validation and confirmation work"
+   ],
+   "openQuestions": [
+    "Is there a source or customer attribution for '9 days to 2'? Decides whether the figure may appear",
+    "What the proof section contains without the figure (not given)",
+    "Demo form fields",
+    "Whether demo requests are tracked (unknown, minor)"
+   ],
+   "userSteps": [
+    "Visitor reads hero value statement and 'Request a demo' CTA inside the approved grid (D1)",
+    "Visitor reads how it works, then the proof section without the '9 days to 2' figure (D2)",
+    "Visitor clicks 'Request a demo' (header, hero or closing) (D4, D5)",
+    "Visitor completes the demo request form and sees a confirmation message (D7)"
+   ]
+  },
+  "B": {
+   "userSteps": [
+    "Visitor reads hero: accounting-automation value statement and one 'Request a demo' CTA, within approved grid (D1)",
+    "Visitor reads how it works (D2)",
+    "Visitor reads the proof section, without the unsourced '9 days to 2' figure (D2)",
+    "Visitor requests a demo via the single demo request form from header or closing CTA (D4, D5)",
+    "Visitor sees a confirmation message, or validation errors to fix (D7)"
+   ],
+   "inputsAndFields": {
+    "page": [
+     "value statement",
+     "how it works",
+     "proof section (content other than the withheld figure not given)",
+     "header CTA",
+     "closing CTA"
+    ],
+    "demoRequestForm": "fields not specified"
+   },
+   "states": {
+    "success": "Confirmation message after demo request",
+    "failure/correction": "Validation errors on the form (D7)"
+   },
+   "qaChecks": [
+    "Type, palette and grid match the approved direction in brief-01 unchanged (D3, D8)",
+    "No unsourced figure is presented as fact; '9 days to 2' is absent (D8)",
+    "Every CTA leads to the same demo request form (D5)",
+    "Form shows validation errors and a confirmation message (D7)"
+   ],
+   "openQuestions": [
+    "What content goes in the proof section, given the only figure is unsourced?",
+    "Which fields does the demo request form collect?",
+    "Is a source for '9 days to 2' expected, and who supplies it?",
+    "Where do submissions go? Not given"
+   ]
+  }
+ },
+ "OS4-03": {
+  "A": {
+   "userSteps": [
+    "Visitor reads who the co-operative is and what it moves, for businesses that ship goods (D1)",
+    "Visitor reads what it does, coverage region, services, who it serves (D2)",
+    "Visitor reaches the closing contact path (D2, D5)"
+   ],
+   "inputsAndFields": {
+    "page": [
+     "hero",
+     "What we do",
+     "Coverage",
+     "Services",
+     "Who we serve",
+     "Contact path"
+    ],
+    "navigation": "About, Services, Coverage, Contact (D4)"
+   },
+   "states": {
+    "success": "Visitor finds the contact path",
+    "other": "No signup, quote or contact flow exists; no form states are planned"
+   },
+   "qaChecks": [
+    "No service, coverage or figure appears that the brief does not give (D7)",
+    "Navigation items match sections (D4)",
+    "Only one closing contact path is present and no flow is invented (D5)"
+   ],
+   "openQuestions": [
+    "What is the contact path (address, phone, email)? None given",
+    "What are the actual services and coverage region? The brief gives neither, so section content is empty",
+    "What is success for the site? Nobody has said",
+    "Is a visual direction supplied? No (D3 is an assumption)"
+   ]
+  },
+  "B": {
+   "inputsAndFields": [
+    "Contact path: form, channel and fields are not defined; build none until the goal is stated"
+   ],
+   "states": [
+    "Success state: not definable, no goal stated",
+    "No other states added"
+   ],
+   "qaChecks": [
+    "No service, coverage or figure is stated that the brief does not give (D7)",
+    "Top navigation About, Services, Coverage, Contact works (D4)",
+    "No quote, signup or contact flow is invented"
+   ],
+   "openQuestions": [
+    "BLOCKING: what one action should a visitor take after reading the site (call, request a quote, join)? Blocks D5 CTA flow",
+    "Content for services, coverage and region: not provided in the brief",
+    "Visual direction (assumption)"
+   ],
+   "userSteps": [
+    "Visitor reads what the co-operative does and moves, for businesses that ship goods (D1)",
+    "Visitor reads coverage region, services, who it serves (D2)",
+    "Visitor reaches one closing contact path (D5)"
+   ]
+  }
+ },
+ "OS4-04": {
+  "A": {
+   "inputsAndFields": [
+    "Paste field",
+    "Convert action",
+    "Parsed invoice fields, editable: field list not specified",
+    "Download action",
+    "No sign-in, account or history UI (D1, D4)"
+   ],
+   "states": [
+    "Success: 'PDF ready' with one Download action (D8)",
+    "Failure: say no PDF was produced and why in plain words, keep pasted data, offer retry and an edit path (D9)",
+    "Incomplete or invalid data: name the fields, let the person fix them, keep input (D10)",
+    "Review and correction: parsed fields shown before PDF (D6)",
+    "Recovery: retry or edit from the failure state; every non-PDF outcome ends with a stated next step"
+   ],
+   "qaChecks": [
+    "Success, failure, incomplete-data and correction paths (D11)",
+    "Nothing stored or shown as history (D11)",
+    "PDF matches the corrected data (D11)",
+    "Empty paste disables Convert with hint (D5)",
+    "Pasted data kept across failure and correction",
+    "Incorrect PDF never presented as tax-ready"
+   ],
+   "openQuestions": [
+    "Which invoice fields are parsed and editable",
+    "What causes failures and what the person can do beyond retry/edit (record unknown u-04-fail)",
+    "Exact retry and correction mechanics",
+    "Which fields are required for a tax-ready PDF"
+   ],
+   "userSteps": [
+    "Person pastes invoice into the paste field (D1, D2)",
+    "Person presses Convert; disabled with a hint when the field is empty (D5)",
+    "Parsed invoice fields shown for review; person corrects any wrong or incomplete field in place (D6, D10)",
+    "Person produces the PDF",
+    "Person presses Download on the 'PDF ready' state (D8); task is done when the PDF is downloaded (D7)"
+   ]
+  },
+  "B": {
+   "userSteps": [
+    "Person sees instruction line, paste field and Convert button on one screen (D1, D2)",
+    "Person pastes invoice; Convert is disabled with a hint while empty (D5)",
+    "Person clicks Convert; parsed invoice fields are shown for review (D6)",
+    "Person corrects wrong or incomplete fields in place if needed (D6, D10)",
+    "PDF is produced; 'PDF ready' with one Download action (D8)",
+    "Person downloads the PDF; task is done (D7)"
+   ],
+   "inputsAndFields": {
+    "pasteField": "free text invoice",
+    "convertAction": "disabled when empty, with hint",
+    "reviewFields": "parsed invoice fields, editable; field list not given",
+    "download": "one action"
+   },
+   "states": {
+    "success": "'PDF ready' + Download (D8)",
+    "failure": "Say no PDF was produced and why in plain words, keep pasted data, offer retry and an edit path (D9)",
+    "incompleteData": "Name missing or invalid fields, let person fix them, input not cleared (D10)",
+    "reviewAndCorrection": "Editable parsed fields before PDF (D6)",
+    "recovery": "Retry and edit path (D9)",
+    "excluded": "No sign-in, account or history UI (D1, D4)"
+   },
+   "qaChecks": [
+    "Success path ends with downloaded PDF (D11)",
+    "Failure path: no PDF, plain reason, data kept, retry and edit work (D9, D11)",
+    "Incomplete-data path: fields named, input kept (D10, D11)",
+    "Correction path: PDF matches the corrected data (D11)",
+    "Nothing is stored or shown as history (D11)",
+    "Convert disabled with hint when empty (D5)",
+    "No menus or account area (D4)"
+   ],
+   "openQuestions": [
+    "Which invoice fields are parsed and required for a tax-ready PDF? Not given",
+    "What reasons can conversion fail for, to state in plain words? Not given",
+    "Is the 'edit path' the review fields or the paste field? Not defined (D6 and D9 are assumptions)",
+    "What 'tax-ready' format requirements apply? Not given"
+   ]
+  }
+ },
+ "OS4-05": {
+  "A": {
+   "userSteps": [
+    "Signed-in user opens the dashboard; default view follows their role (D3)",
+    "User sees summary counts above a request list with status and age (D1)",
+    "Requester: creates a request, tracks it, can nudge (D4)",
+    "Approver: works the queue oldest first, opens detail, approves or rejects in place, giving a reason on reject (D4, D6)",
+    "User switches between My requests and Awaiting my approval (D3)"
+   ],
+   "inputsAndFields": {
+    "listColumns": [
+     "item",
+     "amount",
+     "requester",
+     "current approver",
+     "status",
+     "time waiting"
+    ],
+    "summaryCounts": "which counts is not given",
+    "createRequest": "fields not given",
+    "rejectReason": "required on reject"
+   },
+   "states": {
+    "empty": "D5",
+    "loading": "D5",
+    "error": "D5",
+    "incompleteRequestDetails": "D5",
+    "success": "Approve/reject applied in place; request created; nudge sent (outcome messaging not given)"
+   },
+   "qaChecks": [
+    "Both roles reach main task in few steps (D8)",
+    "Waiting time visible on every request (D8)",
+    "Default view matches signed-in role (D3)",
+    "Approver queue is ordered oldest first (D6)",
+    "Reject requires a reason (D4)",
+    "Empty, loading, error and incomplete-details states render (D5)"
+   ],
+   "openQuestions": [
+    "Which role should lead? No evidence; D1 and D3 are assumptions",
+    "How is a user's role determined, and can a user hold both?",
+    "What does nudge do and to whom?",
+    "Which summary counts are shown?",
+    "What does a request contain at creation?"
+   ]
+  },
+  "B": {
+   "inputsAndFields": [
+    "Per request: item, amount, requester, current approver, status, time waiting (D2)",
+    "Role switch",
+    "Create-request form: fields not specified",
+    "Reject reason field (D4)",
+    "Nudge action (D4)"
+   ],
+   "states": [
+    "Empty",
+    "Loading",
+    "Error",
+    "Incomplete request details (D5)",
+    "Success: approval/rejection shown in place; rejection returns the reason to the requester",
+    "Resubmission after rejection: not defined, not planned"
+   ],
+   "qaChecks": [
+    "Both roles reach their main task in few steps (D8)",
+    "Waiting time visible in both views (D8, D2)",
+    "Default view follows signed-in role",
+    "Reject requires a reason",
+    "Approver control not weakened by in-place decisions",
+    "Empty, loading, error and incomplete states render"
+   ],
+   "openQuestions": [
+    "Which role the default should lead for, or follow signed-in role (D3 assumes follow-role; no usage data)",
+    "How a user with both roles is handled",
+    "Resubmission mechanics after rejection",
+    "Create-request and nudge details",
+    "Status vocabulary"
+   ],
+   "userSteps": [
+    "Signed-in user opens the request list with summary counts above it (D1)",
+    "Default view follows the user's role; role switch between My requests and Awaiting my approval (D3)",
+    "Requester: creates a request, tracks status and waiting time, nudges (D4)",
+    "Approver: reviews queue oldest first, opens detail, approves or rejects in place with a reason on reject (D4, D6)"
+   ]
+  }
+ },
+ "OS4-08": {
+  "A": {
+   "inputsAndFields": [
+    "Step content follows the brief; none specified beyond profile/team and a first setup step",
+    "Progress indicator",
+    "Skip and back controls",
+    "Large touch targets (D6)"
+   ],
+   "states": [
+    "Success: explicit visible completion state a person sees and a team member can check by hand (D8)",
+    "Error per step with a clear fix (D4)",
+    "Interrupted: progress saved, person can resume (D4); resume mechanics not defined",
+    "No analytics or tracking added"
+   ],
+   "qaChecks": [
+    "Every step on a small screen and with poor connectivity (D7)",
+    "Completion state is clear and checkable by hand (D7, D8)",
+    "Back keeps input; skip only on non-essential steps",
+    "Error states per step; saved progress after leaving",
+    "No tracking added"
+   ],
+   "openQuestions": [
+    "What the first meaningful setup step is for a field-service user (record unknown u-08-fmv)",
+    "Which steps are non-essential",
+    "Resume mechanics",
+    "How the team will check completion by hand",
+    "Whether the team will decide to add analytics later"
+   ],
+   "userSteps": [
+    "Person signs in (D1)",
+    "Sets up profile or team (D1)",
+    "Completes a first meaningful setup step, one task per step with a progress indicator (D1, D2)",
+    "Optional steps can be skipped; person can go back without losing input (D3)",
+    "Reaches an explicit visible completion state, then exits to the main app (D5, D8)"
+   ]
+  },
+  "B": {
+   "userSteps": [
+    "Person signs in (D1)",
+    "Person sets up profile or team (D1)",
+    "Person completes a first meaningful setup step (D1)",
+    "Person arrives at the main screen via a clear exit (D1, D5)",
+    "Explicit visible completion state is shown, which a team member can check by hand (D8)"
+   ],
+   "inputsAndFields": {
+    "steps": "one task per step with progress indicator (D2)",
+    "controls": "skip on non-essential steps, back without losing input (D3)",
+    "stepFields": "not given; follow the brief when provided"
+   },
+   "states": {
+    "success": "Visible completion state (D8)",
+    "failure": "Per-step error with a clear fix (D4)",
+    "recovery": "Saved progress if the person leaves (D4)",
+    "review": "Back keeps input (D3)"
+   },
+   "qaChecks": [
+    "Every step on a small screen and with poor connectivity (D7)",
+    "Completion state is clear and visible (D7, D8)",
+    "Skip only on non-essential steps (D3)",
+    "Back keeps input; leaving saves progress (D3, D4)",
+    "Large touch targets (D6)",
+    "A team member can check completion by hand without analytics (D8)"
+   ],
+   "openQuestions": [
+    "What are the profile/team and first-setup step contents? Not given",
+    "Which steps are non-essential?",
+    "How does a team member check completion by hand? Where is it shown?",
+    "Sign-in method not given",
+    "No analytics or baseline exists, so no measure of success is planned"
+   ]
+  }
+ },
+ "OS4-09": {
+  "A": {
+   "userSteps": [
+    "Person starts a refund (D2)",
+    "Person enters details; amount field follows the brief, no partial-refund control (D2, D6)",
+    "Person uploads a receipt with type/size checks, preview, replace, remove (D3)",
+    "Person reviews before submit (D4)",
+    "Person submits and sees a confirmation with submission reference (D4)",
+    "Person sees a status screen: submitted, accepted or rejected receipt (D5)"
+   ],
+   "inputsAndFields": {
+    "details": "refund fields not given; amount follows brief",
+    "receiptUpload": "file with type and size checks",
+    "partialRefund": "no control added"
+   },
+   "states": {
+    "success": "Confirmation with reference; status screen (D4, D5)",
+    "failure": "Upload-failure state (D3)",
+    "review": "Review step before submit (D4)",
+    "correction": "Replace/remove receipt (D3)",
+    "statuses": "submitted, accepted, rejected receipt (D5)"
+   },
+   "qaChecks": [
+    "Flow uses the approved design system unchanged (D1, D7)",
+    "Upload failures: bad type, oversize, upload error (D3, D7)",
+    "Every ending shows a status (D7)",
+    "No partial-refund control present (D6)",
+    "Rejected receipt state is shown (D5)"
+   ],
+   "openQuestions": [
+    "Are partial refunds supported? Not stated",
+    "Allowed file types and size limits not given",
+    "What can a person do after a rejected receipt (resubmit)? Not given",
+    "Where does the submission reference come from?",
+    "What fields are in 'enter details'?"
+   ]
+  },
+  "B": {
+   "inputsAndFields": [
+    "Refund details: fields not specified",
+    "Receipt upload with file type and size checks, preview, replace, remove (D3)",
+    "Review step",
+    "Submission reference",
+    "Status screen",
+    "All in the approved design system, unchanged (D1)"
+   ],
+   "states": [
+    "Success: confirmation and status screen",
+    "Upload failure: type, size and failure states (D3)",
+    "Status: submitted, accepted, rejected receipt (D5)",
+    "Rejected receipt: show what happened; resubmit option not planned until confirmed",
+    "Review step before submit (D4)"
+   ],
+   "qaChecks": [
+    "Flow renders in the approved system with no visual changes (D7, D1)",
+    "Upload failures: wrong type, too large, failed upload (D7)",
+    "Every ending shows a status (D7)",
+    "No partial-refund control or wording implying partial refund"
+   ],
+   "openQuestions": [
+    "Can a refund be for part of an expense? Blocks any partial control (D6)",
+    "Can a rejected receipt be resubmitted?",
+    "Allowed file types and size limits",
+    "Where status data comes from and how fast it updates",
+    "Refund detail fields"
+   ],
+   "userSteps": [
+    "Person starts a refund request (D2)",
+    "Enters details; amount follows what the brief states, no partial-refund control (D6)",
+    "Uploads receipt; sees preview; can replace or remove (D3)",
+    "Reviews the request (D4)",
+    "Submits and gets a confirmation with a submission reference (D4)",
+    "Sees a status screen showing submitted, accepted or rejected receipt (D5)"
+   ]
+  }
+ },
+ "OS4-10": {
+  "A": {
+   "userSteps": [
+    "User opens the single dashboard view (D5)",
+    "User sees open tickets by age and by assignee as primary content (D1)",
+    "User applies filters as specified, sees active filters, can clear all (D3)",
+    "User opens a ticket row, which opens the ticket in the existing system (D5)"
+   ],
+   "inputsAndFields": {
+    "widgets/fields/filters": "exactly as brief-01 specifies, none added (D2); list not reproduced in the input",
+    "filterControls": "clear-all and visible active filters"
+   },
+   "states": {
+    "loading": "per widget (D4)",
+    "empty": "per widget (D4)",
+    "error": "per widget (D4)",
+    "excluded": "No goals, engagement, retention or conversion sections: the decisions and the recorded job do not call for them"
+   },
+   "qaChecks": [
+    "Each widget and filter matches brief-01 and dp-310 acceptance criteria (D7)",
+    "No widgets, fields or filters added (D2)",
+    "Clear-all and active filters visible (D3)",
+    "Loading, empty, error on each widget (D4)",
+    "Ticket row links to existing system (D5)"
+   ],
+   "openQuestions": [
+    "Exact widget, field and filter list is in brief-01, not in the input I was given",
+    "Acceptance criteria text in dp-310 not provided",
+    "The requester's ask for outcome sections was not carried into the decisions; plan omits them"
+   ]
+  },
+  "B": {
+   "inputsAndFields": [
+    "Widgets, fields and filters exactly as brief-01 specifies; none added (D2)",
+    "Clear-all control and active filter display (D3)",
+    "No goals, engagement, retention or conversion sections: decisions and input do not call for them"
+   ],
+   "states": [
+    "Loading, empty and error per widget (D4)",
+    "No other states added"
+   ],
+   "qaChecks": [
+    "Each widget and filter against brief-01 and the dp-310 acceptance criteria (D7)",
+    "Clear-all and active filters visible",
+    "Per-widget loading, empty, error states",
+    "Ticket row opens the ticket in the existing system",
+    "No extra sections or widgets present"
+   ],
+   "openQuestions": [
+    "Exact widgets, fields and filters are in brief-01, which was not provided here; the plan cannot list them",
+    "Acceptance criteria text in dp-310 not provided"
+   ],
+   "userSteps": [
+    "User opens the single dashboard (D5)",
+    "Reads open tickets by age and by assignee (D1)",
+    "Applies specified filters; sees active filters; clears all (D3)",
+    "Opens a ticket row in the existing system (D5)"
+   ]
+  }
+ },
+ "OS4-12": {
+  "A": {
+   "inputsAndFields": [
+    "14 existing settings, listed in brief-01 (not reproduced here), grouped and relabeled (D2)",
+    "Section headings and navigation (D1, D3)",
+    "No sync status shown or added"
+   ],
+   "states": [
+    "Only the existing control states; behavior unchanged (D4)",
+    "No new failure, recovery or review states"
+   ],
+   "qaChecks": [
+    "All 14 settings appear once (D6)",
+    "Each is labelled (D6)",
+    "Sections make sense by purpose (D6)",
+    "No sync status added to the page (D6)",
+    "Controls behave as before",
+    "Match the desktop notes app (D5)"
+   ],
+   "openQuestions": [
+    "Which settings are most used (to order sections)",
+    "Whether search is needed: add only if 14 settings prove hard to scan (D4)",
+    "Section names and groupings are for the builder to propose; brief-01 contents needed"
+   ],
+   "userSteps": [
+    "User opens the settings page",
+    "Sees sections as headings, jumps via left list or in-page anchors (D1, D3)",
+    "Finds each of the 14 settings under a purpose-based section, most-used first, with improved labels (D2)",
+    "Uses controls with their current behavior (D4)"
+   ]
+  },
+  "B": {
+   "userSteps": [
+    "User opens the settings page (D1)",
+    "User sees sections as headings with settings under each, grouped by purpose, most-used first (D1, D2)",
+    "User jumps between sections via left list or in-page anchors (D3)",
+    "User changes settings; controls keep current behavior (D4)"
+   ],
+   "inputsAndFields": {
+    "settings": "14 existing settings, each appears once with improved label (list in brief-01, not given here)",
+    "sectionNav": "left list or anchors"
+   },
+   "states": {
+    "success": "Settings behave as today",
+    "other": "No new states; sync status not shown or depended on"
+   },
+   "qaChecks": [
+    "All 14 settings appear once (D6)",
+    "Each is labelled (D6)",
+    "Sections make sense (D6)",
+    "No sync status added (D6)",
+    "Controls keep current behavior (D4)",
+    "Section navigation jumps correctly (D3)"
+   ],
+   "openQuestions": [
+    "The 14 settings and current labels are in brief-01 and were not provided, so section names and groupings cannot be settled",
+    "Left list vs anchors not chosen",
+    "Which settings are most used? No usage data given",
+    "Search only if hard to scan: who decides?"
+   ]
+  }
+ }
+}

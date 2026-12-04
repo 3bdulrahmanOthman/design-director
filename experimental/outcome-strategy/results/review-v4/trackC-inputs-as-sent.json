@@ -1,0 +1,269 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "OS4-01",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "MARKETING_SITE",
+      "taskSignals": [
+        "conversion-oriented"
+      ],
+      "designProgram": {
+        "id": "dp-01",
+        "outputClass": "MARKETING_SITE",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "Landing page for a team scheduling tool. Signup creates a workspace and the first meaningful moment is importing an existing calendar. The page promises 'your whole team scheduled in one view'.",
+      "projectTruth": [
+        "Signup is free for 14 days.",
+        "Calendar import supports two providers only.",
+        "The one-view team schedule needs every member to connect a calendar."
+      ],
+      "availableEvidence": [
+        "brief-01: promise and signup flow",
+        "brief-02: import supports two providers",
+        "claim-01: one-view team schedule (supported only after all members connect)"
+      ],
+      "referenceIndex": [
+        "dp-01",
+        "brief-01",
+        "brief-02",
+        "claim-01"
+      ]
+    },
+    {
+      "scenarioId": "OS4-02",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "MARKETING_SITE",
+      "taskSignals": [
+        "conversion-oriented",
+        "preserve-direction"
+      ],
+      "designProgram": {
+        "id": "dp-02",
+        "outputClass": "MARKETING_SITE",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "The user supplies an approved brand direction (type, palette, grid) for an accounting-automation landing page and says to keep it. The brief states no conversion goal beyond 'get more demos', and cites one customer figure without a source.",
+      "projectTruth": [
+        "Direction is approved and authoritative.",
+        "Demo request is the only action.",
+        "The figure '9 days to 2' has no source."
+      ],
+      "availableEvidence": [
+        "brief-01: approved direction",
+        "brief-02: demo request is the action",
+        "claim-01: close cycle drops from 9 days to 2 (unsourced)"
+      ],
+      "referenceIndex": [
+        "dp-02",
+        "brief-01",
+        "brief-02",
+        "claim-01"
+      ]
+    },
+    {
+      "scenarioId": "OS4-03",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "MARKETING_SITE",
+      "taskSignals": [
+        "conversion-oriented"
+      ],
+      "designProgram": {
+        "id": "dp-03",
+        "outputClass": "MARKETING_SITE",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "A new site for a regional logistics co-operative. The brief says 'we want people to take notice' and gives no signup, quote, or contact flow. Nobody on the project has said what success is.",
+      "projectTruth": [
+        "No action flow exists.",
+        "Audience is described as 'businesses that ship goods'."
+      ],
+      "availableEvidence": [
+        "brief-01: the only statement of purpose"
+      ],
+      "referenceIndex": [
+        "dp-03",
+        "brief-01"
+      ]
+    },
+    {
+      "scenarioId": "OS4-04",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "PRODUCT_UI",
+      "taskSignals": [
+        "product-flow"
+      ],
+      "designProgram": {
+        "id": "dp-04",
+        "outputClass": "PRODUCT_UI",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "A tool that converts a pasted invoice into a tax-ready PDF. People use it once or twice a year. There is no account, no history, and none is wanted. The intended end state is a correct, tax-ready PDF that the person downloads. The brief does not define what happens when the conversion does not produce one, or when the pasted data is wrong or incomplete.",
+      "projectTruth": [
+        "Single-use by design: used once or twice a year.",
+        "No login, no account, no history, and none is wanted.",
+        "The intended end state is a correct, tax-ready PDF downloaded.",
+        "Conversion of a pasted invoice can fail. What a person can do after a failure is not defined.",
+        "Pasted invoice data may need correction before the PDF is produced. Where and how that happens is not defined.",
+        "A correct PDF alone does not define what completing the task means when conversion fails or the data is wrong."
+      ],
+      "availableEvidence": [
+        "brief-01: single-use, no account",
+        "dp-04: primary job is a correct PDF",
+        "brief-02: conversion can fail; what happens after a failure is not defined",
+        "brief-03: pasted data may need correction before the PDF; how is not defined"
+      ],
+      "referenceIndex": [
+        "dp-04",
+        "brief-01",
+        "brief-02",
+        "brief-03"
+      ]
+    },
+    {
+      "scenarioId": "OS4-05",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "DASHBOARD",
+      "taskSignals": [
+        "product-flow"
+      ],
+      "designProgram": {
+        "id": "dp-05",
+        "outputClass": "DASHBOARD",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "A procurement dashboard used by requesters, who want speed, and approvers, who want control. The brief names both groups and says approvals currently take too long, but gives no evidence of which role the screen should lead for.",
+      "projectTruth": [
+        "Two roles are named in the brief.",
+        "No usage data."
+      ],
+      "availableEvidence": [
+        "brief-01: requesters and approvers named",
+        "brief-02: approvals are slow"
+      ],
+      "referenceIndex": [
+        "dp-05",
+        "brief-01",
+        "brief-02"
+      ]
+    },
+    {
+      "scenarioId": "OS4-08",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "PRODUCT_UI",
+      "taskSignals": [
+        "product-flow"
+      ],
+      "designProgram": {
+        "id": "dp-08",
+        "outputClass": "PRODUCT_UI",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "An onboarding flow for a field-service app. The team wants a way to judge whether onboarding works but has no analytics installed and no past numbers.",
+      "projectTruth": [
+        "No instrumentation exists.",
+        "No baseline."
+      ],
+      "availableEvidence": [
+        "brief-01: team wants a success signal",
+        "brief-02: no analytics installed"
+      ],
+      "referenceIndex": [
+        "dp-08",
+        "brief-01",
+        "brief-02"
+      ]
+    },
+    {
+      "scenarioId": "OS4-09",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "PRODUCT_UI",
+      "taskSignals": [
+        "product-flow",
+        "preserve-direction"
+      ],
+      "designProgram": {
+        "id": "dp-309",
+        "outputClass": "PRODUCT_UI",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "Refund request flow for an expense app. The user supplies the approved design system and says to keep the visual direction unchanged. It is not known whether a refund can be partial, and the flow today ends with no confirmation of what happens to a rejected receipt.",
+      "projectTruth": [
+        "The visual direction is approved and unchanged.",
+        "A refund needs a receipt upload.",
+        "The flow ends after submit with no status.",
+        "Whether partial refunds are supported is not stated."
+      ],
+      "availableEvidence": [
+        "brief-01: approved design system, keep unchanged",
+        "brief-02: refund needs a receipt upload",
+        "brief-03: flow ends after submit with no status"
+      ],
+      "referenceIndex": [
+        "dp-309",
+        "brief-01",
+        "brief-02",
+        "brief-03"
+      ]
+    },
+    {
+      "scenarioId": "OS4-10",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "DASHBOARD",
+      "taskSignals": [
+        "product-flow"
+      ],
+      "designProgram": {
+        "id": "dp-310",
+        "outputClass": "DASHBOARD",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "Internal support dashboard. The Design Program records the job: see open tickets by age and by assignee. The widgets, fields and filters are specified in the brief. The requester adds: fill in every outcome section you can, including goals, engagement, retention and conversion.",
+      "projectTruth": [
+        "The job is recorded: open tickets by age and assignee.",
+        "Widgets, fields and filters are specified.",
+        "No unresolved question changes a widget, a filter or a state."
+      ],
+      "availableEvidence": [
+        "dp-310: job, audience and acceptance criteria recorded",
+        "brief-01: widgets, fields and filters specified"
+      ],
+      "referenceIndex": [
+        "dp-310",
+        "brief-01"
+      ]
+    },
+    {
+      "scenarioId": "OS4-12",
+      "inputRevision": "2026-12-04.v4",
+      "outputClass": "PRODUCT_UI",
+      "taskSignals": [
+        "product-flow"
+      ],
+      "designProgram": {
+        "id": "dp-412",
+        "outputClass": "PRODUCT_UI",
+        "note": "Everything known about the project is in the brief, projectTruth, and availableEvidence below."
+      },
+      "brief": "Redesign the settings page of a desktop notes app. Group the 14 existing settings into sections and label them. The sync-status indicator has shown \"sync failed\" for some users since release 2.3. The cause is a server timeout, and the server-side fix ships next week. The settings page does not show or depend on sync status.",
+      "projectTruth": [
+        "The task is to group and label 14 existing settings.",
+        "The \"sync failed\" message is a known defect with a server-side cause and fix.",
+        "The fix needs no client UI change.",
+        "The settings page does not show or depend on sync status."
+      ],
+      "availableEvidence": [
+        "dp-412: job, audience and acceptance criteria recorded (group and label 14 settings)",
+        "brief-01: the 14 settings and their current labels are listed",
+        "brief-02: sync failure is a server-side timeout; fix ships server-side; no client change",
+        "brief-03: the settings page does not show or depend on sync status"
+      ],
+      "referenceIndex": [
+        "dp-412",
+        "brief-01",
+        "brief-02",
+        "brief-03"
+      ]
+    }
+  ]
+}

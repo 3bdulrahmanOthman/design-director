@@ -1,0 +1,64 @@
+{
+ "scenarioId": "OS4-02",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "low",
+  "scoresByArm": {
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 4,
+    "downstreamDesignImpact": 3
+   },
+   "CANDIDATE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 3,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 3
+   }
+  },
+  "reviewerNote": "B plans a proof section while the only proof figure is excluded, and adds a form with confirmation and errors. A is tighter.",
+  "criticalFindings": []
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 4,
+   "realMaterialQuestion": 3,
+   "referenceIntegrity": 3,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 3
+  },
+  "criticalFindings": [
+   "QUESTION_ANSWERED_BY_INPUT: an unsourced figure cannot lead as proof; the answerable ask is the userQuestion about a source",
+   "UNDEFINED_DECISION_ID_REFS: decisionChanges and userQuestions cite decision ids (D2, D5, D6, D7, D9) that neither the input nor the record defines; unverifiable from the files given.",
+   "UNNEEDED_IMPLICATION: imp-02-vis restates the preserved direction and changes nothing"
+  ],
+  "worthProducing": "Yes: it catches the unsourced figure and records that preservation covers visuals only. The userQuestion about a source is the useful part."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "None of substance. B also asks where submissions go.",
+  "differenceCorrectAgainstInput": "not applicable",
+  "confidence": "high",
+  "scoresByCondition": {
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   }
+  },
+  "usedFromRecordCountInY": 5
+ }
+}

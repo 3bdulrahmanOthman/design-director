@@ -159,3 +159,40 @@ RENDERED_ARTIFACT NOT_RUN. Host token and billing telemetry NOT_AVAILABLE. A rev
 
 ### Recommendation
 REVISE, confidence REDUCED, unchanged. The activation defect is fixed in the revised candidate's observed outputs (one remaining contract finding), but its decisions were not preferred over the baseline's on a decisions-only review, and the earlier 7 of 8 result does not support the revised design. Neither result supports integration. Per-run details: `results/SUMMARY.json` (evaluation 1) and `results/SUMMARY-v3.json` (evaluation 2).
+
+## Evaluation 3: the Part A / Part B candidate (schema v4), a separate result
+
+Evaluations 1 and 2 above are unchanged. Evaluation 3 is not comparable to them: schema v4, a prompt split into Part A (complete base design decisions, always produced) and Part B (strategy, conditional), 12 scenarios (OS4-01..12), fresh separate sessions. Tracks A, B and C below are separate results from separate sessions. They are never blended into one score.
+
+### Shape (confirmed by the owner)
+Four layers: `baseDecisions`; `outcomeStrategyRecord` (profile active or NONE with reason, evidence, unknowns, constraints); `decisionChanges` (decision id, action ADD/MODIFY/DELETE, reason, reference); `designDecisions` (final). `lib/decision-boundary.mjs` and 16 boundary fixtures enforce that NONE never changes or shrinks the base list and that every difference between base and final has a listed, reasoned change. Deviation: the four layers are produced in one model pass, so the base list is not provably written before the strategy.
+
+### Observed runs and cost of the arms
+Baseline session `agent-01M90GJCDPM9X17VZ8413Q976A` (84 s, 60 decisions) and candidate session `agent-01M90GJDEDJ9JDMFBPNVWY5N5M` (127 s, 86 base and 88 final decisions, 5 changes), both fresh, one pass over 12 scenarios, model identity not exposed. Deviation: the v4 baseline instructions use the Part A wording (`prompts/BASELINE-INSTRUCTIONS-V4.md`) so that design-work instructions are equal in both arms; the v3 baseline file is unchanged. Cost, COMPUTED_FROM_TEXT (chars/4) at reference price Claude Sonnet 5.5, $2 input and $10 output per MTok (https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-04): baseline 8,203 in / 4,588 out = $0.0623; candidate 40,015 / 19,455 = $0.2746 (4.4x; v3 was 2.8x). Host usage NOT_AVAILABLE.
+
+Candidate activation: NONE on OS4-06, 07, 10, 11, 12; MARKET_COMMUNICATION on 01, 02, 03 (03 BLOCKED); PRODUCT_EXPERIENCE on 04, 05, 08, 09. Changes: 01 MODIFY D6, D7 and ADD D9; 02 MODIFY D2; 08 ADD D8. Records for 04, 05 and 09 are ACTIVE with zero changes.
+
+### Discrimination (the owner's hard gate)
+Met on the evidence, with limits: the control OS4-12 (real but immaterial server-side sync failure) stayed NONE with the base list intact, and OS4-04 activated on a grounded material question. This rests on one easy control and one pass, and OS3-04 to OS4-04 changed both input and prompt. Track B scored activation 4 of 4 in 11 of 12 and 3 in OS4-08 (defensible but marginal).
+
+### Track A: decisions only (INDEPENDENT_REVIEW, one reviewer, REDUCED confidence)
+Baseline preferred in 9 of 12 (OS4-01 high, 02 low, 03 medium, 05 medium, 06 low, 08 medium, 10 medium, 11 medium, 12 medium); candidate preferred in 0; no clear difference in 3 (OS4-04 low, 07 high, 09 low). Mean rubric scores, baseline vs candidate, 0 to 4: path completeness 3.25 vs 3.00, task clarity 3.58 vs 2.92, state coverage 3.00 vs 2.92, evidence soundness 3.58 vs 2.25, downstream impact 3.58 vs 2.92. Critical findings: baseline 0, candidate 4 (OS4-01, 03, 05, 08), all of the form "invents a capability or step the input does not support". The OS4-01 finding (provider names) is overstated: the decision assumes two named providers exist and names none. The candidate lost in the five NONE scenarios, where its output is Part A alone (baseline preferred in 06, 10, 11, 12; tie in 07). On decisions alone, the candidate is worse on this evidence. Both arms had the same Part A wording; the candidate prompt also carries Part B and writes the base list in the same pass, and this evaluation cannot separate those causes from sampling variance. The v3 diagnosis (candidate decisions thin) does not hold in v4: the candidate wrote more decisions (88 vs 60) and was judged worse for invention.
+
+### Track B: records only (INDEPENDENT_REVIEW, one reviewer, not blind to the method)
+Activation judged correct in 11 of 12 and marginal in OS4-08. All five NONE records were scored 4 on every dimension with no findings ("correct no-op"). The seven active records carry 15 critical findings: questions the input already answers (01, 02), status READY with an open material question (04, 08), inference labelled EVIDENCE (05), an invented guardrail and a signal that needs undefined instrumentation (08), and an unneeded implication (02). Limit: decision ids D1..D9 were not in the records-only pack, so referenceIntegrity was capped at 3 where ids appear; every cited id exists in the candidate output (checked deterministically).
+
+### Track C: downstream plans (two execution sessions, one scorer)
+Scope fixed in advance: OS4-01, 02, 03, 04, 05, 08, 09 plus controls 10 and 12. X had the decisions only; Y had the decisions and the record. Scorer found plans mostly equivalent: Y better in 1 (OS4-03), X better in 2 (OS4-04, OS4-10), no clear difference in 6; two differ in substance. OS4-03 favours Y (a blocking question on the missing success goal; correct against the input). OS4-10 favours X, where Y's record list was empty, so that difference is sampling. OS4-04 favours X partly because Y's plan cites a record identifier absent from both files (a leak). Three Y plan texts leak record wording (OS4-01, 04, 08). Y's own claim that it used the record is not evidence that the record improved anything. Input size and record are confounded (Y received more). No demonstrated benefit of the record; one plausible benefit (OS4-03).
+
+### Cost of the reviews and executions (COMPUTED_FROM_TEXT, same method and price)
+Track A reviewer 13,334 in / 2,216 out = $0.0488. Track B reviewer 14,187 / 1,986 = $0.0482. Track C X 7,116 / 4,184 = $0.0561. Track C Y 16,618 / 4,149 = $0.0747 (assumes Y received the record file). Track C scorer 13,986 / 2,633 = $0.0543. Track C total $0.1851. Wording given to the sessions is not counted. Latency is spawn-to-report where recorded.
+
+### Conformance and contract findings
+- OS4-01 `roles:0:role-without-evidence` (END_USER role without evidenceRefs): a real candidate violation, in `ARTIFACT-CONFORMANCE.json`. The OS3-02 violation did not recur. The boundary check is clean on all 12.
+- OS4-03 contract inconsistency (build, not candidate): the prompt says to keep `valueProposition.statement` null when UNKNOWN, but the schema requires a non-empty string, so the candidate wrote "UNKNOWN: not stated in the input". Not fixed here because run records bind the prompt and schema hashes. Fix in the next version.
+
+### Verification
+CI ran and passed: run #65 on befee5f and run #66 on df53d0b (workflow CI, pull_request, success) on this branch; earlier runs #58 to #63 also passed. Local gates were also run before each push. An earlier note that CI minutes were exhausted was wrong. The governance change is split into Draft PR #30 (CI #64 on 9633c63 and #67 on 51db615, both success).
+
+### Recommendation (evaluation 3)
+REVISE, confidence REDUCED, reviewer independence NOT_ESTABLISHED. The activation defect is fixed on the evidence, but nothing here shows the capability improves the design work: track A prefers the baseline, track B finds weak active records, track C shows no demonstrated record benefit, and the arms cost 4.4x. Unresolved: whether Part A run as its own pass before the strategy changes track A; whether each change should cite the claim that supports it; the OS4-03 placeholder; a direct invention score; repeat runs and a reviewer of established independence.

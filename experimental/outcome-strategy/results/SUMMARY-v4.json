@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "evaluation": "v4 (schema v4, Part A / Part B split)",
+ "note": "Tracks A, B and C are separate results from separate sessions and are never blended into one score.",
+ "trackA_decisionsOnly": {
+  "scenarios": 12,
+  "preferred": {
+   "BASELINE": 9,
+   "CANDIDATE": 0,
+   "none": 3
+  },
+  "meanScoreBaseline": {
+   "userPathCompleteness": 3.25,
+   "taskClarity": 3.58,
+   "importantStateCoverage": 3.0,
+   "evidenceSoundness": 3.58,
+   "downstreamDesignImpact": 3.58
+  },
+  "criticalFindingsByArm": {
+   "BASELINE": 0,
+   "CANDIDATE": 4
+  },
+  "meanScoreCandidate": {
+   "userPathCompleteness": 3.0,
+   "taskClarity": 2.92,
+   "importantStateCoverage": 2.92,
+   "evidenceSoundness": 2.25,
+   "downstreamDesignImpact": 2.92
+  },
+  "limits": [
+   "one reviewer, one pass",
+   "style of decision lists differs between arms so blinding may leak",
+   "independence NOT_ESTABLISHED, confidence REDUCED",
+   "the reviewer called OS4-01 d7 provider naming a critical finding; that is overstated (it assumes names exist, invents none)"
+  ]
+ },
+ "trackB_recordsOnly": {
+  "scenarios": 12,
+  "activationScore4Count": 11,
+  "activationScoreBelow4": [
+   "OS4-08"
+  ],
+  "criticalFindingsActiveRecords": 15,
+  "criticalFindingsInactiveRecords": 0,
+  "limits": [
+   "reviewer not blind to the method",
+   "decision ids D1..D9 withheld from the pack, so referenceIntegrity capped at 3 where ids appear; every cited id exists in the candidate output",
+   "independence NOT_ESTABLISHED, confidence REDUCED"
+  ]
+ },
+ "trackC_downstream": {
+  "scenarios": 9,
+  "better": {
+   "X_no_record": 2,
+   "Y_record": 1,
+   "neither": 6
+  },
+  "sumScoresByCondition": {
+   "X_no_record": {
+    "taskStepCoverage": 28,
+    "failureAndRecoveryHandling": 28,
+    "faithfulnessToInput": 28,
+    "actionability": 28,
+    "unneededWork": 31
+   },
+   "Y_record": {
+    "taskStepCoverage": 28,
+    "failureAndRecoveryHandling": 28,
+    "faithfulnessToInput": 26,
+    "actionability": 28,
+    "unneededWork": 30
+   }
+  },
+  "differInSubstanceCount": 2,
+  "recordLeaksInPlanText": [
+   "Y OS4-01 \"record unknown, minor\"",
+   "Y OS4-04 \"record unknown u-04-fail\"",
+   "Y OS4-08 \"record unknown u-08-fmv\""
+  ],
+  "limits": [
+   "one scorer, one pass; single X and Y runs",
+   "Y received a longer input, so input size and record are confounded",
+   "three plan texts leak record wording (Y, OS4-01, 04, 08)",
+   "independence NOT_ESTABLISHED, confidence REDUCED"
+  ]
+ },
+ "recommendation": {
+  "decision": "REVISE",
+  "confidence": "REDUCED"
+ }
+}

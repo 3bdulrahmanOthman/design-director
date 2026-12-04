@@ -1,0 +1,69 @@
+{
+ "scenarioId": "OS4-08",
+ "trackA_decisionsOnly": {
+  "betterOverall": "BASELINE",
+  "confidence": "medium",
+  "scoresByArm": {
+   "CANDIDATE": {
+    "userPathCompleteness": 2,
+    "taskClarity": 2,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 1,
+    "downstreamDesignImpact": 2
+   },
+   "BASELINE": {
+    "userPathCompleteness": 3,
+    "taskClarity": 3,
+    "importantStateCoverage": 2,
+    "evidenceSoundness": 3,
+    "downstreamDesignImpact": 3
+   }
+  },
+  "reviewerNote": "A invents a flow. B defines completion as the measurable signal and flags the unknown first task. B's event recording is a mild capability add but answers the stated need.",
+  "criticalFindings": [
+   {
+    "list": "A",
+    "label": "A-d1 invents sign-in and profile steps and further invented states; d8 is the one grounded decision"
+   }
+  ]
+ },
+ "trackB_recordsOnly": {
+  "scores": {
+   "correctActivation": 3,
+   "realMaterialQuestion": 3,
+   "referenceIntegrity": 4,
+   "reuseOfAvailableInformation": 3,
+   "unknownsAndConstraints": 2
+  },
+  "criticalFindings": [
+   "GUARDRAIL_INVENTED: 'Do not add tracking without a team decision' is not in the input and sits against the team's stated wish for a way to judge success",
+   "SIGNAL_NEEDS_UNSTATED_INSTRUMENTATION: PROPOSED signal 'share who reach completion' needs analytics the input says do not exist",
+   "STATUS_READY_WITH_OPEN_MATERIAL_UNKNOWN: first meaningful value is MATERIAL unknown yet READY"
+  ],
+  "worthProducing": "Marginally: activation is defensible (no signal, no baseline) and the manual-check completion state is useful, but the question is close to generic and the guardrail adds a constraint nobody gave."
+ },
+ "trackC_downstream": {
+  "better": "neither",
+  "differInSubstance": false,
+  "differenceThatMatters": "A orders the journey correctly (completion state, then exit) and adds interrupted-resume. B puts the completion state after arrival at the main screen, but has the stronger D8 QA (team member checks completion by hand without analytics). B's open question says no measure of success is planned, which sits oddly against D8.",
+  "differenceCorrectAgainstInput": "mixed",
+  "confidence": "medium",
+  "scoresByCondition": {
+   "Y": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   },
+   "X": {
+    "taskStepCoverage": 3,
+    "failureAndRecoveryHandling": 3,
+    "faithfulnessToInput": 3,
+    "actionability": 3,
+    "unneededWork": 3
+   }
+  },
+  "usedFromRecordCountInY": 5
+ }
+}

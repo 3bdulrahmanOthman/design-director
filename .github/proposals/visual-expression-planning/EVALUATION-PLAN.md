@@ -86,7 +86,7 @@ Use a documented ordinal rubric with examples. Critical accessibility, truthfuln
 
 ## 6. Artifact-level checks
 
-Compare actual outputs at multiple levels:
+Compare actual outputs at the levels the run produced. Check a level only where the board includes it (a board holds the minimum set of parts for its actual uncertainty, so no run is expected to have all of them), and record the levels that were not applicable:
 - Foundations/style tile.
 - Individual component and relevant states.
 - Pattern/composition.

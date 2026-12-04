@@ -64,7 +64,7 @@ Exit: treatments are chosen because they serve hierarchy, meaning, materiality, 
 Tasks:
 - Define when a board is worthwhile: complexity, novelty, uncertainty, output class, public visibility, high-impact visual decisions, or explicit user request.
 - Define minimum/expanded board profiles rather than one giant board. A profile is a starting point; the parts follow the actual uncertainty, not a fixed set per task class.
-- Define foundations/style tiles, project-specific component gallery, composition/pattern gallery, treatment/asset exploration, styleframes, and page assembly preview.
+- Define foundations/style tiles, project-specific component gallery, composition/pattern gallery, treatment/asset exploration, styleframes, and page assembly preview. Each part is used only when the actual uncertainty calls for it; the cover, summary and ledger are always present when a board exists.
 - Define how alternatives are branched, compared, selected, rejected, and retained.
 - Reuse existing Visual Workbench operations and artifact lineage.
 - Reuse existing Visual Inspection sessions and render attestations.

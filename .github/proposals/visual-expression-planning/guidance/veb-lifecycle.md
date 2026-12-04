@@ -21,7 +21,7 @@ Include the minimum decision-relevant set of board parts required to explore the
 | One high-impact uncertainty | only the parts that explore it, with the cover, summary and ledger |
 | Marketing or launch page | usually style tile, composition options for the hero and one defining section, selected styleframes, when those are what is uncertain |
 | Product UI | the above plus only the components and states the task needs |
-| Broad direction change | full set: foundations, component gallery, pattern gallery, treatment explorations, styleframes, page assembly preview |
+| Broad direction change | the full set only where the uncertainties span it: foundations, component gallery, pattern gallery, treatment explorations, styleframes, page assembly preview |
 
 Show selected explorations and material alternatives only. Keep alternatives and iterations bounded. Stop when acceptance is met and more exploration has low expected value.
 

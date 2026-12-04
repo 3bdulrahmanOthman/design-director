@@ -1,6 +1,6 @@
 # Outcome Strategy v5: protocol (design and contract; nothing here has been run)
 
-Status: EXPERIMENTAL, not runtime-active. v5 is a separate evaluation with its own scenario revisions (`scenarios/`), rubrics and evidence. Evaluations 1 to 4 (v1 to v4) and everything they produced stay unchanged; `PRESERVED-HASHES.json` pins them and `validate-v5.mjs` fails if any pinned file changes. The v4 result stays REVISE. This file grants no runtime integration, canonical schema change, public skill change, release change or merge.
+Status: EXPERIMENTAL, not runtime-active. v5 is a separate evaluation with its own scenario revisions (`scenarios/`), rubrics and evidence. Evaluations 1 to 4 (v1 to v4) and everything they produced stay unchanged; `PRESERVED-HASHES.txt` pins them and `validate-v5.mjs` fails if any pinned file changes. The v4 result stays REVISE. This file grants no runtime integration, canonical schema change, public skill change, release change or merge.
 
 ## 1. Three stages, never one model pass
 

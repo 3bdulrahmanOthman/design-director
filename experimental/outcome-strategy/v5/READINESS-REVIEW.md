@@ -20,9 +20,9 @@ A passing validator proves the protocol files and structural checks are internal
 2. No real run has been prepared: no committed freeze plan for real inputs, no pre-session `preflight.mjs` run on real data, no session reports. Real-evaluation blocker, to be done only after approval.
 3. Items the owner must accept or resolve before a real session: C1 (what hashes cannot prove), C5, C7, C8, C9, C10 below.
 
-### P2: documentation inconsistencies found in this review (open, not changed here)
-1. `v5/PROTOCOL.md` line 3 names `PRESERVED-HASHES.json`. The pinned file is `PRESERVED-HASHES.txt`. Wording only. It is in the protocol document, so it is proposed, not edited, until the owner agrees.
-2. `v5/CONTRADICTIONS.md` ("Not contradictions, but open") says PR #28 and PR #30 stay Draft. PR #30 is merged (merge commit `caf37bd`, main CI success). Stale wording, proposed correction only.
+### P2: documentation inconsistencies found in this review (items 1 and 2 corrected, wording only; items 3 and 4 explained below)
+1. `v5/PROTOCOL.md` line 3 named `PRESERVED-HASHES.json`. The pinned file is `PRESERVED-HASHES.txt`. Corrected (wording only) in a later documentation commit on the owner's approval. Neither PROTOCOL.md nor CONTRADICTIONS.md is hash-pinned.
+2. `v5/CONTRADICTIONS.md` ("Not contradictions, but open") said PR #28 and PR #30 stay Draft. PR #30 is merged (merge commit `caf37bd`, main CI success). Corrected (wording only) in the same commit. No logic, schema, fixture, check or hash changed.
 3. `results/FINAL-REPORT.md` opens with Evaluation 1 as the main result and its Evaluation 3 "Verification" paragraph describes PR #30 as Draft. Both are stale. The file is pinned by hash in `PRESERVED-HASHES.txt` and was preserved unmodified (sha256 unchanged). The current status and decision are in the new `results/CURRENT-REPORT.md`, an independent documentation addition that is not pinned and changes no evidence. `validate-v5.mjs` checks each listed hash and does not require the set of files to match exactly, so adding it needed no change to the 479 pins and no validator change.
 4. `README.md` (experiment root) said no v4 session had run and described the first evaluation as the current decision. Corrected in this revision (README is not pinned).
 

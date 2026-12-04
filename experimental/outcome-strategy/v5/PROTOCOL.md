@@ -50,7 +50,7 @@ No evaluation session starts until: the v5 prompts and schema, the apply logic, 
 
 ## 7. Noise floor: Part A repeats (owner decision, 2026-12-04)
 
-- Pass A runs at least twice per scenario per arm: BASELINE run 1 and 2, CANDIDATE run 1 and 2. Every run is a fresh session with the same prompt file and the same input. A third run is allowed if the owner asks; fewer is not.
+- Pass A runs at least twice per scenario per arm: BASELINE run 1 and 2, CANDIDATE run 1 and 2. Every run is a fresh session with the same prompt file and the same input. v5 is pinned to exactly two runs per arm. The noise floor is defined on exactly four samples, the schemas allow run indexes 1 and 2 only, and a third run is rejected by the plan check, the run set check and file ingest. More runs would be a new version with its own documented formula.
 - Candidate run 1 is the frozen Part A. It is designated by run index before any output is read, never chosen for quality. Pass B and Apply use only candidate run 1. Both downstream conditions (X and Y) use that same frozen Part A.
 - Candidate run 2 and both baseline runs are never shown to Pass B. They exist for the noise floor and for the invention track.
 - Noise floor, exact formula (`lib/noise-floor.mjs`, `rubric/RUBRIC-1-BASE-DESIGN.json`). Per dimension, take the four Part A sample scores: BASELINE run 1 and 2, CANDIDATE run 1 and 2. The bound is the largest absolute difference between any two of them (maximum minus minimum). The effect is the candidate final score minus the frozen candidate Part A (run 1) score for the same dimension. An improvement counts for that dimension only when the effect is strictly greater than the bound; equal does not count. No averaging, no pooling of dimensions, one verdict row per dimension. This is an approximate bound for comparison. It is not a variance or a significance estimate, because two runs per arm cannot support one.
@@ -69,25 +69,34 @@ Extra sessions from the noise floor: 26 Pass A sessions. Counting Pass A, Pass B
 ### Cost effect, computed from text only
 Each Part A session input is the prompt (1,734 chars) plus one scenario input (601 to 1,609 chars, 1,010 on average over the 13 inputs), so about 2,744 chars or 686 tokens at chars/4. The 26 extra sessions add about 17,800 input tokens, about $0.04 at the reference price ($2 per MTok input, Claude Sonnet 5.5, read 2026-12-04). Output tokens are unknown until a session returns; at the same price ($10 per MTok) they are likely the larger part, and the figure is reported only after the outputs exist. Reviewer cost rises too, since a base-design pack holds four lists instead of two. Host usage stays NOT_AVAILABLE. Latency: Pass A sessions are independent, so the extra runs add sessions and queueing, not sequential time, if spawned in parallel.
 
-## 8. Run set on disk (layout version 2)
+## 8. Run set on disk (layout version 3)
 
 One directory per scenario, deterministic and versioned (`lib/runset-disk.mjs`):
 
 ```
-LAYOUT.json                 {layout: outcome-strategy-runset, version: 2}
+LAYOUT.json                 {layout: outcome-strategy-runset, version: 3}
 freeze-plan.json            the full plan, canonical bytes, committed to git before any session
 freeze-plan-commit.json     {commit, path}: the commit that holds the plan file
-input.json                  the scenario input the sessions received
+input.json                  the scenario input, the exact bytes the sessions received (mandatory; sha256 equals plan files.input)
+reports/part-a/<ARM>-run-<n>.report.json  original Part A session reports, byte for byte (mandatory, one per run)
+reports/pass-b/B1.report.json             original Pass B session report, byte for byte (mandatory when Pass B exists)
 part-a/<ARM>-run-<n>.json   {layoutVersion, freezePlanSha256, artifact}
 pass-b/B1.json              Pass B, bound to frozen run 1
-apply.json                  {appliedFromPartAHash, finalHash, final?}
+apply.json                  {appliedFromPartAHash, finalHash, final}; recomputed on every read
 frozen-readback.json        frozen Part A decisions re-read after Pass B and apply
 MANIFEST.json               sha256 of every other file
 ```
 
 Files are serialised with sorted keys, two-space indent and a final newline, so the same run set always gives the same bytes. File ingest (`readRunSet`) re-derives every output hash and every frozen flag and reports a stored value that differs. It rejects an unknown layout version, an unexpected file, a file name that differs from its content, a manifest that is missing an entry, lists a missing file or has a wrong hash, and a Part A file whose `freezePlanSha256` is not the hash of the freeze plan on disk. It checks that the freeze plan file is not newer than any Part A file, and (through `verifyRunSet`) that the plan's recorded time is not after the first Part A spawn. It then runs the same `verifyRunSet` as the in-memory path on the stored data, so disk and memory reject the same cases. The manifest and file times are tamper evidence, not authority: whoever controls the directory controls them.
 
-Version 2 differs from the first draft of version 1 only in carrying the full freeze plan and the commit record. No real run used version 1.
+Version 3 adds the mandatory input bytes, the original reports and the recomputed Apply to version 2 (which added the full plan and the commit record). No real run used an earlier version.
+
+### What a re-read checks (`readRunSet`)
+- The input file exists and its exact bytes hash to the plan's `files.input`.
+- Every run has its original report, and the report agrees with the artifact (decisions hash, session, createdAt, filesReceived equal to the plan's hashes, allowlisted keys). Pass B's report must hold the same record and session as the stored Pass B, and name the stored frozen Part A file's sha256.
+- The Pass B record passes `outcome-strategy.v5.schema.json` and `verifyPassB` against the frozen Part A and the stored input.
+- Apply is recomputed from the frozen Part A and the record's changes. The stored `final` must equal it exactly, and `finalHash` must be its hash.
+- The plan commit is verified by default, which needs a commit record and a repository. A missing record or a missing repository is an error. Skipping needs `allowUncommittedPlan: true` (synthetic data only), and the result reports whether the commit was verified.
 
 ### Standalone RunSet schema
 `schemas/run-set.v5.schema.json` (generated by `gen/gen-runset-schema.mjs`, with `additionalProperties: false` at every level) pins the whole run set: `freezePlan`, `freezePlanSha256`, optional `freezePlanCommit`, `partARuns` (the artifact schema embedded), `passB`, `apply` and `frozenPartAAfterPassB`. `verifyRunSet` validates it first, so both the in-memory and the file path reject unknown keys and wrong shapes. `schemas/freeze-plan.v5.schema.json` pins the plan alone.
@@ -97,5 +106,5 @@ The plan is a file with its own hash (`sha256` of its canonical bytes). It names
 
 ## 9. File ingest of session reports (`lib/ingest-files.mjs`)
 
-`ingestFromFiles` reads the plan file, `part-a/<ARM>-run-<n>.report.json` for each planned run and `pass-b/B1.report.json`, and writes the layout above with the plan file copied byte for byte. It is staged and rerunnable: ingest Part A first, hand the stored frozen file to the Pass B session, then ingest the Pass B report, which must name that file's sha256. runIndex comes from the plan and the file name, never from a report. `frozen` is derived. Hashes are recomputed. A report may not carry `frozen` or any key outside the report format. Each report's `filesReceived` must equal the plan's hashes exactly (Part A: input and prompt; Pass B: input, the stored frozen Part A file, prompt, schema). Apply is the deterministic `applyChanges`; the read-back of the frozen Part A is taken by ingest from the stored file, not from Pass B. The result is re-read from disk with `readRunSet`, exactly as a later reviewer would. All of this is tested on synthetic data. That proves the contract. It does not prove the ingestion of a real run.
+`ingestFromFiles` requires the input file and the commit (`commit` and `repoDir`, or an explicit `allowUncommittedPlan: true` for synthetic data). It validates the plan against its schema before reading `plannedRuns`, so a malformed plan is a validation error and never a crash. It validates the Pass B record against the real schema and the verifier, recomputes Apply, and keeps the original reports. It reads the plan file, `part-a/<ARM>-run-<n>.report.json` for each planned run and `pass-b/B1.report.json`, and writes the layout above with the plan file copied byte for byte. It is staged and rerunnable: ingest Part A first, hand the stored frozen file to the Pass B session, then ingest the Pass B report, which must name that file's sha256. runIndex comes from the plan and the file name, never from a report. `frozen` is derived. Hashes are recomputed. A report may not carry `frozen` or any key outside the report format. Each report's `filesReceived` must equal the plan's hashes exactly (Part A: input and prompt; Pass B: input, the stored frozen Part A file, prompt, schema). Apply is the deterministic `applyChanges`; the read-back of the frozen Part A is taken by ingest from the stored file, not from Pass B. The result is re-read from disk with `readRunSet`, exactly as a later reviewer would. All of this is tested on synthetic data. That proves the contract. It does not prove the ingestion of a real run.
 

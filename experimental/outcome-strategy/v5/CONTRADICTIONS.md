@@ -60,5 +60,5 @@ Each item names where the conflict is, why it matters, and what resolves it. Not
 - `validate.mjs` now runs `validate-v5.mjs` and prints its line. A v5 failure fails the v4 gate. That is deliberate (one gate), but a v5 problem will block pushes on the experiment branch.
 
 ## Not contradictions, but open
-- Whether v5 contract commits are pushed before the owner has read this list. Nothing is pushed.
+- Contract commits are pushed to `experiment/outcome-strategy` (PR #28 and PR #30 stay Draft, `main` untouched). The owner reviews on GitHub before any session. Pushing is not approval, and no evaluation session has run.
 - Scenario OS5-13 (solo notes app, Teams absent, expected NONE) is new in v5. It has no v4 counterpart.

@@ -60,7 +60,7 @@
     "plannedRuns": {
       "type": "array",
       "minItems": 4,
-      "maxItems": 18,
+      "maxItems": 4,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -84,7 +84,7 @@
           "runIndex": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 9
+            "maximum": 2
           },
           "frozen": {
             "type": "boolean"

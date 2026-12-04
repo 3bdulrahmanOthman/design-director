@@ -12,12 +12,12 @@ const obj = (required, properties) => ({ type: 'object', additionalProperties: f
 const session = obj(['agentId', 'spawnedAt', 'receivedAt', 'model'], { agentId: { type: 'string', minLength: 1 }, spawnedAt: dt, receivedAt: dt, model: { type: 'string', minLength: 1 }, host: { type: 'string' } });
 const decision = { type: 'object' };
 
-const plannedRun = obj(['scenarioId', 'arm', 'runIndex', 'frozen'], { scenarioId: { type: 'string', pattern: '^OS5-[0-9]{2}$|^FX-[0-9]{2}$' }, arm, runIndex: { type: 'integer', minimum: 1, maximum: 9 }, frozen: { type: 'boolean' } });
+const plannedRun = obj(['scenarioId', 'arm', 'runIndex', 'frozen'], { scenarioId: { type: 'string', pattern: '^OS5-[0-9]{2}$|^FX-[0-9]{2}$' }, arm, runIndex: { type: 'integer', minimum: 1, maximum: 2 }, frozen: { type: 'boolean' } });
 const freezePlan = {
   ...obj(['schemaVersion', 'kind', 'scenarioId', 'rule', 'recordedAt', 'files', 'plannedRuns', 'frozenRun'], {
     schemaVersion: { const: 5 }, kind: { const: 'FREEZE_PLAN' }, scenarioId: { type: 'string', pattern: '^OS5-[0-9]{2}$|^FX-[0-9]{2}$' }, rule: { const: 'CANDIDATE_RUN_1' }, recordedAt: dt,
     files: obj(['input', 'partAPrompt', 'passBPrompt', 'passBSchema'], { input: hex, partAPrompt: hex, passBPrompt: hex, passBSchema: hex }),
-    plannedRuns: { type: 'array', minItems: 4, maxItems: 18, items: plannedRun },
+    plannedRuns: { type: 'array', minItems: 4, maxItems: 4, items: plannedRun },
     frozenRun: obj(['arm', 'runIndex'], { arm: { const: 'CANDIDATE' }, runIndex: { const: 1 } })
   }),
   $schema: 'http://json-schema.org/draft-07/schema#', title: 'Freeze plan (v5): written and committed before the first Part A session'
@@ -31,7 +31,7 @@ const runSet = {
     freezePlan: (({ $schema, title, ...rest }) => rest)(freezePlan),
     freezePlanSha256: hex,
     freezePlanCommit: obj(['commit', 'path'], { commit: { type: 'string', pattern: '^[0-9a-f]{40}$' }, path: { type: 'string', minLength: 1 } }),
-    partARuns: { type: 'array', minItems: 4, maxItems: 18, items: artifact },
+    partARuns: { type: 'array', minItems: 4, maxItems: 4, items: artifact },
     passB: obj(['runId', 'partARunIndex', 'partAOutputHash', 'inputHash', 'session', 'record'], { runId: { type: 'string', minLength: 1 }, partARunIndex: { type: 'integer', minimum: 1 }, partAOutputHash: hex, inputHash: hex, session, record: { type: 'object' } }),
     apply: obj(['appliedFromPartAHash', 'finalHash'], { appliedFromPartAHash: hex, finalHash: hex, final: { type: 'array', items: decision } }),
     frozenPartAAfterPassB: { type: 'array', minItems: 1, items: decision }

@@ -8,9 +8,10 @@ import { validateSchema } from '../../../scripts/validate-runtime-artifact.mjs';
 import { applyChanges } from './lib/apply-changes.mjs';
 import { verifyPassB } from './lib/verify-v5.mjs';
 import { verifyPartAArtifact, verifyPassBProvenance, hashJson } from './lib/artifact.mjs';
-import { ingestPartA, ingestPassB, buildRunSet, verifyRunSet, deriveFrozen } from './lib/runset.mjs';
+import { ingestPartA, ingestPassB, buildRunSet, verifyRunSet, verifyFreezePlan, deriveFrozen } from './lib/runset.mjs';
 import { writeRunSet, readRunSet, writeManifest, serialize, partAFileName } from './lib/runset-disk.mjs';
 import { ingestFromFiles } from './lib/ingest-files.mjs';
+import { partAReportRel, PASS_B_REPORT_REL } from './lib/reports.mjs';
 import { noiseBound, improvementVerdicts, DIMENSIONS } from './lib/noise-floor.mjs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
@@ -98,7 +99,8 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
 // 3b. Run set: runIndex, the frozen flag and the freeze rule (synthetic FX data, never evidence).
 {
   const runSchema = J('schemas/part-a-artifact.v5.schema.json');
-  const ih = 'a'.repeat(64), ph = 'b'.repeat(64);
+  const FXV = J('fixtures/valid/valid-active-with-pending-and-add.json');
+  const ih = sha(Buffer.from(serialize(FXV.input))), ph = 'b'.repeat(64);
   const mkDecisions = (n) => { const d = clone(base.decisions); if (n > 1) d[0].decision += ` (sample ${n})`; return d; };
   const sess = (id, t0) => ({ agentId: id, spawnedAt: `2026-12-04T10:${t0}:00Z`, receivedAt: `2026-12-04T10:${t0}:30Z`, model: 'NOT_AVAILABLE' });
   const mkPlan = (scenarioId, inputSha, promptSha, extra = {}) => ({ schemaVersion: 5, kind: 'FREEZE_PLAN', scenarioId, rule: 'CANDIDATE_RUN_1', recordedAt: '2026-12-04T09:59:00Z', files: { input: inputSha, partAPrompt: promptSha, passBPrompt: 'c'.repeat(64), passBSchema: 'd'.repeat(64) }, plannedRuns: ['BASELINE', 'CANDIDATE'].flatMap((arm) => [1, 2].map((runIndex) => ({ scenarioId, arm, runIndex, frozen: deriveFrozen(arm, runIndex) }))), frozenRun: { arm: 'CANDIDATE', runIndex: 1 }, ...extra });
@@ -110,8 +112,8 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       arts.push(ingestPartA({ scenarioId: 'FX-01', arm, runIndex, inputHash: ih, promptHash: ph, decisions: mkDecisions(runIndex), session: sess(`agent-fx-${arm}-${runIndex}`, k++), createdAt: '2026-12-04T10:30:00Z' }));
     }
     const fz = arts.find((a) => a.frozen);
-    const passB = ingestPassB({ frozenArtifact: fz, record: {}, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
-    return buildRunSet({ scenarioId: 'FX-01', freezePlan: mkPlan('FX-01', ih, ph), artifacts: arts, passB, apply: { appliedFromPartAHash: fz.outputHash, finalHash: 'c'.repeat(64) }, frozenPartAAfterPassB: clone(fz.decisions) });
+    const passB = ingestPassB({ frozenArtifact: fz, record: FXV.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
+    return buildRunSet({ scenarioId: 'FX-01', freezePlan: mkPlan('FX-01', ih, ph), artifacts: arts, passB, apply: (() => { const fin = applyChanges(fz.decisions, FXV.record.decisionChanges ?? []).final; return { appliedFromPartAHash: fz.outputHash, finalHash: hashJson(fin), final: fin }; })(), frozenPartAAfterPassB: clone(fz.decisions) });
   };
   const good = mkSet();
   expectClean('runset:clean', verifyRunSet(good, { inputHash: ih, promptHash: ph }));
@@ -209,22 +211,35 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
   let nDir = 0;
   const fresh = () => path.join(tmpRoot, `d${nDir++}`);
   const names = (a, i) => `part-a/${a.arm}-run-${(i % 2) + 1}.json`;
-  const writeSet = (dir, rs) => { writeRunSet(dir, { runSet: rs, input: { scenarioId: 'FX-01' } }, { fileName: names }); return dir; };
-  const readP = (dir) => readRunSet(dir, { inputHash: ih, promptHash: ph }).errors;
+  const writeSet = (dir, rs, input = FXV.input) => {
+    const files = rs.freezePlan?.files ?? {};
+    const reports = {};
+    for (const a of rs.partARuns) reports[partAReportRel(a.arm, a.runIndex)] = serialize({ schemaVersion: 5, kind: 'PART_A_REPORT', scenarioId: a.scenarioId, arm: a.arm, runIndex: a.runIndex, filesReceived: [{ role: 'input', sha256: files.input }, { role: 'prompt', sha256: files.partAPrompt }], decisions: a.decisions, session: a.session, createdAt: a.createdAt });
+    writeRunSet(dir, { runSet: rs }, { fileName: names, inputBytes: Buffer.from(serialize(input)), reports });
+    const fi = rs.partARuns.findIndex((a) => a.frozen === true && a.arm === 'CANDIDATE');
+    if (rs.passB && fi >= 0) {
+      const fsha = sha(fs.readFileSync(path.join(dir, names(rs.partARuns[fi], fi))));
+      fs.mkdirSync(path.join(dir, 'reports/pass-b'), { recursive: true });
+      fs.writeFileSync(path.join(dir, PASS_B_REPORT_REL), serialize({ schemaVersion: 5, kind: 'PASS_B_REPORT', scenarioId: rs.scenarioId, filesReceived: [{ role: 'input', sha256: files.input }, { role: 'part-a-artifact', sha256: fsha }, { role: 'prompt', sha256: files.passBPrompt }, { role: 'schema', sha256: files.passBSchema }], record: rs.passB.record, session: rs.passB.session }));
+      writeManifest(dir);
+    }
+    return dir;
+  };
+  const readP = (dir) => readRunSet(dir, { inputHash: ih, promptHash: ph }, { allowUncommittedPlan: true }).errors;
   const dirGood = writeSet(fresh(), good);
   expectClean('disk:clean', readP(dirGood));
-  { const r = readRunSet(dirGood, { inputHash: ih, promptHash: ph }); checks++; if (hashJson(r.derived) !== hashJson(r.runSet)) fail('disk', 'derived-differs-from-stored-on-clean-set'); }
+  { const r = readRunSet(dirGood, { inputHash: ih, promptHash: ph }, { allowUncommittedPlan: true }); checks++; if (hashJson(r.derived) !== hashJson(r.runSet)) fail('disk', 'derived-differs-from-stored-on-clean-set'); }
   // Deterministic: same run set, same bytes, same manifest, and the exact file list.
   { const d2 = writeSet(fresh(), good); const lst = (d) => { const o = []; const w = (x, r) => { for (const n of fs.readdirSync(x).sort()) { const p2 = path.join(x, n); fs.statSync(p2).isDirectory() ? w(p2, `${r}${n}/`) : o.push(`${r}${n}`); } }; w(d, ''); return o; };
     checks++; if (JSON.stringify(lst(dirGood)) !== JSON.stringify(lst(d2)) || lst(dirGood).some((f) => fs.readFileSync(path.join(dirGood, f), 'utf8') !== fs.readFileSync(path.join(d2, f), 'utf8'))) fail('disk', 'layout-not-deterministic');
-    checks++; if (JSON.stringify(lst(dirGood)) !== JSON.stringify(['LAYOUT.json', 'MANIFEST.json', 'apply.json', 'freeze-plan.json', 'frozen-readback.json', 'input.json', 'part-a/BASELINE-run-1.json', 'part-a/BASELINE-run-2.json', 'part-a/CANDIDATE-run-1.json', 'part-a/CANDIDATE-run-2.json', 'pass-b/B1.json'])) fail('disk', 'layout-file-list'); }
+    checks++; if (JSON.stringify(lst(dirGood)) !== JSON.stringify(['LAYOUT.json', 'MANIFEST.json', 'apply.json', 'freeze-plan.json', 'frozen-readback.json', 'input.json', 'part-a/BASELINE-run-1.json', 'part-a/BASELINE-run-2.json', 'part-a/CANDIDATE-run-1.json', 'part-a/CANDIDATE-run-2.json', 'pass-b/B1.json', 'reports/pass-b/B1.report.json', 'reports/part-a/BASELINE-run-1.report.json', 'reports/part-a/BASELINE-run-2.report.json', 'reports/part-a/CANDIDATE-run-1.report.json', 'reports/part-a/CANDIDATE-run-2.report.json'].sort())) fail('disk', 'layout-file-list'); }
   // Parity: every in-memory mutation is rejected from real files with the same rule code.
   for (const [name, f, code] of cases) { if (['runset:schema-no-partARuns', 'runset:schema-extra-top-level', 'runset:plan-hash'].includes(name)) continue; /* a file layout cannot hold a run set with no Part A key, an unknown top-level key, or a stored plan hash that differs from the file bytes: on disk those are derived from the files, and the file-level forms (plan edited, plan hash not bound, manifest) are tested below */ const r = clone(good); f(r); expectFail(`disk-parity:${name}`, readP(writeSet(fresh(), r)), code); }
   // Disk-only mutations, applied to the written files. The manifest is rewritten unless the case is about the manifest.
   const J2 = (d, rel) => JSON.parse(fs.readFileSync(path.join(d, rel), 'utf8'));
   const W2 = (d, rel, v) => fs.writeFileSync(path.join(d, rel), serialize(v));
   const dm = (name, code, f, { keepManifest = false } = {}) => { const d = writeSet(fresh(), good); f(d); if (!keepManifest && fs.existsSync(path.join(d, 'MANIFEST.json'))) writeManifest(d); expectFail(`disk:${name}`, readP(d), code); };
-  dm('layout-version', 'disk:layout-version-unsupported', (d) => { const l = J2(d, 'LAYOUT.json'); l.version = 3; W2(d, 'LAYOUT.json', l); });
+  dm('layout-version', 'disk:layout-version-unsupported', (d) => { const l = J2(d, 'LAYOUT.json'); l.version = 4; W2(d, 'LAYOUT.json', l); });
   dm('stored-output-hash', 'disk:stored-output-hash-differs', (d) => { const w = J2(d, 'part-a/CANDIDATE-run-2.json'); w.artifact.outputHash = 'f'.repeat(64); W2(d, 'part-a/CANDIDATE-run-2.json', w); });
   dm('stored-frozen', 'disk:stored-frozen-differs', (d) => { const w = J2(d, 'part-a/BASELINE-run-1.json'); w.artifact.frozen = true; W2(d, 'part-a/BASELINE-run-1.json', w); });
   dm('decisions-edited', 'disk:stored-output-hash-differs', (d) => { const w = J2(d, 'part-a/CANDIDATE-run-1.json'); w.artifact.decisions[0].decision += ' edited'; W2(d, 'part-a/CANDIDATE-run-1.json', w); });
@@ -250,14 +265,16 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       const fx = J(`fixtures/${sub}/${f}`); n++;
       const arts = [];
       let k = 10;
+      const fxIn = sha(Buffer.from(serialize(fx.input)));
+      const partA = { ...clone(fx.partA), inputHash: fxIn };
       for (const arm of ['BASELINE', 'CANDIDATE']) for (const runIndex of [1, 2]) {
-        if (arm === 'CANDIDATE' && runIndex === 1) { arts.push(fx.partA); continue; }
-        arts.push(ingestPartA({ scenarioId: fx.partA.scenarioId, arm, runIndex, inputHash: fx.partA.inputHash, promptHash: fx.partA.promptHash, decisions: (() => { const d = clone(base.decisions); if (runIndex > 1 || arm === 'BASELINE') d[0].decision += ` (${arm} ${runIndex})`; return d; })(), session: sess(`agent-fx-${arm}-${runIndex}`, k++), createdAt: '2026-12-04T10:30:00Z' }));
+        if (arm === 'CANDIDATE' && runIndex === 1) { arts.push(partA); continue; }
+        arts.push(ingestPartA({ scenarioId: fx.partA.scenarioId, arm, runIndex, inputHash: fxIn, promptHash: fx.partA.promptHash, decisions: (() => { const d = clone(base.decisions); if (runIndex > 1 || arm === 'BASELINE') d[0].decision += ` (${arm} ${runIndex})`; return d; })(), session: sess(`agent-fx-${arm}-${runIndex}`, k++), createdAt: '2026-12-04T10:30:00Z' }));
       }
-      const pb = ingestPassB({ frozenArtifact: fx.partA, record: fx.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
-      const rs = buildRunSet({ scenarioId: fx.partA.scenarioId, freezePlan: mkPlan(fx.partA.scenarioId, fx.partA.inputHash, fx.partA.promptHash), artifacts: arts, passB: pb, apply: { appliedFromPartAHash: fx.partA.outputHash, finalHash: hashJson(fx.suppliedFinal ?? null), ...(fx.suppliedFinal ? { final: fx.suppliedFinal } : {}) }, frozenPartAAfterPassB: clone(fx.partA.decisions) });
-      const d = fresh(); writeRunSet(d, { runSet: rs, input: fx.input });
-      const back = readRunSet(d, {});
+      const pb = ingestPassB({ frozenArtifact: partA, record: fx.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
+      const rs = buildRunSet({ scenarioId: fx.partA.scenarioId, freezePlan: mkPlan(fx.partA.scenarioId, fxIn, fx.partA.promptHash), artifacts: arts, passB: pb, apply: (() => { const re = applyChanges(fx.partA.decisions, fx.record.decisionChanges ?? []).final; const fin = fx.suppliedFinal ?? re; return fin ? { appliedFromPartAHash: fx.partA.outputHash, finalHash: hashJson(fin), final: fin } : { appliedFromPartAHash: fx.partA.outputHash, finalHash: hashJson(null) }; })(), frozenPartAAfterPassB: clone(fx.partA.decisions) });
+      const d = writeSet(fresh(), rs, fx.input);
+      const back = readRunSet(d, {}, { allowUncommittedPlan: true });
       const frozenBack = back.derived.partARuns.find((a) => a.frozen);
       const fromDisk = { name: fx.name, expect: fx.expect, input: J2(d, 'input.json'), partA: frozenBack, record: back.derived.passB.record, ...(back.derived.apply?.final ? { suppliedFinal: back.derived.apply.final } : {}) };
       checks++;
@@ -291,8 +308,8 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     const early = git(['rev-parse', 'HEAD']).stdout.trim();
     fs.writeFileSync(path.join(repo, 'later.txt'), 'x'); git(['add', '.']); git(['commit', '-q', '-m', 'later'], '2026-12-04T10:20:00Z');
     const late = git(['rev-parse', 'HEAD']).stdout.trim();
-    const withCommit = (c, rs = good) => { const r = clone(rs); r.freezePlanCommit = c; const d = fresh(); writeRunSet(d, { runSet: r, input: { scenarioId: 'FX-01' } }, { fileName: names }); return d; };
-    const rd = (d, o = {}) => readRunSet(d, { inputHash: ih, promptHash: ph }, { repoDir: repo, requireCommit: true, ...o }).errors;
+    const withCommit = (c, rs = good) => { const r = clone(rs); r.freezePlanCommit = c; return writeSet(fresh(), r); };
+    const rd = (d, o = {}) => readRunSet(d, { inputHash: ih, promptHash: ph }, { repoDir: repo, ...o }).errors;
     expectClean('plancommit:clean', rd(withCommit({ commit: early, path: 'freeze-plan.json' })));
     expectFail('plancommit:missing-record', rd(dirGood), 'disk:freeze-plan-commit-missing');
     // a commit made after the first spawn (the plan file is later in history than the first session)
@@ -311,11 +328,11 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
   {
     const fixture = J('fixtures/valid/valid-active-with-pending-and-add.json');
     const wj = (p2, o) => { fs.mkdirSync(path.dirname(p2), { recursive: true }); fs.writeFileSync(p2, serialize(o)); };
-    const inputObj = { scenarioId: 'FX-01', note: 'synthetic input' };
+    const inputObj = fixture.input;
     const inputSha = crypto.createHash('sha256').update(serialize(inputObj)).digest('hex');
     const PSHA = 'b'.repeat(64);
     const plan = mkPlan('FX-01', inputSha, PSHA);
-    const dec = (arm, n) => { const d = clone(base.decisions); if (!(arm === 'CANDIDATE' && n === 1)) d[0].decision += ` (${arm} ${n})`; return d; };
+    const dec = (arm, n) => { const d = clone(fixture.partA.decisions); if (!(arm === 'CANDIDATE' && n === 1)) d[0].decision += ` (${arm} ${n})`; return d; };
     const rep = (arm, n, k) => ({ schemaVersion: 5, kind: 'PART_A_REPORT', scenarioId: 'FX-01', arm, runIndex: n, filesReceived: [{ role: 'input', sha256: inputSha }, { role: 'prompt', sha256: PSHA }], decisions: dec(arm, n), session: sess(`agent-fx-${arm}-${n}`, k), createdAt: '2026-12-04T10:30:00Z' });
     const build = (mutate) => {
       const root = fresh(); const inbox = path.join(root, 'inbox'); const out = path.join(root, 'out');
@@ -324,13 +341,13 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       const inputPath = path.join(root, 'input.json'); fs.writeFileSync(inputPath, serialize(inputObj));
       let k = 10; for (const arm of ['BASELINE', 'CANDIDATE']) for (const n of [1, 2]) wj(path.join(inbox, `part-a/${arm}-run-${n}.report.json`), rep(arm, n, k++));
       // stage 1: persist Part A; the session for Pass B is then given the stored frozen file and reports its hash
-      ingestFromFiles({ planPath, reportsDir: inbox, outDir: out, inputPath });
+      ingestFromFiles({ planPath, reportsDir: inbox, outDir: out, inputPath, allowUncommittedPlan: true });
       const frozenSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'part-a/CANDIDATE-run-1.json'))).digest('hex');
       wj(path.join(inbox, 'pass-b/B1.report.json'), { schemaVersion: 5, kind: 'PASS_B_REPORT', scenarioId: 'FX-01', filesReceived: [{ role: 'input', sha256: inputSha }, { role: 'part-a-artifact', sha256: frozenSha }, { role: 'prompt', sha256: 'c'.repeat(64) }, { role: 'schema', sha256: 'd'.repeat(64) }], record: fixture.record, session: { agentId: 'agent-fx-passb', spawnedAt: '2026-12-04T11:00:00Z', receivedAt: '2026-12-04T11:01:00Z', model: 'NOT_AVAILABLE' } });
       mutate?.({ root, inbox, out, planPath, inputPath, frozenSha });
       return { root, inbox, out, planPath, inputPath };
     };
-    const ing = (b) => ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath }).errors;
+    const ing = (b, o = {}) => ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, allowUncommittedPlan: true, ...(o) }).errors;
     const rj = (p2) => JSON.parse(fs.readFileSync(p2, 'utf8'));
     const ok = build();
     expectClean('ingest-files:clean', ing(ok));
@@ -338,7 +355,7 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
       const o2 = build(); ing(o2);
       const same = fs.readdirSync(path.join(ok.out, 'part-a')).every((f) => fs.readFileSync(path.join(ok.out, 'part-a', f), 'utf8') === fs.readFileSync(path.join(o2.out, 'part-a', f), 'utf8')) && fs.readFileSync(path.join(ok.out, 'MANIFEST.json'), 'utf8') === fs.readFileSync(path.join(o2.out, 'MANIFEST.json'), 'utf8');
       checks++; if (!same) fail('ingest-files', 'persisted-layout-not-deterministic');
-      const back = readRunSet(ok.out, { inputHash: inputSha, promptHash: PSHA }); expectClean('ingest-files:reread-from-disk', back.errors);
+      const back = readRunSet(ok.out, { inputHash: inputSha, promptHash: PSHA }, { allowUncommittedPlan: true }); expectClean('ingest-files:reread-from-disk', back.errors);
       checks++; if (back.derived.partARuns.filter((a) => a.frozen).length !== 1 || !back.derived.apply?.final?.length) fail('ingest-files', 'frozen-or-apply-missing-after-ingest');
       checks++; if (back.derived.apply.finalHash !== hashJson(back.derived.apply.final)) fail('ingest-files', 'final-hash-not-derived'); }
     const ic = (name, code, mutate) => expectFail(`ingest-files:${name}`, ing(build(mutate)), code);
@@ -364,7 +381,92 @@ expectFail('artifact:input-hash', verifyPartAArtifact(base, { inputHash: 'c'.rep
     ic('part-a-session-reused', 'runset:part-a-session-reused', (c) => edit(path.join(c.inbox, 'part-a/BASELINE-run-2.report.json'), (o) => { o.session.agentId = 'agent-fx-BASELINE-1'; }));
     // The persisted layout can be re-checked later and a tampered copy is caught.
     { const b = build(); ing(b); const f = path.join(b.out, 'part-a/CANDIDATE-run-1.json'); const w = rj(f); w.artifact.decisions[0].decision += ' tampered'; wj(f, w);
-      expectFail('ingest-files:persisted-layout-tamper', readRunSet(b.out, {}).errors, 'disk:manifest-hash-mismatch'); }
+      expectFail('ingest-files:persisted-layout-tamper', readRunSet(b.out, {}, { allowUncommittedPlan: true }).errors, 'disk:manifest-hash-mismatch'); }
+
+    // Owner review findings 1 to 9: each goes through file ingest or readRunSet itself, not only a standalone verifier.
+    const passBRep = (c) => path.join(c.inbox, 'pass-b/B1.report.json');
+    // 1. Pass B record is validated against the real schema and the verifier inside ingest.
+    ic('passB-empty-record', 'ingest:passb:schema', (c) => edit(passBRep(c), (o) => { o.record = {}; }));
+    ic('passB-record-bad-status', 'ingest:passb:schema', (c) => edit(passBRep(c), (o) => { o.record.status = 'NOPE'; }));
+    ic('passB-record-not-object', 'ingest:pass-b-no-record', (c) => edit(passBRep(c), (o) => { o.record = []; }));
+    ic('passB-record-unresolved-implication', 'ingest:passb:verify:change:implication-unresolved', (c) => edit(passBRep(c), (o) => { o.record.decisionChanges[0].implicationRef = 'NOPE'; }));
+    // a persisted layout with an empty or invalid record is caught by readRunSet too
+    const pm = (name, code, f2, { keepManifest = false } = {}) => { const b = build(); expectClean(`persist-base:${name}`, ing(b)); f2(b.out, b); if (!keepManifest) writeManifest(b.out); expectFail(`disk:${name}`, readRunSet(b.out, {}, { allowUncommittedPlan: true }).errors, code); };
+    pm('passB-record-emptied', 'disk:passb:schema', (d) => { const p = rj(path.join(d, 'pass-b/B1.json')); p.record = {}; wj(path.join(d, 'pass-b/B1.json'), p); });
+    // 2. Apply is recomputed and compared; a changed final with recomputed hashes is caught.
+    pm('apply-final-changed-hashes-recomputed', 'disk:apply:final-differs-from-recomputed', (d) => { const a = rj(path.join(d, 'apply.json')); a.final[0].decision += ' (changed)'; a.finalHash = hashJson(a.final); wj(path.join(d, 'apply.json'), a); });
+    pm('apply-final-removed', 'disk:apply:final-missing', (d) => { const a = rj(path.join(d, 'apply.json')); delete a.final; wj(path.join(d, 'apply.json'), a); });
+    pm('apply-final-hash-only-changed', 'disk:apply:finalHash-differs-from-recomputed', (d) => { const a = rj(path.join(d, 'apply.json')); a.finalHash = 'f'.repeat(64); wj(path.join(d, 'apply.json'), a); });
+    pm('pass-b-changes-edited-after-apply', 'disk:apply:final-differs-from-recomputed', (d) => { const p = rj(path.join(d, 'pass-b/B1.json')); p.record.decisionChanges = p.record.decisionChanges.slice(1); wj(path.join(d, 'pass-b/B1.json'), p); });
+    // 3. Commit verification is mandatory in a real-run path, and a missing repoDir is rejected, never skipped.
+    { const b = build(); expectFail('ingest-files:commit-not-supplied', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: tmpRoot }).errors, 'ingest:plan-commit-not-supplied'); }
+    { const b = build(); expectFail('ingest-files:commit-without-repoDir', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, commit: { id: 'a'.repeat(40), path: 'freeze-plan.json' } }).errors, 'ingest:plancommit-repo-dir-missing'); }
+    { const b = build(); ing(b); const d = b.out; fs.writeFileSync(path.join(d, 'freeze-plan-commit.json'), serialize({ commit: 'a'.repeat(40), path: 'freeze-plan.json' })); writeManifest(d);
+      expectFail('disk:commit-record-without-repoDir', readRunSet(d, {}, {}).errors, 'disk:plancommit-repo-dir-missing');
+    }
+    { const b2 = build(); ing(b2); expectFail('disk:commit-missing-by-default', readRunSet(b2.out, {}, {}).errors, 'disk:freeze-plan-commit-missing'); }
+    // 4. input.json is mandatory, stored as the exact bytes, and its hash equals the plan.
+    { const b = build(); expectFail('ingest-files:input-path-omitted', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, allowUncommittedPlan: true }).errors, 'ingest:input-path-missing'); }
+    pm('input-json-missing', 'disk:input-missing', (d) => fs.rmSync(path.join(d, 'input.json')));
+    pm('input-json-changed', 'disk:input-hash-differs-from-plan', (d) => fs.writeFileSync(path.join(d, 'input.json'), serialize({ ...inputObj, extra: 1 })));
+    { const b = build(); ing(b); checks++; if (fs.readFileSync(path.join(b.out, 'input.json')).compare(fs.readFileSync(b.inputPath)) !== 0) fail('ingest-files', 'input-not-stored-byte-for-byte'); }
+    // 5. A malformed plan is a validation error, never a crash.
+    for (const [name, mk] of [['null', () => 'null'], ['array', () => '[]'], ['string', () => '"x"'], ['plannedRuns-null-item', (p0) => JSON.stringify({ ...p0, plannedRuns: [null, null, null, null] })], ['plannedRuns-string', (p0) => JSON.stringify({ ...p0, plannedRuns: 'x' })], ['no-files', (p0) => { const q = { ...p0 }; delete q.files; return JSON.stringify(q); }], ['plannedRuns-missing', (p0) => { const q = { ...p0 }; delete q.plannedRuns; return JSON.stringify(q); }]]) {
+      const b = build(); fs.writeFileSync(b.planPath, mk(rj(b.planPath)));
+      let errs; try { errs = ing(b); } catch (x) { errs = [`threw:${x.message}`]; }
+      checks++; if (errs.some((x) => x.startsWith('threw:')) || !errs.some((x) => x.startsWith('ingest:freezeplan:'))) fail(`ingest-files:malformed-plan-${name}`, `not-a-validation-error:${errs[0]}`);
+    }
+    for (const [name, p0] of [['null', null], ['array', []], ['string', 'x'], ['null-items', { plannedRuns: [null, 3, 'x'] }], ['runs-string', { plannedRuns: 'x' }], ['no-runs', {}]]) {
+      let errs; try { errs = verifyFreezePlan(p0); } catch (x) { errs = [`threw:${x.message}`]; }
+      checks++; if (errs.some((x) => x.startsWith('threw:')) || !errs.length) fail(`freezeplan:direct-${name}`, `not-a-validation-error:${errs[0]}`);
+    }
+    // The input is stored as the exact bytes the plan hashes, including bytes that are not in canonical form.
+    { const b = build(); const raw = Buffer.from(JSON.stringify(inputObj)); const nsha = sha(raw);
+      checks++; if (raw.toString() === serialize(inputObj)) fail('ingest-files', 'test-input-not-noncanonical');
+      edit(b.planPath, (o) => { o.files.input = nsha; });
+      for (const n of fs.readdirSync(path.join(b.inbox, 'part-a'))) edit(path.join(b.inbox, 'part-a', n), (o) => { o.filesReceived.find((x) => x.role === 'input').sha256 = nsha; });
+      edit(passBRep(b), (o) => { o.filesReceived.find((x) => x.role === 'input').sha256 = nsha; });
+      fs.writeFileSync(b.inputPath, raw);
+      ing(b); const fsha2 = sha(fs.readFileSync(path.join(b.out, 'part-a/CANDIDATE-run-1.json')));
+      edit(passBRep(b), (o) => { o.filesReceived.find((x) => x.role === 'part-a-artifact').sha256 = fsha2; });
+      const errs = ing(b); expectClean('ingest-files:noncanonical-input-bytes', errs);
+      checks++; if (fs.readFileSync(path.join(b.out, 'input.json')).compare(raw) !== 0) fail('ingest-files', 'input-bytes-changed-on-store');
+      expectClean('disk:noncanonical-input-reread', readRunSet(b.out, {}, { allowUncommittedPlan: true }).errors); }
+    { let errs; try { errs = verifyFreezePlan(undefined); } catch (x) { errs = [`threw:${x.message}`]; } checks++; if (errs.some((x) => x.startsWith('threw:')) || !errs.length) fail('freezeplan', 'undefined-plan-not-validation-error'); }
+    // 6. v5 is pinned to exactly two runs per arm; a third run is rejected everywhere.
+    ic('third-run-planned', 'ingest:freezeplan:more-than-two-planned-runs:BASELINE', (c) => edit(c.planPath, (o) => { for (const arm of ['BASELINE', 'CANDIDATE']) o.plannedRuns.push({ scenarioId: 'FX-01', arm, runIndex: 3, frozen: false }); }));
+    ic('third-run-planned-schema', 'ingest:freezeplan:schema:$.plannedRuns:maxItems', (c) => edit(c.planPath, (o) => { o.plannedRuns.push({ scenarioId: 'FX-01', arm: 'BASELINE', runIndex: 3, frozen: false }); }));
+    pm('third-run-file', 'runset:more-than-two-runs:CANDIDATE', (d) => { const w = rj(path.join(d, 'part-a/CANDIDATE-run-2.json')); w.artifact.runIndex = 3; w.artifact.session.agentId = 'agent-fx-extra'; wj(path.join(d, 'part-a/CANDIDATE-run-3.json'), w); });
+    // 7. Original session reports are kept byte for byte and re-checked.
+    { const b = build(); ing(b); const same = fs.readdirSync(path.join(b.inbox, 'part-a')).every((n) => fs.readFileSync(path.join(b.inbox, 'part-a', n)).compare(fs.readFileSync(path.join(b.out, 'reports/part-a', n))) === 0) && fs.readFileSync(passBRep(b)).compare(fs.readFileSync(path.join(b.out, 'reports/pass-b/B1.report.json'))) === 0;
+      checks++; if (!same) fail('ingest-files', 'original-reports-not-kept-byte-for-byte'); }
+    pm('report-deleted', 'disk:report-missing:reports/part-a/BASELINE-run-1.report.json', (d) => fs.rmSync(path.join(d, 'reports/part-a/BASELINE-run-1.report.json')));
+    pm('passB-report-deleted', 'disk:report-missing:reports/pass-b/B1.report.json', (d) => fs.rmSync(path.join(d, 'reports/pass-b/B1.report.json')));
+    pm('report-decisions-edited', 'disk:report-decisions-differ-from-artifact', (d) => { const p = path.join(d, 'reports/part-a/CANDIDATE-run-2.report.json'); const o = rj(p); o.decisions[0].decision += ' x'; wj(p, o); });
+    pm('report-files-received-edited', 'disk:report-files-received-differ-from-plan', (d) => { const p = path.join(d, 'reports/part-a/BASELINE-run-2.report.json'); const o = rj(p); o.filesReceived[1].sha256 = 'e'.repeat(64); wj(p, o); });
+    pm('passB-report-record-edited', 'disk:report-differs-from-pass-b-record', (d) => { const p = path.join(d, 'reports/pass-b/B1.report.json'); const o = rj(p); o.record.status = o.record.status === 'READY' ? 'BLOCKED' : 'READY'; wj(p, o); });
+    pm('passB-report-frozen-hash-edited', 'disk:report-files-received-differ-from-plan-or-frozen-part-a:pass-b', (d) => { const p = path.join(d, 'reports/pass-b/B1.report.json'); const o = rj(p); o.filesReceived.find((x) => x.role === 'part-a-artifact').sha256 = 'e'.repeat(64); wj(p, o); });
+    pm('report-extra-key', 'disk:report-unexpected-key', (d) => { const p = path.join(d, 'reports/part-a/BASELINE-run-1.report.json'); const o = rj(p); o.frozen = true; wj(p, o); });
+    pm('report-without-artifact', 'disk:report-without-artifact', (d) => fs.copyFileSync(path.join(d, 'reports/part-a/BASELINE-run-1.report.json'), path.join(d, 'reports/part-a/BASELINE-run-3.report.json')));
+    // 3 (end to end). The committed path: a real git commit made before the first spawn, through file ingest and readRunSet.
+    {
+      const repo = path.join(tmpRoot, 'repo-e2e'); fs.mkdirSync(repo);
+      const genv = (date) => ({ ...process.env, GIT_AUTHOR_NAME: 'Abdulrahman Othman', GIT_AUTHOR_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_COMMITTER_NAME: 'Abdulrahman Othman', GIT_COMMITTER_EMAIL: '86932829+3bdulrahmanOthman@users.noreply.github.com', GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+      const g = (args, date = '2026-12-04T09:58:30Z') => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', env: genv(date) });
+      g(['init', '-q']); fs.writeFileSync(path.join(repo, 'freeze-plan.json'), serialize(plan)); g(['add', '.']); g(['commit', '-q', '-m', 'freeze plan FX-01']);
+      const cid = g(['rev-parse', 'HEAD']).stdout.trim();
+      const b = build();
+      const r = ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: repo, commit: { id: cid, path: 'freeze-plan.json' } });
+      expectClean('ingest-files:committed-end-to-end', r.errors);
+      checks++; if (r.planCommitVerified !== true) fail('ingest-files', 'plan-commit-not-reported-verified');
+      expectFail('ingest-files:committed-wrong-commit', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: repo, commit: { id: 'e'.repeat(40), path: 'freeze-plan.json' } }).errors, 'plancommit:commit-not-found');
+      expectFail('ingest-files:committed-wrong-path', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: repo, commit: { id: cid, path: 'nope.json' } }).errors, 'plancommit:file-not-in-commit');
+      expectFail('ingest-files:committed-repo-without-it', ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: tmpRoot, commit: { id: cid, path: 'freeze-plan.json' } }).errors, 'plancommit:');
+      // the persisted layout re-read without a repoDir is rejected, not skipped
+      ingestFromFiles({ planPath: b.planPath, reportsDir: b.inbox, outDir: b.out, inputPath: b.inputPath, repoDir: repo, commit: { id: cid, path: 'freeze-plan.json' } });
+      expectFail('disk:committed-layout-reread-without-repoDir', readRunSet(b.out, {}, {}).errors, 'disk:plancommit-repo-dir-missing');
+      expectClean('disk:committed-layout-reread-with-repoDir', readRunSet(b.out, {}, { repoDir: repo }).errors);
+    }
   }
 
   // 3g. Noise floor formula (per dimension, no averaging, no pooling).

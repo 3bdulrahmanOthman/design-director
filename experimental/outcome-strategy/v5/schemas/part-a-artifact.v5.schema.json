@@ -155,7 +155,7 @@
     "runIndex": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 9,
+      "maximum": 2,
       "description": "Position in the spawn plan for this arm and scenario. Assigned by the experiment owner, never by the session."
     },
     "frozen": {

@@ -6,14 +6,22 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { hashJson, sha256, verifyPartAArtifact, verifyPassBProvenance } from './artifact.mjs';
 import { validateSchema } from '../../../../scripts/validate-runtime-artifact.mjs';
+import { verifyPassB } from './verify-v5.mjs';
+import { applyChanges } from './apply-changes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const FREEZE_SCHEMA = JSON.parse(fs.readFileSync(path.join(here, '..', 'schemas', 'freeze-plan.v5.schema.json'), 'utf8'));
+const PASSB_SCHEMA = JSON.parse(fs.readFileSync(path.join(here, '..', 'schemas', 'outcome-strategy.v5.schema.json'), 'utf8'));
+const REPO_ROOT = path.join(here, '..', '..', '..', '..');
 const RUNSET_SCHEMA = JSON.parse(fs.readFileSync(path.join(here, '..', 'schemas', 'run-set.v5.schema.json'), 'utf8'));
 // Canonical file bytes: sorted keys, two-space indent, final newline. A freeze plan file must be exactly these bytes.
 const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v);
 export const serialize = (v) => `${JSON.stringify(stable(v), null, 2)}\n`;
 
+// v5 is pinned to exactly two runs per arm. The noise floor is defined on exactly four Part A samples (two per arm), the schemas allow
+// exactly two indexes (1 and 2), and any third run is rejected. A different run count would be a new version with its own formula.
 export const MIN_RUNS_PER_ARM = 2;
+export const MAX_RUNS_PER_ARM = 2;
 export const FREEZE_RULE = 'CANDIDATE_RUN_1';
 // The freeze rule: the frozen Part A is CANDIDATE run 1, by index, never by quality.
 export const deriveFrozen = (arm, runIndex) => arm === 'CANDIDATE' && runIndex === 1;
@@ -43,13 +51,17 @@ export function buildRunSet({ scenarioId, freezePlan, freezePlanSha256, freezePl
 export function verifyFreezePlan(plan) {
   const errors = [];
   const e = (c) => errors.push(`freezeplan:${c}`);
+  // Schema validation comes before anything reads plannedRuns, so a malformed plan is a validation error and never a crash.
+  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) { e('schema:$:type'); return errors; }
+  for (const x of validateSchema(REPO_ROOT, plan, FREEZE_SCHEMA)) errors.push(`freezeplan:schema:${x}`);
   if (plan?.kind !== 'FREEZE_PLAN' || plan?.schemaVersion !== 5) e('wrong-kind');
   if (plan?.rule !== FREEZE_RULE) e('wrong-rule');
-  const runs = Array.isArray(plan?.plannedRuns) ? plan.plannedRuns : [];
+  const runs = Array.isArray(plan?.plannedRuns) ? plan.plannedRuns.filter((r) => r && typeof r === 'object') : [];
   if (runs.some((r) => r?.scenarioId !== plan?.scenarioId)) e('planned-run-scenario-mismatch');
   for (const arm of ['BASELINE', 'CANDIDATE']) {
     const idx = runs.filter((r) => r?.arm === arm).map((r) => r.runIndex);
     if (idx.length < MIN_RUNS_PER_ARM) e(`fewer-than-two-planned-runs:${arm}`);
+    if (idx.length > MAX_RUNS_PER_ARM) e(`more-than-two-planned-runs:${arm}`);
     if (new Set(idx).size !== idx.length) e(`duplicate-planned-run:${arm}`);
     if ([...idx].sort((p, q) => p - q).some((v, k) => v !== k + 1)) e(`planned-run-indexes-not-contiguous:${arm}`);
   }
@@ -78,6 +90,7 @@ export function verifyRunSet(rs, expected = {}) {
     const mine = runs.filter((a) => a?.arm === arm);
     const idx = mine.map((a) => a.runIndex);
     if (mine.length < MIN_RUNS_PER_ARM) e(`fewer-than-two-runs:${arm}`);
+    if (mine.length > MAX_RUNS_PER_ARM) e(`more-than-two-runs:${arm}`);
     if (idx.some((i) => !Number.isInteger(i) || i < 1)) e(`run-index-missing-or-invalid:${arm}`);
     else {
       if (new Set(idx).size !== idx.length) e(`duplicate-run-index:${arm}`);
@@ -137,5 +150,26 @@ export function verifyRunSet(rs, expected = {}) {
   if (fz && rs.frozenPartAAfterPassB) {
     if (hashJson(rs.frozenPartAAfterPassB) !== fz.outputHash) e('frozen-part-a-rewritten-after-pass-b');
   } else if (fz && rs.passB) e('frozen-snapshot-after-pass-b-missing');
+  return errors;
+}
+
+// Pass B record against the real schema and the verifier, then Apply recomputed from the frozen Part A and the record's changes.
+// The stored final list must equal the recomputed one exactly. A stored finalHash alone proves nothing.
+export function verifyPassBAndApply({ input, frozen, passB, apply }) {
+  const errors = [];
+  const e = (c) => errors.push(`passb:${c}`);
+  const record = passB?.record;
+  if (!record || typeof record !== 'object' || Array.isArray(record)) { e('record-missing-or-not-object'); return errors; }
+  if (!frozen) { e('no-frozen-part-a'); return errors; }
+  const schemaErrs = validateSchema(REPO_ROOT, record, PASSB_SCHEMA);
+  for (const x of schemaErrs) errors.push(`passb:schema:${x}`);
+  if (!input || typeof input !== 'object') { e('input-missing'); return errors; }
+  if (!schemaErrs.length) for (const x of verifyPassB({ input, partA: frozen, record, suppliedFinal: apply?.final })) errors.push(`passb:verify:${x}`);
+  const ap = applyChanges(frozen.decisions, Array.isArray(record.decisionChanges) ? record.decisionChanges : []);
+  if (ap.errors.length) { for (const x of ap.errors) errors.push(`apply:recompute-rejected:${x}`); return errors; }
+  if (!apply) { errors.push('apply:missing'); return errors; }
+  if (apply.final === undefined) errors.push('apply:final-missing');
+  else if (hashJson(apply.final) !== hashJson(ap.final)) errors.push('apply:final-differs-from-recomputed');
+  if (apply.finalHash !== hashJson(ap.final)) errors.push('apply:finalHash-differs-from-recomputed');
   return errors;
 }

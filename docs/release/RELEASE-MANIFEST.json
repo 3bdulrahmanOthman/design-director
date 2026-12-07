@@ -44,7 +44,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "9a40dfe0a93d4d124266964109861b96a79a00ec4418faa22d41797254873b69"
+      "sha256": "d7a7a2c6b3d1bd535a49278b912fb2d4e2ad12c8bc3d1552236dd13caa508947"
     },
     {
       "path": "adapters/standalone.md",
@@ -4132,7 +4132,7 @@
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
-      "sha256": "9e9c7703095646cb41211378df00d5a3dfae99bdb2cc1de6aedff8fa44ca7af6"
+      "sha256": "d4bf0599e6aef524000fc5bdb2fa7a1c795994262dd9d67628d814737130ccee"
     },
     {
       "path": "scripts/validate-rendered-evidence.mjs",
@@ -4156,7 +4156,7 @@
     },
     {
       "path": "scripts/validate-skill.mjs",
-      "sha256": "539f0c2efe9c521759524ed6941d2389f637599150b12d58a30e5ff7658f5617"
+      "sha256": "e99f1e1c804991608d4e9c0b18756b093efd92647d9d32690fd440158cd4e11f"
     },
     {
       "path": "scripts/validate-visual-comp.mjs",
@@ -4464,7 +4464,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "8ee253bf05ddb418c322d184b8a74745a920e1aa2b45d1feb50c9bbea3eada83"
+      "sha256": "a2c56122682e5afadcbfc01bcaba918d557d398867d4fc79345c425d0fffd285"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

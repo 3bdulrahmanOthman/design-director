@@ -225,6 +225,12 @@ function validateJsonSchema(value, schema, pathName = '$') {
         if (!(index.modules || []).some((candidate) => candidate.id === dependency)) fail('R12',`unknown-module-dependency:${module.id}:${dependency}`);
       }
     }
+    const referencedModuleIds = [...new Set([...skill.matchAll(/\b(?:core|capabilities|research|creative|qa|policies)\.[a-z0-9-]+\b/g)].map((match) => match[0]))];
+    for (const id of referencedModuleIds) {
+      const module = (index.modules || []).find((candidate) => candidate.id === id);
+      if (!module) fail('R12',`entry-module-id-unknown:${id}`);
+      if (!module.activationTrigger || !skill.includes(module.activationTrigger)) fail('R12',`entry-module-trigger-missing:${id}:${module.activationTrigger}`);
+    }
     // The index is a repository-side discovery catalogue; it is not installed-host runtime proof.
     for (const directory of ['core','capabilities','policies','research','creative','qa','handoff','ports','adapters']) {
       const absolute = path.join(root,directory);

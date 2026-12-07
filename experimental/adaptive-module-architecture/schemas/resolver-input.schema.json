@@ -11,6 +11,7 @@
     "outputClass",
     "domainSelection",
     "workflowSteps",
+    "omittedOperationSteps",
     "materialUnknowns",
     "requiredCapabilities",
     "optionalCapabilities",
@@ -241,6 +242,48 @@
         "minLength": 1
       },
       "uniqueItems": true
+    },
+    "omittedOperationSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reasonCode",
+          "rationale",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "ALREADY_SATISFIED",
+              "NOT_APPLICABLE",
+              "NO_MATERIAL_UNKNOWN",
+              "TASK_CLASS_SCOPE",
+              "USER_CONSTRAINT",
+              "OUTPUT_CLASS_NOT_REQUIRED"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
     }
   }
 }

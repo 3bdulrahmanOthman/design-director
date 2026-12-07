@@ -51,7 +51,7 @@ for (const module of index.modules) {
 }
 
 const moduleLookup = new Set(index.modules.map((module) => module.path.replaceAll('\\', '/')));
-const guidanceRoots = ['core', 'capabilities', 'policies', 'research', 'creative', 'qa', 'handoff', 'ports'];
+const guidanceRoots = ['core', 'capabilities', 'policies', 'research', 'creative', 'qa', 'handoff', 'ports', 'adapters'];
 for (const directory of guidanceRoots) {
   const absolute = path.join(root, directory);
   if (!fs.existsSync(absolute)) continue;

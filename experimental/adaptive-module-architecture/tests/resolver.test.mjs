@@ -47,9 +47,11 @@ test('functional dashboard loads product UI and data visualization without marke
 test('trivial UI edit remains on the direct route and reuses loaded core modules', () => {
   const result = plan('trivial-edit-input.json');
   assert.deepEqual(result.selectedModules.map((x) => x.moduleId).sort(), [
-    'core.operation-routing', 'core.task-classification'
+    'core.operation-routing', 'core.task-classification', 'qa.browser-qa'
   ]);
-  assert.ok(result.selectedModules.every((x) => x.plannedDisposition === 'REUSE_ALREADY_LOADED'));
+  assert.equal(result.selectedModules.find((x) => x.moduleId === 'core.operation-routing').plannedDisposition, 'REUSE_ALREADY_LOADED');
+  assert.equal(result.selectedModules.find((x) => x.moduleId === 'core.task-classification').plannedDisposition, 'REUSE_ALREADY_LOADED');
+  assert.equal(result.selectedModules.find((x) => x.moduleId === 'qa.browser-qa').plannedDisposition, 'PLANNED_READ');
   assert.equal(result.executionStatus, 'PLAN_ONLY_NOT_EXECUTED');
 });
 

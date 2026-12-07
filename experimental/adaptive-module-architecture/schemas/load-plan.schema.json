@@ -11,6 +11,7 @@
     "source",
     "routing",
     "selectedModules",
+    "skippedWorkflowSteps",
     "skippedModules",
     "plannedProviderCards",
     "deferredProviders",
@@ -298,6 +299,36 @@
         "skippedWorkflowStepCount": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "skippedWorkflowSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stepId",
+          "reasonCode",
+          "explanation",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "stepId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     }

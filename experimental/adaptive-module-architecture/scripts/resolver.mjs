@@ -1,6 +1,4 @@
-import fs from 'node:fs';
 import path from 'node:path';
-import { validateSchema } from '../../../scripts/validate-runtime-artifact.mjs';
 import { DEFAULT_ROOT, FILES, json, schemaErrors, sources } from './source-audit.mjs';
 
 const error = (code, detail = '') => { throw new Error(detail ? code + ':' + detail : code); };

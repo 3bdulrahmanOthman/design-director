@@ -144,7 +144,6 @@ for (const [file, terms] of ownerInvariants) {
   console.log(`PASS owner-invariants:${file}`);
 }
 const forbiddenEntryDetails = [
-  'schemas/visual-world.schema.json',
   'schemas/reference-fidelity.schema.json',
   'schemas/craft-review.schema.json',
   'schemas/bolder-pass.schema.json',

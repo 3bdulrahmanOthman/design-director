@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "requestId": "DASHBOARD-001",
+  "operationIntent": {
+    "schemaVersion": 1,
+    "id": "intent-dashboard",
+    "operation": "CREATE",
+    "source": "USER_EXPLICIT",
+    "confidence": 1,
+    "status": "RESOLVED",
+    "scope": "Analytics dashboard",
+    "requestedOutcome": "Design a functional analytics dashboard",
+    "rationale": "A new dashboard with real workflows and dense data presentation is requested.",
+    "constraints": [],
+    "alternatives": []
+  },
+  "taskClass": "STANDARD",
+  "outputClass": "DASHBOARD",
+  "domainSelection": {
+    "schemaVersion": 1,
+    "id": "domain-dashboard",
+    "designProgramId": "program-dashboard",
+    "outputClass": "DASHBOARD",
+    "status": "READY",
+    "maxActiveDomains": 3,
+    "taskSignals": [
+      "data-dense"
+    ],
+    "activeDomains": [
+      "product-ui"
+    ],
+    "activationEvidence": [
+      {
+        "domainId": "product-ui",
+        "reasonCodes": [
+          "OUTPUT_CLASS",
+          "TASK_SIGNAL"
+        ]
+      }
+    ],
+    "omittedDomains": [
+      "web-marketing",
+      "brand-identity"
+    ]
+  },
+  "workflowSteps": [
+    {
+      "id": "intent",
+      "rationale": "Resolve the requested dashboard creation.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "preflight",
+      "rationale": "Capture audience, analytical job, platform and product constraints.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "design-program",
+      "rationale": "Define the dashboard audience and primary decision supported.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "research",
+      "rationale": "Resolve the authoritative metric definition.",
+      "basis": "MATERIAL_UNKNOWN",
+      "materialUnknownRefs": [
+        "metric-semantics"
+      ]
+    },
+    {
+      "id": "creative-direction",
+      "rationale": "Define product-specific information hierarchy and visual direction.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "execution",
+      "rationale": "Compile the interaction, data and responsive design contracts.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "qa",
+      "rationale": "Evaluate design, UX and production risks.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "package",
+      "rationale": "Prepare the task-appropriate package.",
+      "basis": "APPROVED_PLAN",
+      "materialUnknownRefs": []
+    }
+  ],
+  "omittedOperationSteps": [],
+  "materialUnknowns": [
+    {
+      "id": "metric-semantics",
+      "question": "Which metric definition and source are authoritative?",
+      "decisionImpact": "Affects data encoding, chart semantics and dashboard hierarchy."
+    }
+  ],
+  "requiredCapabilities": [
+    "visual_workbench"
+  ],
+  "optionalCapabilities": [
+    "asset_research"
+  ],
+  "activatedOptionalCapabilities": [],
+  "moduleSignals": [
+    {
+      "id": "interaction-design",
+      "rationale": "The dashboard includes filters and drill-down interactions."
+    },
+    {
+      "id": "data-visualization",
+      "rationale": "Dense analytics require explicit data encoding and chart semantics."
+    },
+    {
+      "id": "responsive-review",
+      "rationale": "The dashboard must remain usable at tablet and mobile widths."
+    }
+  ],
+  "explicitModules": [],
+  "alreadyLoadedModuleIds": [],
+  "alreadyLoadedProviderIds": [],
+  "providerSelections": []
+}

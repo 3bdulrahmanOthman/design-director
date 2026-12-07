@@ -1,0 +1,2038 @@
+{
+  "schemaVersion": 1,
+  "title": "Canonical Contract Ownership Index",
+  "status": "INITIAL_AUDIT_PROPOSAL_NOT_RUNTIME_WIRED",
+  "source": {
+    "repository": "3bdulrahmanOthman/design-director",
+    "ref": "caf37bdad41124b2f39a873e49bb859c0dc25436",
+    "workBranch": "architecture/adaptive-module-loading"
+  },
+  "ownershipRules": [
+    "Each record/decision has one canonical owner per responsibility role. Record shape, policy, catalog and execution may be separate roles; the index records this split explicitly.",
+    "Consumers reference canonical IDs and do not copy/redefine fields or override the owning contract.",
+    "A Module Index entry is not a contract owner unless the canonical record explicitly assigns that responsibility.",
+    "Capability registry owns semantic capability/provider membership; provider cards own only provider-specific operation details.",
+    "QA judges assess observed artifacts; they do not rewrite authored design intent records.",
+    "Design Package/Handoff preserve approved decisions and references; implementation remains downstream.",
+    "Historical CP0 v1.2.8 migration artifacts are not treated as current-main ownership authority."
+  ],
+  "contractCount": 72,
+  "contracts": [
+    {
+      "id": "entrypoint",
+      "area": "entry",
+      "authority": [
+        {
+          "role": "Skill entry/activation",
+          "path": "SKILL.md"
+        },
+        {
+          "role": "Skill validation",
+          "path": "scripts/validate-skill.mjs"
+        },
+        {
+          "role": "Context audit",
+          "path": "scripts/context-audit.mjs"
+        }
+      ],
+      "producers": [
+        "host-skill-loader"
+      ],
+      "consumers": [
+        "core.director",
+        "core.operation-routing"
+      ],
+      "validators": [
+        "scripts/validate-skill.mjs",
+        "scripts/context-audit.mjs"
+      ],
+      "notOwner": [
+        "all detailed module content",
+        "provider execution"
+      ]
+    },
+    {
+      "id": "workflow-sequence",
+      "area": "workflow",
+      "authority": [
+        {
+          "role": "sole canonical phase order",
+          "path": "core/director.md"
+        },
+        {
+          "role": "dynamic graph mirror",
+          "path": "core/lifecycle.md"
+        },
+        {
+          "role": "maintainer architecture mirror",
+          "path": "DESIGN-DIRECTOR-ARCHITECTURE.md"
+        }
+      ],
+      "producers": [
+        "core.director"
+      ],
+      "consumers": [
+        "SKILL.md",
+        "core.lifecycle",
+        "creative.art-direction"
+      ],
+      "validators": [
+        "scripts/validate-architecture-coverage.mjs",
+        "scripts/validate-reconciliation.mjs"
+      ],
+      "notOwner": [
+        "operation definitions",
+        "task classification"
+      ]
+    },
+    {
+      "id": "operation-intent",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/operation-intent.schema.json"
+        },
+        {
+          "role": "resolution policy",
+          "path": "core/operation-routing.md"
+        },
+        {
+          "role": "operation map",
+          "path": "registries/operations.json"
+        },
+        {
+          "role": "template",
+          "path": "templates/operation-intent.json"
+        }
+      ],
+      "producers": [
+        "core.operation-routing"
+      ],
+      "consumers": [
+        "core.director",
+        "core.preflight",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-operation-routing.mjs"
+      ],
+      "notOwner": [
+        "task complexity",
+        "provider selection"
+      ]
+    },
+    {
+      "id": "task-classification",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "task-class vocabulary/policy",
+          "path": "core/task-classification.md"
+        }
+      ],
+      "producers": [
+        "core.task-classification"
+      ],
+      "consumers": [
+        "core.director",
+        "core.adaptive-planning"
+      ],
+      "validators": [],
+      "notOwner": [
+        "operation intent",
+        "domain routing"
+      ]
+    },
+    {
+      "id": "task-mode",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/responsive-inference.schema.json"
+        },
+        {
+          "role": "policy",
+          "path": "core/responsive-inference.md"
+        }
+      ],
+      "producers": [
+        "core.responsive-inference"
+      ],
+      "consumers": [
+        "core.director",
+        "qa.responsive"
+      ],
+      "validators": [
+        "scripts/validate-responsive-inference.mjs"
+      ],
+      "notOwner": [
+        "task class"
+      ]
+    },
+    {
+      "id": "preflight",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/preflight.schema.json"
+        },
+        {
+          "role": "policy/example",
+          "path": "core/preflight.md"
+        }
+      ],
+      "producers": [
+        "core.preflight"
+      ],
+      "consumers": [
+        "core.director",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-reconciliation.mjs"
+      ],
+      "notOwner": [
+        "full operation/domain record"
+      ]
+    },
+    {
+      "id": "output-class",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/output-class.schema.json"
+        },
+        {
+          "role": "output-class policy",
+          "path": "registries/output-classes.json"
+        }
+      ],
+      "producers": [
+        "core.director"
+      ],
+      "consumers": [
+        "core.domain-routing",
+        "creative.medium-strategy",
+        "qa.evaluation-policy",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp14-medium-strategy.mjs",
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "provider identity"
+      ]
+    },
+    {
+      "id": "domain-catalog",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "domain IDs",
+          "path": "registries/domains.json"
+        }
+      ],
+      "producers": [
+        "core.domain-routing"
+      ],
+      "consumers": [
+        "core.domain-routing",
+        "research.question-planning"
+      ],
+      "validators": [
+        "scripts/validate-cp17-domain-research-routing.mjs"
+      ],
+      "notOwner": [
+        "physical folders/skills"
+      ]
+    },
+    {
+      "id": "domain-routing",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "route/signal policy",
+          "path": "registries/domain-routing.json"
+        },
+        {
+          "role": "selection guidance",
+          "path": "core/domain-routing.md"
+        }
+      ],
+      "producers": [
+        "core.domain-routing"
+      ],
+      "consumers": [
+        "core.director",
+        "research.question-planning"
+      ],
+      "validators": [
+        "scripts/validate-cp17-domain-research-routing.mjs"
+      ],
+      "notOwner": [
+        "provider choice"
+      ]
+    },
+    {
+      "id": "domain-selection",
+      "area": "routing",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/domain-selection.schema.json"
+        },
+        {
+          "role": "template",
+          "path": "templates/domain-selection.json"
+        },
+        {
+          "role": "policy",
+          "path": "core/domain-routing.md"
+        }
+      ],
+      "producers": [
+        "core.domain-routing"
+      ],
+      "consumers": [
+        "research.question-planning",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-cp17-domain-research-routing.mjs"
+      ],
+      "notOwner": [
+        "domain content duplication"
+      ]
+    },
+    {
+      "id": "capability-catalog",
+      "area": "capability",
+      "authority": [
+        {
+          "role": "semantic capability/provider membership",
+          "path": "registries/capabilities.json"
+        },
+        {
+          "role": "capability record shape",
+          "path": "schemas/capability.schema.json"
+        },
+        {
+          "role": "broker resolution policy",
+          "path": "capabilities/broker.md"
+        }
+      ],
+      "producers": [
+        "capabilities.broker"
+      ],
+      "consumers": [
+        "core.capability-escalation",
+        "capabilities.visual-workbench",
+        "capabilities.visual-artifact-generation"
+      ],
+      "validators": [
+        "scripts/validate-cp2-capability-layer.mjs",
+        "scripts/validate-manifests.mjs"
+      ],
+      "notOwner": [
+        "domain selection",
+        "provider credentials"
+      ]
+    },
+    {
+      "id": "capability-requirement",
+      "area": "capability",
+      "authority": [
+        {
+          "role": "requirement record shape",
+          "path": "schemas/capability-requirement.schema.json"
+        },
+        {
+          "role": "escalation policy",
+          "path": "core/capability-escalation.md"
+        }
+      ],
+      "producers": [
+        "core.capability-escalation"
+      ],
+      "consumers": [
+        "capabilities.broker",
+        "capabilities.recovery",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-capability-escalation.mjs"
+      ],
+      "notOwner": [
+        "provider/model name"
+      ]
+    },
+    {
+      "id": "provider-card",
+      "area": "provider",
+      "authority": [
+        {
+          "role": "individual provider-specific operations",
+          "pathPrefix": "providers/"
+        }
+      ],
+      "producers": [
+        "capabilities.broker"
+      ],
+      "consumers": [
+        "capability-selected-operation"
+      ],
+      "validators": [
+        "scripts/validate-manifests.mjs"
+      ],
+      "notOwner": [
+        "semantic capability IDs",
+        "domain routing"
+      ]
+    },
+    {
+      "id": "research-plan",
+      "area": "research",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/research-plan.schema.json"
+        },
+        {
+          "role": "question routing",
+          "path": "registries/research-routing.json"
+        },
+        {
+          "role": "planning guidance",
+          "path": "research/question-planning.md"
+        },
+        {
+          "role": "research routing guidance",
+          "path": "research/router.md"
+        }
+      ],
+      "producers": [
+        "research.question-planning"
+      ],
+      "consumers": [
+        "research.visual-knowledge",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-cp17-domain-research-routing.mjs"
+      ],
+      "notOwner": [
+        "provider identity"
+      ]
+    },
+    {
+      "id": "research-source-registry",
+      "area": "research",
+      "authority": [
+        {
+          "role": "source IDs/roles",
+          "path": "research/source-registry.json"
+        },
+        {
+          "role": "selection policy",
+          "path": "research/router.md"
+        }
+      ],
+      "producers": [
+        "research.router"
+      ],
+      "consumers": [
+        "research.question-planning",
+        "research.reference-intelligence"
+      ],
+      "validators": [
+        "scripts/validate-cp17-domain-research-routing.mjs"
+      ],
+      "notOwner": [
+        "provider registry"
+      ]
+    },
+    {
+      "id": "evidence-record",
+      "area": "research",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/evidence.schema.json"
+        },
+        {
+          "role": "evidence guidance",
+          "path": "research/evidence.md"
+        }
+      ],
+      "producers": [
+        "research.visual-knowledge"
+      ],
+      "consumers": [
+        "creative.synthesis",
+        "qa.design-judge"
+      ],
+      "validators": [
+        "scripts/validate-cp3-research-visual-knowledge.mjs"
+      ],
+      "notOwner": [
+        "render attestation"
+      ]
+    },
+    {
+      "id": "visual-evidence",
+      "area": "research",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-evidence.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/visual-knowledge.md"
+        }
+      ],
+      "producers": [
+        "research.visual-knowledge"
+      ],
+      "consumers": [
+        "research.visual-genome",
+        "creative.visual-world"
+      ],
+      "validators": [
+        "scripts/validate-cp3-research-visual-knowledge.mjs"
+      ],
+      "notOwner": [
+        "asset lifecycle"
+      ]
+    },
+    {
+      "id": "visual-genome",
+      "area": "research",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-genome.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/visual-genome.md"
+        }
+      ],
+      "producers": [
+        "research.visual-genome"
+      ],
+      "consumers": [
+        "research.reference-synthesis",
+        "creative.visual-world"
+      ],
+      "validators": [
+        "scripts/validate-cp3-research-visual-knowledge.mjs"
+      ],
+      "notOwner": [
+        "reference identity/fidelity"
+      ]
+    },
+    {
+      "id": "reference-analysis",
+      "area": "reference",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/reference-analysis.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/reference-intelligence.md"
+        }
+      ],
+      "producers": [
+        "research.reference-intelligence"
+      ],
+      "consumers": [
+        "research.reference-synthesis",
+        "creative.visual-world"
+      ],
+      "validators": [
+        "scripts/validate-cp15-reference-intelligence.mjs"
+      ],
+      "notOwner": [
+        "reference fidelity proof"
+      ]
+    },
+    {
+      "id": "reference-fidelity",
+      "area": "reference",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/reference-fidelity.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/reference-intelligence.md"
+        }
+      ],
+      "producers": [
+        "qa.reference-fidelity"
+      ],
+      "consumers": [
+        "qa.design-judge",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp15-reference-intelligence.mjs"
+      ],
+      "notOwner": [
+        "reference analysis identity ownership"
+      ]
+    },
+    {
+      "id": "reference-board",
+      "area": "reference",
+      "authority": [
+        {
+          "role": "research evidence comparison board",
+          "path": "research/reference-board.md"
+        }
+      ],
+      "producers": [
+        "research.reference-intelligence"
+      ],
+      "consumers": [
+        "research.reference-synthesis"
+      ],
+      "validators": [],
+      "notOwner": [
+        "project-specific VEB"
+      ]
+    },
+    {
+      "id": "design-program",
+      "area": "program",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/design-program.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "core/design-program.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/design-program.json"
+        }
+      ],
+      "producers": [
+        "core.director"
+      ],
+      "consumers": [
+        "core.preflight",
+        "research.question-planning",
+        "creative.visual-world",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-cp1-design-contracts.mjs"
+      ],
+      "notOwner": [
+        "visual thesis/section composition"
+      ]
+    },
+    {
+      "id": "visual-world",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-world.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/visual-world.md"
+        }
+      ],
+      "producers": [
+        "creative.synthesis"
+      ],
+      "consumers": [
+        "creative.synthesis",
+        "creative.visual-concepts",
+        "creative.effects",
+        "creative.illustration",
+        "qa.bolder-pass"
+      ],
+      "validators": [
+        "scripts/validate-visual-world.mjs"
+      ],
+      "notOwner": [
+        "concept-owned brief/visual-concept fields"
+      ]
+    },
+    {
+      "id": "creative-synthesis",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "reasoning guidance",
+          "path": "creative/synthesis.md"
+        }
+      ],
+      "producers": [
+        "creative.synthesis"
+      ],
+      "consumers": [
+        "creative.creative-brief"
+      ],
+      "validators": [],
+      "notOwner": [
+        "implementation/provider prompt"
+      ]
+    },
+    {
+      "id": "creative-brief",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/creative-brief.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/creative-brief.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/creative-brief.json"
+        }
+      ],
+      "producers": [
+        "creative.synthesis"
+      ],
+      "consumers": [
+        "creative.visual-concepts",
+        "creative.creative-search",
+        "creative.medium-strategy"
+      ],
+      "validators": [
+        "scripts/validate-cp4-art-direction.mjs"
+      ],
+      "notOwner": [
+        "section-level VEP"
+      ]
+    },
+    {
+      "id": "visual-concept",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-concept.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/visual-concepts.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/visual-concept.json"
+        }
+      ],
+      "producers": [
+        "creative.visual-concepts"
+      ],
+      "consumers": [
+        "creative.creative-search",
+        "creative.medium-strategy",
+        "creative.cdir"
+      ],
+      "validators": [
+        "scripts/validate-cp4-art-direction.mjs",
+        "scripts/validate-cp16-creative-search.mjs"
+      ],
+      "notOwner": [
+        "provider prompt"
+      ]
+    },
+    {
+      "id": "creative-search",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/creative-search.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/creative-search.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/creative-search.json"
+        }
+      ],
+      "producers": [
+        "creative.creative-search"
+      ],
+      "consumers": [
+        "creative.medium-strategy",
+        "creative.cdir",
+        "qa.design-judge"
+      ],
+      "validators": [
+        "scripts/validate-cp16-creative-search.mjs"
+      ],
+      "notOwner": [
+        "selection gate"
+      ]
+    },
+    {
+      "id": "design-dials",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/design-dials.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/design-dials.md"
+        }
+      ],
+      "producers": [
+        "creative.visual-concepts"
+      ],
+      "consumers": [
+        "creative.synthesis",
+        "creative.visual-concepts"
+      ],
+      "validators": [],
+      "notOwner": [
+        "accessibility constraints"
+      ]
+    },
+    {
+      "id": "section-contract",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "section guidance",
+          "path": "creative/section-contract.md"
+        }
+      ],
+      "producers": [
+        "creative.visual-expression (future #29)"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "creative.generation-brief",
+        "qa.whole-page-review"
+      ],
+      "validators": [],
+      "notOwner": [
+        "page thesis/asset provenance"
+      ]
+    },
+    {
+      "id": "effects-direction",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "effects guidance",
+          "path": "creative/effects.md"
+        }
+      ],
+      "producers": [
+        "creative.visual-world",
+        "creative.visual-expression (future #29)"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "qa.design-judge",
+        "qa.production-judge"
+      ],
+      "validators": [],
+      "notOwner": [
+        "motion parameters/provider CSS"
+      ]
+    },
+    {
+      "id": "illustration-direction",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "illustration guidance",
+          "path": "creative/illustration.md"
+        }
+      ],
+      "producers": [
+        "creative.visual-world",
+        "creative.visual-expression (future #29)"
+      ],
+      "consumers": [
+        "creative.assets",
+        "creative.image-direction",
+        "creative.data-visualization"
+      ],
+      "validators": [],
+      "notOwner": [
+        "asset provenance/licensing"
+      ]
+    },
+    {
+      "id": "image-direction",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "image treatment guidance",
+          "path": "creative/image-direction.md"
+        }
+      ],
+      "producers": [
+        "creative.visual-world"
+      ],
+      "consumers": [
+        "creative.assets",
+        "creative.cdir",
+        "qa.design-judge"
+      ],
+      "validators": [],
+      "notOwner": [
+        "asset source/license lifecycle"
+      ]
+    },
+    {
+      "id": "asset-plan",
+      "area": "asset",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/asset-plan.schema.json"
+        },
+        {
+          "role": "decision guidance",
+          "path": "creative/assets.md"
+        }
+      ],
+      "producers": [
+        "creative.assets"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "capabilities.visual-artifact-generation",
+        "handoff.assets",
+        "qa.claim-integrity"
+      ],
+      "validators": [
+        "scripts/validate-asset-ambition.mjs"
+      ],
+      "notOwner": [
+        "asset lifecycle/promotion"
+      ]
+    },
+    {
+      "id": "asset-manifest",
+      "area": "asset",
+      "authority": [
+        {
+          "role": "lifecycle record shape",
+          "path": "schemas/asset-manifest.schema.json"
+        },
+        {
+          "role": "handoff guidance",
+          "path": "handoff/assets.md"
+        }
+      ],
+      "producers": [
+        "handoff.assets"
+      ],
+      "consumers": [
+        "handoff.design-package",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "asset source-class decision"
+      ]
+    },
+    {
+      "id": "typography-direction",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "design guidance",
+          "path": "creative/typography.md"
+        },
+        {
+          "role": "capability guidance",
+          "path": "capabilities/typography.md"
+        }
+      ],
+      "producers": [
+        "creative.typography"
+      ],
+      "consumers": [
+        "creative.visual-world",
+        "creative.cdir",
+        "qa.craft-floor"
+      ],
+      "validators": [],
+      "notOwner": [
+        "provider/font metadata"
+      ]
+    },
+    {
+      "id": "data-visualization",
+      "area": "creative",
+      "authority": [
+        {
+          "role": "visual encoding guidance",
+          "path": "creative/data-visualization.md"
+        }
+      ],
+      "producers": [
+        "creative.data-visualization"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "qa.ux-judge",
+        "qa.accessibility"
+      ],
+      "validators": [],
+      "notOwner": [
+        "semantic entity/data source model"
+      ]
+    },
+    {
+      "id": "interaction-contract",
+      "area": "interaction",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/interaction-contract.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/interaction-contracts.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/interaction-contract.json"
+        }
+      ],
+      "producers": [
+        "creative.interaction-contracts"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "qa.ux-judge"
+      ],
+      "validators": [
+        "scripts/validate-cp21-interaction-contracts.mjs"
+      ],
+      "notOwner": [
+        "motion timing/easing"
+      ]
+    },
+    {
+      "id": "interaction-resilience",
+      "area": "interaction",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/interaction-resilience.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/interaction-contracts.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/interaction-resilience.json"
+        }
+      ],
+      "producers": [
+        "creative.interaction-contracts"
+      ],
+      "consumers": [
+        "qa.ux-judge",
+        "qa.accessibility",
+        "capabilities.recovery"
+      ],
+      "validators": [
+        "scripts/validate-cp22-interaction-resilience.mjs"
+      ],
+      "notOwner": [
+        "state/event/transition definition"
+      ]
+    },
+    {
+      "id": "motion-contract",
+      "area": "motion",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/motion.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/motion.md"
+        },
+        {
+          "role": "handoff guidance",
+          "path": "handoff/motion.md"
+        }
+      ],
+      "producers": [
+        "creative.motion"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "qa.ux-judge",
+        "handoff.implementation"
+      ],
+      "validators": [],
+      "notOwner": [
+        "interaction state machine"
+      ]
+    },
+    {
+      "id": "medium-strategy",
+      "area": "execution",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/medium-strategy.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/medium-strategy.md"
+        }
+      ],
+      "producers": [
+        "creative.medium-strategy"
+      ],
+      "consumers": [
+        "creative.cdir",
+        "capabilities.broker",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-cp14-medium-strategy.mjs"
+      ],
+      "notOwner": [
+        "provider success/artifact existence"
+      ]
+    },
+    {
+      "id": "cdir",
+      "area": "execution",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/cdir.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/cdir.md"
+        },
+        {
+          "role": "template",
+          "path": "templates/cdir.json"
+        }
+      ],
+      "producers": [
+        "creative.cdir"
+      ],
+      "consumers": [
+        "creative.generation-brief",
+        "capabilities.visual-artifact-generation"
+      ],
+      "validators": [
+        "scripts/validate-cp1-design-contracts.mjs"
+      ],
+      "notOwner": [
+        "creative thesis/asset provenance"
+      ]
+    },
+    {
+      "id": "generation-brief",
+      "area": "execution",
+      "authority": [
+        {
+          "role": "compilation guidance",
+          "path": "creative/generation-brief.md"
+        }
+      ],
+      "producers": [
+        "creative.generation-brief"
+      ],
+      "consumers": [
+        "capabilities.visual-artifact-generation"
+      ],
+      "validators": [
+        "scripts/validate-cp5-generation.mjs"
+      ],
+      "notOwner": [
+        "provider-specific payload"
+      ]
+    },
+    {
+      "id": "generation-request",
+      "area": "execution",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/generation-request.schema.json"
+        },
+        {
+          "role": "generation contract",
+          "path": "capabilities/generation-contract.md"
+        }
+      ],
+      "producers": [
+        "capabilities.visual-artifact-generation"
+      ],
+      "consumers": [
+        "capabilities.broker"
+      ],
+      "validators": [
+        "scripts/validate-cp5-generation.mjs"
+      ],
+      "notOwner": [
+        "provider transient prompt"
+      ]
+    },
+    {
+      "id": "generation-result",
+      "area": "artifact",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/generation-result.schema.json"
+        },
+        {
+          "role": "generation capability guidance",
+          "path": "capabilities/visual-artifact-generation.md"
+        }
+      ],
+      "producers": [
+        "capabilities.visual-artifact-generation"
+      ],
+      "consumers": [
+        "capabilities.visual-inspection",
+        "qa.craft-floor",
+        "handoff.design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp5-generation.mjs",
+        "scripts/validate-runtime-artifact.mjs"
+      ],
+      "notOwner": [
+        "visual inspection judgment"
+      ]
+    },
+    {
+      "id": "visual-workbench",
+      "area": "capability",
+      "authority": [
+        {
+          "role": "capability guidance",
+          "path": "capabilities/visual-workbench.md"
+        },
+        {
+          "role": "port",
+          "path": "ports/visual-workbench.md"
+        }
+      ],
+      "producers": [
+        "capabilities.visual-workbench"
+      ],
+      "consumers": [
+        "capabilities.visual-inspection"
+      ],
+      "validators": [
+        "scripts/validate-cp2-capability-layer.mjs"
+      ],
+      "notOwner": [
+        "VEB lifecycle/quality judgment"
+      ]
+    },
+    {
+      "id": "visual-inspection",
+      "area": "inspection",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-inspection-session.schema.json"
+        },
+        {
+          "role": "capability guidance",
+          "path": "capabilities/visual-inspection.md"
+        },
+        {
+          "role": "port",
+          "path": "ports/visual-inspection.md"
+        }
+      ],
+      "producers": [
+        "capabilities.visual-inspection"
+      ],
+      "consumers": [
+        "qa.design-judge",
+        "qa.ux-judge",
+        "qa.production-judge"
+      ],
+      "validators": [
+        "scripts/validate-visual-inspection.mjs"
+      ],
+      "notOwner": [
+        "final qualitative judgment"
+      ]
+    },
+    {
+      "id": "render-attestation",
+      "area": "inspection",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/render-attestation.schema.json"
+        },
+        {
+          "role": "validator",
+          "path": "scripts/validate-rendered-evidence.mjs"
+        }
+      ],
+      "producers": [
+        "capabilities.visual-inspection"
+      ],
+      "consumers": [
+        "qa.craft-floor",
+        "qa.whole-page-review",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-rendered-evidence.mjs"
+      ],
+      "notOwner": [
+        "quality judgment"
+      ]
+    },
+    {
+      "id": "north-star-composition",
+      "area": "composition",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-comp.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/north-star-composition.md"
+        }
+      ],
+      "producers": [
+        "creative.north-star-composition"
+      ],
+      "consumers": [
+        "capabilities.visual-inspection",
+        "qa.design-judge",
+        "qa.craft-floor"
+      ],
+      "validators": [
+        "scripts/validate-visual-comp.mjs"
+      ],
+      "notOwner": [
+        "page-wide QA"
+      ]
+    },
+    {
+      "id": "system-source-intake",
+      "area": "system",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/system-source-intake.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/system-source-intake.md"
+        }
+      ],
+      "producers": [
+        "research.system-source-intake"
+      ],
+      "consumers": [
+        "creative.design-system",
+        "qa.ux-judge"
+      ],
+      "validators": [
+        "scripts/validate-cp26-system-source-intake.mjs"
+      ],
+      "notOwner": [
+        "system relationship"
+      ]
+    },
+    {
+      "id": "system-relationship",
+      "area": "system",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/system-relationship.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "creative/design-system.md"
+        }
+      ],
+      "producers": [
+        "creative.design-system"
+      ],
+      "consumers": [
+        "qa.design-system",
+        "qa.ux-judge",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp27-system-relationship.mjs"
+      ],
+      "notOwner": [
+        "system proof/governance"
+      ]
+    },
+    {
+      "id": "design-system",
+      "area": "system",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/design-system.schema.json"
+        },
+        {
+          "role": "compilation guidance",
+          "path": "creative/design-system.md"
+        }
+      ],
+      "producers": [
+        "capabilities.design-system"
+      ],
+      "consumers": [
+        "qa.design-system",
+        "handoff.implementation"
+      ],
+      "validators": [
+        "scripts/validate-cp27-system-relationship.mjs",
+        "scripts/validate-cp29-package-system-binding.mjs"
+      ],
+      "notOwner": [
+        "visual concept creation"
+      ]
+    },
+    {
+      "id": "system-proof",
+      "area": "system",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/system-proof.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/design-system.md"
+        }
+      ],
+      "producers": [
+        "qa.design-system"
+      ],
+      "consumers": [
+        "qa.final-design-package",
+        "handoff.implementation"
+      ],
+      "validators": [
+        "scripts/validate-cp28-system-proof-governance.mjs"
+      ],
+      "notOwner": [
+        "system relationship"
+      ]
+    },
+    {
+      "id": "system-governance",
+      "area": "system",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/system-governance.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/design-system.md"
+        },
+        {
+          "role": "drift policy",
+          "path": "qa/drift.md"
+        }
+      ],
+      "producers": [
+        "qa.design-system"
+      ],
+      "consumers": [
+        "qa.final-design-package",
+        "handoff.implementation"
+      ],
+      "validators": [
+        "scripts/validate-cp28-system-proof-governance.mjs"
+      ],
+      "notOwner": [
+        "visual quality scoring"
+      ]
+    },
+    {
+      "id": "review-record",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/review.schema.json"
+        },
+        {
+          "role": "critique guidance",
+          "path": "qa/critique.md"
+        },
+        {
+          "role": "evaluation policy",
+          "path": "qa/evaluation-policy.md"
+        }
+      ],
+      "producers": [
+        "qa.critique"
+      ],
+      "consumers": [
+        "qa.design-judge",
+        "qa.ux-judge",
+        "qa.production-judge",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-independent-review.mjs",
+        "scripts/validate-cp18-multilens-evaluation.mjs"
+      ],
+      "notOwner": [
+        "generator rationale"
+      ]
+    },
+    {
+      "id": "judge-result",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/judge-result.schema.json"
+        },
+        {
+          "role": "judge dimensions",
+          "path": "registries/judge-policy.json"
+        },
+        {
+          "role": "required lenses by output class",
+          "path": "registries/output-classes.json"
+        }
+      ],
+      "producers": [
+        "qa.design-judge",
+        "qa.ux-judge",
+        "qa.production-judge"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp18-multilens-evaluation.mjs"
+      ],
+      "notOwner": [
+        "universal numeric score"
+      ]
+    },
+    {
+      "id": "craft-review",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/craft-review.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/craft-floor.md"
+        }
+      ],
+      "producers": [
+        "qa.craft-floor"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-craft-review.mjs"
+      ],
+      "notOwner": [
+        "whole-page disposition"
+      ]
+    },
+    {
+      "id": "bolder-pass",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/bolder-pass.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/bolder-pass.md"
+        },
+        {
+          "role": "anti-pattern vocabulary",
+          "path": "registries/anti-patterns.json"
+        }
+      ],
+      "producers": [
+        "qa.bolder-pass"
+      ],
+      "consumers": [
+        "qa.design-judge",
+        "qa.craft-floor"
+      ],
+      "validators": [
+        "scripts/validate-bolder-pass.mjs"
+      ],
+      "notOwner": [
+        "global aesthetic bans"
+      ]
+    },
+    {
+      "id": "whole-page-review",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/whole-page-review.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/whole-page-review.md"
+        }
+      ],
+      "producers": [
+        "qa.whole-page-review"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-whole-page-review.mjs"
+      ],
+      "notOwner": [
+        "multi-route Site Review"
+      ]
+    },
+    {
+      "id": "design-coverage",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "surface requirements",
+          "path": "registries/package-integrity.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/design-coverage.md"
+        },
+        {
+          "role": "record shape",
+          "path": "schemas/coverage-record.schema.json"
+        }
+      ],
+      "producers": [
+        "qa.design-coverage"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "audit scope coverage"
+      ]
+    },
+    {
+      "id": "audit-coverage",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/audit-coverage.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/audit-coverage.md"
+        }
+      ],
+      "producers": [
+        "core.operation-routing"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-audit-coverage.mjs"
+      ],
+      "notOwner": [
+        "normal CREATE design coverage"
+      ]
+    },
+    {
+      "id": "claim-integrity",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/claim.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/claim-integrity.md"
+        }
+      ],
+      "producers": [
+        "qa.claim-integrity"
+      ],
+      "consumers": [
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "asset license lifecycle"
+      ]
+    },
+    {
+      "id": "package-integrity",
+      "area": "package",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/package-integrity.schema.json"
+        },
+        {
+          "role": "policy",
+          "path": "registries/package-integrity.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/final-design-package.md"
+        }
+      ],
+      "producers": [
+        "qa.final-design-package"
+      ],
+      "consumers": [
+        "handoff.design-package",
+        "qa.approval"
+      ],
+      "validators": [
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "provider render claim fabrication"
+      ]
+    },
+    {
+      "id": "design-package",
+      "area": "package",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/design-package.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "handoff/design-package.md"
+        }
+      ],
+      "producers": [
+        "handoff.design-package"
+      ],
+      "consumers": [
+        "handoff.implementation",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-package.mjs",
+        "scripts/validate-cp19-package-integrity.mjs"
+      ],
+      "notOwner": [
+        "downstream implementation"
+      ]
+    },
+    {
+      "id": "implementation-handoff",
+      "area": "handoff",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/handoff-record.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "handoff/implementation.md"
+        }
+      ],
+      "producers": [
+        "handoff.implementation"
+      ],
+      "consumers": [
+        "downstream_implementation_agent",
+        "qa.handoff-fidelity"
+      ],
+      "validators": [
+        "scripts/validate-cp9-handoff-qa.mjs"
+      ],
+      "notOwner": [
+        "frontend implementation"
+      ]
+    },
+    {
+      "id": "handoff-fidelity",
+      "area": "handoff",
+      "authority": [
+        {
+          "role": "guidance",
+          "path": "qa/handoff-fidelity.md"
+        }
+      ],
+      "producers": [
+        "qa.handoff-fidelity"
+      ],
+      "consumers": [
+        "design_director_on_drift"
+      ],
+      "validators": [],
+      "notOwner": [
+        "Design Package approval"
+      ]
+    },
+    {
+      "id": "design-state",
+      "area": "state",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/design-state.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "core/state.md"
+        }
+      ],
+      "producers": [
+        "core.state"
+      ],
+      "consumers": [
+        "core.director",
+        "core.context-packets",
+        "capabilities.recovery"
+      ],
+      "validators": [
+        "scripts/validate-runtime-transition.mjs",
+        "scripts/validate-reconciliation.mjs"
+      ],
+      "notOwner": [
+        "canonical artifact payload duplication"
+      ]
+    },
+    {
+      "id": "context-packet",
+      "area": "state",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/context-packet.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "core/context-packets.md"
+        }
+      ],
+      "producers": [
+        "core.context-packets"
+      ],
+      "consumers": [
+        "receiving_phase_module"
+      ],
+      "validators": [
+        "scripts/validate-reconciliation.mjs"
+      ],
+      "notOwner": [
+        "full conversation transcript"
+      ]
+    },
+    {
+      "id": "recovery-record",
+      "area": "recovery",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/recovery-record.schema.json"
+        },
+        {
+          "role": "recovery policy",
+          "path": "capabilities/recovery.md"
+        },
+        {
+          "role": "recovery matrix",
+          "path": "capabilities/recovery-matrix.json"
+        }
+      ],
+      "producers": [
+        "capabilities.recovery"
+      ],
+      "consumers": [
+        "capabilities.broker",
+        "core.state",
+        "core.model-handoff"
+      ],
+      "validators": [
+        "scripts/validate-cp7-recovery.mjs"
+      ],
+      "notOwner": [
+        "provider capability selection"
+      ]
+    },
+    {
+      "id": "model-handoff",
+      "area": "state",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/model-handoff.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "core/model-handoff.md"
+        }
+      ],
+      "producers": [
+        "core.model-handoff"
+      ],
+      "consumers": [
+        "host_runtime",
+        "core.state"
+      ],
+      "validators": [
+        "scripts/validate-model-handoff.mjs"
+      ],
+      "notOwner": [
+        "independent reviewer identity"
+      ]
+    },
+    {
+      "id": "human-gate",
+      "area": "governance",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/gate.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "core/gates.md"
+        }
+      ],
+      "producers": [
+        "core.gates"
+      ],
+      "consumers": [
+        "qa.approval",
+        "core.state",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-runtime-transition.mjs"
+      ],
+      "notOwner": [
+        "recommendation as approval"
+      ]
+    },
+    {
+      "id": "site-review",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/site-review.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "research/site-review.md"
+        }
+      ],
+      "producers": [
+        "research.site-review"
+      ],
+      "consumers": [
+        "qa.ux-judge",
+        "qa.final-design-package"
+      ],
+      "validators": [
+        "scripts/validate-cp20-site-review.mjs"
+      ],
+      "notOwner": [
+        "single-page Whole-Page Review"
+      ]
+    },
+    {
+      "id": "visual-metrics",
+      "area": "qa",
+      "authority": [
+        {
+          "role": "record shape",
+          "path": "schemas/visual-metrics.schema.json"
+        },
+        {
+          "role": "guidance",
+          "path": "qa/visual-metrics.md"
+        }
+      ],
+      "producers": [
+        "qa.visual-metrics"
+      ],
+      "consumers": [
+        "qa.audit-coverage",
+        "qa.critique"
+      ],
+      "validators": [
+        "scripts/validate-visual-metrics.mjs"
+      ],
+      "notOwner": [
+        "universal aesthetic score"
+      ]
+    }
+  ],
+  "validation": {
+    "allAuthorityPathsResolved": true,
+    "allValidatorPathsResolved": true,
+    "duplicateContractIds": false,
+    "validatorPolicy": "Validator references are execution tools, not prompt modules. Execute and return compact findings; read source only for tool maintenance/debugging.",
+    "unresolvedOwnership": "No unresolved path in this initial mapped set. New concepts must be added only after owner, producer, consumer and evidence are verified."
+  }
+}

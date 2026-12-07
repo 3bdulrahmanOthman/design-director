@@ -19,16 +19,11 @@ for (const phrase of forbidden) {
     process.exit(2);
   }
 }
-// Body-line ceiling. Re-baselined 450 -> 455 by PHASE-01 (upgrade-foundation,
-// 2026-10-06, ledger-recorded): the previous 450 was exactly saturated and the
-// phase must add the Visual World routing line. Re-baselined 455 -> 460 by
-// PHASE-06 (upgrade-foundation, 2026-10-06, ledger-recorded): the 455 ceiling
-// was nearly saturated (454) and the phase must add the Craft Floor routing
-// paragraph and its progressive-disclosure map entry. The ceiling stays enforced.
-// Re-baselined 460 -> 480 by CP20 (2026-11-29, ledger-recorded): reference-intake
-// and Site Review routing plus their four disclosure-map entries require the extra
-// lines. validate-skill.mjs enforces the same 480 ceiling.
-if (lines > 480) {
+// AM-03 replaces the saturated 480-line legacy entrypoint with a 150–200 body-line
+// router. Specialist contracts stay in their canonical owner modules and are
+// checked there by the test suite; the Entry Skill only routes to those owners.
+// Keep both boundaries enforced in this context audit and validate-skill.mjs.
+if (lines < 150 || lines > 200) {
   console.error(`SKILL_TOO_LONG:${lines}`);
   process.exit(2);
 }

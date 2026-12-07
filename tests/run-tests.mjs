@@ -146,7 +146,7 @@ for (const [file, terms] of ownerInvariants) {
 const moduleIndexPath = '.github/proposals/adaptive-module-architecture/MODULE-INDEX.json';
 const moduleIndex = JSON.parse(fs.readFileSync(path.join(root,moduleIndexPath),'utf8'));
 const moduleById = new Map(moduleIndex.modules.map((module) => [module.id,module]));
-const referencedModuleIds = [...new Set([...skill.matchAll(/\\b(?:core|capabilities|research|creative|qa|policies)\\.[a-z0-9-]+\\b/g)].map((match) => match[0]))];
+const referencedModuleIds = [...new Set([...skill.matchAll(/\b(?:core|capabilities|research|creative|qa|policies)\.[a-z0-9-]+\b/g)].map((match) => match[0]))];
 for (const id of referencedModuleIds) {
   const module = moduleById.get(id);
   if (!module) { console.error(`FAIL entry-module-id-unknown:${id}`); process.exit(1); }

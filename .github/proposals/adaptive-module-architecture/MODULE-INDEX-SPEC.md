@@ -1,145 +1,140 @@
 # Module Index Specification
 
-**Status:** Proposed contract; not yet a runtime schema.
+**Status:** Initial inventory created at `MODULE-INDEX.json`; resolver contract and activation behavior remain subject to AM-02/AM-04 evaluation.  
+**Source baseline:** `caf37bdad41124b2f39a873e49bb859c0dc25436`.
 
 ## 1. Purpose
 
-The Module Index describes how existing canonical resources are discovered, selected, loaded, executed or referenced. It is not a replacement for domain registries, capability registries, provider registries, JSON Schemas or contract documents.
+The Module Index describes how existing canonical resources are discovered, selected, loaded, executed or referenced. It does not replace the domain registry, capability registry, provider cards, schemas, templates, or canonical contract owners.
 
-## 2. Proposed module record
+The initial index contains:
+
+- 131 actual Markdown paths from the existing Progressive Disclosure Map;
+- 1 dynamic provider-card path pattern;
+- 10 compositional Domain Packs using existing modules;
+- 16 Capability Bindings;
+- 13 provider cards referenced by the current capability registry;
+- 2 additional provider cards present in the repository but not referenced by the active capability registry (not auto-routed);
+- resource references for 78 schemas, 66 templates, 11 registries and 63 scripts.
+
+The index is proposal metadata, not runtime wiring. It must be queried by deterministic tooling; it must not be dumped wholesale into the model context.
+
+## 2. Module record in the initial inventory
+
+A current entry resembles:
 
 ```json
 {
-  "id": "visual-expression",
-  "kind": "creative",
-  "path": "creative/visual-expression.md",
-  "purpose": "Translate an approved creative direction into material page and section expressions.",
+  "id": "creative.visual-world",
+  "kind": "CREATIVE",
+  "path": "creative/visual-world.md",
   "loadPolicy": "CONDITIONAL",
-  "activation": [
-    {
-      "signal": "material-section-uncertainty",
-      "when": "A material section choice could change the visual outcome."
-    }
-  ],
-  "requires": [
-    "visual-world",
-    "creative-brief"
-  ],
-  "optional": [
-    "visual-concepts",
-    "creative-search",
-    "illustration",
-    "effects"
-  ],
-  "contracts": [
-    "visual-expression-plan"
-  ],
-  "schemas": [
-    "schemas/visual-expression-plan.schema.json"
-  ],
-  "templates": [
-    "templates/visual-expression-plan.json"
-  ],
-  "validators": [
-    "scripts/validate-visual-expression.mjs"
-  ],
-  "produces": [
-    "visual-expression-plan"
-  ],
-  "consumes": [
-    "design-program",
-    "visual-world",
-    "creative-brief",
-    "visual-concept"
-  ],
-  "owns": [
-    "section-level-visual-expression"
-  ],
-  "notResponsibleFor": [
-    "asset-provenance",
-    "interaction-state-machine",
-    "motion-parameters",
-    "provider-execution"
-  ],
-  "estimatedTokens": null,
-  "measurementKind": "UNMEASURED"
+  "activationTrigger": "NON_TRIVIAL_VISUAL_WORK_AFTER_EVIDENCE",
+  "requiresModules": [],
+  "conditionalModules": [],
+  "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+  "measurement": {
+    "tokenCount": null,
+    "measurementKind": "UNMEASURED"
+  },
+  "purpose": "creative guidance for Visual World; see canonical source for authoritative details.",
+  "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+  "contractRefs": ["visual-world"]
 }
 ```
 
-This is an explanatory example only. IDs, paths, dependency semantics and allowed fields must be validated against the actual repository before adopting a schema.
+This reflects the current `MODULE-INDEX.json`. Purpose labels are discovery text derived from paths; the referenced file remains authoritative. `contractRefs` point into the separate ownership index and do not make the module the contract owner.
 
-## 3. Required fields and semantics
+## 3. Resource records are not prompt modules
 
-| Field | Required meaning |
-|---|---|
-| `id` | Stable unique module ID |
-| `kind` | `core`, `domain`, `capability`, `policy`, `creative`, `qa`, `handoff`, `tool-reference` or another reviewed kind |
-| `path` | Existing canonical path; no duplicate file copy |
-| `purpose` | Short explanation of the knowledge or action |
-| `loadPolicy` | Eager entry, required, conditional, explicit-only, execute-only or reference-only semantics |
-| `activation` | Machine-checkable/inspectable trigger and human-readable reason |
-| `requires` | Dependencies that must load before this module when the module is selected |
-| `optional` | Dependencies that are evaluated but not loaded without an independent trigger |
-| `contracts` | Canonical contracts consumed or produced |
-| `schemas/templates/validators` | Exact related resources; these are not auto-read merely because referenced |
-| `produces/consumes` | Artifact/data flow |
-| `owns` | Responsibilities this module is authoritative for, if any |
-| `notResponsibleFor` | Explicit boundaries against duplication |
-| `estimatedTokens` | Optional estimate with measurement quality clearly identified |
+The index has separate resource catalogues:
 
-## 4. Dependency rules
+| Resource | Initial count | Default handling |
+|---|---:|---|
+| Markdown guidance modules | 131 | Read only after trigger |
+| Provider-card pattern | 1 | Resolve one exact path after broker selection |
+| Schemas | 78 | Load when authoring/changing a contract; execute validators for validation where available |
+| Templates | 66 | Load when creating or explicitly editing that record |
+| Registries | 11 | Router query or targeted lookup, not full prompt loading |
+| Scripts | 63 | Execute only; read source only for tool maintenance/debugging |
 
-1. A required dependency is resolved only after its owning module is selected.
-2. An optional dependency does not load because another module references it; its own activation trigger must match.
-3. Schema, template and validator paths are execution references, not automatic content reads.
-4. A tool marked execute-only is invoked through the host/runtime. Its source is not loaded into the model context unless the task is to inspect or modify the tool.
-5. A module may not require itself, and cycles are rejected.
-6. Unknown IDs, missing paths and duplicate IDs are hard validation failures.
-7. Cross-domain references do not activate the referenced domain automatically; the domain router remains authoritative and enforces the maximum-three-domain rule.
-8. No module may claim ownership of a contract already owned elsewhere.
-9. Markdown hyperlinks do not create dependencies.
-10. Dependencies are shallow and bounded; no unbounded recursive expansion.
+A Schema reference does not cause its contents to enter context. A validator reference does not imply source-code loading. A module/registry being discovered or planned does not prove it was read.
 
-## 5. Resolution algorithm
+## 4. Domain Packs
 
-```text
-ExecutionPlan
-  → match direct activation triggers
-  → select required modules
-  → resolve required dependency closure
-  → evaluate optional dependencies independently
-  → verify graph is acyclic and bounded
-  → compute ordered module list
-  → emit load reasons and token estimates
-  → host loads selected content / executes selected tools
-  → trace actual operations
-```
+A Domain Pack is a reference composition over existing canonical modules. There are ten current domain IDs in `registries/domains.json`; no physical `domains/` directory or separate Skill per domain is created.
 
-The Resolver must not claim that a planned file was read. Planned loading and actual host reads are separate events.
+Domain selection remains owned by:
+- `registries/domains.json` for domain IDs;
+- `registries/domain-routing.json` for output-class/signal routes and the maximum of three;
+- `schemas/domain-selection.schema.json` for the durable selection record;
+- `core/domain-routing.md` and `scripts/validate-cp17-domain-research-routing.mjs` for policy/enforcement.
 
-## 6. Composition rules
+The `domainPacks` section lists candidate `compose` and `conditional` module IDs. It does not mean every listed module is loaded whenever the domain is active. Every member still requires its phase trigger.
 
-- A Domain Pack is a set of references to existing modules, not a copied domain folder.
-- A Capability Pack is independent of Domain selection.
-- Provider instructions are selected after exact capability/operation and medium/fidelity are known.
-- Policies remain authoritative and are loaded according to their trigger and criticality.
-- QA modules are selected by output class, risk and required evidence.
-- Handoff modules are loaded when the task reaches a handoff deliverable or an explicit handoff request.
+## 5. Capability Bindings
 
-## 7. Validation
+A Capability Binding maps an existing semantic capability ID to relevant guidance and port modules.
+
+The capability registry remains the owner of:
+- capability IDs and categories;
+- triggers and required/optional operations;
+- provider membership;
+- permissions, auth, cost and fallback/recovery semantics.
+
+The Module Index only identifies guidance/port modules. It does not create a second capability schema or a new provider list. Four current capabilities have no enabled provider and must retain their existing specification-only/degradation behavior.
+
+## 6. Provider card loading
+
+Provider cards remain in `providers/*.md`; provider membership remains in `registries/capabilities.json`. There is no new `providers.json`.
+
+Load one provider card only after:
+1. a semantic capability is selected;
+2. the exact operation is known;
+3. medium/fidelity are known where relevant;
+4. the Capability Broker selects a provider candidate;
+5. the exact operation/permission/auth/quota probe requires the provider card.
+
+`providers/<resolved-provider>.md` is a dynamic path pattern, not a literal file. Cards present but absent from current capability membership remain non-routed references.
+
+## 7. Dependencies
+
+The initial inventory deliberately does not infer module-to-module hard dependencies from Markdown links. It distinguishes:
+
+- `requiresModules`: explicit hard module prerequisites, recursively resolvable after selection;
+- `conditionalModules`: optional references whose own trigger must independently match;
+- phase prerequisites: prior durable artifact/state references, governed by `core/director.md`, not a reason to reload every upstream module.
+
+The current initial module entries have no inferred hard module edges. AM-02 must add an edge only when the exact file dependency is justified, then validate the graph is acyclic and bounded.
+
+## 8. Activation triggers
+
+The initial index includes explicit trigger labels for the principal workflow paths and trigger profiles for each module family. These labels are **provisional selectors**, not yet validated against host behavior.
+
+AM-02/AM-04 must:
+- test triggers against task scenarios;
+- distinguish modules selected vs actually read;
+- ensure optional modules are not transitively loaded;
+- preserve the direct/TRIVIAL path;
+- verify the existing max-three-domain rule remains unchanged.
+
+## 9. Measurement fields
+
+Token count defaults to null and `UNMEASURED`. Later traces must distinguish actual host/model token telemetry, tokenizer estimates, character estimates and unavailable measurement. Never label estimates as actual tokens.
+
+## 10. Validation rules
 
 The future validator should check:
-- JSON/schema validity;
-- unique IDs and resolvable paths;
-- dependency DAG and bounded depth;
-- required vs optional dependency semantics;
-- domain and capability IDs resolve to existing registries;
-- contract owner uniqueness;
-- schema/template/validator references resolve;
-- no private or experimental module is selected into a release-bound map;
-- entrypoint dependencies are bounded;
-- estimated token fields carry measurement metadata.
+- unique module IDs and paths;
+- every path/provider pattern/resource reference resolves;
+- every capability/domain ID exists in its canonical registry;
+- every `contractRef` resolves in `CONTRACT-OWNERSHIP.json`;
+- hard dependency graph has no cycles and respects an explicit bound;
+- optional dependencies are not auto-expanded;
+- provider cards are only selected via the broker;
+- no private/experimental-only module appears in release-bound maps;
+- measurement metadata labels actual vs estimated vs unmeasured values.
 
-## 8. Migration compatibility
+## 11. Migration compatibility
 
-Do not rename existing canonical files in the first migration. The Module Index points to current paths. File moves, if ever necessary, require an explicit alias/migration map and full reference/validator reconciliation.
+Do not rename canonical files during AM-01. The Module Index points to current paths. File moves require an explicit alias/migration map and full reference/validator reconciliation.

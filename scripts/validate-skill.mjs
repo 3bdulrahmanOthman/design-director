@@ -50,6 +50,13 @@ for (const module of index.modules) {
   }
 }
 
+const referencedModuleIds = [...new Set([...body.matchAll(/\b(?:core|capabilities|research|creative|qa|policies)\.[a-z0-9-]+\b/g)].map((match) => match[0]))];
+const moduleById = new Map(index.modules.map((module) => [module.id,module]));
+for (const id of referencedModuleIds) {
+  const module = moduleById.get(id);
+  if (!module) fail('ENTRY_MODULE_ID_UNKNOWN:' + id);
+  if (!module.activationTrigger || !body.includes(module.activationTrigger)) fail('ENTRY_MODULE_TRIGGER_MISSING:' + id + ':' + module.activationTrigger);
+}
 const moduleLookup = new Set(index.modules.map((module) => module.path.replaceAll('\\', '/')));
 const guidanceRoots = ['core', 'capabilities', 'policies', 'research', 'creative', 'qa', 'handoff', 'ports', 'adapters'];
 for (const directory of guidanceRoots) {

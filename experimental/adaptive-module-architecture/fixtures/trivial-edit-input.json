@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "requestId": "TRIVIAL-UI-EDIT-001",
+  "operationIntent": {
+    "schemaVersion": 1,
+    "id": "intent-polish",
+    "operation": "POLISH",
+    "source": "USER_EXPLICIT",
+    "confidence": 1,
+    "status": "RESOLVED",
+    "scope": "One button label",
+    "requestedOutcome": "Update the button label",
+    "rationale": "The user explicitly requested a narrow copy adjustment.",
+    "constraints": [],
+    "alternatives": []
+  },
+  "taskClass": "TRIVIAL",
+  "outputClass": "PRODUCT_UI",
+  "domainSelection": {
+    "schemaVersion": 1,
+    "id": "domain-trivial",
+    "designProgramId": "program-current",
+    "outputClass": "PRODUCT_UI",
+    "status": "READY",
+    "maxActiveDomains": 3,
+    "taskSignals": [],
+    "activeDomains": [
+      "product-ui"
+    ],
+    "activationEvidence": [
+      {
+        "domainId": "product-ui",
+        "reasonCodes": [
+          "OUTPUT_CLASS"
+        ]
+      }
+    ],
+    "omittedDomains": [
+      "web-marketing",
+      "brand-identity",
+      "editorial-content"
+    ]
+  },
+  "workflowSteps": [
+    {
+      "id": "intent",
+      "rationale": "Resolve the explicit polish operation.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "targeted-edit",
+      "rationale": "Change only the specified button label.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "targeted-check",
+      "rationale": "Verify the changed control and its immediate context.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    }
+  ],
+  "omittedOperationSteps": [
+    {
+      "id": "inspect-targeted-details",
+      "reasonCode": "TASK_CLASS_SCOPE",
+      "rationale": "The requested edit is already localized; a broad detail-inspection phase is unnecessary.",
+      "evidenceRefs": []
+    },
+    {
+      "id": "craft-floor",
+      "reasonCode": "TASK_CLASS_SCOPE",
+      "rationale": "A targeted verification is sufficient for this trivial copy edit.",
+      "evidenceRefs": []
+    }
+  ],
+  "materialUnknowns": [],
+  "requiredCapabilities": [],
+  "optionalCapabilities": [],
+  "activatedOptionalCapabilities": [],
+  "moduleSignals": [],
+  "explicitModules": [],
+  "alreadyLoadedModuleIds": [
+    "core.operation-routing",
+    "core.task-classification"
+  ],
+  "alreadyLoadedProviderIds": [],
+  "providerSelections": []
+}

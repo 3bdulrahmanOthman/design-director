@@ -556,15 +556,15 @@
       "purpose": "core guidance for Director; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "entrypoint",
         "workflow-sequence",
+        "output-class",
+        "design-program",
+        "entrypoint",
         "operation-intent",
         "task-classification",
         "task-mode",
         "preflight",
-        "output-class",
         "domain-routing",
-        "design-program",
         "design-state"
       ],
       "producesContracts": [
@@ -602,10 +602,10 @@
       "purpose": "core guidance for Domain Routing; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "output-class",
         "domain-catalog",
         "domain-routing",
-        "domain-selection"
+        "domain-selection",
+        "output-class"
       ],
       "producesContracts": [
         "domain-catalog",
@@ -637,8 +637,8 @@
       "purpose": "core guidance for Preflight; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "operation-intent",
         "preflight",
+        "operation-intent",
         "design-program"
       ],
       "producesContracts": [
@@ -723,8 +723,8 @@
       "purpose": "core guidance for Capability Escalation; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "capability-catalog",
-        "capability-requirement"
+        "capability-requirement",
+        "capability-catalog"
       ],
       "producesContracts": [
         "capability-requirement"
@@ -753,8 +753,8 @@
       "purpose": "core guidance for Model Handoff; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "recovery-record",
-        "model-handoff"
+        "model-handoff",
+        "recovery-record"
       ],
       "producesContracts": [
         "model-handoff"
@@ -810,6 +810,7 @@
       "purpose": "core guidance for State; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "design-state",
         "operation-intent",
         "preflight",
         "domain-selection",
@@ -817,7 +818,6 @@
         "research-plan",
         "design-program",
         "medium-strategy",
-        "design-state",
         "recovery-record",
         "model-handoff",
         "human-gate"
@@ -881,8 +881,8 @@
       "purpose": "core guidance for Context Packets; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "design-state",
-        "context-packet"
+        "context-packet",
+        "design-state"
       ],
       "producesContracts": [
         "context-packet"
@@ -961,10 +961,10 @@
       "purpose": "research guidance for Question Planning; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "research-plan",
         "domain-catalog",
         "domain-routing",
         "domain-selection",
-        "research-plan",
         "research-source-registry",
         "design-program"
       ],
@@ -1022,9 +1022,9 @@
       "purpose": "research guidance for Visual Knowledge; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "research-plan",
         "evidence-record",
-        "visual-evidence"
+        "visual-evidence",
+        "research-plan"
       ],
       "producesContracts": [
         "evidence-record",
@@ -1054,12 +1054,14 @@
       "purpose": "research guidance for Reference Intelligence; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "research-source-registry",
         "reference-analysis",
-        "reference-board"
+        "reference-fidelity",
+        "reference-board",
+        "research-source-registry"
       ],
       "producesContracts": [
         "reference-analysis",
+        "reference-fidelity",
         "reference-board"
       ],
       "consumesContracts": [
@@ -1313,10 +1315,10 @@
       "purpose": "creative guidance for Synthesis; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "evidence-record",
         "visual-world",
         "creative-synthesis",
         "creative-brief",
+        "evidence-record",
         "design-dials"
       ],
       "producesContracts": [
@@ -1402,9 +1404,9 @@
       "purpose": "creative guidance for Creative Search; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "creative-search",
         "creative-brief",
-        "visual-concept",
-        "creative-search"
+        "visual-concept"
       ],
       "producesContracts": [
         "creative-search"
@@ -1461,10 +1463,10 @@
       "purpose": "creative guidance for Visual Concepts; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "visual-world",
-        "creative-brief",
         "visual-concept",
-        "design-dials"
+        "design-dials",
+        "visual-world",
+        "creative-brief"
       ],
       "producesContracts": [
         "visual-concept",
@@ -1496,13 +1498,13 @@
       "purpose": "creative guidance for Visual World; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "effects-direction",
+        "illustration-direction",
+        "image-direction",
         "visual-evidence",
         "visual-genome",
         "reference-analysis",
         "design-program",
-        "effects-direction",
-        "illustration-direction",
-        "image-direction",
         "typography-direction"
       ],
       "producesContracts": [
@@ -1565,11 +1567,11 @@
       "purpose": "creative guidance for Medium Strategy; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "medium-strategy",
         "output-class",
         "creative-brief",
         "visual-concept",
-        "creative-search",
-        "medium-strategy"
+        "creative-search"
       ],
       "producesContracts": [
         "medium-strategy"
@@ -1601,6 +1603,7 @@
       "purpose": "creative guidance for Cdir; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "cdir",
         "visual-concept",
         "creative-search",
         "section-contract",
@@ -1611,8 +1614,7 @@
         "data-visualization",
         "interaction-contract",
         "motion-contract",
-        "medium-strategy",
-        "cdir"
+        "medium-strategy"
       ],
       "producesContracts": [
         "cdir"
@@ -1651,9 +1653,9 @@
       "purpose": "creative guidance for Generation Brief; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "generation-brief",
         "section-contract",
-        "cdir",
-        "generation-brief"
+        "cdir"
       ],
       "producesContracts": [
         "generation-brief"
@@ -1760,9 +1762,9 @@
       "purpose": "creative guidance for Assets; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "asset-plan",
         "illustration-direction",
-        "image-direction",
-        "asset-plan"
+        "image-direction"
       ],
       "producesContracts": [
         "asset-plan"
@@ -1938,8 +1940,8 @@
       "purpose": "creative guidance for Data Visualization; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "illustration-direction",
-        "data-visualization"
+        "data-visualization",
+        "illustration-direction"
       ],
       "producesContracts": [
         "data-visualization"
@@ -2064,8 +2066,8 @@
       "purpose": "creative guidance for Design System; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "system-source-intake",
-        "system-relationship"
+        "system-relationship",
+        "system-source-intake"
       ],
       "producesContracts": [
         "system-relationship"
@@ -2241,8 +2243,8 @@
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
         "capability-catalog",
-        "capability-requirement",
         "provider-card",
+        "capability-requirement",
         "medium-strategy",
         "generation-request",
         "recovery-record"
@@ -2301,10 +2303,10 @@
       "purpose": "capability guidance guidance for Recovery; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "recovery-record",
         "capability-requirement",
         "interaction-resilience",
-        "design-state",
-        "recovery-record"
+        "design-state"
       ],
       "producesContracts": [
         "recovery-record"
@@ -2358,8 +2360,8 @@
       "purpose": "capability guidance guidance for Visual Workbench; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "capability-catalog",
-        "visual-workbench"
+        "visual-workbench",
+        "capability-catalog"
       ],
       "producesContracts": [
         "visual-workbench"
@@ -2388,12 +2390,12 @@
       "purpose": "capability guidance guidance for Visual Artifact Generation; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "generation-request",
+        "generation-result",
         "capability-catalog",
         "asset-plan",
         "cdir",
-        "generation-brief",
-        "generation-request",
-        "generation-result"
+        "generation-brief"
       ],
       "producesContracts": [
         "generation-request",
@@ -2449,10 +2451,10 @@
       "purpose": "capability guidance guidance for Visual Inspection; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "generation-result",
-        "visual-workbench",
         "visual-inspection",
         "render-attestation",
+        "generation-result",
+        "visual-workbench",
         "north-star-composition"
       ],
       "producesContracts": [
@@ -2726,11 +2728,11 @@
       "purpose": "qa guidance for Craft Floor; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "craft-review",
         "typography-direction",
         "generation-result",
         "render-attestation",
         "north-star-composition",
-        "craft-review",
         "bolder-pass"
       ],
       "producesContracts": [
@@ -2764,8 +2766,8 @@
       "purpose": "qa guidance for Bolder Pass; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "visual-world",
-        "bolder-pass"
+        "bolder-pass",
+        "visual-world"
       ],
       "producesContracts": [
         "bolder-pass"
@@ -2794,9 +2796,9 @@
       "purpose": "qa guidance for Whole Page Review; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "whole-page-review",
         "section-contract",
-        "render-attestation",
-        "whole-page-review"
+        "render-attestation"
       ],
       "producesContracts": [
         "whole-page-review"
@@ -2876,6 +2878,7 @@
       "purpose": "qa guidance for Design Judge; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "judge-result",
         "evidence-record",
         "reference-fidelity",
         "creative-search",
@@ -2884,7 +2887,6 @@
         "visual-inspection",
         "north-star-composition",
         "review-record",
-        "judge-result",
         "bolder-pass"
       ],
       "producesContracts": [
@@ -2922,6 +2924,7 @@
       "purpose": "qa guidance for Ux Judge; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "judge-result",
         "data-visualization",
         "interaction-contract",
         "interaction-resilience",
@@ -2930,7 +2933,6 @@
         "system-source-intake",
         "system-relationship",
         "review-record",
-        "judge-result",
         "site-review"
       ],
       "producesContracts": [
@@ -2968,10 +2970,10 @@
       "purpose": "qa guidance for Production Judge; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "judge-result",
         "effects-direction",
         "visual-inspection",
-        "review-record",
-        "judge-result"
+        "review-record"
       ],
       "producesContracts": [
         "judge-result"
@@ -3416,8 +3418,8 @@
       "purpose": "research guidance for Visual Genome; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "visual-evidence",
-        "visual-genome"
+        "visual-genome",
+        "visual-evidence"
       ],
       "producesContracts": [
         "visual-genome"
@@ -3573,10 +3575,10 @@
       "purpose": "qa guidance for Design System; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "system-relationship",
-        "design-system",
         "system-proof",
-        "system-governance"
+        "system-governance",
+        "system-relationship",
+        "design-system"
       ],
       "producesContracts": [
         "system-proof",
@@ -3761,8 +3763,8 @@
       "purpose": "qa guidance for Claim Integrity; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "asset-plan",
-        "claim-integrity"
+        "claim-integrity",
+        "asset-plan"
       ],
       "producesContracts": [
         "claim-integrity"
@@ -3791,6 +3793,7 @@
       "purpose": "qa guidance for Final Design Package; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "package-integrity",
         "output-class",
         "reference-fidelity",
         "asset-manifest",
@@ -3805,7 +3808,6 @@
         "design-coverage",
         "audit-coverage",
         "claim-integrity",
-        "package-integrity",
         "design-package",
         "human-gate",
         "site-review"
@@ -3853,8 +3855,8 @@
       "purpose": "qa guidance for Handoff Fidelity; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "implementation-handoff",
-        "handoff-fidelity"
+        "handoff-fidelity",
+        "implementation-handoff"
       ],
       "producesContracts": [
         "handoff-fidelity"
@@ -3883,12 +3885,12 @@
       "purpose": "handoff guidance for Implementation; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "implementation-handoff",
         "motion-contract",
         "design-system",
         "system-proof",
         "system-governance",
-        "design-package",
-        "implementation-handoff"
+        "design-package"
       ],
       "producesContracts": [
         "implementation-handoff"
@@ -3921,8 +3923,8 @@
       "purpose": "handoff guidance for Assets; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "asset-plan",
-        "asset-manifest"
+        "asset-manifest",
+        "asset-plan"
       ],
       "producesContracts": [
         "asset-manifest"
@@ -3974,10 +3976,10 @@
       "purpose": "handoff guidance for Design Package; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
+        "design-package",
         "asset-manifest",
         "generation-result",
-        "package-integrity",
-        "design-package"
+        "package-integrity"
       ],
       "producesContracts": [
         "design-package"
@@ -4169,9 +4171,9 @@
       "purpose": "core guidance for Operation Routing; see canonical source for authoritative details.",
       "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
       "contractRefs": [
-        "entrypoint",
         "operation-intent",
-        "audit-coverage"
+        "audit-coverage",
+        "entrypoint"
       ],
       "producesContracts": [
         "operation-intent",

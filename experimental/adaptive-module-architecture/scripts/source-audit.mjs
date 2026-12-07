@@ -105,7 +105,7 @@ export function validateResolverSources({ root = DEFAULT_ROOT, paths = {} } = {}
   for (const list of Object.values(s.index.resources || {})) for (const item of list || []) if (!has(root, item.path)) errors.push('RESOURCE_MISSING:' + item.path);
   for (const p of Object.values(s.f)) if (!has(root, p)) errors.push('SOURCE_MISSING:' + p);
   const counts = { modules: modules.size, operations: Object.keys(s.operations.operations).length, operationSteps: canonical.size,
-    domains: Object.keys(s.index.domainPolicy.domains || {}).length, capabilities: (s.index.capabilityBindings || []).length, providers: cards.size };
+    domains: Object.keys(s.index.domainPolicy.domains).length, capabilities: (s.index.capabilityBindings || []).length, providers: cards.size };
   return { errors, ...counts, moduleCount: counts.modules, operationCount: counts.operations, operationStepCount: counts.operationSteps,
     domainCount: counts.domains, capabilityCount: counts.capabilities, providerCount: counts.providers, counts };
 }

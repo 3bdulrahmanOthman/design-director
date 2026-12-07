@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental Adaptive Module Load Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "planId",
+    "status",
+    "executionStatus",
+    "source",
+    "routing",
+    "selectedModules",
+    "skippedModules",
+    "plannedProviderCards",
+    "deferredProviders",
+    "warnings",
+    "summary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RESOLVED"
+      ]
+    },
+    "executionStatus": {
+      "type": "string",
+      "const": "PLAN_ONLY_NOT_EXECUTED"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moduleIndex",
+        "resolverPolicy",
+        "sourceStatus"
+      ],
+      "properties": {
+        "moduleIndex": {
+          "type": "string"
+        },
+        "resolverPolicy": {
+          "type": "string"
+        },
+        "sourceStatus": {
+          "type": "string",
+          "const": "EXPERIMENTAL_PROPOSAL"
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationIntentId",
+        "operation",
+        "taskClass",
+        "outputClass",
+        "activeDomains",
+        "selectedCapabilities",
+        "workflowSteps"
+      ],
+      "properties": {
+        "operationIntentId": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "taskClass": {
+          "type": "string"
+        },
+        "outputClass": {
+          "type": "string"
+        },
+        "activeDomains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selectedCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workflowSteps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "selectedModules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "moduleId",
+          "path",
+          "kind",
+          "plannedDisposition",
+          "dependencyDepth",
+          "reasons"
+        ],
+        "properties": {
+          "moduleId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "plannedDisposition": {
+            "type": "string",
+            "enum": [
+              "PLANNED_READ",
+              "REUSE_ALREADY_LOADED"
+            ]
+          },
+          "dependencyDepth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "reference",
+                "explanation"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "explanation": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skippedModules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "moduleId",
+          "path",
+          "reasonCode",
+          "detail"
+        ],
+        "properties": {
+          "moduleId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "plannedProviderCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capabilityId",
+          "providerId",
+          "operation",
+          "path",
+          "plannedDisposition",
+          "rationale"
+        ],
+        "properties": {
+          "capabilityId": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "plannedDisposition": {
+            "type": "string",
+            "enum": [
+              "PLANNED_READ",
+              "REUSE_ALREADY_LOADED"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deferredProviders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capabilityId",
+          "reasonCode",
+          "detail"
+        ],
+        "properties": {
+          "capabilityId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selectedModuleCount",
+        "plannedReadCount",
+        "reusedCount",
+        "skippedCount",
+        "plannedProviderCardCount",
+        "deferredProviderCount"
+      ],
+      "properties": {
+        "selectedModuleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "plannedReadCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reusedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "plannedProviderCardCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deferredProviderCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

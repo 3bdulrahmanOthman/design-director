@@ -72,7 +72,7 @@
         "core.director"
       ],
       "consumers": [
-        "SKILL.md",
+        "host-skill-loader",
         "core.lifecycle",
         "creative.art-direction"
       ],
@@ -2070,6 +2070,38 @@
       "id": "future_feature_module.issue29.visual_expression",
       "kind": "FUTURE_MODULE_NOT_IMPLEMENTED",
       "meaning": "Prospective VEP producer under Issue #29; not present in current main or current module inventory."
+    }
+  ],
+  "authorityRoleSemantics": {
+    "uniqueCanonicalShape": "A record-shape role must resolve to one canonical Schema per record ID.",
+    "uniqueRegistryPolicy": "A registry/catalog role must resolve to the canonical registry for that concern.",
+    "sharedGuidance": "A guidance file may intentionally explain several related contracts; repeated guidance references do not create duplicate record ownership.",
+    "validationTool": "A validator may validate several contracts/packages; it is an executable checker, not the record owner."
+  },
+  "sharedGuidancePaths": [
+    {
+      "path": "research/reference-intelligence.md",
+      "contracts": [
+        "reference-analysis",
+        "reference-fidelity"
+      ],
+      "reason": "Reference analysis and downstream fidelity assessment are one workflow but remain separate records."
+    },
+    {
+      "path": "creative/interaction-contracts.md",
+      "contracts": [
+        "interaction-contract",
+        "interaction-resilience"
+      ],
+      "reason": "The guidance explains behavior and resilience records while the schemas keep their data shapes separate."
+    },
+    {
+      "path": "qa/design-system.md",
+      "contracts": [
+        "system-proof",
+        "system-governance"
+      ],
+      "reason": "Proof and governance are separate records in one system-intelligence workflow."
     }
   ]
 }

@@ -204,11 +204,44 @@ function validateJsonSchema(value, schema, pathName = '$') {
   for(const s of sources){ if(!router.includes(s.name)) fail('R11',`router:missing-name:${s.name}`); if(!router.includes(s.name.split('.')[0])) fail('R11',`router:missing-id-family:${s.id}`); }
 }
 
-// ---------- R12: disclosure coverage + dead references ----------
+// ---------- R12: module-index coverage + progressive-loading integrity ----------
 {
-  const skill=read('SKILL.md'); const mapMatch=skill.match(/## \d+\. Progressive disclosure map[\s\S]*?```text\n([\s\S]*?)```/); if(!mapMatch)fail('R12','no-disclosure-map'); else{
-    const refs=mapMatch[1].split(/\r?\n/).map(x=>x.trim()).filter(Boolean); for(const ref of refs){if(ref.includes('<'))continue;if(!exists(ref))fail('R12',`dead-reference:${ref}`);}
-    for(const d of ['core','capabilities','policies','research','creative','qa','handoff'])for(const f of fs.readdirSync(path.join(root,d)))if(f.endsWith('.md')&&f!=='README.md'&&!refs.includes(`${d}/${f}`))fail('R12',`unindexed-module:${d}/${f}`);
+  const skill = read('SKILL.md');
+  const indexPath = '.github/proposals/adaptive-module-architecture/MODULE-INDEX.json';
+  if (!exists(indexPath)) fail('R12','module-index-missing');
+  else {
+    const index = JSON.parse(read(indexPath));
+    if (!Array.isArray(index.modules) || !index.modules.length) fail('R12','module-index-empty');
+    const ids = new Set();
+    const paths = new Set();
+    for (const module of index.modules || []) {
+      if (!module.id || ids.has(module.id)) fail('R12',`module-id-duplicate-or-empty:${module.id}`);
+      ids.add(module.id);
+      if (!module.path || paths.has(module.path)) fail('R12',`module-path-duplicate-or-empty:${module.path}`);
+      paths.add(module.path);
+      if (!module.kind || !module.loadPolicy || !module.activationTrigger) fail('R12',`module-trigger-or-policy-missing:${module.id}`);
+      if (!exists(module.path)) fail('R12',`module-path-missing:${module.id}:${module.path}`);
+      for (const dependency of [...(module.requiresModules || []), ...(module.conditionalModules || [])]) {
+        if (!(index.modules || []).some((candidate) => candidate.id === dependency)) fail('R12',`unknown-module-dependency:${module.id}:${dependency}`);
+      }
+    }
+    // The index is a repository-side discovery catalogue; it is not installed-host runtime proof.
+    for (const directory of ['core','capabilities','policies','research','creative','qa','handoff','ports','adapters']) {
+      const absolute = path.join(root,directory);
+      if (!fs.existsSync(absolute)) continue;
+      for (const entry of fs.readdirSync(absolute,{withFileTypes:true})) {
+        if (!entry.isFile() || !entry.name.endsWith('.md') || entry.name.toLowerCase() === 'readme.md') continue;
+        const relative = `${directory}/${entry.name}`;
+        if (!paths.has(relative)) fail('R12',`unindexed-guidance-module:${relative}`);
+      }
+    }
+    for (const id of ['core.lifecycle','core.operation-routing','core.task-classification','core.preflight','core.domain-routing','core.design-program','core.context-packets','core.state','capabilities.broker','capabilities.recovery']) {
+      if (!ids.has(id)) fail('R12',`core-route-module-missing:${id}`);
+    }
+    if (/^##\s+\d+\.\s+Progressive disclosure map/im.test(skill)) fail('R12','legacy-path-catalog-remains');
+    if (!skill.includes('MODULE-INDEX.json') || !skill.includes('core/lifecycle.md')) fail('R12','entry-router-owner-reference-missing');
+    if (!skill.includes('A Markdown link is a reference, never a load trigger')) fail('R12','implicit-link-loading-not-blocked');
+    if (!skill.includes('not installed-host runtime wiring')) fail('R12','experimental-index-boundary-not-stated');
   }
 }
 

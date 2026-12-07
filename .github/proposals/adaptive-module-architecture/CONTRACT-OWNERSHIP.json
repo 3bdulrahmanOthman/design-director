@@ -826,7 +826,7 @@
         }
       ],
       "producers": [
-        "creative.visual-expression (future #29)"
+        "future_feature_module.issue29.visual_expression"
       ],
       "consumers": [
         "creative.cdir",
@@ -849,7 +849,7 @@
       ],
       "producers": [
         "creative.visual-world",
-        "creative.visual-expression (future #29)"
+        "future_feature_module.issue29.visual_expression"
       ],
       "consumers": [
         "creative.cdir",
@@ -872,7 +872,7 @@
       ],
       "producers": [
         "creative.visual-world",
-        "creative.visual-expression (future #29)"
+        "future_feature_module.issue29.visual_expression"
       ],
       "consumers": [
         "creative.assets",
@@ -2033,6 +2033,43 @@
     "allValidatorPathsResolved": true,
     "duplicateContractIds": false,
     "validatorPolicy": "Validator references are execution tools, not prompt modules. Execute and return compact findings; read source only for tool maintenance/debugging.",
-    "unresolvedOwnership": "No unresolved path in this initial mapped set. New concepts must be added only after owner, producer, consumer and evidence are verified."
-  }
+    "unresolvedOwnership": "No unresolved canonical source paths in the initial mapped set. External/future actors are explicitly listed in actorCatalog; producer/consumer roles must be refined with runtime traces before resolver activation."
+  },
+  "actorCatalog": [
+    {
+      "id": "host-skill-loader",
+      "kind": "EXTERNAL_HOST",
+      "meaning": "Loads the single installed Skill entrypoint according to host-specific Skill semantics."
+    },
+    {
+      "id": "host_runtime",
+      "kind": "EXTERNAL_HOST",
+      "meaning": "Owns model/tool availability, host context telemetry and session orchestration."
+    },
+    {
+      "id": "capability-selected-operation",
+      "kind": "RUNTIME_EVENT",
+      "meaning": "The broker has selected a semantic capability and exact operation."
+    },
+    {
+      "id": "downstream_implementation_agent",
+      "kind": "DOWNSTREAM_ACTOR",
+      "meaning": "Implements approved design handoff; remains outside Design Director authority."
+    },
+    {
+      "id": "receiving_phase_module",
+      "kind": "DYNAMIC_MODULE_ACTOR",
+      "meaning": "The phase that receives a compact Context Packet."
+    },
+    {
+      "id": "design_director_on_drift",
+      "kind": "WORKFLOW_ACTOR",
+      "meaning": "Design Director reopens the affected decision when Handoff Fidelity finds design-level drift."
+    },
+    {
+      "id": "future_feature_module.issue29.visual_expression",
+      "kind": "FUTURE_MODULE_NOT_IMPLEMENTED",
+      "meaning": "Prospective VEP producer under Issue #29; not present in current main or current module inventory."
+    }
+  ]
 }

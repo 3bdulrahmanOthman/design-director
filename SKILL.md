@@ -39,7 +39,7 @@ Inspect accessible user-provided references, existing project files, and explici
 
 Resolve Operation Intent independently using `core/operation-routing.md`. Operation does not determine task complexity, task mode, output class, capability requirements, or approval authority. Classify independently as `TRIVIAL`, `SIMPLE`, `STANDARD`, `COMPLEX`, or `EXPLORATORY` using `core/task-classification.md`. Resolve `RECONSTRUCTION` versus `DESIGN_INFERENCE` only when relevant (`schemas/responsive-inference.schema.json`, `core/responsive-inference.md`).
 
-Resolve Output Class before Domain Selection. Use targeted lookups in `registries/output-classes.json`, `registries/domains.json`, and `registries/domain-routing.json`; keep no more than three active domains. Domain means specialization, Capability means operation, Provider means executor, and Module means task-relevant guidance. Domain activation never implies provider selection.
+Resolve Output Class before Domain Selection. Use targeted lookups in `registries/output-classes.json`, `registries/domains.json`, and `registries/domain-routing.json`; keep no more than three active domains. A domain pack adds specialization guidance, not a provider or an aesthetic. Domain means specialization, Capability means operation, Provider means executor, and Module means task-relevant guidance. Domain activation never implies provider selection.
 
 Respect operation-specific authority: POLISH/HARDEN stay within requested scope; OPTIMIZE needs a named objective and baseline or explicit no-baseline declaration; ADAPT needs target context and transformation rules; SPECIFY does not imply visual generation; CREATE/REDESIGN still obey lifecycle, evidence, gates, and package integrity.
 
@@ -84,7 +84,7 @@ Core routing IDs:
 
 Read a module only after its trigger is active and the current phase needs it. Resolve only explicit `requiresModules` prerequisites. Every `conditionalModules` item needs its own trigger. A Markdown link is a reference, never a load trigger. Do not recursively follow links or preload a folder.
 
-Keep states distinct: discovered, planned, read, executed, output returned, reused. A selected module is not proof it was read; a planned provider card is not proof an operation ran. Load one matching capability pack, then one exact provider card only after broker selection, then only the exact operation guidance. Load schemas when authoring/changing contracts; run validators for deterministic checks; read script source only for maintenance/debugging.
+Keep states distinct: discovered, planned, read, executed, output returned, reused. Record a rationale for each selected module and a reason for every intentionally skipped module. A selected module is not proof it was read; a planned provider card is not proof an operation ran. Load one matching capability pack, then one exact provider card only after broker selection, then only the exact operation guidance. Load schemas when authoring/changing contracts; run validators for deterministic checks; read script source only for maintenance/debugging.
 
 The Module Index is currently experimental proposal metadata, not installed-host runtime wiring. If absent in an installed host, do not scan directories, guess paths, or pretend the experimental resolver ran. Use the exact core routes above and supported host lookup. If a required specialist module cannot be resolved, state the blocker; do not proceed as though it was loaded.
 

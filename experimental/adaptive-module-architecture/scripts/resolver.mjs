@@ -52,7 +52,7 @@ export function resolveModulePlan(input, { root = DEFAULT_ROOT, paths = {} } = {
   }
   for (const signal of input.domainSelection.taskSignals) if (!Object.hasOwn(s.domainRoutes.activationSignals, signal)) error('UNKNOWN_DOMAIN_TASK_SIGNAL', signal);
   for (const e of input.domainSelection.activationEvidence) if (e.reasonCodes.includes('TASK_SIGNAL') && !input.domainSelection.taskSignals.some(signal => (s.domainRoutes.activationSignals[signal]?.domains || []).includes(e.domainId))) error('INVALID_TASK_SIGNAL_DOMAIN_EVIDENCE', e.domainId);
-  const unknowns = new Set(input.materialUnknowns.map(x => x.id)), selectedSteps = new Set(), omitted = new Map();
+  const unknowns = new Set(input.materialUnknowns.map(x => x.id)), selectedSteps = new Set(), omitted = new Map(), requiredStepModules = [];
   if (input.taskClass === 'TRIVIAL') for (const st of input.workflowSteps) if (!p.trivialAllowedSteps.includes(st.id)) error('TRIVIAL_ROUTE_ESCALATION_REQUIRES_RECLASSIFICATION', st.id);
   if (input.taskClass === 'SIMPLE') for (const st of input.workflowSteps) if (p.simpleForbiddenSteps.includes(st.id)) error('SIMPLE_ROUTE_ESCALATION', st.id);
   for (const st of input.workflowSteps) {
@@ -63,7 +63,11 @@ export function resolveModulePlan(input, { root = DEFAULT_ROOT, paths = {} } = {
     if (!req.length && !definition.activate.includes(st.id) && !p.allowedExtraSteps.includes(st.id)) error('STEP_NOT_ALLOWED_FOR_OPERATION', st.id + ':' + operation);
     if (p.stepsRequiringMaterialUnknowns.includes(st.id) && st.basis === 'MATERIAL_UNKNOWN' && !st.materialUnknownRefs.length) error('MATERIAL_UNKNOWN_REFERENCE_REQUIRED', st.id);
     if (p.stepsRequiringHigherTaskClass.includes(st.id) && !['COMPLEX', 'EXPLORATORY'].includes(input.taskClass)) error('TASK_CLASS_ESCALATION_REQUIRED', st.id);
-    selectedSteps.add(st.id); for (const id of req) if (definition.activate.includes(id)) selectedSteps.add(id);
+    selectedSteps.add(st.id);
+    for (const id of req) if (definition.activate.includes(id)) {
+      selectedSteps.add(id);
+      for (const moduleId of p.stepBindings[id] || []) requiredStepModules.push({ moduleId, fromStep: st.id, canonicalStep: id });
+    }
   }
   for (const item of input.omittedOperationSteps) {
     if (!definition.activate.includes(item.id)) error('OMITTED_STEP_NOT_IN_OPERATION', item.id);
@@ -75,6 +79,7 @@ export function resolveModulePlan(input, { root = DEFAULT_ROOT, paths = {} } = {
   const why = (source, reference, explanation) => ({ source, reference, explanation });
   for (const item of omitted.values()) for (const id of p.stepBindings[item.id] || []) { const m = mods.get(id); if (m && !skipped.has(id)) skipped.set(id, { moduleId: id, path: m.path, reasonCode: 'OPERATION_STEP_OMITTED_' + item.reasonCode, detail: item.rationale }); }
   for (const st of input.workflowSteps) for (const id of p.stepBindings[st.id] || []) add(selected, mods, id, why('WORKFLOW_STEP', st.id, st.rationale));
+  for (const item of requiredStepModules) add(selected, mods, item.moduleId, why('OPERATION_STEP_REQUIREMENT', item.canonicalStep, 'Canonical operation step is required by workflow step ' + item.fromStep + '.'));
   for (const item of input.explicitModules) add(selected, mods, item.id, why('EXPLICIT_MODULE_REQUEST', item.id, item.rationale));
   if (selectedSteps.has(p.domainComposition.activateWhenStep)) for (const id of active) {
     const pack = s.index.domainPolicy.domains[id];

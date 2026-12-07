@@ -50,9 +50,100 @@
       "capabilities.browser",
       "qa.browser-qa"
     ],
-    "audit-coverage": [
+    "audit-material-gaps": [
       "qa.audit-coverage",
       "qa.design-coverage"
+    ],
+    "inspect-artifact": [
+      "qa.browser-qa",
+      "qa.design-judge"
+    ],
+    "design-ux-production-review": [],
+    "root-cause-findings": [
+      "qa.critique",
+      "qa.design-judge"
+    ],
+    "define-audit-scope": [
+      "qa.audit-coverage"
+    ],
+    "audit-coverage-ledger": [
+      "qa.audit-coverage",
+      "qa.design-coverage"
+    ],
+    "verify-each-check": [
+      "qa.audit-coverage"
+    ],
+    "report-gaps": [
+      "qa.audit-coverage"
+    ],
+    "inspect-targeted-details": [
+      "qa.browser-qa",
+      "qa.craft-floor"
+    ],
+    "craft-floor": [
+      "qa.craft-floor"
+    ],
+    "targeted-refinement": [
+      "qa.craft-floor"
+    ],
+    "verify-changes": [
+      "qa.browser-qa",
+      "qa.craft-floor"
+    ],
+    "define-risk-surface": [
+      "creative.interaction-contracts"
+    ],
+    "edge-state-review": [
+      "creative.interaction-contracts",
+      "qa.accessibility",
+      "qa.responsive"
+    ],
+    "accessibility-and-responsive-checks": [
+      "qa.accessibility",
+      "qa.responsive"
+    ],
+    "verify-fixes": [
+      "qa.browser-qa"
+    ],
+    "inspect-source-design": [
+      "capabilities.browser",
+      "qa.browser-qa"
+    ],
+    "resolve-transformation-rules": [
+      "core.responsive-inference"
+    ],
+    "responsive-or-context-inference": [
+      "core.responsive-inference",
+      "qa.responsive"
+    ],
+    "verify-target-context": [
+      "qa.responsive"
+    ],
+    "define-objective-and-baseline": [
+      "qa.visual-metrics"
+    ],
+    "identify-bottleneck": [
+      "qa.visual-metrics"
+    ],
+    "targeted-change": [],
+    "compare-against-baseline": [
+      "qa.visual-metrics"
+    ],
+    "resolve-requirements": [
+      "core.preflight",
+      "core.design-program"
+    ],
+    "define-design-contract": [
+      "core.design-program",
+      "creative.experience-architecture"
+    ],
+    "compile-specification": [
+      "creative.cdir",
+      "handoff.design-package"
+    ],
+    "validate-completeness": [
+      "qa.final-design-package",
+      "handoff.design-package"
     ],
     "visual-workbench": [
       "capabilities.visual-workbench"
@@ -83,19 +174,12 @@
       "qa.whole-page-review"
     ]
   },
-  "stepParentActivation": {
-    "intent": "intent",
-    "preflight": "preflight",
-    "design-program": "design-program",
-    "creative-direction": "creative-direction",
-    "execution": "execution",
-    "qa": "qa"
-  },
   "allowedExtraSteps": [
+    "intent",
+    "preflight",
     "research",
     "visual-knowledge",
     "concept-exploration",
-    "inspect-existing",
     "audit-coverage",
     "visual-workbench",
     "visual-inspection",
@@ -299,5 +383,54 @@
   },
   "optionalCapabilityPolicy": "DO_NOT_LOAD_UNLESS_ACTIVATED_OPTIONAL_CAPABILITY_IS_EXPLICITLY_JUSTIFIED",
   "actualLoadingPolicy": "PLAN_ONLY_HOST_EXECUTION_REQUIRED",
-  "rationaleRequired": true
+  "rationaleRequired": true,
+  "stepActivationRequirements": {
+    "concept-exploration": [
+      "creative-direction"
+    ],
+    "visual-workbench": [
+      "execution"
+    ],
+    "visual-inspection": [
+      "execution",
+      "inspect-artifact",
+      "verify-each-check",
+      "verify-fixes",
+      "inspect-targeted-details"
+    ],
+    "audit-coverage": [
+      "define-audit-scope",
+      "audit-coverage-ledger",
+      "verify-each-check"
+    ],
+    "package": [
+      "qa",
+      "compile-specification",
+      "validate-completeness"
+    ],
+    "handoff": [
+      "qa",
+      "compile-specification",
+      "validate-completeness"
+    ],
+    "targeted-edit": [
+      "targeted-refinement",
+      "targeted-change"
+    ],
+    "targeted-check": [
+      "verify-changes",
+      "verify-fixes",
+      "verify-target-context",
+      "compare-against-baseline",
+      "verify-each-check"
+    ],
+    "systemization": [
+      "execution"
+    ],
+    "site-review": [
+      "inspect-artifact",
+      "verify-each-check",
+      "define-audit-scope"
+    ]
+  }
 }

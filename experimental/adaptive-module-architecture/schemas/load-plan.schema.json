@@ -267,7 +267,8 @@
         "reusedCount",
         "skippedCount",
         "plannedProviderCardCount",
-        "deferredProviderCount"
+        "deferredProviderCount",
+        "skippedWorkflowStepCount"
       ],
       "properties": {
         "selectedModuleCount": {
@@ -291,6 +292,10 @@
           "minimum": 0
         },
         "deferredProviderCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skippedWorkflowStepCount": {
           "type": "integer",
           "minimum": 0
         }

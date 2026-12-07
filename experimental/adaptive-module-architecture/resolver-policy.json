@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "status": "EXPERIMENTAL_AM02_RESOLVER_POLICY",
+  "maxDependencyDepth": 4,
+  "allowedModuleKinds": [
+    "CORE",
+    "RESEARCH",
+    "CREATIVE",
+    "CAPABILITY_GUIDANCE",
+    "QA",
+    "HANDOFF",
+    "POLICY",
+    "PORT",
+    "ADAPTER"
+  ],
+  "stepBindings": {
+    "intent": [
+      "core.operation-routing",
+      "core.task-classification"
+    ],
+    "preflight": [
+      "core.preflight"
+    ],
+    "design-program": [
+      "core.design-program"
+    ],
+    "research": [
+      "research.router",
+      "research.question-planning"
+    ],
+    "visual-knowledge": [
+      "research.visual-knowledge",
+      "research.reference-intelligence"
+    ],
+    "creative-direction": [
+      "creative.visual-world",
+      "creative.synthesis",
+      "creative.creative-brief",
+      "creative.visual-concepts"
+    ],
+    "concept-exploration": [
+      "creative.creative-search"
+    ],
+    "execution": [
+      "creative.medium-strategy",
+      "creative.cdir",
+      "creative.generation-brief"
+    ],
+    "inspect-existing": [
+      "capabilities.browser",
+      "qa.browser-qa"
+    ],
+    "audit-coverage": [
+      "qa.audit-coverage",
+      "qa.design-coverage"
+    ],
+    "visual-workbench": [
+      "capabilities.visual-workbench"
+    ],
+    "visual-inspection": [
+      "capabilities.visual-inspection"
+    ],
+    "qa": [],
+    "package": [
+      "qa.final-design-package",
+      "handoff.design-package"
+    ],
+    "handoff": [
+      "handoff.implementation",
+      "handoff.assets",
+      "qa.handoff-fidelity"
+    ],
+    "targeted-edit": [],
+    "targeted-check": [],
+    "systemization": [
+      "capabilities.design-system",
+      "creative.design-system",
+      "qa.design-system"
+    ],
+    "site-review": [
+      "research.site-review",
+      "qa.ux-judge",
+      "qa.whole-page-review"
+    ]
+  },
+  "stepParentActivation": {
+    "intent": "intent",
+    "preflight": "preflight",
+    "design-program": "design-program",
+    "creative-direction": "creative-direction",
+    "execution": "execution",
+    "qa": "qa"
+  },
+  "allowedExtraSteps": [
+    "research",
+    "visual-knowledge",
+    "concept-exploration",
+    "inspect-existing",
+    "audit-coverage",
+    "visual-workbench",
+    "visual-inspection",
+    "package",
+    "handoff",
+    "targeted-edit",
+    "targeted-check",
+    "systemization",
+    "site-review"
+  ],
+  "trivialAllowedSteps": [
+    "intent",
+    "targeted-edit",
+    "targeted-check"
+  ],
+  "simpleForbiddenSteps": [
+    "concept-exploration",
+    "visual-workbench"
+  ],
+  "stepsRequiringMaterialUnknowns": [
+    "research"
+  ],
+  "stepsRequiringHigherTaskClass": [
+    "concept-exploration"
+  ],
+  "signalBindings": {
+    "interaction-design": {
+      "moduleIds": [
+        "creative.interaction-contracts"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "interaction-resilience": {
+      "moduleIds": [
+        "creative.interaction-contracts",
+        "qa.accessibility"
+      ],
+      "requiresAnyStep": [
+        "qa",
+        "targeted-check"
+      ]
+    },
+    "responsive-review": {
+      "moduleIds": [
+        "qa.responsive",
+        "qa.accessibility"
+      ],
+      "requiresAnyStep": [
+        "qa",
+        "targeted-check"
+      ]
+    },
+    "accessibility-review": {
+      "moduleIds": [
+        "qa.accessibility"
+      ],
+      "requiresAnyStep": [
+        "qa",
+        "targeted-check"
+      ]
+    },
+    "illustration": {
+      "moduleIds": [
+        "creative.illustration"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "effects": {
+      "moduleIds": [
+        "creative.effects"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "typography": {
+      "moduleIds": [
+        "creative.typography"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "data-visualization": {
+      "moduleIds": [
+        "creative.data-visualization"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "motion": {
+      "moduleIds": [
+        "creative.motion"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "3d": {
+      "moduleIds": [
+        "creative.3d"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "asset-planning": {
+      "moduleIds": [
+        "creative.assets",
+        "capabilities.assets"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "execution"
+      ]
+    },
+    "system-proof": {
+      "moduleIds": [
+        "qa.design-system"
+      ],
+      "requiresAnyStep": [
+        "systemization",
+        "qa"
+      ]
+    },
+    "reference-fidelity": {
+      "moduleIds": [
+        "research.reference-intelligence"
+      ],
+      "requiresAnyStep": [
+        "visual-knowledge",
+        "qa"
+      ]
+    },
+    "north-star-composition": {
+      "moduleIds": [
+        "creative.north-star-composition",
+        "capabilities.visual-inspection"
+      ],
+      "requiresAnyStep": [
+        "creative-direction",
+        "visual-inspection"
+      ]
+    },
+    "craft-review": {
+      "moduleIds": [
+        "qa.craft-floor"
+      ],
+      "requiresAnyStep": [
+        "qa",
+        "targeted-check"
+      ]
+    },
+    "bolder-pass": {
+      "moduleIds": [
+        "qa.bolder-pass"
+      ],
+      "requiresAnyStep": [
+        "qa",
+        "targeted-check"
+      ]
+    }
+  },
+  "qaLensModules": {
+    "DESIGN": [
+      "qa.design-judge"
+    ],
+    "UX": [
+      "qa.ux-judge"
+    ],
+    "PRODUCTION": [
+      "qa.production-judge"
+    ]
+  },
+  "domainComposition": {
+    "activateWhenStep": "creative-direction",
+    "includeKinds": [
+      "CREATIVE"
+    ],
+    "skipOtherKinds": "DEFER_TO_PHASE_OR_CAPABILITY"
+  },
+  "providerPolicy": {
+    "membershipSource": "registries/capabilities.json",
+    "operationSource": "registries/capabilities.json#/capabilities/{id}/requiredOperations",
+    "cardSource": "MODULE-INDEX.json#providerCards",
+    "loadOnlyAfterExactOperation": true,
+    "requireCapabilitySelected": true,
+    "providerSelectionDoesNotInvokeProvider": true
+  },
+  "optionalCapabilityPolicy": "DO_NOT_LOAD_UNLESS_ACTIVATED_OPTIONAL_CAPABILITY_IS_EXPLICITLY_JUSTIFIED",
+  "actualLoadingPolicy": "PLAN_ONLY_HOST_EXECUTION_REQUIRED",
+  "rationaleRequired": true
+}

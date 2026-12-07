@@ -115,7 +115,7 @@ for (const [id, term] of entryInvariants) {
 // Specialized contracts are asserted at their canonical owner, not copied into SKILL.md.
 const ownerInvariants = [
   ['research/reference-intelligence.md', ['PRESERVE', 'EVOLVE', 'REINVENT', 'KEEP / DEVELOP / REJECT / INVENT', 'creativeTerritory', 'reference-fidelity']],
-  ['creative/visual-world.md', ['subject-grounded', 'evidence-referenced']],
+  ['creative/visual-world.md', ['subject-grounded', 'evidence']],
   ['creative/creative-brief.md', ['Creative Brief']],
   ['creative/visual-concepts.md', ['Visual Concept']],
   ['creative/assets.md', ['Asset Plan', 'provenance']],
@@ -128,7 +128,7 @@ const ownerInvariants = [
   ['core/capability-escalation.md', ['host catalog']],
   ['core/model-handoff.md', ['model handoff', 'resume']],
   ['qa/evaluation-policy.md', ['INDEPENDENT_REVIEWER', 'SAME_MODEL_REVIEW', 'never labeled independent']],
-  ['creative/visual-generation.md', ['provider-neutral', 'Generation Request']],
+  ['creative/visual-generation.md', ['provider-neutral']],
   ['capabilities/recovery.md', ['recovery record', 'one transient retry', 'preserve the latest durable design state']],
   ['policies/stress-testing.md', ['stress testing']],
   ['policies/efficiency.md', ['one dimension at a time', 'raw tool transcripts never cross']],

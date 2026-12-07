@@ -1,0 +1,3511 @@
+{
+  "schemaVersion": 1,
+  "title": "Design Director Module Index",
+  "status": "INITIAL_INVENTORY_PROPOSAL_NOT_RUNTIME_WIRED",
+  "source": {
+    "repository": "3bdulrahmanOthman/design-director",
+    "ref": "caf37bdad41124b2f39a873e49bb859c0dc25436",
+    "workBranch": "architecture/adaptive-module-loading"
+  },
+  "authorityRules": [
+    "This index maps existing resources; it does not redefine their contracts or routing decisions.",
+    "Operation, Task Class, Task Mode, Output Class, Domain Selection, Capability and Provider authorities remain in their current canonical paths.",
+    "Only explicitly required module dependencies may be resolved recursively; Markdown links do not create dependencies.",
+    "Conditional modules load only when their own trigger is satisfied.",
+    "Provider cards load only after the Capability Broker selects the provider for an exact operation.",
+    "Schemas and templates are references/resources, not automatically loaded prompt modules.",
+    "Scripts execute outside model context where supported; only compact findings/results are returned.",
+    "Module discovery/planning does not prove that a host read file content or that its tokens entered model context."
+  ],
+  "routingInputs": {
+    "operation": "registries/operations.json + schemas/operation-intent.schema.json",
+    "taskClass": "core/task-classification.md",
+    "taskMode": "core/responsive-inference.md + schemas/responsive-inference.schema.json",
+    "outputClass": "schemas/output-class.schema.json + registries/output-classes.json",
+    "domainSelection": "registries/domain-routing.json + schemas/domain-selection.schema.json",
+    "capabilities": "registries/capabilities.json + schemas/capability-requirement.schema.json",
+    "phaseState": "schemas/design-state.schema.json + schemas/context-packet.schema.json"
+  },
+  "domainPolicy": {
+    "registryRef": "registries/domains.json",
+    "routingRef": "registries/domain-routing.json",
+    "maxActiveDomains": 3,
+    "compositionMode": "REFERENCE_COMPOSITION_ONLY",
+    "physicalDomainFolders": false,
+    "domains": {
+      "product-ui": {
+        "compose": [
+          "creative.experience-architecture",
+          "creative.content",
+          "creative.interaction-contracts",
+          "qa.ux-judge"
+        ],
+        "conditional": [
+          "creative.data-visualization",
+          "creative.motion",
+          "qa.accessibility",
+          "qa.responsive",
+          "creative.typography"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "web-marketing": {
+        "compose": [
+          "creative.visual-world",
+          "creative.synthesis",
+          "creative.creative-brief",
+          "creative.visual-concepts",
+          "creative.content"
+        ],
+        "conditional": [
+          "creative.creative-search",
+          "creative.image-direction",
+          "creative.effects",
+          "qa.design-judge",
+          "qa.whole-page-review"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "brand-identity": {
+        "compose": [
+          "creative.brand",
+          "creative.visual-world",
+          "creative.typography",
+          "creative.image-direction"
+        ],
+        "conditional": [
+          "creative.illustration",
+          "creative.design-system",
+          "qa.design-system"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "editorial-content": {
+        "compose": [
+          "creative.content",
+          "creative.typography",
+          "creative.visual-world",
+          "creative.synthesis"
+        ],
+        "conditional": [
+          "creative.image-direction",
+          "creative.visual-concepts",
+          "qa.design-judge"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "illustration": {
+        "compose": [
+          "creative.illustration",
+          "creative.image-direction",
+          "creative.assets"
+        ],
+        "conditional": [
+          "creative.data-visualization",
+          "creative.3d",
+          "qa.design-judge"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "3d-experiential": {
+        "compose": [
+          "creative.3d",
+          "creative.visual-world",
+          "creative.medium-strategy",
+          "capabilities.3d-artifact-generation"
+        ],
+        "conditional": [
+          "creative.motion",
+          "qa.production-judge",
+          "policies.budgets"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "motion-graphics": {
+        "compose": [
+          "creative.motion",
+          "creative.visual-world",
+          "capabilities.motion-artifact-generation"
+        ],
+        "conditional": [
+          "creative.interaction-contracts",
+          "creative.3d",
+          "handoff.motion"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "data-visualization": {
+        "compose": [
+          "creative.data-visualization",
+          "creative.content",
+          "qa.ux-judge"
+        ],
+        "conditional": [
+          "creative.interaction-contracts",
+          "qa.accessibility",
+          "qa.responsive"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "creative-coding": {
+        "compose": [
+          "creative.creative-coding",
+          "creative.effects",
+          "capabilities.procedural-visual-generation"
+        ],
+        "conditional": [
+          "creative.3d",
+          "creative.motion",
+          "creative.illustration"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      },
+      "social-campaign": {
+        "compose": [
+          "creative.brand",
+          "creative.content",
+          "creative.image-direction"
+        ],
+        "conditional": [
+          "creative.illustration",
+          "creative.typography",
+          "qa.design-judge"
+        ],
+        "selectionAuthority": "registries/domain-routing.json",
+        "maxActiveWithOtherDomains": 3,
+        "compositionSemantics": "Candidate module composition; not all listed modules load automatically."
+      }
+    }
+  },
+  "capabilityBindings": [
+    {
+      "capabilityId": "research",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/research",
+      "guidanceModuleIds": [
+        "research.router",
+        "research.question-planning",
+        "ports.research"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "visual-research",
+        "searxng",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "browser_recon",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/browser_recon",
+      "guidanceModuleIds": [
+        "capabilities.browser",
+        "ports.browser"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "agent-browser",
+        "host-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "asset_research",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/asset_research",
+      "guidanceModuleIds": [
+        "capabilities.assets",
+        "ports.assets",
+        "creative.image-direction"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "agent-browser",
+        "approved-image-search"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "asset_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/asset_generation",
+      "guidanceModuleIds": [
+        "capabilities.assets",
+        "ports.assets",
+        "creative.assets"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "approved-image-generator"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "typography_research",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/typography_research",
+      "guidanceModuleIds": [
+        "capabilities.typography",
+        "creative.typography"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "font-metadata",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "motion_research",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/motion_research",
+      "guidanceModuleIds": [
+        "capabilities.motion",
+        "creative.motion"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "60fps",
+        "web-retrieval",
+        "agent-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "design_system",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/design_system",
+      "guidanceModuleIds": [
+        "capabilities.design-system",
+        "creative.design-system"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "internal-design-system",
+        "figma"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "visual_qa",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/visual_qa",
+      "guidanceModuleIds": [
+        "qa.browser-qa",
+        "qa.design-judge",
+        "capabilities.visual-inspection"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "playwright",
+        "host-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "ux_qa",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/ux_qa",
+      "guidanceModuleIds": [
+        "qa.ux-judge",
+        "qa.accessibility",
+        "qa.responsive"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "playwright",
+        "host-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "visual_workbench",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/visual_workbench",
+      "guidanceModuleIds": [
+        "capabilities.visual-workbench",
+        "ports.visual-workbench"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "stitch",
+        "figma"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "visual_artifact_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/visual_artifact_generation",
+      "guidanceModuleIds": [
+        "capabilities.visual-artifact-generation",
+        "capabilities.generation-contract",
+        "ports.visual-artifact-generation"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "stitch",
+        "figma",
+        "approved-image-generator"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "visual_inspection",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/visual_inspection",
+      "guidanceModuleIds": [
+        "capabilities.visual-inspection",
+        "ports.visual-inspection"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [
+        "stitch",
+        "figma",
+        "playwright",
+        "host-browser"
+      ],
+      "note": "Provider cards remain deferred until exact operation selection."
+    },
+    {
+      "capabilityId": "procedural_visual_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/procedural_visual_generation",
+      "guidanceModuleIds": [
+        "capabilities.procedural-visual-generation",
+        "creative.creative-coding",
+        "creative.effects"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [],
+      "note": "No enabled provider in current baseline; preserve specification-only/degradation semantics."
+    },
+    {
+      "capabilityId": "vector_artifact_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/vector_artifact_generation",
+      "guidanceModuleIds": [
+        "capabilities.vector-artifact-generation",
+        "creative.illustration"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [],
+      "note": "No enabled provider in current baseline; preserve specification-only/degradation semantics."
+    },
+    {
+      "capabilityId": "motion_artifact_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/motion_artifact_generation",
+      "guidanceModuleIds": [
+        "capabilities.motion-artifact-generation",
+        "creative.motion",
+        "handoff.motion"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [],
+      "note": "No enabled provider in current baseline; preserve specification-only/degradation semantics."
+    },
+    {
+      "capabilityId": "3d_artifact_generation",
+      "canonicalRegistryRef": "registries/capabilities.json#/capabilities/3d_artifact_generation",
+      "guidanceModuleIds": [
+        "capabilities.3d-artifact-generation",
+        "creative.3d"
+      ],
+      "loadPolicy": "CAPABILITY_SELECTED",
+      "providerResolution": "DEFER_TO_CAPABILITY_BROKER",
+      "providerIds": [],
+      "note": "No enabled provider in current baseline; preserve specification-only/degradation semantics."
+    }
+  ],
+  "providerCards": [
+    {
+      "providerId": "60fps",
+      "path": "providers/60fps.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "agent-browser",
+      "path": "providers/agent-browser.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "approved-image-generator",
+      "path": "providers/approved-image-generator.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "approved-image-search",
+      "path": "providers/approved-image-search.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "figma",
+      "path": "providers/figma.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "font-metadata",
+      "path": "providers/font-metadata.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "host-browser",
+      "path": "providers/host-browser.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "internal-design-system",
+      "path": "providers/internal-design-system.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "playwright",
+      "path": "providers/playwright.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "searxng",
+      "path": "providers/searxng.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "stitch",
+      "path": "providers/stitch.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "visual-research",
+      "path": "providers/visual-research.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    },
+    {
+      "providerId": "web-retrieval",
+      "path": "providers/web-retrieval.md",
+      "status": "REGISTERED_CARD",
+      "loadPolicy": "EXACT_PROVIDER_SELECTED",
+      "sourceOfMembership": "registries/capabilities.json"
+    }
+  ],
+  "dynamicProviderCardPattern": {
+    "id": "provider-card.resolved",
+    "kind": "PROVIDER_CARD_PATTERN",
+    "pathPattern": "providers/<resolved-provider>.md",
+    "loadPolicy": "EXACT_PROVIDER_SELECTED",
+    "activationTrigger": "BROKER_SELECTED_PROVIDER_AND_EXACT_OPERATION"
+  },
+  "modules": [
+    {
+      "id": "core.director",
+      "kind": "CORE",
+      "path": "core/director.md",
+      "loadPolicy": "NON_TRIVIAL_WORKFLOW_AUTHORITY",
+      "activationTrigger": "NON_TRIVIAL_WORKFLOW_ROUTING",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.domain-routing",
+      "kind": "CORE",
+      "path": "core/domain-routing.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "AFTER_OUTPUT_CLASS_BEFORE_DOMAIN_SELECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.preflight",
+      "kind": "CORE",
+      "path": "core/preflight.md",
+      "loadPolicy": "PREFLIGHT_PHASE",
+      "activationTrigger": "PREFLIGHT_CREATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.task-classification",
+      "kind": "CORE",
+      "path": "core/task-classification.md",
+      "loadPolicy": "ROUTING_PHASE",
+      "activationTrigger": "TASK_CLASSIFICATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.responsive-inference",
+      "kind": "CORE",
+      "path": "core/responsive-inference.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:RESPONSIVE_INFERENCE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.capability-escalation",
+      "kind": "CORE",
+      "path": "core/capability-escalation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "REQUIRED_CAPABILITY_GAP",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.model-handoff",
+      "kind": "CORE",
+      "path": "core/model-handoff.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:MODEL_HANDOFF",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.lifecycle",
+      "kind": "CORE",
+      "path": "core/lifecycle.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:LIFECYCLE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.state",
+      "kind": "CORE",
+      "path": "core/state.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "STATE_CREATE_UPDATE_OR_RESUME",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.design-program",
+      "kind": "CORE",
+      "path": "core/design-program.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:DESIGN_PROGRAM",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.context-packets",
+      "kind": "CORE",
+      "path": "core/context-packets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PHASE_BOUNDARY_OR_RESUME",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.creative-search",
+      "kind": "CORE",
+      "path": "core/creative-search.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:CREATIVE_SEARCH",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.router",
+      "kind": "RESEARCH",
+      "path": "research/router.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:ROUTER",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.question-planning",
+      "kind": "RESEARCH",
+      "path": "research/question-planning.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:QUESTION_PLANNING",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.evidence",
+      "kind": "RESEARCH",
+      "path": "research/evidence.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:EVIDENCE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.visual-knowledge",
+      "kind": "RESEARCH",
+      "path": "research/visual-knowledge.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:VISUAL_KNOWLEDGE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.reference-intelligence",
+      "kind": "RESEARCH",
+      "path": "research/reference-intelligence.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:REFERENCE_INTELLIGENCE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.reference-synthesis",
+      "kind": "RESEARCH",
+      "path": "research/reference-synthesis.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:REFERENCE_SYNTHESIS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.reference-board",
+      "kind": "RESEARCH",
+      "path": "research/reference-board.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:REFERENCE_BOARD",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.budget",
+      "kind": "RESEARCH",
+      "path": "research/budget.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:BUDGET",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.quality",
+      "kind": "RESEARCH",
+      "path": "research/quality.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:QUALITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.source-registry",
+      "kind": "RESEARCH",
+      "path": "research/source-registry.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:SOURCE_REGISTRY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.reference-intake",
+      "kind": "RESEARCH",
+      "path": "research/reference-intake.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:REFERENCE_INTAKE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.system-source-intake",
+      "kind": "RESEARCH",
+      "path": "research/system-source-intake.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:SYSTEM_SOURCE_INTAKE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.site-review",
+      "kind": "RESEARCH",
+      "path": "research/site-review.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:SITE_REVIEW",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.art-direction",
+      "kind": "CREATIVE",
+      "path": "creative/art-direction.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:ART_DIRECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.synthesis",
+      "kind": "CREATIVE",
+      "path": "creative/synthesis.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_SYNTHESIS_PHASE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.interaction-contracts",
+      "kind": "CREATIVE",
+      "path": "creative/interaction-contracts.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "STATEFUL_OR_MULTI_STEP_INTERACTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.experience-architecture",
+      "kind": "CREATIVE",
+      "path": "creative/experience-architecture.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:EXPERIENCE_ARCHITECTURE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.creative-search",
+      "kind": "CREATIVE",
+      "path": "creative/creative-search.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MULTIPLE_DIRECTIONS_JUSTIFIED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.creative-brief",
+      "kind": "CREATIVE",
+      "path": "creative/creative-brief.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_BRIEF_AUTHORING_OR_REVIEW",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.visual-concepts",
+      "kind": "CREATIVE",
+      "path": "creative/visual-concepts.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "VISUAL_CONCEPT_PHASE_WHEN_JUSTIFIED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.visual-world",
+      "kind": "CREATIVE",
+      "path": "creative/visual-world.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "NON_TRIVIAL_VISUAL_WORK_AFTER_EVIDENCE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.north-star-composition",
+      "kind": "CREATIVE",
+      "path": "creative/north-star-composition.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:NORTH_STAR_COMPOSITION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.medium-strategy",
+      "kind": "CREATIVE",
+      "path": "creative/medium-strategy.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "BEFORE_VISUAL_PROVIDER_SELECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.cdir",
+      "kind": "CREATIVE",
+      "path": "creative/cdir.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PROVIDER_NEUTRAL_EXECUTION_REPRESENTATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.generation-brief",
+      "kind": "CREATIVE",
+      "path": "creative/generation-brief.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "GENERATION_BRIEF_COMPILATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.visual-generation",
+      "kind": "CREATIVE",
+      "path": "creative/visual-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:VISUAL_GENERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.typography",
+      "kind": "CREATIVE",
+      "path": "creative/typography.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "TYPOGRAPHY_DECISION_MATERIAL",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.motion",
+      "kind": "CREATIVE",
+      "path": "creative/motion.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MOTION_DECISION_MATERIAL",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.assets",
+      "kind": "CREATIVE",
+      "path": "creative/assets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:ASSETS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.brand",
+      "kind": "CREATIVE",
+      "path": "creative/brand.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:BRAND",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.illustration",
+      "kind": "CREATIVE",
+      "path": "creative/illustration.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "ILLUSTRATION_ICONOGRAPHY_OR_DIAGRAM_MATERIAL",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.3d",
+      "kind": "CREATIVE",
+      "path": "creative/3d.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:3D",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.effects",
+      "kind": "CREATIVE",
+      "path": "creative/effects.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EFFECTS_MATERIAL_TO_VISUAL_DECISION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.creative-coding",
+      "kind": "CREATIVE",
+      "path": "creative/creative-coding.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:CREATIVE_CODING",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.content",
+      "kind": "CREATIVE",
+      "path": "creative/content.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:CONTENT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.data-visualization",
+      "kind": "CREATIVE",
+      "path": "creative/data-visualization.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "DATA_ENCODING_OR_DENSE_DATA_SURFACE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.image-direction",
+      "kind": "CREATIVE",
+      "path": "creative/image-direction.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:IMAGE_DIRECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.craft",
+      "kind": "CREATIVE",
+      "path": "creative/craft.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:CRAFT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.taste",
+      "kind": "CREATIVE",
+      "path": "creative/taste.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:TASTE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.section-contract",
+      "kind": "CREATIVE",
+      "path": "creative/section-contract.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_MULTI_SECTION_PAGE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.design-system",
+      "kind": "CREATIVE",
+      "path": "creative/design-system.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:DESIGN_SYSTEM",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "creative.design-dials",
+      "kind": "CREATIVE",
+      "path": "creative/design-dials.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CREATIVE_PHASE_ACTIVE:DESIGN_DIALS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.decision-memory",
+      "kind": "CORE",
+      "path": "core/decision-memory.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:DECISION_MEMORY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.intent",
+      "kind": "CORE",
+      "path": "core/intent.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:INTENT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.adaptive-planning",
+      "kind": "CORE",
+      "path": "core/adaptive-planning.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "SUBGRAPH_PLANNING_WHEN_UNCERTAINTY_OR_RISK",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.gates",
+      "kind": "CORE",
+      "path": "core/gates.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:GATES",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.reasoning-routing",
+      "kind": "CORE",
+      "path": "core/reasoning-routing.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CORE_PHASE_TRIGGER:REASONING_ROUTING",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.broker",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/broker.md",
+      "loadPolicy": "CAPABILITY_RESOLUTION",
+      "activationTrigger": "CAPABILITY_OPERATION_RESOLUTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.provider-state",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/provider-state.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PROVIDER_STATE_PROBE_OR_FAILURE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.recovery",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/recovery.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PROVIDER_FAILURE_OR_INTERRUPTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.browser",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/browser.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:BROWSER",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.visual-workbench",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/visual-workbench.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EXACT_VISUAL_WORKBENCH_OPERATION_SELECTED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.visual-artifact-generation",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/visual-artifact-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EXACT_ARTIFACT_GENERATION_OPERATION_SELECTED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.generation-contract",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/generation-contract.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:GENERATION_CONTRACT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.visual-inspection",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/visual-inspection.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "ACTUAL_ARTIFACT_RETRIEVAL_OR_INSPECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.procedural-visual-generation",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/procedural-visual-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:PROCEDURAL_VISUAL_GENERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.vector-artifact-generation",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/vector-artifact-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:VECTOR_ARTIFACT_GENERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.motion-artifact-generation",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/motion-artifact-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:MOTION_ARTIFACT_GENERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.3d-artifact-generation",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/3d-artifact-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:3D_ARTIFACT_GENERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.assets",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/assets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:ASSETS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.typography",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/typography.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:TYPOGRAPHY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.motion",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/motion.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:MOTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "handoff.motion",
+      "kind": "HANDOFF",
+      "path": "handoff/motion.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "HANDOFF_OR_PACKAGE_STAGE:MOTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "capabilities.design-system",
+      "kind": "CAPABILITY_GUIDANCE",
+      "path": "capabilities/design-system.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CAPABILITY_SELECTED:DESIGN_SYSTEM",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.critique",
+      "kind": "QA",
+      "path": "qa/critique.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:CRITIQUE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.craft-floor",
+      "kind": "QA",
+      "path": "qa/craft-floor.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "FINISH_CLAIM_FOR_VISUAL_SUBJECT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.bolder-pass",
+      "kind": "QA",
+      "path": "qa/bolder-pass.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "CONTEXTUAL_ANTI_SLOP_PASS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.whole-page-review",
+      "kind": "QA",
+      "path": "qa/whole-page-review.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PAGE_SCALE_FINISH_REVIEW",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.evaluation-policy",
+      "kind": "QA",
+      "path": "qa/evaluation-policy.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:EVALUATION_POLICY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.calibration",
+      "kind": "QA",
+      "path": "qa/calibration.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:CALIBRATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.design-judge",
+      "kind": "QA",
+      "path": "qa/design-judge.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "DESIGN_REVIEW_REQUIRED_BY_OUTPUT_CLASS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.ux-judge",
+      "kind": "QA",
+      "path": "qa/ux-judge.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "UX_REVIEW_REQUIRED_BY_OUTPUT_CLASS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.production-judge",
+      "kind": "QA",
+      "path": "qa/production-judge.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "PRODUCTION_REVIEW_REQUIRED_BY_OUTPUT_CLASS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.refinement",
+      "kind": "QA",
+      "path": "qa/refinement.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:REFINEMENT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.verification",
+      "kind": "QA",
+      "path": "qa/verification.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:VERIFICATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.browser-qa",
+      "kind": "QA",
+      "path": "qa/browser-qa.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:BROWSER_QA",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.autonomy",
+      "kind": "POLICY",
+      "path": "policies/autonomy.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:AUTONOMY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.context-economy",
+      "kind": "POLICY",
+      "path": "policies/context-economy.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:CONTEXT_ECONOMY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.efficiency",
+      "kind": "POLICY",
+      "path": "policies/efficiency.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:EFFICIENCY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.token-economy",
+      "kind": "POLICY",
+      "path": "policies/token-economy.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:TOKEN_ECONOMY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.stress-testing",
+      "kind": "POLICY",
+      "path": "policies/stress-testing.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:STRESS_TESTING",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.fallbacks",
+      "kind": "POLICY",
+      "path": "policies/fallbacks.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:FALLBACKS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.budgets",
+      "kind": "POLICY",
+      "path": "policies/budgets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:BUDGETS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.quotas",
+      "kind": "POLICY",
+      "path": "policies/quotas.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:QUOTAS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.observability",
+      "kind": "POLICY",
+      "path": "policies/observability.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:OBSERVABILITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "policies.security",
+      "kind": "POLICY",
+      "path": "policies/security.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "POLICY_TRIGGERED:SECURITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.freshness",
+      "kind": "RESEARCH",
+      "path": "research/freshness.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:FRESHNESS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.selection",
+      "kind": "RESEARCH",
+      "path": "research/selection.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:SELECTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.reference-roles",
+      "kind": "RESEARCH",
+      "path": "research/reference-roles.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:REFERENCE_ROLES",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.visual-decomposition",
+      "kind": "RESEARCH",
+      "path": "research/visual-decomposition.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:VISUAL_DECOMPOSITION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.visual-tournament",
+      "kind": "RESEARCH",
+      "path": "research/visual-tournament.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:VISUAL_TOURNAMENT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "research.visual-genome",
+      "kind": "RESEARCH",
+      "path": "research/visual-genome.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "MATERIAL_RESEARCH_QUESTION:VISUAL_GENOME",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.accessibility",
+      "kind": "QA",
+      "path": "qa/accessibility.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:ACCESSIBILITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.quality-rubric",
+      "kind": "QA",
+      "path": "qa/quality-rubric.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:QUALITY_RUBRIC",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.rationale-guard",
+      "kind": "QA",
+      "path": "qa/rationale-guard.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:RATIONALE_GUARD",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.approval",
+      "kind": "QA",
+      "path": "qa/approval.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:APPROVAL",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.anti-patterns",
+      "kind": "QA",
+      "path": "qa/anti-patterns.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:ANTI_PATTERNS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.design-system",
+      "kind": "QA",
+      "path": "qa/design-system.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:DESIGN_SYSTEM",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.drift",
+      "kind": "QA",
+      "path": "qa/drift.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:DRIFT",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.responsive",
+      "kind": "QA",
+      "path": "qa/responsive.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:RESPONSIVE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.definition-of-done",
+      "kind": "QA",
+      "path": "qa/definition-of-done.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:DEFINITION_OF_DONE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.design-coverage",
+      "kind": "QA",
+      "path": "qa/design-coverage.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:DESIGN_COVERAGE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.audit-coverage",
+      "kind": "QA",
+      "path": "qa/audit-coverage.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:AUDIT_COVERAGE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.visual-metrics",
+      "kind": "QA",
+      "path": "qa/visual-metrics.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:VISUAL_METRICS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.claim-integrity",
+      "kind": "QA",
+      "path": "qa/claim-integrity.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:CLAIM_INTEGRITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.final-design-package",
+      "kind": "QA",
+      "path": "qa/final-design-package.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "FINAL_PACKAGE_APPROVAL",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "qa.handoff-fidelity",
+      "kind": "QA",
+      "path": "qa/handoff-fidelity.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "OUTPUT_CLASS_OR_RISK_REQUIRES_QA:HANDOFF_FIDELITY",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "handoff.implementation",
+      "kind": "HANDOFF",
+      "path": "handoff/implementation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "IMPLEMENTATION_HANDOFF_REQUESTED_OR_REACHED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "handoff.assets",
+      "kind": "HANDOFF",
+      "path": "handoff/assets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "HANDOFF_OR_PACKAGE_STAGE:ASSETS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "handoff.package",
+      "kind": "HANDOFF",
+      "path": "handoff/package.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "HANDOFF_OR_PACKAGE_STAGE:PACKAGE",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "handoff.design-package",
+      "kind": "HANDOFF",
+      "path": "handoff/design-package.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "DESIGN_PACKAGE_COMPILATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.assets",
+      "kind": "PORT",
+      "path": "ports/assets.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EXACT_CAPABILITY_OPERATION:ASSETS",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.browser",
+      "kind": "PORT",
+      "path": "ports/browser.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EXACT_CAPABILITY_OPERATION:BROWSER",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.visual-workbench",
+      "kind": "PORT",
+      "path": "ports/visual-workbench.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "WORKBENCH_CAPABILITY_EXACT_OPERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.research",
+      "kind": "PORT",
+      "path": "ports/research.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "EXACT_CAPABILITY_OPERATION:RESEARCH",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.visual-artifact-generation",
+      "kind": "PORT",
+      "path": "ports/visual-artifact-generation.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "GENERATION_CAPABILITY_EXACT_OPERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "ports.visual-inspection",
+      "kind": "PORT",
+      "path": "ports/visual-inspection.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "INSPECTION_CAPABILITY_EXACT_OPERATION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "adapters.standalone",
+      "kind": "ADAPTER",
+      "path": "adapters/standalone.md",
+      "loadPolicy": "CONDITIONAL",
+      "activationTrigger": "STANDALONE_HOST_ADAPTER_SELECTED",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    },
+    {
+      "id": "core.operation-routing",
+      "kind": "CORE",
+      "path": "core/operation-routing.md",
+      "loadPolicy": "ROUTING_PHASE",
+      "activationTrigger": "OPERATION_INTENT_RESOLUTION",
+      "requiresModules": [],
+      "conditionalModules": [],
+      "dependencyPolicy": "NO_IMPLICIT_TRANSITIVE_LOAD",
+      "measurement": {
+        "tokenCount": null,
+        "measurementKind": "UNMEASURED"
+      }
+    }
+  ],
+  "resources": {
+    "registries": [
+      {
+        "path": "registries/anti-patterns.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/capabilities.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/domain-routing.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/domains.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/generation-provider-ops.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/judge-policy.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/operations.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/output-classes.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/package-integrity.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/research-routing.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      },
+      {
+        "path": "registries/runtime-artifact-bindings.json",
+        "loadPolicy": "ROUTER_QUERY_OR_TARGETED_LOOKUP",
+        "readEntireFileByDefault": false
+      }
+    ],
+    "schemas": [
+      {
+        "path": "schemas/approval-authority-context.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/asset-manifest.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/asset-plan.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/audit-coverage.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/benchmark-comparison.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/benchmark-run.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/benchmark-score.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/benchmark-suite.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/bolder-pass.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/calibration-case.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/capability-requirement.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/capability.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/cdir.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/claim.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/content-entity-model.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/context-packet.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/coverage-record.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/craft-review.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/creative-brief.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/creative-search.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/critique-request.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/decision.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-dials.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-intent.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-package.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-program.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-qa-report.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-state.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/design-system.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/direction.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/domain-selection.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/efficiency-budget.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/efficiency-record.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/evidence.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/gate.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/generation-request.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/generation-result.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/handoff-record.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/information-architecture.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/interaction-contract.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/interaction-resilience.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/journey-screen-map.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/judge-result.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/medium-strategy.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/model-handoff.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/motion.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/operation-intent.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/output-class.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/package-integrity.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/preflight.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/provider-state.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/qa.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/recovery-matrix.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/recovery-record.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/reference-analysis.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/reference-board.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/reference-fidelity.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/render-attestation.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/research-plan.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/responsive-inference.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/review.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/site-review.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/source.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/stress-case.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/stress-run.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/system-governance.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/system-proof.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/system-relationship.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/system-source-intake.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/validation-record.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-comp.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-concept.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-evidence.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-genome.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-inspection-session.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-metrics.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/visual-world.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      },
+      {
+        "path": "schemas/whole-page-review.schema.json",
+        "loadPolicy": "ON_RECORD_AUTHORING_OR_CONTRACT_CHANGE",
+        "validationMode": "EXECUTE_CANONICAL_VALIDATOR_WHEN_AVAILABLE",
+        "modelMustReadForValidation": false
+      }
+    ],
+    "templates": [
+      {
+        "path": "templates/ART-DIRECTION.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/ASSET-REQUEST.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/BENCHMARK-COMPARISON.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/BENCHMARK-RUN.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/BENCHMARK-SCORE.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/CREATIVE-BRIEF.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/CREATIVE-SEARCH.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/DECISION.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/DESIGN.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/DIRECTION.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/EFFICIENCY-RECORD.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/HUMAN-GATE.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/RECOVERY-PROMPT.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/RECOVERY-RECORD.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/REFERENCE-INTELLIGENCE.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/RESEARCH.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/REVIEW.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/STRESS-RUN.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/VISUAL-CONCEPT.md",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/asset-manifest.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/audit-coverage.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/calibration-case.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/cdir.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/claim.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/content-entity-model.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/context-packet.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/coverage-record.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/creative-brief.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/creative-search.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-dials.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-intent.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-package.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-program.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-qa-report.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/design-system.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/direction.yaml",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/domain-selection.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/efficiency-budget.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/generation-request.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/generation-result.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/handoff-record.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/information-architecture.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/interaction-contract.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/interaction-resilience.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/journey-screen-map.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/judge-result.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/medium-strategy.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/operation-intent.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/package-integrity.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/qa-report.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/reference-analysis.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/reference-board.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/reference-fidelity.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/research-plan.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/review.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/site-review.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/state.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/system-governance.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/system-proof.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/system-relationship.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/system-source-intake.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/visual-concept.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/visual-concept.yaml",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/visual-evidence.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/visual-genome.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      },
+      {
+        "path": "templates/visual-metrics.json",
+        "loadPolicy": "ON_RECORD_CREATION_OR_EXPLICIT_TEMPLATE_EDIT"
+      }
+    ],
+    "executableTools": [
+      {
+        "path": "scripts/build-release-manifest.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/context-audit.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/final-audit.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/measure-ui-source.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/render-visual-artifact.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/run-checkpoints.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/run-clean-benchmark.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/run-postrelease-tests.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-architecture-coverage.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-asset-ambition.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-audit-coverage.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-behavior.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-bolder-pass.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-capability-escalation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp0-reconciliation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp1-design-contracts.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp10-benchmark.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp11-stress.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp12-release.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp13-contract-enforcement.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp14-medium-strategy.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp15-reference-intelligence.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp16-creative-search.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp17-domain-research-routing.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp18-multilens-evaluation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp19-package-integrity.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp2-capability-layer.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp20-site-review.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp21-interaction-contracts.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp22-interaction-resilience.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp23-information-architecture.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp24-journey-screen-map.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp25-content-entity-model.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp26-system-source-intake.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp27-system-relationship.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp28-system-proof-governance.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp29-package-system-binding.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp3-research-visual-knowledge.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp4-art-direction.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp5-generation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp6-critique.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp7-recovery.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp8-efficiency.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-cp9-handoff-qa.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-craft-review.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-evaluation-isolation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-independent-review.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-manifests.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-model-handoff.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-operation-routing.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-package.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-reconciliation.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-rendered-evidence.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-responsive-inference.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-runtime-artifact.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-runtime-transition.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-schemas.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-skill.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-visual-comp.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-visual-inspection.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-visual-metrics.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-visual-world.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      },
+      {
+        "path": "scripts/validate-whole-page-review.mjs",
+        "loadPolicy": "EXECUTE_ONLY",
+        "readSourceOnlyForToolMaintenance": true
+      }
+    ]
+  },
+  "dependencyModel": {
+    "requiredDependencies": "Only explicit hard module prerequisites; none are inferred solely from Markdown links.",
+    "conditionalDependencies": "Never load transitively; every conditional module must match its own trigger.",
+    "phasePrerequisites": "Resolve from durable artifact/state references; canonical phase order belongs to core/director.md.",
+    "cyclePolicy": "Reject cycles once required module edges are introduced.",
+    "maxDependencyDepth": null,
+    "maxDependencyDepthPolicy": "Not fixed in this inventory; AM-02 must set and evaluate a bounded resolver policy."
+  },
+  "measurementDefaults": {
+    "tokenCount": null,
+    "measurementKind": "UNMEASURED",
+    "notes": "Static GitHub source inventory; no host/tokenizer telemetry was collected."
+  },
+  "validationStatus": {
+    "sourcePathsResolved": true,
+    "markdownModuleCount": 131,
+    "missingMarkdownRefs": [],
+    "dynamicProviderPatternCount": 1,
+    "runtimeResolverImplemented": false,
+    "hostLoadTraceCaptured": false
+  }
+}

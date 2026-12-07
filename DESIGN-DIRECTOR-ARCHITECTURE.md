@@ -1052,7 +1052,7 @@ Intent is the bridge between user language and design decisions.
 
 # 18. Art Direction / Creative Synthesis
 
-Art Direction is the canonical creative reasoning layer between Visual Knowledge / Reference Intelligence and visual execution. `core/director.md` owns the authoritative phase order; this architecture chapter mirrors it.
+Art Direction is the canonical creative reasoning layer between Visual Knowledge / Reference Intelligence and visual execution. `core/lifecycle.md` owns the sole authoritative phase order; this architecture chapter owns the contracts and quality constraints for the art-direction artifacts.
 
 ## 18.1 Workflow ownership
 

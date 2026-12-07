@@ -89,35 +89,74 @@ if (evals.skill_name !== 'design-director' || evals.version !== packageVersion |
 console.log('PASS evals-fixture');
 
 const skill = fs.readFileSync(path.join(root,'SKILL.md'),'utf8').toLowerCase();
-const invariants = [
-  ['stitch-recovery','stitch'],
-  ['figma-recovery','figma'],
-  ['searxng-recovery','searxng'],
-  ['motion-recovery','60fps'],
-  ['no-silent-skip','silently skip'],
-  ['progressive-disclosure','progressive disclosure'],
-  ['capability-routing','capability-first'],
-  ['artifact-verification','artifact evidence'],
+const entryInvariants = [
   ['minimal-workflow','smallest workflow'],
-  ['provided-reference-priority','user-provided references'],
-  ['design-md-compilation','compile/update `design.md`'],
+  ['progressive-disclosure','progressive disclosure'],
+  ['capability-routing','capability-first routing'],
+  ['reference-priority','user/project references'],
   ['design-program','design program'],
-  ['cdir','cdir'], ['package-integrity','package integrity'], ['coverage-contract','required surface'], ['claim-integrity','claim provenance'],
-  ['creative-brief','creative brief'],
-  ['visual-concepts','visual concept'],
-  ['visual-world','Visual World'], ['visual-world-schema','schemas/visual-world.schema.json'],
-  ['creative-synthesis','visual synthesis'],
-  ['generation-request','generation request'],
-  ['reference-intelligence','Reference Intelligence'], ['reference-modes','PRESERVE'], ['reference-evolution','EVOLVE'], ['reference-reinvention','REINVENT'], ['reference-fidelity','reference-fidelity.schema.json'], ['identity-treatments','KEEP / DEVELOP / REJECT / INVENT'], ['identity-territory','creativeTerritory'], ['territory-search','materially different territories'], ['asset-ambition','asset plan'], ['asset-plan-schema','schemas/asset-plan.schema.json'], ['north-star-composition','North-Star composition'], ['visual-comp-schema','schemas/visual-comp.schema.json'], ['craft-floor','craft floor'], ['craft-review-schema','schemas/craft-review.schema.json'], ['bolder-pass','Bolder Pass'], ['bolder-pass-schema','schemas/bolder-pass.schema.json'], ['whole-page-review','whole-page review'], ['whole-page-review-schema','schemas/whole-page-review.schema.json'], ['responsive-inference','DESIGN_INFERENCE'], ['responsive-inference-schema','schemas/responsive-inference.schema.json'], ['capability-escalation','host catalog'], ['capability-escalation-schema','schemas/capability-requirement.schema.json'], ['model-handoff','model handoff'], ['model-handoff-schema','schemas/model-handoff.schema.json'], ['independent-review','INDEPENDENT_REVIEWER'], ['independent-review-schema','schemas/review.schema.json'], ['same-model-label','SAME_MODEL_REVIEW'], ['reduced-confidence','never labeled independent'], ['generation-artifact-evidence','artifact evidence'],
-  ['generation-provider-neutral','provider-neutral'],
-  ['recovery-record','recovery record'], ['stress-policy','stress testing'], ['stress-disclosure','live stress results'], ['benchmark-suite','benchmark suite'], ['blind-pairwise','blind pairwise review'], ['weak-model-matrix','weak-model'], ['no-fabricated-live-quality','live quality'], ['recovery-preservation','preserve the latest durable design state'], ['recovery-bound','one transient retry'],
-  ['efficiency-policy','policies/efficiency.md'], ['context-packets','core/context-packets.md'], ['efficiency-budget','budget envelope'],
-  ['selective-escalation','one dimension at a time'], ['raw-output-replay','raw tool transcripts never cross']
+  ['provider-neutrality','provider-neutral'],
+  ['artifact-evidence','observed/retrievable artifact'],
+  ['package-integrity','package integrity'],
+  ['claim-provenance','claim provenance'],
+  ['human-gate','humanRequired'],
+  ['bounded-domains','three active domains'],
+  ['canonical-lifecycle-owner','core/lifecycle.md'],
+  ['module-index-routing','MODULE-INDEX.json'],
+  ['conditional-loading','conditionalModules'],
+  ['no-implicit-transitive-loading','A Markdown link is a reference, never a load trigger'],
+  ['implementation-boundary','implementation handoff']
 ];
-for (const [id, term] of invariants) {
-  if (!skill.toLowerCase().includes(term.toLowerCase())) { console.error(`FAIL invariant:${id}`); process.exit(1); }
-  console.log(`PASS invariant:${id}`);
+for (const [id, term] of entryInvariants) {
+  if (!skill.includes(term.toLowerCase())) { console.error(`FAIL entry-invariant:${id}`); process.exit(1); }
+  console.log(`PASS entry-invariant:${id}`);
 }
+
+// Specialized contracts are asserted at their canonical owner, not copied into SKILL.md.
+const ownerInvariants = [
+  ['research/reference-intelligence.md', ['PRESERVE', 'EVOLVE', 'REINVENT', 'KEEP / DEVELOP / REJECT / INVENT', 'creativeTerritory', 'reference-fidelity']],
+  ['creative/visual-world.md', ['subject-grounded', 'evidence-referenced']],
+  ['creative/creative-brief.md', ['Creative Brief']],
+  ['creative/visual-concepts.md', ['Visual Concept']],
+  ['creative/assets.md', ['Asset Plan', 'provenance']],
+  ['creative/medium-strategy.md', ['provider-neutral', 'fidelity']],
+  ['creative/cdir.md', ['provider-neutral', 'Generation Brief']],
+  ['qa/craft-floor.md', ['craft floor', 'North-Star composition']],
+  ['qa/bolder-pass.md', ['Bolder Pass']],
+  ['qa/whole-page-review.md', ['whole-page review']],
+  ['core/responsive-inference.md', ['DESIGN_INFERENCE']],
+  ['core/capability-escalation.md', ['host catalog']],
+  ['core/model-handoff.md', ['model handoff', 'resume']],
+  ['qa/evaluation-policy.md', ['INDEPENDENT_REVIEWER', 'SAME_MODEL_REVIEW', 'never labeled independent']],
+  ['creative/visual-generation.md', ['provider-neutral', 'Generation Request']],
+  ['capabilities/recovery.md', ['recovery record', 'one transient retry', 'preserve the latest durable design state']],
+  ['policies/stress-testing.md', ['stress testing']],
+  ['policies/efficiency.md', ['one dimension at a time', 'raw tool transcripts never cross']],
+  ['core/context-packets.md', ['raw tool transcripts never cross']],
+  ['qa/final-design-package.md', ['whole-page review', 'claim provenance']],
+  ['qa/claim-integrity.md', ['claim provenance']]
+];
+for (const [file, terms] of ownerInvariants) {
+  const source = fs.readFileSync(path.join(root,file),'utf8').toLowerCase();
+  for (const term of terms) {
+    if (!source.includes(term.toLowerCase())) { console.error(`FAIL owner-invariant:${file}:${term}`); process.exit(1); }
+  }
+  console.log(`PASS owner-invariants:${file}`);
+}
+const forbiddenEntryDetails = [
+  'schemas/visual-world.schema.json',
+  'schemas/reference-fidelity.schema.json',
+  'schemas/craft-review.schema.json',
+  'schemas/bolder-pass.schema.json',
+  'schemas/whole-page-review.schema.json',
+  'schemas/model-handoff.schema.json',
+  'qa/production-judge.md',
+  'providers/<resolved-provider>.md'
+];
+for (const detail of forbiddenEntryDetails) {
+  if (skill.includes(detail.toLowerCase())) { console.error(`FAIL entry-specialist-leak:${detail}`); process.exit(1); }
+}
+console.log('PASS entry-specialist-separation');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'design-director-test-'));
 const alteredRoot = path.join(tmp,'skill');

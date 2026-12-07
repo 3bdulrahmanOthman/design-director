@@ -83,12 +83,9 @@
     "craft-floor": [
       "qa.craft-floor"
     ],
-    "targeted-refinement": [
-      "qa.craft-floor"
-    ],
+    "targeted-refinement": [],
     "verify-changes": [
-      "qa.browser-qa",
-      "qa.craft-floor"
+      "qa.browser-qa"
     ],
     "define-risk-surface": [
       "creative.interaction-contracts"

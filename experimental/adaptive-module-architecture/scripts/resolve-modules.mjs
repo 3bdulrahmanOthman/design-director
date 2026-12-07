@@ -32,7 +32,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (o.audit) {
       const a = validateResolverSources({ root: o.root });
       if (a.errors.length) throw new Error(a.errors.join('\n'));
-      console.log('MODULE_RESOLVER_SOURCES_OK modules=' + a.moduleCount + ' operations=' + a.operationCount + ' operationSteps=' + a.operationStepCount + ' domains=' + a.domainCount + ' capabilities=' + a.capabilityCount + ' providers=' + a.providerCount);
+      console.log(`MODULE_RESOLVER_SOURCES_OK modules=${a.moduleCount} operations=${a.operationCount} operationSteps=${a.operationStepCount} domains=${a.domainCount} capabilities=${a.capabilityCount} providers=${a.providerCount}`);
       process.exit(0);
     }
     if (!o.input) { usage(); process.exit(2); }

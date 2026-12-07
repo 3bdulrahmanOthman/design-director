@@ -135,3 +135,22 @@ VEP/VEB from #29 will feed these systems through references and acceptance/evide
 ## 10. Failure and fallback
 
 If a required module is missing, a schema cannot resolve, or an exact provider operation is unavailable, the resolver/broker must return a typed and honest failure. It must not silently skip a hard requirement, invent a provider capability or claim an artifact was created. Reuse existing recovery/resume rules and preserve completed artifact lineage.
+
+
+## 11. Current-main baseline and resolver boundaries
+
+The initial source audit is recorded in [BASELINE-AUDIT.md](./BASELINE-AUDIT.md) and [WORKFLOW-AUTHORITY-MAP.md](./WORKFLOW-AUTHORITY-MAP.md). It confirms:
+
+- The current entrypoint has 480 body lines under a 480-line enforced ceiling; the disclosure map contains 131 actual Markdown paths plus one dynamic provider-card path pattern.
+- The Module Index inventory in [MODULE-INDEX.json](./MODULE-INDEX.json) maps those 131 existing files, composes 10 Domain Packs from those files, binds 16 semantic capabilities, and records 13 provider cards referenced by the current capability registry. Two other provider cards are present but are not registered by an active capability and are not auto-routed.
+- The resource catalogue references 78 schemas, 66 templates, 11 registries and 63 executable scripts. They are not prompt modules and are not read wholesale by the resolver.
+- The repository has no physical `domains/` or `domain-packs/` directories. Domain Packs are compositions of existing modules; do not create one Skill or copied file tree per domain.
+- Existing Operation Intent, Task Class, Task Mode, Output Class, Domain Selection, Capability Broker, Provider State, Design State, Context Packets and Recovery remain separate authorities.
+
+The resolver must consume their outputs. It must not rerun classification, choose another domain, redefine output classes or make provider decisions. The canonical phase order remains `core/director.md`.
+
+The initial Module Index uses `requiresModules` / `conditionalModules` fields but does not infer hard edges from Markdown links. Existing phase prerequisites are carried by durable artifact/state references, so the initial hard-module graph is empty. AM-02 may add a required edge only when a real dependency is established and tested. A Domain Pack's `compose` list is a candidate composition, not an eager load list.
+
+The Contract Ownership Index contains 72 initial records. Authority paths and validator paths were checked against the reviewed source tree. External host/downstream actors and the future Issue #29 VEP module are identified separately; producer/consumer relationships remain subject to refinement from runtime traces.
+
+**Status:** static source inventory only. This section does not claim that the Module Index is executed, that a host read these files, or that any context/token saving has been measured.

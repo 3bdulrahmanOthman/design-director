@@ -159,46 +159,49 @@ v7 is not discarded. It becomes reference/regression material.
 
 # 3. Architectural Model
 
+Design Director is a single installable Skill with distinct authority layers. The diagram below shows ownership and dependencies, not workflow order. The sole canonical workflow sequence and its conditional branches live in `core/lifecycle.md`.
+
 ```text
 USER INTENT
     |
     v
-OPERATION INTENT ROUTING
+ENTRY SKILL — ROLE, HARD BOUNDARIES, ROUTING
     |
-    v
-TASK CLASSIFICATION
-    |-- TRIVIAL ------> DIRECT EDIT + TARGETED CHECK
-    |
-    `-- NON-TRIVIAL --> DESIGN PROGRAM
-                            |
-                            v
-                  DOMAIN / RESEARCH PLAN (when needed)
-                            |
-                            v
-              PRODUCT / UX MODEL + PROJECT TRUTH / MEMORY
-                            |
-                            v
-             VISUAL KNOWLEDGE + REFERENCE INTELLIGENCE
-                            |
-                            v
-       VISUAL WORLD → VISUAL SYNTHESIS → DESIGN HYPOTHESIS
-                            |
-                            v
-            CREATIVE BRIEF → VISUAL CONCEPTS (when justified)
-                            |
-                            v
-          CREATIVE SEARCH + DIVERSITY GATE (when justified)
-                            |
-                            v
-             MEDIUM STRATEGY → CDIR → GENERATION BRIEF
-                            |
-                            v
-            VISUAL EXECUTION → INDEPENDENT DESIGN / UX / PROD QA
+    +--------------------+---------------------+
+    |                    |                     |
+    v                    v                     v
+OPERATION AUTHORITY   TASK / OUTPUT         DOMAIN AUTHORITY
+operations registry   classification        domain routing
+    |                    |                     |
+    +--------------------+---------------------+
+                         |
+                         v
+                CANONICAL LIFECYCLE
+                 core/lifecycle.md
+                         |
+             +-----------+-----------+
+             |                       |
+             v                       v
+      MODULE INDEX / RESOLVER   CANONICAL CONTRACTS
+      selected guidance IDs    schemas, registries,
+      reasons and load plan     templates, validators
+             |                       |
+             +-----------+-----------+
+                         |
+                         v
+                CAPABILITY BROKER
+                exact provider operation
+                         |
+                         v
+              OBSERVED ARTIFACT / EVIDENCE
+                         |
+                         v
+             STATE, GATES, PACKAGE, HANDOFF
 ```
 
-Operation Intent is a separate request axis: it selects the relevant subgraph but does not determine task class, reconstruction/inference mode, or output class. The canonical registry is `registries/operations.json`, the record contract is `schemas/operation-intent.schema.json`, and the resolution policy is `core/operation-routing.md`. CRITIQUE and AUDIT do not authorize edits; AUDIT records its declared checks in the Audit Coverage Ledger (`schemas/audit-coverage.schema.json`, `qa/audit-coverage.md`).
+Operation Intent selects the relevant subgraph but does not determine task class, reconstruction/inference mode, or output class. The canonical registry is `registries/operations.json`, the record contract is `schemas/operation-intent.schema.json`, and the resolution policy is `core/operation-routing.md`. CRITIQUE and AUDIT do not authorize edits; AUDIT records its declared checks in the Audit Coverage Ledger (`schemas/audit-coverage.schema.json`, `qa/audit-coverage.md`).
 
-The lifecycle is a **dynamic graph**, not a mandatory sequence.
+The lifecycle is a **dynamic graph**, not a mandatory checklist. This architecture document describes layer boundaries and contract ownership; it does not define another workflow order.
 
 ---
 
@@ -307,55 +310,39 @@ COMPLEX
 EXPLORATORY
 ```
 
-## 6.1 Examples
+## 6.1 Class boundaries
+
+The examples below describe the amount of work that may be justified, not an ordered workflow. `core/task-classification.md` owns the class vocabulary; `core/lifecycle.md` owns the canonical path and branch conditions.
 
 ### TRIVIAL
 
 “Make this button smaller.”
 
-Path:
-
-```text
-inspect → edit → targeted visual check
-```
+Use a direct edit and a targeted visual check. Do not open the Design Program, research, creative exploration, or broad QA unless new evidence changes the task class or scope.
 
 ### SIMPLE
 
 “Create a basic marketing landing page.”
 
-Path:
-
-```text
-intent → minimal research if uncertainty exists → generate → critique
-```
+Keep discovery and execution narrow. Add research only for a material uncertainty; add review proportional to the requested outcome.
 
 ### STANDARD
 
 “Design a professional SaaS dashboard.”
 
-Path:
-
-```text
-intent → preflight → focused research → visual knowledge → art direction → generation → critique → gate
-```
+Use the preflight and Design Program needed to establish product truth, hierarchy, data/interaction requirements, and the intended deliverable. Add only the relevant UI, visualization, responsive, and QA contracts.
 
 ### COMPLEX
 
 “Design a full restaurant POS product.”
 
-Path may include:
-
-```text
-product inference → UX architecture → domain/product research → visual research
-→ typography → assets → motion → creative generation → critique → refinement
-→ gate → design system → Design Package → implementation handoff
-```
+Deeper product/UX architecture, domain research, content/entity modeling, interaction resilience, visual direction, and multi-lens QA may be justified by the scope and risks.
 
 ### EXPLORATORY
 
 “Create something radically different from current SaaS patterns.”
 
-Use a wider visual search, multiple directions, and stronger comparative critique.
+A broader creative territory search, multiple materially distinct concepts, and comparative critique may be justified by novelty and explicit intent.
 
 ## 6.2 Principle
 
@@ -1067,19 +1054,11 @@ Intent is the bridge between user language and design decisions.
 
 Art Direction is the canonical creative reasoning layer between Visual Knowledge / Reference Intelligence and visual execution. `core/director.md` owns the authoritative phase order; this architecture chapter mirrors it.
 
-## 18.1 Canonical creative chain
+## 18.1 Workflow ownership
 
-```text
-Design Program (non-trivial tasks)
-→ Domain / Research Plan (when needed)
-→ Visual Knowledge + Reference Intelligence (when relevant)
-→ Visual World (non-trivial visual work)
-→ Visual Synthesis → Design Hypothesis → Creative Brief
-→ Visual Concepts (when justified)
-→ Creative Search + diversity gate (when multiple directions are justified)
-→ Medium Strategy (when visual execution is in scope)
-→ CDIR → Generation Brief → downstream generation/workbench
-```
+`core/lifecycle.md` is the single source of truth for the canonical creative sequence, phase order, and conditional entry criteria. This chapter defines the artifacts, responsibilities, and quality constraints for art direction; its subsections are contract guidance, not an alternate workflow.
+
+For phase order, optional-phase conditions, and the TRIVIAL/direct-edit branch, consult `core/lifecycle.md`. Do not copy its sequence into this document or into other always-loaded entry guidance.
 
 ## 18.2 Visual Thesis
 

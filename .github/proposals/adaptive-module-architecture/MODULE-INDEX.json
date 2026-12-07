@@ -552,7 +552,21 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Director; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "entrypoint",
+        "workflow-sequence",
+        "operation-intent",
+        "task-classification",
+        "task-mode",
+        "preflight",
+        "output-class",
+        "domain-routing",
+        "design-program",
+        "design-state"
+      ]
     },
     {
       "id": "core.domain-routing",
@@ -566,7 +580,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Domain Routing; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "output-class",
+        "domain-catalog",
+        "domain-routing",
+        "domain-selection"
+      ]
     },
     {
       "id": "core.preflight",
@@ -580,7 +602,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Preflight; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "operation-intent",
+        "preflight",
+        "design-program"
+      ]
     },
     {
       "id": "core.task-classification",
@@ -594,7 +623,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Task Classification; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "task-classification"
+      ]
     },
     {
       "id": "core.responsive-inference",
@@ -608,7 +642,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Responsive Inference; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "task-mode"
+      ]
     },
     {
       "id": "core.capability-escalation",
@@ -622,7 +661,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Capability Escalation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "capability-catalog",
+        "capability-requirement"
+      ]
     },
     {
       "id": "core.model-handoff",
@@ -636,7 +681,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Model Handoff; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "recovery-record",
+        "model-handoff"
+      ]
     },
     {
       "id": "core.lifecycle",
@@ -650,7 +701,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Lifecycle; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "workflow-sequence"
+      ]
     },
     {
       "id": "core.state",
@@ -664,7 +720,22 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for State; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "operation-intent",
+        "preflight",
+        "domain-selection",
+        "capability-requirement",
+        "research-plan",
+        "design-program",
+        "medium-strategy",
+        "design-state",
+        "recovery-record",
+        "model-handoff",
+        "human-gate"
+      ]
     },
     {
       "id": "core.design-program",
@@ -678,7 +749,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Design Program; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "core.context-packets",
@@ -692,7 +766,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Context Packets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "design-state",
+        "context-packet"
+      ]
     },
     {
       "id": "core.creative-search",
@@ -706,7 +786,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Creative Search; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.router",
@@ -720,7 +803,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Router; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "research-source-registry"
+      ]
     },
     {
       "id": "research.question-planning",
@@ -734,7 +822,17 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Question Planning; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "domain-catalog",
+        "domain-routing",
+        "domain-selection",
+        "research-plan",
+        "research-source-registry",
+        "design-program"
+      ]
     },
     {
       "id": "research.evidence",
@@ -748,7 +846,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Evidence; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.visual-knowledge",
@@ -762,7 +863,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Visual Knowledge; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "research-plan",
+        "evidence-record",
+        "visual-evidence"
+      ]
     },
     {
       "id": "research.reference-intelligence",
@@ -776,7 +884,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Reference Intelligence; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "research-source-registry",
+        "reference-analysis",
+        "reference-board"
+      ]
     },
     {
       "id": "research.reference-synthesis",
@@ -790,7 +905,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Reference Synthesis; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-genome",
+        "reference-analysis",
+        "reference-board"
+      ]
     },
     {
       "id": "research.reference-board",
@@ -804,7 +926,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Reference Board; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.budget",
@@ -818,7 +943,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Budget; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.quality",
@@ -832,7 +960,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Quality; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.source-registry",
@@ -846,7 +977,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Source Registry; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.reference-intake",
@@ -860,7 +994,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Reference Intake; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.system-source-intake",
@@ -874,7 +1011,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for System Source Intake; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "system-source-intake"
+      ]
     },
     {
       "id": "research.site-review",
@@ -888,7 +1030,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Site Review; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "site-review"
+      ]
     },
     {
       "id": "creative.art-direction",
@@ -902,7 +1049,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Art Direction; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "workflow-sequence"
+      ]
     },
     {
       "id": "creative.synthesis",
@@ -916,7 +1068,16 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Synthesis; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "evidence-record",
+        "visual-world",
+        "creative-synthesis",
+        "creative-brief",
+        "design-dials"
+      ]
     },
     {
       "id": "creative.interaction-contracts",
@@ -930,7 +1091,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Interaction Contracts; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "interaction-contract",
+        "interaction-resilience"
+      ]
     },
     {
       "id": "creative.experience-architecture",
@@ -944,7 +1111,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Experience Architecture; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.creative-search",
@@ -958,7 +1128,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Creative Search; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "creative-brief",
+        "visual-concept",
+        "creative-search"
+      ]
     },
     {
       "id": "creative.creative-brief",
@@ -972,7 +1149,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Creative Brief; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "creative-synthesis"
+      ]
     },
     {
       "id": "creative.visual-concepts",
@@ -986,7 +1168,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Visual Concepts; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-world",
+        "creative-brief",
+        "visual-concept",
+        "design-dials"
+      ]
     },
     {
       "id": "creative.visual-world",
@@ -1000,7 +1190,19 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Visual World; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-evidence",
+        "visual-genome",
+        "reference-analysis",
+        "design-program",
+        "effects-direction",
+        "illustration-direction",
+        "image-direction",
+        "typography-direction"
+      ]
     },
     {
       "id": "creative.north-star-composition",
@@ -1014,7 +1216,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for North Star Composition; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "north-star-composition"
+      ]
     },
     {
       "id": "creative.medium-strategy",
@@ -1028,7 +1235,16 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Medium Strategy; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "output-class",
+        "creative-brief",
+        "visual-concept",
+        "creative-search",
+        "medium-strategy"
+      ]
     },
     {
       "id": "creative.cdir",
@@ -1042,7 +1258,23 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Cdir; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-concept",
+        "creative-search",
+        "section-contract",
+        "effects-direction",
+        "image-direction",
+        "asset-plan",
+        "typography-direction",
+        "data-visualization",
+        "interaction-contract",
+        "motion-contract",
+        "medium-strategy",
+        "cdir"
+      ]
     },
     {
       "id": "creative.generation-brief",
@@ -1056,7 +1288,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Generation Brief; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "section-contract",
+        "cdir",
+        "generation-brief"
+      ]
     },
     {
       "id": "creative.visual-generation",
@@ -1070,7 +1309,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Visual Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.typography",
@@ -1084,7 +1326,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Typography; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "typography-direction"
+      ]
     },
     {
       "id": "creative.motion",
@@ -1098,7 +1345,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Motion; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "motion-contract"
+      ]
     },
     {
       "id": "creative.assets",
@@ -1112,7 +1364,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Assets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "illustration-direction",
+        "image-direction",
+        "asset-plan"
+      ]
     },
     {
       "id": "creative.brand",
@@ -1126,7 +1385,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Brand; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.illustration",
@@ -1140,7 +1402,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Illustration; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-world"
+      ]
     },
     {
       "id": "creative.3d",
@@ -1154,7 +1421,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for 3d; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.effects",
@@ -1168,7 +1438,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Effects; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-world"
+      ]
     },
     {
       "id": "creative.creative-coding",
@@ -1182,7 +1457,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Creative Coding; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.content",
@@ -1196,7 +1474,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Content; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.data-visualization",
@@ -1210,7 +1491,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Data Visualization; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "illustration-direction",
+        "data-visualization"
+      ]
     },
     {
       "id": "creative.image-direction",
@@ -1224,7 +1511,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Image Direction; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "illustration-direction"
+      ]
     },
     {
       "id": "creative.craft",
@@ -1238,7 +1530,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Craft; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.taste",
@@ -1252,7 +1547,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Taste; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.section-contract",
@@ -1266,7 +1564,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Section Contract; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "creative.design-system",
@@ -1280,7 +1581,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Design System; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "system-source-intake",
+        "system-relationship"
+      ]
     },
     {
       "id": "creative.design-dials",
@@ -1294,7 +1601,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "creative guidance for Design Dials; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "core.decision-memory",
@@ -1308,7 +1618,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Decision Memory; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "core.intent",
@@ -1322,7 +1635,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Intent; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "core.adaptive-planning",
@@ -1336,7 +1652,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Adaptive Planning; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "task-classification"
+      ]
     },
     {
       "id": "core.gates",
@@ -1350,7 +1671,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Gates; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "human-gate"
+      ]
     },
     {
       "id": "core.reasoning-routing",
@@ -1364,7 +1690,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Reasoning Routing; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.broker",
@@ -1378,7 +1707,17 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Broker; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "capability-catalog",
+        "capability-requirement",
+        "provider-card",
+        "medium-strategy",
+        "generation-request",
+        "recovery-record"
+      ]
     },
     {
       "id": "capabilities.provider-state",
@@ -1392,7 +1731,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Provider State; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.recovery",
@@ -1406,7 +1748,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Recovery; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "capability-requirement",
+        "interaction-resilience",
+        "design-state",
+        "recovery-record"
+      ]
     },
     {
       "id": "capabilities.browser",
@@ -1420,7 +1770,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Browser; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.visual-workbench",
@@ -1434,7 +1787,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Visual Workbench; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "capability-catalog",
+        "visual-workbench"
+      ]
     },
     {
       "id": "capabilities.visual-artifact-generation",
@@ -1448,7 +1807,17 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Visual Artifact Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "capability-catalog",
+        "asset-plan",
+        "cdir",
+        "generation-brief",
+        "generation-request",
+        "generation-result"
+      ]
     },
     {
       "id": "capabilities.generation-contract",
@@ -1462,7 +1831,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Generation Contract; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.visual-inspection",
@@ -1476,7 +1848,16 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Visual Inspection; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "generation-result",
+        "visual-workbench",
+        "visual-inspection",
+        "render-attestation",
+        "north-star-composition"
+      ]
     },
     {
       "id": "capabilities.procedural-visual-generation",
@@ -1490,7 +1871,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Procedural Visual Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.vector-artifact-generation",
@@ -1504,7 +1888,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Vector Artifact Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.motion-artifact-generation",
@@ -1518,7 +1905,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Motion Artifact Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.3d-artifact-generation",
@@ -1532,7 +1922,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for 3d Artifact Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.assets",
@@ -1546,7 +1939,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Assets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.typography",
@@ -1560,7 +1956,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Typography; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.motion",
@@ -1574,7 +1973,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Motion; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "handoff.motion",
@@ -1588,7 +1990,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "handoff guidance for Motion; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "capabilities.design-system",
@@ -1602,7 +2007,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "capability guidance guidance for Design System; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "design-system"
+      ]
     },
     {
       "id": "qa.critique",
@@ -1616,7 +2026,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Critique; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "review-record",
+        "visual-metrics"
+      ]
     },
     {
       "id": "qa.craft-floor",
@@ -1630,7 +2046,17 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Craft Floor; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "typography-direction",
+        "generation-result",
+        "render-attestation",
+        "north-star-composition",
+        "craft-review",
+        "bolder-pass"
+      ]
     },
     {
       "id": "qa.bolder-pass",
@@ -1644,7 +2070,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Bolder Pass; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-world",
+        "bolder-pass"
+      ]
     },
     {
       "id": "qa.whole-page-review",
@@ -1658,7 +2090,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Whole Page Review; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "section-contract",
+        "render-attestation",
+        "whole-page-review"
+      ]
     },
     {
       "id": "qa.evaluation-policy",
@@ -1672,7 +2111,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Evaluation Policy; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "output-class"
+      ]
     },
     {
       "id": "qa.calibration",
@@ -1686,7 +2130,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Calibration; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.design-judge",
@@ -1700,7 +2147,21 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Design Judge; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "evidence-record",
+        "reference-fidelity",
+        "creative-search",
+        "effects-direction",
+        "image-direction",
+        "visual-inspection",
+        "north-star-composition",
+        "review-record",
+        "judge-result",
+        "bolder-pass"
+      ]
     },
     {
       "id": "qa.ux-judge",
@@ -1714,7 +2175,21 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Ux Judge; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "data-visualization",
+        "interaction-contract",
+        "interaction-resilience",
+        "motion-contract",
+        "visual-inspection",
+        "system-source-intake",
+        "system-relationship",
+        "review-record",
+        "judge-result",
+        "site-review"
+      ]
     },
     {
       "id": "qa.production-judge",
@@ -1728,7 +2203,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Production Judge; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "effects-direction",
+        "visual-inspection",
+        "review-record",
+        "judge-result"
+      ]
     },
     {
       "id": "qa.refinement",
@@ -1742,7 +2225,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Refinement; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.verification",
@@ -1756,7 +2242,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Verification; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.browser-qa",
@@ -1770,7 +2259,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Browser Qa; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.autonomy",
@@ -1784,7 +2276,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Autonomy; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.context-economy",
@@ -1798,7 +2293,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Context Economy; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.efficiency",
@@ -1812,7 +2310,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Efficiency; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.token-economy",
@@ -1826,7 +2327,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Token Economy; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.stress-testing",
@@ -1840,7 +2344,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Stress Testing; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.fallbacks",
@@ -1854,7 +2361,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Fallbacks; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.budgets",
@@ -1868,7 +2378,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Budgets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.quotas",
@@ -1882,7 +2395,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Quotas; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.observability",
@@ -1896,7 +2412,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Observability; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "policies.security",
@@ -1910,7 +2429,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "policy guidance for Security; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.freshness",
@@ -1924,7 +2446,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Freshness; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.selection",
@@ -1938,7 +2463,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Selection; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.reference-roles",
@@ -1952,7 +2480,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Reference Roles; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.visual-decomposition",
@@ -1966,7 +2497,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Visual Decomposition; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.visual-tournament",
@@ -1980,7 +2514,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Visual Tournament; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "research.visual-genome",
@@ -1994,7 +2531,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "research guidance for Visual Genome; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-evidence",
+        "visual-genome"
+      ]
     },
     {
       "id": "qa.accessibility",
@@ -2008,7 +2551,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Accessibility; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "data-visualization",
+        "interaction-resilience"
+      ]
     },
     {
       "id": "qa.quality-rubric",
@@ -2022,7 +2571,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Quality Rubric; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.rationale-guard",
@@ -2036,7 +2588,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Rationale Guard; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.approval",
@@ -2050,7 +2605,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Approval; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "package-integrity",
+        "human-gate"
+      ]
     },
     {
       "id": "qa.anti-patterns",
@@ -2064,7 +2625,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Anti Patterns; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.design-system",
@@ -2078,7 +2642,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Design System; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "system-relationship",
+        "design-system",
+        "system-proof",
+        "system-governance"
+      ]
     },
     {
       "id": "qa.drift",
@@ -2092,7 +2664,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Drift; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.responsive",
@@ -2106,7 +2681,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Responsive; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "task-mode"
+      ]
     },
     {
       "id": "qa.definition-of-done",
@@ -2120,7 +2700,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Definition Of Done; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "qa.design-coverage",
@@ -2134,7 +2717,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Design Coverage; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "design-coverage"
+      ]
     },
     {
       "id": "qa.audit-coverage",
@@ -2148,7 +2736,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Audit Coverage; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-metrics"
+      ]
     },
     {
       "id": "qa.visual-metrics",
@@ -2162,7 +2755,12 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Visual Metrics; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "visual-metrics"
+      ]
     },
     {
       "id": "qa.claim-integrity",
@@ -2176,7 +2774,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Claim Integrity; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "asset-plan",
+        "claim-integrity"
+      ]
     },
     {
       "id": "qa.final-design-package",
@@ -2190,7 +2794,29 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Final Design Package; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "output-class",
+        "reference-fidelity",
+        "asset-manifest",
+        "render-attestation",
+        "system-relationship",
+        "system-proof",
+        "system-governance",
+        "review-record",
+        "judge-result",
+        "craft-review",
+        "whole-page-review",
+        "design-coverage",
+        "audit-coverage",
+        "claim-integrity",
+        "package-integrity",
+        "design-package",
+        "human-gate",
+        "site-review"
+      ]
     },
     {
       "id": "qa.handoff-fidelity",
@@ -2204,7 +2830,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "qa guidance for Handoff Fidelity; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "implementation-handoff",
+        "handoff-fidelity"
+      ]
     },
     {
       "id": "handoff.implementation",
@@ -2218,7 +2850,17 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "handoff guidance for Implementation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "motion-contract",
+        "design-system",
+        "system-proof",
+        "system-governance",
+        "design-package",
+        "implementation-handoff"
+      ]
     },
     {
       "id": "handoff.assets",
@@ -2232,7 +2874,13 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "handoff guidance for Assets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "asset-plan",
+        "asset-manifest"
+      ]
     },
     {
       "id": "handoff.package",
@@ -2246,7 +2894,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "handoff guidance for Package; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "handoff.design-package",
@@ -2260,7 +2911,15 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "handoff guidance for Design Package; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "asset-manifest",
+        "generation-result",
+        "package-integrity",
+        "design-package"
+      ]
     },
     {
       "id": "ports.assets",
@@ -2274,7 +2933,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Assets; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "ports.browser",
@@ -2288,7 +2950,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Browser; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "ports.visual-workbench",
@@ -2302,7 +2967,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Visual Workbench; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "ports.research",
@@ -2316,7 +2984,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Research; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "ports.visual-artifact-generation",
@@ -2330,7 +3001,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Visual Artifact Generation; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "ports.visual-inspection",
@@ -2344,7 +3018,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "port guidance for Visual Inspection; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "adapters.standalone",
@@ -2358,7 +3035,10 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "adapter guidance for Standalone; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": []
     },
     {
       "id": "core.operation-routing",
@@ -2372,7 +3052,14 @@
       "measurement": {
         "tokenCount": null,
         "measurementKind": "UNMEASURED"
-      }
+      },
+      "purpose": "core guidance for Operation Routing; see canonical source for authoritative details.",
+      "purposeSource": "PATH_DERIVED_LABEL_NOT_DUPLICATED_GUIDANCE",
+      "contractRefs": [
+        "entrypoint",
+        "operation-intent",
+        "audit-coverage"
+      ]
     }
   ],
   "resources": {
@@ -3507,5 +4194,23 @@
     "dynamicProviderPatternCount": 1,
     "runtimeResolverImplemented": false,
     "hostLoadTraceCaptured": false
-  }
+  },
+  "unboundProviderCards": [
+    {
+      "path": "providers/project-runtime.md",
+      "status": "PRESENT_NOT_REFERENCED_BY_ACTIVE_CAPABILITY_REGISTRY",
+      "loadPolicy": "NOT_AUTO_ROUTED"
+    },
+    {
+      "path": "providers/rendered-prototype.md",
+      "status": "PRESENT_NOT_REFERENCED_BY_ACTIVE_CAPABILITY_REGISTRY",
+      "loadPolicy": "NOT_AUTO_ROUTED"
+    }
+  ],
+  "indexNotes": [
+    "Purpose labels are path-derived discovery text, not substitutes for the canonical module contents.",
+    "contractRefs connect modules to the separately maintained Contract Ownership Index; they do not transfer ownership to the module.",
+    "The domainPacks are composed references; a selected domain does not eagerly load every member.",
+    "Provider cards not referenced by the active capability registry remain non-routed references until a canonical capability records them."
+  ]
 }

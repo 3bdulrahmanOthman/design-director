@@ -143,6 +143,19 @@ for (const [file, terms] of ownerInvariants) {
   }
   console.log(`PASS owner-invariants:${file}`);
 }
+const moduleIndexPath = '.github/proposals/adaptive-module-architecture/MODULE-INDEX.json';
+const moduleIndex = JSON.parse(fs.readFileSync(path.join(root,moduleIndexPath),'utf8'));
+const moduleById = new Map(moduleIndex.modules.map((module) => [module.id,module]));
+const referencedModuleIds = [...new Set([...skill.matchAll(/\\b(?:core|capabilities|research|creative|qa|policies)\\.[a-z0-9-]+\\b/g)].map((match) => match[0]))];
+for (const id of referencedModuleIds) {
+  const module = moduleById.get(id);
+  if (!module) { console.error(`FAIL entry-module-id-unknown:${id}`); process.exit(1); }
+  if (!module.activationTrigger || !skill.includes(module.activationTrigger)) {
+    console.error(`FAIL entry-module-trigger-missing:${id}:${module.activationTrigger}`); process.exit(1);
+  }
+}
+console.log('PASS entry-module-ids-and-triggers:' + referencedModuleIds.length);
+
 const forbiddenEntryDetails = [
   'schemas/reference-fidelity.schema.json',
   'schemas/craft-review.schema.json',

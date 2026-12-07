@@ -24,7 +24,7 @@
     },
     {
       "path": "DESIGN-DIRECTOR-ARCHITECTURE.md",
-      "sha256": "d7f1ab9ec4d16c787977a4d44f159cefa1992b409abbc35674a1eae6e432bd85"
+      "sha256": "a5b9c4c3cbdf0b9c8f018b925cb89c377b8aa52ab9bc737ede621f1464a8d490"
     },
     {
       "path": "LICENSE",
@@ -40,11 +40,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "63914a73313288e28b92d0fe6ea048e01b6dcd9073c6c3955868b99b2516c364"
+      "sha256": "1ea3c8f46beafa68e954245398a61f20c896457da0ef917f9e02919cc91b99ab"
     },
     {
       "path": "SKILL.md",
-      "sha256": "2a0e6a572138b6d461a046ab56c182da0a74bef36daf945e58cb5aef085113e7"
+      "sha256": "9a40dfe0a93d4d124266964109861b96a79a00ec4418faa22d41797254873b69"
     },
     {
       "path": "adapters/standalone.md",
@@ -148,7 +148,7 @@
     },
     {
       "path": "core/director.md",
-      "sha256": "5b9cb3e337f42ed6e0e7c9c2c5f0f55fbfaf5a5c65858deef803d6ac823a7123"
+      "sha256": "a652d60c96532ab90f8beb4428baa337c9412a53a80e5533c45e3e7a36848944"
     },
     {
       "path": "core/domain-routing.md",
@@ -3932,7 +3932,7 @@
     },
     {
       "path": "scripts/context-audit.mjs",
-      "sha256": "1d4d0dbe883767d72763378e11c2146a2496aff9bf57b2f364ee803e4e0a407b"
+      "sha256": "477e0e6f4c5beddbbbf82866b537eb3ad43ca2f89183c443dea3ce3fe756c190"
     },
     {
       "path": "scripts/final-audit.mjs",
@@ -4132,7 +4132,7 @@
     },
     {
       "path": "scripts/validate-reconciliation.mjs",
-      "sha256": "4ff09dd0ec8c99c9829c292950153acccc54e6a8df6200b4a6266b80faa2c35c"
+      "sha256": "9e9c7703095646cb41211378df00d5a3dfae99bdb2cc1de6aedff8fa44ca7af6"
     },
     {
       "path": "scripts/validate-rendered-evidence.mjs",
@@ -4156,7 +4156,7 @@
     },
     {
       "path": "scripts/validate-skill.mjs",
-      "sha256": "f2033935b7eb90bb43fef12f2964ad8429dee3d5818ea6f9e2ca10fe0c7e7f40"
+      "sha256": "539f0c2efe9c521759524ed6941d2389f637599150b12d58a30e5ff7658f5617"
     },
     {
       "path": "scripts/validate-visual-comp.mjs",
@@ -4444,7 +4444,7 @@
     },
     {
       "path": "tests/architecture-sequence.test.mjs",
-      "sha256": "ff64b32757bda9e306d3ad9f9ed23e27c56475a2dcdcf4c843c1633da7bd3b7d"
+      "sha256": "de17ad18c454aaec096df4bbd9b41616c5a0f9aa98ef87384f62a5e4dbfae98b"
     },
     {
       "path": "tests/audit-coverage.test.mjs",
@@ -4464,7 +4464,7 @@
     },
     {
       "path": "tests/run-tests.mjs",
-      "sha256": "4c433181ba0dfba97ddedcaf6c5d87b695d850ecb8f92412d2e715b4e6597f24"
+      "sha256": "8ee253bf05ddb418c322d184b8a74745a920e1aa2b45d1feb50c9bbea3eada83"
     },
     {
       "path": "tests/runtime-schema-validator.test.mjs",

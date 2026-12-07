@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental Adaptive Module Resolver Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "operationIntent",
+    "taskClass",
+    "outputClass",
+    "domainSelection",
+    "workflowSteps",
+    "materialUnknowns",
+    "requiredCapabilities",
+    "optionalCapabilities",
+    "activatedOptionalCapabilities",
+    "moduleSignals",
+    "explicitModules",
+    "alreadyLoadedModuleIds",
+    "providerSelections"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operationIntent": {
+      "type": "object"
+    },
+    "taskClass": {
+      "type": "string",
+      "enum": [
+        "TRIVIAL",
+        "SIMPLE",
+        "STANDARD",
+        "COMPLEX",
+        "EXPLORATORY"
+      ]
+    },
+    "outputClass": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domainSelection": {
+      "type": "object"
+    },
+    "workflowSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rationale",
+          "basis",
+          "materialUnknownRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "USER_REQUEST",
+              "MATERIAL_UNKNOWN",
+              "OPERATION_REQUIREMENT",
+              "APPROVED_PLAN"
+            ]
+          },
+          "materialUnknownRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "materialUnknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "question",
+          "decisionImpact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decisionImpact": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "optionalCapabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "activatedOptionalCapabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "moduleSignals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "explicitModules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "alreadyLoadedModuleIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "providerSelections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capabilityId",
+          "providerId",
+          "operation",
+          "rationale"
+        ],
+        "properties": {
+          "capabilityId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    }
+  }
+}

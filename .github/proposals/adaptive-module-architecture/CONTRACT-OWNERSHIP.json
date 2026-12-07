@@ -578,7 +578,7 @@
         }
       ],
       "producers": [
-        "qa.reference-fidelity"
+        "research.reference-intelligence"
       ],
       "consumers": [
         "qa.design-judge",

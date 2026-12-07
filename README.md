@@ -40,24 +40,11 @@ Design Director is **not** a component library, a frontend framework, an applica
 
 ## How it works
 
-The workflow is a dynamic graph, not a fixed checklist:
+Design Director uses a dynamic workflow graph, not a fixed checklist. The task class, requested operation, output class, material unknowns, domain selection, and capability requirements remain separate routing decisions. Simple edits use a narrow path; deeper design work is activated only when its evidence and quality needs justify it.
 
-```text
-Intent
-  → Task and output classification
-  → Design Program (when needed)
-  → References and Visual Knowledge
-  → Visual World and Creative Direction
-  → Concepts and Medium Strategy
-  → Generation or artifact preparation
-  → Independent Design / UX / Production review
-  → Refinement and convergence
-  → Design Package and handoff
-```
+The canonical workflow order and conditional branches have one owner: [`core/lifecycle.md`](core/lifecycle.md). Other guidance describes the decisions and artifact contracts for its own phase; it does not define a second sequence.
 
-For non-trivial visual work, the canonical lifecycle runs: Operation Intent → Visual World → Visual Synthesis → Design Hypothesis → Creative Brief → Visual Concepts → Creative Search (when justified) → Medium Strategy → CDIR. Simple edits take the direct-edit path instead.
-
-The agent does not have to browse or generate on every task. It first checks what the user already supplied, what is known, and which decisions still need evidence. It can proceed with an original direction when external research is unnecessary or declined.
+Progressive disclosure is mandatory. The Entry Skill routes to only the relevant owner guidance; linked Markdown is not an instruction to load adjacent files. See [the module architecture proposal](.github/proposals/adaptive-module-architecture/MODULE-INDEX-SPEC.md) for repository-level module discovery and its experimental status.
 
 <div align="center">
 

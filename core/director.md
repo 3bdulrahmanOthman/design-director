@@ -4,27 +4,21 @@
 
 Turn minimal intent into high-quality design decisions without maximizing process.
 
-## Decision order
+## Decision principles
 
-1. Understand the user's desired outcome.
-2. Inspect project truth already available.
-3. Infer missing design context.
-4. Resolve Operation Intent using `core/operation-routing.md`; keep operation, task class, task mode, and output class independent.
-5. Classify task complexity and output class.
-6. For every non-trivial task, build the canonical Design Program; TRIVIAL tasks use the direct-edit path in `core/task-classification.md`.
-7. Identify material unknowns, required capabilities, and only the research domains justified by those unknowns.
-8. Resolve only required capabilities; gather Visual Knowledge and Reference Intelligence when they can change a material decision.
-9. For non-trivial visual work, establish the evidence-grounded Visual World before Visual Synthesis; then form the Design Hypothesis and Creative Brief.
-10. Create Visual Concepts only when ambiguity, novelty, identity risk, or the requested quality target justifies alternatives; use optional Design Dials only when variance, motion, or density is a material unresolved trade-off.
-11. When multiple directions are justified, create and pass the canonical Creative Search diversity gate before selecting a medium or compiling CDIR.
-12. For visual execution, create the canonical Medium Strategy before provider selection, then compile provider-neutral CDIR from the active creative representation.
-13. Compile the Generation Brief and execute the smallest sufficient creative plan within the active CP8 budget envelope.
-14. Produce and inspect the design artifact.
-15. Critique by root cause.
-16. Refine, pivot, or stop using marginal-value checks.
-17. Compact phase output into a typed context packet before the next material phase.
-18. Gate consequential design decisions using the canonical gate state machine; never self-approve a human-required gate and never treat a recommendation as approval.
-19. Compile the task-appropriate Design Package and handoff.
+Apply these principles within the canonical branch order owned only by `core/lifecycle.md`; this file does not define another workflow sequence.
+
+- Understand the user's desired outcome and inspect accessible project truth before asking or researching.
+- Resolve Operation Intent, task class, task mode, and output class as separate authorities.
+- Build the canonical Design Program for non-trivial tasks; preserve the direct-edit path for TRIVIAL tasks.
+- Let material unknowns, risk, novelty, quality requirements, and explicit user intent justify work; tool availability never does.
+- Select only the capabilities and domains justified by the current decision; research remains question-first.
+- Preserve user references and identity anchors while keeping the creative territory open to justified invention.
+- Establish an evidence-grounded Visual World before downstream synthesis when non-trivial visual work requires it.
+- Use concepts and Creative Search only when alternatives are materially useful and pass the canonical diversity contract.
+- Resolve Medium Strategy before provider selection and CDIR; route exact operations through the Capability Broker.
+- Inspect actual artifacts, critique by root cause, and stop or refine based on evidence and marginal value.
+- Preserve compact phase state, approval authority, package integrity, and downstream handoff boundaries.
 
 ## Minimum Sufficient Workflow
 
@@ -50,29 +44,9 @@ Default:
 Do not generate variants merely to increase output volume.
 
 
-## v2 authority model
+## Workflow authority
 
-The Director's canonical creative path is defined here and is authoritative for every other guidance file:
-
-```text
-Intent → resolve Operation Intent → classify → preflight
-→ Design Program (non-trivial tasks only)
-→ Domain / Research Plan (only when material questions exist)
-→ Visual Knowledge + Reference Intelligence (when relevant)
-→ Visual World (non-trivial visual work)
-→ Visual Synthesis → Design Hypothesis → Creative Brief
-→ Visual Concepts (when alternatives are justified)
-→ Creative Search + diversity gate (when multiple directions are justified)
-→ Medium Strategy (when visual execution is in scope)
-→ CDIR → Generation Brief → exact-operation routing
-→ generate/edit → retrieve → render + inspect → independent evaluation
-→ refine/pivot → converge → Design Package → implementation handoff
-```
-
-The ordering is intentional: Creative Search resolves the design direction before Medium Strategy and CDIR; Medium Strategy defines the provider-neutral medium before CDIR can compile an executable request. Optional phases are skipped when their entry conditions are not met; the sequence is not a mandatory checklist.
-
-The Director does not require a specific image model, canvas, 3D engine, or motion provider. Provider choice occurs only after the required medium/capability is known.
-
+`core/lifecycle.md` is the single canonical owner of workflow order, branches, and conditional phase entry. This file owns design decision principles and contract authority only. Other guidance may explain a phase or its artifact contract, but must not publish a competing ordered workflow.
 
 ## Operation Intent authority
 

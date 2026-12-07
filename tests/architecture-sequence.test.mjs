@@ -42,7 +42,7 @@ for (const file of ['core/director.md', 'SKILL.md', 'README.md', 'DESIGN-DIRECTO
   assert.doesNotMatch(source, /Intent\s*→\s*resolve Operation Intent\s*→\s*classify[\s\S]{0,350}Creative Search[\s\S]{0,180}Medium Strategy[\s\S]{0,80}CDIR/, file + ': duplicate canonical sequence');
 }
 assert.match(read('core/director.md'), /Resolve Operation Intent/);
-assert.match(read('core/director.md'), /TRIVIAL tasks use the direct-edit path/);
+assert.match(read('core/director.md'), /preserve the direct-edit path for TRIVIAL tasks/);
 assert.match(lifecycle, /TRIVIAL → DIRECT EDIT/);
 assert.match(read('SKILL.md'), /Preflight must produce a compact state containing the canonical fields:/);
 assert.match(read('SKILL.md'), /Progressive disclosure is mandatory/);

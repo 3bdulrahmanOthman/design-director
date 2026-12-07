@@ -24,7 +24,7 @@ for (const phrase of forbidden) {
 // checked there by the test suite; the Entry Skill only routes to those owners.
 // Keep both boundaries enforced in this context audit and validate-skill.mjs.
 if (lines < 150 || lines > 200) {
-  console.error(`SKILL_TOO_LONG:${lines}`);
+  console.error(`SKILL_BODY_OUTSIDE_AM03_TARGET:${lines}`);
   process.exit(2);
 }
 const requiredConcepts = ['progressive disclosure','capability-first','smallest workflow','recovery','rationale','research','tool loading','domain pack','visual_artifact_generation','visual_inspection','context eviction','overview first','targeted regions','no material progress means stop','rendered evidence','validate-runtime-artifact.mjs','render again (mandatory for visual candidates)','validation record','render attestation'];

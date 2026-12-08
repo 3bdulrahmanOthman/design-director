@@ -77,6 +77,7 @@ node experimental/adaptive-module-architecture/scripts/context-tools.mjs query -
 node experimental/adaptive-module-architecture/scripts/context-tools.mjs registry --registry registries/capabilities.json --id visual_workbench
 node experimental/adaptive-module-architecture/scripts/context-tools.mjs summarize --trace-path .tmp/adaptive-load-trace.jsonl
 node --test experimental/adaptive-module-architecture/tests/context-tools.test.mjs
+node --test experimental/adaptive-module-architecture/tests/compilers.test.mjs
 ~~~
 
 The query command reads the proposal Module Index; registry reads only an explicitly indexed canonical registry and requires an ID or search term. Both return bounded matching records, not the full catalogue by default.

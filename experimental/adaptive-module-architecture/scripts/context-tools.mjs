@@ -73,9 +73,8 @@ export function queryRegistry({root=DEFAULT_ROOT,registryPath,id,search,limit=20
  if(e.promptContent||e.fileContent||e.secret)fail('TRACE_MUST_NOT_STORE_CONTENT_OR_SECRETS');
 }
 export function appendTraceEvent({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-trace.jsonl',event}={}){
- assertEvent(event);if(!relSafe(tracePath))fail('TRACE_OUTPUT_PATH_INVALID',tracePath);
+ const row={...event,recordedAt:event.recordedAt||new Date().toISOString()};assertEvent(row);if(!relSafe(tracePath))fail('TRACE_OUTPUT_PATH_INVALID',tracePath);
  const target=path.join(root,tracePath);fs.mkdirSync(path.dirname(target),{recursive:true});
- const row={...event,recordedAt:event.recordedAt||new Date().toISOString()};
  fs.appendFileSync(target,JSON.stringify(row)+'
 ',{encoding:'utf8',flag:'a'});
  return {ok:true,tracePath,eventId:row.eventId||null,event:row.event,measurementKind:row.measurementKind};

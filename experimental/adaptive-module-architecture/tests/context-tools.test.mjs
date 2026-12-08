@@ -55,3 +55,14 @@ test('trace readers reject repository path traversal',()=>{
  const root=fixtureRoot();
  assert.throws(()=>summarizeTrace({root,tracePath:'../outside.jsonl'}),/REPOSITORY_PATH_INVALID/);
 });
+
+test('plan trace evaluation rejects mismatched module and source paths',()=>{
+ const plan={selectedModules:[{moduleId:'qa.browser-qa',plannedDisposition:'PLANNED_READ'}]};
+ const event={event:'READ',eventId:'MISMATCH-1',runId:'MISMATCH',host:'fixture-host',phase:'LOAD',moduleId:'qa.browser-qa',path:'core/director.md',measurementKind:'UNMEASURED',tokenCount:null,evidenceRef:'fixture-host-log:MISMATCH-1',recordedAt:'2026-12-08T00:00:00.000Z'};
+ const result=evaluatePlanTrace({root:repositoryRoot,plan,events:[event],runId:'MISMATCH'});
+ assert.equal(result.status,'FAIL');assert.equal(result.unexpectedReads[0].reason,'MODULE_ID_PATH_MISMATCH');
+});
+test('plan trace evaluation rejects duplicate module entries in a load plan',()=>{
+ const plan={selectedModules:[{moduleId:'qa.browser-qa',plannedDisposition:'PLANNED_READ'},{moduleId:'qa.browser-qa',plannedDisposition:'PLANNED_READ'}]};
+ assert.throws(()=>evaluatePlanTrace({root:repositoryRoot,plan,events:[],runId:'DUPLICATE'}),/LOAD_PLAN_DUPLICATE_MODULE/);
+});

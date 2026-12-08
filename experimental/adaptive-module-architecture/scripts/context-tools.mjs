@@ -161,7 +161,8 @@ export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-
 }
 export function evaluatePlanTrace({root=DEFAULT_ROOT,plan,events=[],runId,telemetryAvailable=true}={}){
  if(!telemetryAvailable)return {status:'UNVERIFIABLE_HOST_TELEMETRY_UNAVAILABLE',reason:'The host does not expose auditable per-file read events.',expectedReads:0,observedReads:0,missingPlannedReads:[],unexpectedReads:[],unnecessaryReads:[]};
- if(!plan||!Array.isArray(plan.selectedModules))fail('LOAD_PLAN_INVALID');\n if(!runId)fail('TRACE_RUN_ID_REQUIRED');
+ if(!plan||!Array.isArray(plan.selectedModules))fail('LOAD_PLAN_INVALID');
+ if(!runId)fail('TRACE_RUN_ID_REQUIRED');
  if(!Array.isArray(events))fail('TRACE_EVENTS_INVALID');
  const index=readJson(root,INDEX_PATH),byPath=new Map((index.modules||[]).map(module=>[module.path,module.id]));
  const expected=new Map(plan.selectedModules.map(module=>[module.moduleId,module]));

@@ -49,3 +49,8 @@ test('scenario evaluation refuses to claim a pass when host read telemetry is un
  const plan=resolveModulePlan(loadFixture('trivial-edit-input.json'),{root:repositoryRoot});
  assert.equal(evaluatePlanTrace({root:repositoryRoot,plan,events:[],telemetryAvailable:false}).status,'UNVERIFIABLE_HOST_TELEMETRY_UNAVAILABLE');
 });
+
+test('trace readers reject repository path traversal',()=>{
+ const root=fixtureRoot();
+ assert.throws(()=>summarizeTrace({root,tracePath:'../outside.jsonl'}),/REPOSITORY_PATH_INVALID/);
+});

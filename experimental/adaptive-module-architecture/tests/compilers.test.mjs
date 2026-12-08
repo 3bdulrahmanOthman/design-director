@@ -7,14 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {compileGenerationRequest,compileHandoffRecord} from '../scripts/compilers.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../../..');
 const json=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-function generationInput(){
- const p=json('templates/design-program.json');
- const b=json('templates/creative-brief.json');b.designProgramId=p.id;b.status='ACTIVE';
- const v=json('templates/visual-concept.json');v.creativeBriefId=b.id;v.outputClass=p.outputClass;v.status='SELECTED';
- const c=json('templates/cdir.json');c.designProgramId=p.id;c.creativeBriefId=b.id;c.visualConceptId=v.id;c.outputClass=p.outputClass;c.mediumStrategyId='medium-ready-001';c.visualGrammar={typography:'Distinctive type hierarchy',color:'Restrained palette',shape:'Clear geometry',surface:'Matte surface',imagery:'Real product imagery',signature:'Strong focal moment'};
- const m=json('templates/medium-strategy.json');m.id='medium-ready-001';m.designProgramId=p.id;m.outputClass=p.outputClass;m.status='READY';
- return {id:'generation-compiled-test',designProgram:p,creativeBrief:b,visualConcept:v,cdir:c,mediumStrategy:m,artifactClass:'STRUCTURED_VISUAL',operation:'generate-artifact',qualityGate:'artifact-and-inspection-required',fallback:{mode:'specification-only',description:'Only when no exact provider operation is available.',preservedIntent:['approved hierarchy'],lostCapabilities:['executable artifact'],qualityImpact:'HIGH',finalDeliverableEligible:false,authorizationRef:null},references:['reference-001'],assets:['asset-001'],contentAnchors:['primary job','product name']};
-}
+function generationInput(){return json('experimental/adaptive-module-architecture/fixtures/generation-compiler-input.json');}
 test('generation compiler produces a provider-neutral canonical request from active records',()=>{
  const input=generationInput(),request=compileGenerationRequest(input,{root});
  assert.equal(request.designProgramId,input.designProgram.id);assert.equal(request.mediumStrategyId,input.mediumStrategy.id);

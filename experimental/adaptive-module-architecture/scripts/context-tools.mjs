@@ -166,7 +166,8 @@ export function evaluatePlanTrace({root=DEFAULT_ROOT,plan,events=[],runId,teleme
  if(!Array.isArray(events))fail('TRACE_EVENTS_INVALID');
  const index=readJson(root,INDEX_PATH),byPath=new Map((index.modules||[]).map(module=>[module.path,module.id]));
  const selectedIds=plan.selectedModules.map(module=>module.moduleId);
- if(new Set(selectedIds).size!==selectedIds.length)fail('LOAD_PLAN_DUPLICATE_MODULE');\n const expected=new Map(plan.selectedModules.map(module=>[module.moduleId,module]));
+ if(new Set(selectedIds).size!==selectedIds.length)fail('LOAD_PLAN_DUPLICATE_MODULE');
+ const expected=new Map(plan.selectedModules.map(module=>[module.moduleId,module]));
  const relevant=events.filter(event=>!runId||event.runId===runId);
  const eventIds=new Map();
  for(const [i,event] of events.entries()){
@@ -178,7 +179,8 @@ export function evaluatePlanTrace({root=DEFAULT_ROOT,plan,events=[],runId,teleme
  for(const event of relevant){
   if(!['READ','REUSED'].includes(event.event))continue;
   const pathModuleId=event.path?byPath.get(event.path)||null:null;
-  if(event.moduleId&&pathModuleId&&event.moduleId!==pathModuleId){unexpectedReads.push({eventId:event.eventId||null,moduleId:event.moduleId,path:event.path,event:event.event,reason:'MODULE_ID_PATH_MISMATCH'});continue;}\n  const moduleId=event.moduleId||pathModuleId;
+  if(event.moduleId&&pathModuleId&&event.moduleId!==pathModuleId){unexpectedReads.push({eventId:event.eventId||null,moduleId:event.moduleId,path:event.path,event:event.event,reason:'MODULE_ID_PATH_MISMATCH'});continue;}
+  const moduleId=event.moduleId||pathModuleId;
   if(!moduleId||!expected.has(moduleId)){unexpectedReads.push({eventId:event.eventId||null,moduleId,path:event.path||null,event:event.event,reason:moduleId?'MODULE_NOT_SELECTED':'READ_NOT_BOUND_TO_INDEXED_MODULE'});continue;}
   const planned=expected.get(moduleId);
   if(planned.plannedDisposition==='REUSE_ALREADY_LOADED'&&event.event==='READ')unnecessaryReads.push({moduleId,eventId:event.eventId||null,reason:'Plan required reuse, but the host performed a new content read.'});

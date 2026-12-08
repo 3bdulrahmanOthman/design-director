@@ -22,6 +22,11 @@ test('generation compiler blocks mismatched or inactive upstream records',()=>{
  const mismatch=generationInput();mismatch.cdir.mediumStrategyId='different-medium';assert.throws(()=>compileGenerationRequest(mismatch,{root}),/GENERATION_MEDIUM_BINDING_MISMATCH/);
  const inactive=generationInput();inactive.visualConcept.status='CANDIDATE';assert.throws(()=>compileGenerationRequest(inactive,{root}),/VISUAL_CONCEPT_NOT_SELECTED/);
 });
+test('generation compiler rejects mismatched CDIR lineage and paths outside the repository root',()=>{
+ const mismatch=generationInput();mismatch.cdir.visualConceptId='another-concept';
+ assert.throws(()=>compileGenerationRequest(mismatch,{root}),/GENERATION_LINEAGE_MISMATCH/);
+ assert.throws(()=>compileGenerationRequest(generationInput(),{root:'../outside'}),/ENOENT|PATH_OUTSIDE_ROOT/);
+});
 test('generation compiler rejects missing acceptance criteria rather than inventing them',()=>{
  const input=generationInput();input.acceptanceCriteria=[];input.designProgram.successCriteria=[];assert.throws(()=>compileGenerationRequest(input,{root}),/GENERATION_BRIEF_INCOMPLETE/);
 });
@@ -32,6 +37,12 @@ test('handoff compiler extracts only the implementation record from an approved 
  assert.deepEqual(record.decisionRefs,pkg.handoff.implementation.decisionRefs);
  assert.deepEqual(record.acceptanceCriteria,pkg.handoff.implementation.acceptanceCriteria);
  assert.deepEqual(record.openIssues,pkg.handoff.implementation.openIssues);
+});
+test('handoff compiler rejects package integrity bound to a different package or output class',()=>{
+ const wrongPackage=json('evals/fixtures/handoff/cp9/design-package-ready.json');wrongPackage.integrity.packageId='another-package';
+ assert.throws(()=>compileHandoffRecord(wrongPackage,{root}),/PACKAGE_INTEGRITY_BINDING_MISMATCH/);
+ const wrongClass=json('evals/fixtures/handoff/cp9/design-package-ready.json');wrongClass.integrity.outputClass='MARKETING_SITE';
+ assert.throws(()=>compileHandoffRecord(wrongClass,{root}),/PACKAGE_INTEGRITY_BINDING_MISMATCH/);
 });
 test('handoff compiler blocks draft, unapproved or integrity-failed packages',()=>{
  const pkg=json('evals/fixtures/handoff/cp9/design-package-ready.json');pkg.integrity.status='BLOCK';

@@ -1,25 +1,223 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"adaptive-load-trace-event.schema.json",
-  "title":"Adaptive Load Trace Event",
-  "type":"object",
-  "additionalProperties":false,
-  "required":["event","runId","host","phase","measurementKind","recordedAt"],
-  "properties":{
-    "event":{"enum":["DISCOVERED","PLANNED","READ","EXECUTED","OUTPUT_RETURNED","OUTPUT_INJECTED","REUSED"]},
-    "eventId":{"type":["string","null"]},"runId":{"type":"string","minLength":1},
-    "host":{"type":"string","minLength":1},"hostVersion":{"type":["string","null"]},
-    "model":{"type":["string","null"]},"modelVersion":{"type":["string","null"]},
-    "phase":{"type":"string","minLength":1},"moduleId":{"type":["string","null"]},
-    "path":{"type":["string","null"]},"trigger":{"type":["string","null"]},"reason":{"type":["string","null"]},
-    "bytes":{"type":["integer","null"],"minimum":0},"tokenCount":{"type":["number","null"],"minimum":0},
-    "measurementKind":{"enum":["ACTUAL_HOST_TOKENS","TOKENIZER_ESTIMATE","CHAR_ESTIMATE","UNMEASURED"]},
-    "sourceHash":{"type":["string","null"]},"evidenceRef":{"type":["string","null"]},
-    "reusedFromEventId":{"type":["string","null"]},"recordedAt":{"type":"string","format":"date-time"}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "adaptive-load-trace-event.schema.json",
+  "title": "Adaptive Load Trace Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event",
+    "runId",
+    "host",
+    "phase",
+    "measurementKind",
+    "recordedAt"
+  ],
+  "properties": {
+    "event": {
+      "enum": [
+        "DISCOVERED",
+        "PLANNED",
+        "READ",
+        "EXECUTED",
+        "OUTPUT_RETURNED",
+        "OUTPUT_INJECTED",
+        "REUSED"
+      ]
+    },
+    "eventId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hostVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "modelVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "moduleId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trigger": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "tokenCount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "measurementKind": {
+      "enum": [
+        "ACTUAL_HOST_TOKENS",
+        "TOKENIZER_ESTIMATE",
+        "CHAR_ESTIMATE",
+        "UNMEASURED"
+      ]
+    },
+    "sourceHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidenceRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reusedFromEventId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
   },
-  "allOf":[
-    {"if":{"properties":{"event":{"const":"READ"}},"required":["event"]},"then":{"required":["evidenceRef"]}},
-    {"if":{"properties":{"event":{"const":"REUSED"}},"required":["event"]},"then":{"required":["reusedFromEventId"]}},
-    {"if":{"properties":{"measurementKind":{"const":"ACTUAL_HOST_TOKENS"}},"required":["measurementKind"]},"then":{"required":["tokenCount"]}}
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "READ"
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidenceRef"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "REUSED"
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "then": {
+        "required": [
+          "reusedFromEventId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measurementKind": {
+            "const": "ACTUAL_HOST_TOKENS"
+          }
+        },
+        "required": [
+          "measurementKind"
+        ]
+      },
+      "then": {
+        "required": [
+          "tokenCount"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measurementKind": {
+            "enum": [
+              "ACTUAL_HOST_TOKENS",
+              "TOKENIZER_ESTIMATE",
+              "CHAR_ESTIMATE"
+            ]
+          }
+        },
+        "required": [
+          "measurementKind"
+        ]
+      },
+      "then": {
+        "required": [
+          "tokenCount"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "OUTPUT_INJECTED"
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidenceRef"
+        ]
+      }
+    }
   ]
 }

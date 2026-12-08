@@ -70,6 +70,7 @@ function validateGenerationInputs(root,input){
 export function compileGenerationRequest(input,{root=DEFAULT_ROOT}={}){
  validateGenerationInputs(root,input);
  const {designProgram:program,creativeBrief:brief,visualConcept:concept,cdir,mediumStrategy:medium}=input;
+ const acceptanceCriteria=input.acceptanceCriteria??program.successCriteria;
  const grammar=Object.values(cdir.visualGrammar||{}).filter(nonEmpty);
  if(!grammar.length)fail('GENERATION_VISUAL_GRAMMAR_EMPTY');
  if(!Array.isArray(cdir.hierarchy)||!cdir.hierarchy.length||!strings(cdir.hierarchy))

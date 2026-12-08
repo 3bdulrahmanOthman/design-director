@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {compileGenerationRequest,compileHandoffRecord} from '../scripts/compilers.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../../..');
@@ -22,10 +23,17 @@ test('generation compiler blocks mismatched or inactive upstream records',()=>{
  const mismatch=generationInput();mismatch.cdir.mediumStrategyId='different-medium';assert.throws(()=>compileGenerationRequest(mismatch,{root}),/GENERATION_MEDIUM_BINDING_MISMATCH/);
  const inactive=generationInput();inactive.visualConcept.status='CANDIDATE';assert.throws(()=>compileGenerationRequest(inactive,{root}),/VISUAL_CONCEPT_NOT_SELECTED/);
 });
-test('generation compiler rejects mismatched CDIR lineage and paths outside the repository root',()=>{
+test('generation compiler rejects mismatched CDIR lineage',()=>{
  const mismatch=generationInput();mismatch.cdir.visualConceptId='another-concept';
  assert.throws(()=>compileGenerationRequest(mismatch,{root}),/GENERATION_LINEAGE_MISMATCH/);
- assert.throws(()=>compileGenerationRequest(generationInput(),{root:'../outside'}),/ENOENT|PATH_OUTSIDE_ROOT/);
+});
+test('compiler CLI rejects input and output paths outside the repository root',()=>{
+ const script='experimental/adaptive-module-architecture/scripts/compilers.mjs';
+ const fixture='experimental/adaptive-module-architecture/fixtures/generation-compiler-input.json';
+ const inputEscape=spawnSync(process.execPath,[script,'generation','--input','../package.json','--out','.tmp/escaped.json'],{cwd:root,encoding:'utf8'});
+ assert.notEqual(inputEscape.status,0);assert.match(inputEscape.stderr,/PATH_OUTSIDE_ROOT/);
+ const outputEscape=spawnSync(process.execPath,[script,'generation','--input',fixture,'--out','../escaped.json'],{cwd:root,encoding:'utf8'});
+ assert.notEqual(outputEscape.status,0);assert.match(outputEscape.stderr,/PATH_OUTSIDE_ROOT/);
 });
 test('generation compiler rejects missing acceptance criteria rather than inventing them',()=>{
  const input=generationInput();input.acceptanceCriteria=[];input.designProgram.successCriteria=[];assert.throws(()=>compileGenerationRequest(input,{root}),/GENERATION_BRIEF_INCOMPLETE/);

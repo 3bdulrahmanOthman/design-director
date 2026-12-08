@@ -102,7 +102,8 @@ function assertEvent(event){
  if(event.tokenCount!=null&&(!Number.isFinite(event.tokenCount)||event.tokenCount<0))fail('TRACE_TOKEN_COUNT_INVALID');
  if(event.measurementKind!=='UNMEASURED'&&event.tokenCount==null)fail('MEASURED_EVENT_REQUIRES_COUNT');
  if(event.measurementKind==='UNMEASURED'&&event.tokenCount!=null)fail('UNMEASURED_MUST_NOT_HAVE_TOKEN_COUNT');
- if((event.event==='READ'||event.event==='OUTPUT_INJECTED')&&!event.evidenceRef)fail('CONTENT_INJECTION_REQUIRES_HOST_EVIDENCE_REF');
+ if(event.event==='READ'&&!event.evidenceRef)fail('READ_REQUIRES_HOST_EVIDENCE_REF');
+ if(event.event==='OUTPUT_INJECTED'&&!event.evidenceRef)fail('OUTPUT_INJECTION_REQUIRES_HOST_EVIDENCE_REF');
  if(event.event==='READ'&&!event.path&&!event.moduleId)fail('READ_REQUIRES_PATH_OR_MODULE');
  if(!event.recordedAt||Number.isNaN(Date.parse(event.recordedAt)))fail('TRACE_TIMESTAMP_INVALID');
  if(event.event==='REUSED'&&!event.reusedFromEventId)fail('REUSE_REQUIRES_PROVENANCE');

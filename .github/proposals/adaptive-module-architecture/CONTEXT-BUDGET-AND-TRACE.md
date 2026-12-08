@@ -77,3 +77,16 @@ For each host/model, compare baseline vs candidate:
 - recovery/compaction success.
 
 A reduction in token usage is not a success if critical adherence, evidence, accessibility, user outcome or handoff quality regresses. Host-specific behavior must be evaluated independently; hosts without per-file telemetry cannot be credited with measured per-file token savings.
+
+
+## 8. Plan-to-host trace evaluation
+
+Use \`evaluatePlanTrace\` (or the CLI \`evaluate\` command) only after supplying a resolver Load Plan and host trace events for the same run.
+
+- Every planned module must be represented by a READ or REUSED event.
+- A module marked REUSE_ALREADY_LOADED must not be newly READ in that run.
+- Reads for modules absent from the plan are reported as unexpected.
+- READ events must carry host evidence references; those references still require independent inspection.
+- If the host cannot expose read telemetry, the result is UNVERIFIABLE_HOST_TELEMETRY_UNAVAILABLE, never PASS.
+
+The simple fixture is a narrow TRIVIAL UI edit and should remain on the direct route without creative modules. The complex NOVA fixture should load the modules selected by its explicit marketing workflow and reasons. Unit tests use synthetic trace events to test the evaluator's logic only; they are not host observations and must not be cited as measured scenario results.

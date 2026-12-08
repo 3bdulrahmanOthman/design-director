@@ -79,11 +79,11 @@ export function appendTraceEvent({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-loa
 export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-trace.jsonl'}={}){
  const target=path.join(root,tracePath);if(!fs.existsSync(target))return {eventCount:0,byEvent:{},byMeasurementKind:{},duplicateUnchangedReads:[],unmeasuredReads:0};
  const rows=fs.readFileSync(target,'utf8').split(/\r?\n/).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}});
- const byEvent={},byMeasurementKind={},seen=new Map(),duplicates=[];let unmeasuredReads=0;
- for(const row of rows){assertEvent(row);byEvent[row.event]=(byEvent[row.event]||0)+1;byMeasurementKind[row.measurementKind]=(byMeasurementKind[row.measurementKind]||0)+1;
+ const byEvent={},byMeasurementKind={},bytesByEvent={},tokenCountsByMeasurementKind={},seen=new Map(),duplicates=[];let unmeasuredReads=0;
+ for(const row of rows){assertEvent(row);byEvent[row.event]=(byEvent[row.event]||0)+1;byMeasurementKind[row.measurementKind]=(byMeasurementKind[row.measurementKind]||0)+1;\n  if(row.bytes!=null)bytesByEvent[row.event]=(bytesByEvent[row.event]||0)+row.bytes;\n  if(row.tokenCount!=null)tokenCountsByMeasurementKind[row.measurementKind]=(tokenCountsByMeasurementKind[row.measurementKind]||0)+row.tokenCount;
   if(row.event==='READ'){if(row.measurementKind==='UNMEASURED')unmeasuredReads++;if(row.moduleId&&row.sourceHash){const key=[row.runId,row.moduleId,row.sourceHash].join('|');if(seen.has(key))duplicates.push({moduleId:row.moduleId,sourceHash:row.sourceHash,firstEventId:seen.get(key),duplicateEventId:row.eventId||null,reason:'Same module and source hash read more than once in one run.'});else seen.set(key,row.eventId||null);}}
  }
- return {eventCount:rows.length,byEvent,byMeasurementKind,duplicateUnchangedReads:duplicates,unmeasuredReads};
+ return {eventCount:rows.length,byEvent,byMeasurementKind,bytesByEvent,tokenCountsByMeasurementKind,duplicateUnchangedReads:duplicates,unmeasuredReads};
 }
 export function evaluateBudget(input){
  if(!input||!input.phase||!input.budget||!input.observed)fail('BUDGET_INPUT_INCOMPLETE');

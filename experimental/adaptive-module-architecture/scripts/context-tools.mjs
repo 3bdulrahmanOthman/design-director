@@ -9,6 +9,7 @@ export const INDEX_PATH='.github/proposals/adaptive-module-architecture/MODULE-I
 export const OWNERSHIP_PATH='.github/proposals/adaptive-module-architecture/CONTRACT-OWNERSHIP.json';
 export const EVENTS=['DISCOVERED','PLANNED','READ','EXECUTED','OUTPUT_RETURNED','OUTPUT_INJECTED','REUSED'];
 export const MEASUREMENTS=['ACTUAL_HOST_TOKENS','TOKENIZER_ESTIMATE','CHAR_ESTIMATE','UNMEASURED'];
+const TRACE_KEYS=new Set(['event','eventId','runId','host','hostVersion','model','modelVersion','phase','moduleId','path','trigger','reason','bytes','tokenCount','measurementKind','sourceHash','evidenceRef','reusedFromEventId','recordedAt']);
 const NL=String.fromCharCode(10);
 const CR=String.fromCharCode(13);
 const fail=(code,detail='')=>{throw new Error(detail?code+':'+detail:code);};
@@ -93,6 +94,7 @@ export function queryRegistry({root=DEFAULT_ROOT,registryPath,id,search,limit=20
  return {registryPath,count:matches.length,limit:boundedLimit,results:matches.slice(0,boundedLimit)};
 }
 function assertEvent(event){
+ for(const key of Object.keys(event))if(!TRACE_KEYS.has(key))fail('TRACE_FIELD_NOT_ALLOWED',key);
  if(!EVENTS.includes(event.event))fail('TRACE_EVENT_UNKNOWN',event.event);
  if(!event.runId||!event.host||!event.phase)fail('TRACE_REQUIRED_FIELD_MISSING','runId/host/phase');
  if(!MEASUREMENTS.includes(event.measurementKind))fail('TRACE_MEASUREMENT_KIND_UNKNOWN',event.measurementKind);

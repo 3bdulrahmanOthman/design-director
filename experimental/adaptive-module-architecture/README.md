@@ -93,7 +93,7 @@ The utilities are measurement/query helpers, not a host integration. If a host e
 The experimental compilers preserve canonical ownership:
 
 ~~~bash
-node experimental/adaptive-module-architecture/scripts/compilers.mjs generation --input path/to/generation-input.json --out .tmp/generation-request.json
+node experimental/adaptive-module-architecture/scripts/compilers.mjs generation --input experimental/adaptive-module-architecture/fixtures/generation-compiler-input.json --out .tmp/generation-request.json
 node experimental/adaptive-module-architecture/scripts/compilers.mjs handoff --input path/to/approved-design-package.json --out .tmp/handoff-record.json
 node --test experimental/adaptive-module-architecture/tests/compilers.test.mjs
 ~~~

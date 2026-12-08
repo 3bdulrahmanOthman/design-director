@@ -81,7 +81,7 @@ export function appendTraceEvent({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-loa
 }
 export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-trace.jsonl'}={}){
  const target=path.join(root,tracePath);if(!fs.existsSync(target))return {eventCount:0,byEvent:{},byMeasurementKind:{},bytesByEvent:{},tokenCountsByMeasurementKind:{},duplicateUnchangedReads:[],unmeasuredReads:0};
- const rows=fs.readFileSync(target,'utf8').split(/\r?
+ const rows=fs.readFileSync(target,'utf8').split(/\r?\n/).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}});
 /).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}});
  const byEvent={},byMeasurementKind={},bytesByEvent={},tokenCountsByMeasurementKind={},seen=new Map(),eventIds=new Map(),duplicates=[];let unmeasuredReads=0;
  for(const [rowIndex,row] of rows.entries()){assertEvent(row);if(row.eventId){if(eventIds.has(row.eventId))fail('TRACE_EVENT_ID_DUPLICATE',row.eventId);eventIds.set(row.eventId,rowIndex);}byEvent[row.event]=(byEvent[row.event]||0)+1;byMeasurementKind[row.measurementKind]=(byMeasurementKind[row.measurementKind]||0)+1;

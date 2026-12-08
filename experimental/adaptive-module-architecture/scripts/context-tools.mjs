@@ -153,6 +153,33 @@ export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-
  }
  return {eventCount:rows.length,byEvent,byMeasurementKind,bytesByEvent,tokenCountsByMeasurementKind,duplicateUnchangedReads:duplicates,unmeasuredReads};
 }
+export function evaluatePlanTrace({root=DEFAULT_ROOT,plan,events=[],runId,telemetryAvailable=true}={}){
+ if(!telemetryAvailable)return {status:'UNVERIFIABLE_HOST_TELEMETRY_UNAVAILABLE',reason:'The host does not expose auditable per-file read events.',expectedReads:0,observedReads:0,missingPlannedReads:[],unexpectedReads:[],unnecessaryReads:[]};
+ if(!plan||!Array.isArray(plan.selectedModules))fail('LOAD_PLAN_INVALID');
+ if(!Array.isArray(events))fail('TRACE_EVENTS_INVALID');
+ const index=readJson(root,INDEX_PATH),byPath=new Map((index.modules||[]).map(module=>[module.path,module.id]));
+ const expected=new Map(plan.selectedModules.map(module=>[module.moduleId,module]));
+ const relevant=events.filter(event=>!runId||event.runId===runId);
+ const eventIds=new Map();
+ for(const [i,event] of events.entries()){
+  assertEvent(event);
+  if(event.eventId){if(eventIds.has(event.eventId))fail('TRACE_EVENT_ID_DUPLICATE',event.eventId);eventIds.set(event.eventId,i);}
+ }
+ for(const [i,event] of events.entries())if(event.event==='REUSED'&&(!eventIds.has(event.reusedFromEventId)||eventIds.get(event.reusedFromEventId)>=i))fail('TRACE_REUSE_SOURCE_NOT_FOUND_OR_NOT_PRIOR',event.reusedFromEventId);
+ const observed=new Map(),unexpectedReads=[],unnecessaryReads=[];
+ for(const event of relevant){
+  if(!['READ','REUSED'].includes(event.event))continue;
+  const moduleId=event.moduleId||byPath.get(event.path)||null;
+  if(!moduleId||!expected.has(moduleId)){unexpectedReads.push({eventId:event.eventId||null,moduleId,path:event.path||null,event:event.event,reason:moduleId?'MODULE_NOT_SELECTED':'READ_NOT_BOUND_TO_INDEXED_MODULE'});continue;}
+  const planned=expected.get(moduleId);
+  if(planned.plannedDisposition==='REUSE_ALREADY_LOADED'&&event.event==='READ')unnecessaryReads.push({moduleId,eventId:event.eventId||null,reason:'Plan required reuse, but the host performed a new content read.'});
+  const entries=observed.get(moduleId)||[];entries.push(event);observed.set(moduleId,entries);
+ }
+ const missingPlannedReads=[];
+ for(const [moduleId,planned] of expected){const entries=observed.get(moduleId)||[];if(!entries.length)missingPlannedReads.push({moduleId,plannedDisposition:planned.plannedDisposition});}
+ const status=unexpectedReads.length||unnecessaryReads.length||missingPlannedReads.length?'FAIL':'PASS';
+ return {status,runId:runId||null,expectedReads:[...expected.values()].filter(x=>x.plannedDisposition==='PLANNED_READ').length,expectedReuses:[...expected.values()].filter(x=>x.plannedDisposition==='REUSE_ALREADY_LOADED').length,observedReads:relevant.filter(x=>x.event==='READ').length,observedReuses:relevant.filter(x=>x.event==='REUSED').length,missingPlannedReads,unexpectedReads,unnecessaryReads,telemetryEvidence:'REFERENCES_REQUIRE_HOST_SIDE_INSPECTION'};
+}
 export function evaluateBudget(input){
  if(!input||!input.phase||!input.budget||!input.observed)fail('BUDGET_INPUT_INCOMPLETE');
  const {softLimit,hardLimit,unit}=input.budget,observed=input.observed;
@@ -181,7 +208,7 @@ function help(){
   'query --catalog modules|domains|capabilities|contracts|resources [--id ID] [--kind KIND] [--trigger TEXT] [--search TEXT] [--limit N]',
   'registry --registry registries/capabilities.json --id ID [--limit N]',
   'trace --event EVENT --run-id ID --host HOST --phase PHASE [--module-id ID] [--path REL] [--measurement-kind KIND] [--bytes N] [--token-count N] [--evidence-ref REF] [--reused-from-event-id ID] [--trace-path REL]',
-  'summarize [--trace-path REL]','budget --input JSON',''].join(NL);
+  'summarize [--trace-path REL]','evaluate --plan PLAN.json --trace-path REL [--run-id ID] [--telemetry-available true|false]','budget --input JSON',''].join(NL);
 }
 async function main(){
  const args=argsOf(process.argv.slice(2)),command=args._[0],root=path.resolve(args.root||DEFAULT_ROOT);
@@ -194,7 +221,7 @@ async function main(){
   const number=value=>value==null?null:Number(value);
   const event={event:args.event,runId:args['run-id'],host:args.host,hostVersion:args['host-version']||null,model:args.model||null,modelVersion:args['model-version']||null,phase:args.phase,moduleId:args['module-id']||null,path:args.path||null,trigger:args.trigger||null,reason:args.reason||null,bytes:number(args.bytes),tokenCount:number(args['token-count']),measurementKind:args['measurement-kind']||'UNMEASURED',sourceHash:args['source-hash']||null,evidenceRef:args['evidence-ref']||null,reusedFromEventId:args['reused-from-event-id']||null,eventId:args['event-id']||null};
   result=appendTraceEvent({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl',event});
- }else if(command==='summarize')result=summarizeTrace({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl'});
+ }else if(command==='summarize')result=summarizeTrace({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl'});\n else if(command==='evaluate'){if(!args.plan)fail('LOAD_PLAN_PATH_REQUIRED');const plan=readJson(root,args.plan),tracePath=args['trace-path']||'.tmp/adaptive-load-trace.jsonl',target=path.join(root,tracePath);const events=fs.existsSync(target)?fs.readFileSync(target,'utf8').split(NL).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}}):[];result=evaluatePlanTrace({root,plan,events,runId:args['run-id'],telemetryAvailable:args['telemetry-available']!=='false'});}
  else if(command==='budget'){if(!args.input)fail('BUDGET_INPUT_REQUIRED');result=evaluateBudget(readJson(root,args.input));}
  else fail('COMMAND_UNKNOWN',command);
  process.stdout.write(compact(result));

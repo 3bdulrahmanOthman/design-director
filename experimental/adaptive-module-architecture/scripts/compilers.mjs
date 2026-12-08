@@ -29,11 +29,13 @@ function validateGenerationInputs(root,input){
   cdir:'schemas/cdir.schema.json',
   mediumStrategy:'schemas/medium-strategy.schema.json'
  };
- for(const [name,schema] of Object.entries(schemaByRecord)){
-  requireRecord(input[name],name);
-  validate(root,input[name],schema,name);
- }
- const {designProgram:program,creativeBrief:brief,visualConcept:concept,cdir,mediumStrategy:medium}=input;
+ for(const name of Object.keys(schemaByRecord))requireRecord(input[name],name);
+ const program=input.designProgram;
+ const acceptanceCriteria=input.acceptanceCriteria??program.successCriteria;
+ if(acceptanceCriteria!=null&&!strings(acceptanceCriteria))fail('GENERATION_ACCEPTANCE_CRITERIA_INVALID');
+ if(!Array.isArray(acceptanceCriteria)||acceptanceCriteria.length===0)fail('GENERATION_BRIEF_INCOMPLETE');
+ for(const [name,schema] of Object.entries(schemaByRecord))validate(root,input[name],schema,name);
+ const {creativeBrief:brief,visualConcept:concept,cdir,mediumStrategy:medium}=input;
  if(brief.designProgramId!==program.id||concept.creativeBriefId!==brief.id||cdir.designProgramId!==program.id)
   fail('GENERATION_LINEAGE_MISMATCH');
  if(concept.outputClass!==program.outputClass||cdir.outputClass!==program.outputClass||medium.outputClass!==program.outputClass)
@@ -64,8 +66,6 @@ export function compileGenerationRequest(input,{root=DEFAULT_ROOT}={}){
  if(!grammar.length)fail('GENERATION_VISUAL_GRAMMAR_EMPTY');
  if(!Array.isArray(cdir.hierarchy)||!cdir.hierarchy.length||!strings(cdir.hierarchy))
   fail('GENERATION_HIERARCHY_EMPTY');
- const acceptanceCriteria=input.acceptanceCriteria??program.successCriteria??[];
- if(!strings(acceptanceCriteria)||!acceptanceCriteria.length)fail('GENERATION_BRIEF_INCOMPLETE');
  const constraints=unique([...(program.constraints||[]),...(brief.constraints||[]),...(cdir.constraints||[]),...(input.constraints||[])]);
  const request={
   schemaVersion:1,id:input.id,designProgramId:program.id,creativeBriefId:brief.id,

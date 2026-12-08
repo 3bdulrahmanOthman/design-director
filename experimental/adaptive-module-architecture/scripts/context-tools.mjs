@@ -103,7 +103,8 @@ async function main(){
  if(cmd==='validate')result=validateModuleIndex({root});
  else if(cmd==='query')result=queryCatalog({root,catalog:a.catalog,id:a.id,kind:a.kind,trigger:a.trigger,search:a.search,limit:a.limit});
  else if(cmd==='trace'){const num=v=>v==null?null:Number(v);const event={event:a.event,runId:a['run-id'],host:a.host,hostVersion:a['host-version']||null,model:a.model||null,modelVersion:a['model-version']||null,phase:a.phase,moduleId:a['module-id']||null,path:a.path||null,trigger:a.trigger||null,reason:a.reason||null,bytes:num(a.bytes),tokenCount:num(a['token-count']),measurementKind:a['measurement-kind']||'UNMEASURED',sourceHash:a['source-hash']||null,evidenceRef:a['evidence-ref']||null,reusedFromEventId:a['reused-from-event-id']||null,eventId:a['event-id']||null};result=appendTraceEvent({root,tracePath:a['trace-path']||'.tmp/adaptive-load-trace.jsonl',event});}
- else if(cmd==='registry')result=queryRegistry({root,registryPath:a.registry,id:a.id,search:a.search,limit:a.limit});\n else if(cmd==='summarize')result=summarizeTrace({root,tracePath:a['trace-path']||'.tmp/adaptive-load-trace.jsonl'});
+ else if(cmd==='registry')result=queryRegistry({root,registryPath:a.registry,id:a.id,search:a.search,limit:a.limit});\n else if(cmd==='registry')result=queryRegistry({root,registryPath:a.registry,id:a.id,search:a.search,limit:a.limit});
+ else if(cmd==='summarize')result=summarizeTrace({root,tracePath:a['trace-path']||'.tmp/adaptive-load-trace.jsonl'});
  else if(cmd==='budget'){if(!a.input)fail('BUDGET_INPUT_REQUIRED');result=evaluateBudget(readJson(root,a.input));}
  else fail('COMMAND_UNKNOWN',cmd);
  process.stdout.write(compact(result));if(result.ok===false||result.errors?.length)process.exitCode=1;
@@ -161,7 +162,7 @@ export function evaluateBudget(input){
  return {phase:input.phase,unit,observed:o,softLimit,hardLimit,status,actions,criticalConstraintsDisposition:'PRESERVED_NO_AUTOMATIC_DROPS'};
 }
 function argsOf(argv){const out={_:[]};for(let i=0;i<argv.length;i++){const a=argv[i];if(!a.startsWith('--')){out._.push(a);continue;}const k=a.slice(2),v=argv[i+1];if(v==null||v.startsWith('--'))out[k]=true;else{out[k]=v;i++;}}return out;}
-function help(){return ['AM-04 context tools','validate [--root PATH]','query --catalog modules|domains|capabilities|contracts|resources [--id ID] [--kind KIND] [--trigger TEXT] [--search TEXT] [--limit N]','trace --event EVENT --run-id ID --host HOST --phase PHASE [--module-id ID] [--path REL] [--measurement-kind KIND] [--bytes N] [--token-count N] [--evidence-ref REF] [--reused-from-event-id ID] [--trace-path REL]','summarize [--trace-path REL]','budget --input JSON',''].join('\n');}
+function help(){return ['AM-04 context tools','validate [--root PATH]','query --catalog modules|domains|capabilities|contracts|resources [--id ID] [--kind KIND] [--trigger TEXT] [--search TEXT] [--limit N]','registry --registry registries/capabilities.json --id ID [--limit N]','trace --event EVENT --run-id ID --host HOST --phase PHASE [--module-id ID] [--path REL] [--measurement-kind KIND] [--bytes N] [--token-count N] [--evidence-ref REF] [--reused-from-event-id ID] [--trace-path REL]','summarize [--trace-path REL]','budget --input JSON',''].join('\n');}
 async function main(){
  const a=argsOf(process.argv.slice(2)),cmd=a._[0],root=path.resolve(a.root||DEFAULT_ROOT);if(!cmd||cmd==='help'||a.help){process.stdout.write(help());return;}let result;
  if(cmd==='validate')result=validateModuleIndex({root});
@@ -172,4 +173,4 @@ async function main(){
  else fail('COMMAND_UNKNOWN',cmd);
  process.stdout.write(compact(result));if(result.ok===false||result.errors?.length)process.exitCode=1;
 }
-if(process.argv[1]&&import.meta.url==='file://'+path.resolve(process.argv[1]))main().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});

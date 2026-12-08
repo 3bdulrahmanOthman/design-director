@@ -86,3 +86,20 @@ Trace events are JSONL and must not contain prompt/file contents, secrets or pri
 Budget limits are supplied by the caller per phase; the tool does not invent universal token ceilings. A hard overflow returns actions that preserve required constraints and never silently removes them. Character estimates cannot be used as token measurements.
 
 The utilities are measurement/query helpers, not a host integration. If a host exposes no per-file read telemetry, record that limitation rather than fabricating READ events. Existing canonical schema validators remain authoritative; this tool checks Module Index, dependency, path and contract-reference integrity without creating a parallel schema engine.
+
+
+## Focused generation and handoff compilation
+
+The experimental compilers preserve canonical ownership:
+
+~~~bash
+node experimental/adaptive-module-architecture/scripts/compilers.mjs generation --input path/to/generation-input.json --out .tmp/generation-request.json
+node experimental/adaptive-module-architecture/scripts/compilers.mjs handoff --input path/to/approved-design-package.json --out .tmp/handoff-record.json
+node --test experimental/adaptive-module-architecture/tests/compilers.test.mjs
+~~~
+
+Generation requires schema-valid Design Program, active Creative Brief, selected Visual Concept, CDIR and READY Medium Strategy inputs. It emits only a provider-neutral DRAFT Generation Request. The caller supplies artifact class, semantic operation, quality gate, fallback, reference/asset IDs and content anchors. It does not select providers or execute generation.
+
+Handoff accepts an existing HANDOFF_READY Design Package and extracts its implementation record. It does not create a Design Package or synthesize QA, coverage, claims, artifact evidence or package integrity. Run the canonical CP19 package-integrity and runtime-artifact validation gates before treating a package as trusted for downstream handoff. The compiler's structural checks do not independently recompute those gates.
+
+Both compilers remain experimental and outside the installed Skill/release payload.

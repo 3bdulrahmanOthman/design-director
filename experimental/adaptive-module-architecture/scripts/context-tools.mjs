@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT=path.resolve(HERE,'../../..');
 export const INDEX_PATH='.github/proposals/adaptive-module-architecture/MODULE-INDEX.json';
@@ -108,7 +108,7 @@ async function main(){
  else fail('COMMAND_UNKNOWN',cmd);
  process.stdout.write(compact(result));if(result.ok===false||result.errors?.length)process.exitCode=1;
 }
-if(process.argv[1]&&import.meta.url==='file://'+path.resolve(process.argv[1]))main().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
 ){
   if(Array.isArray(value)){value.forEach((v,i)=>visit(v,keyPath+'['+i+']'));return;}
   if(!value||typeof value!=='object')return;

@@ -116,3 +116,14 @@ node experimental/adaptive-module-architecture/scripts/resolve-modules.mjs --aud
 ~~~
 
 Compiler CLI input and output paths must remain repository-relative and inside the checkout. The focused suites are still experimental and do not establish host telemetry.
+
+
+### Experimental architecture test runner
+
+The AM-04 suites intentionally remain outside the release test runner because the entire \`experimental/\` tree is excluded from the release payload. Run them explicitly from a full source checkout:
+
+~~~bash
+node experimental/adaptive-module-architecture/tests/run.mjs
+~~~
+
+This executes the context-tools, generation/handoff compiler, and resolver/source-audit suites. Run the normal \`npm test\` separately for the release/source test suite.

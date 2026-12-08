@@ -103,3 +103,13 @@ test('unknown module signals fail closed instead of loading arbitrary guidance',
   input.moduleSignals = [{ id: 'unregistered-visual-magic', rationale: 'This signal is not in the resolver policy.' }];
   assert.throws(() => resolveModulePlan(input, { root }), /UNKNOWN_MODULE_SIGNAL/);
 });
+
+test('activation requirements add the required canonical operation step and its module bindings', () => {
+  const result = plan('activation-requirement-input.json');
+  const selected = ids(result);
+  assert.ok(result.routing.workflowSteps.includes('execution'));
+  assert.ok(selected.has('creative.medium-strategy'));
+  assert.ok(selected.has('creative.cdir'));
+  assert.ok(selected.has('creative.generation-brief'));
+  assert.equal(result.executionStatus, 'PLAN_ONLY_NOT_EXECUTED');
+});

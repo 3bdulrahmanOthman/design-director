@@ -13,8 +13,14 @@ const TRACE_KEYS=new Set(['event','eventId','runId','host','hostVersion','model'
 const NL=String.fromCharCode(10);
 const CR=String.fromCharCode(13);
 const fail=(code,detail='')=>{throw new Error(detail?code+':'+detail:code);};
-const readJson=(root,p)=>JSON.parse(fs.readFileSync(path.resolve(root,p),'utf8'));
-const relSafe=value=>typeof value==='string'&&value.length>0&&!path.isAbsolute(value)&&!value.split(/[\\/]/).includes('..');
+const relSafe=value=>typeof value==='string'&&value.length>0&&!path.isAbsolute(value)&&!/^[A-Za-z]:/.test(value)&&!value.split(/[\\/]/).includes('..');
+const repoPath=(root,value,label='path')=>{
+ if(!relSafe(value))fail('REPOSITORY_PATH_INVALID',label+':'+String(value));
+ const base=path.resolve(root),target=path.resolve(base,value),relative=path.relative(base,target);
+ if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative))fail('REPOSITORY_PATH_INVALID',label+':'+value);
+ return target;
+};
+const readJson=(root,p)=>JSON.parse(fs.readFileSync(repoPath(root,p,'read'),'utf8'));
 const compact=value=>JSON.stringify(value,null,2)+NL;
 
 function checkRequiredCycles(modules,errors){
@@ -114,14 +120,14 @@ export function appendTraceEvent({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-loa
  const row={...event,recordedAt:event?.recordedAt||new Date().toISOString()};
  assertEvent(row);
  if(!relSafe(tracePath))fail('TRACE_OUTPUT_PATH_INVALID',tracePath);
- const target=path.join(root,tracePath);
+ const target=repoPath(root,tracePath,'trace-output');
  fs.mkdirSync(path.dirname(target),{recursive:true});
  fs.appendFileSync(target,JSON.stringify(row)+NL,{encoding:'utf8',flag:'a'});
  return {ok:true,tracePath,eventId:row.eventId||null,event:row.event,measurementKind:row.measurementKind};
 }
 export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-trace.jsonl'}={}){
  const empty={eventCount:0,byEvent:{},byMeasurementKind:{},bytesByEvent:{},tokenCountsByMeasurementKind:{},duplicateUnchangedReads:[],unmeasuredReads:0};
- const target=path.join(root,tracePath);
+ const target=repoPath(root,tracePath,'trace-input');
  if(!fs.existsSync(target))return empty;
  const rows=fs.readFileSync(target,'utf8').split(NL).map(line=>line.endsWith(CR)?line.slice(0,-1):line).filter(Boolean)
   .map((line,index)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(index+1));}});
@@ -221,11 +227,11 @@ async function main(){
   const number=value=>value==null?null:Number(value);
   const event={event:args.event,runId:args['run-id'],host:args.host,hostVersion:args['host-version']||null,model:args.model||null,modelVersion:args['model-version']||null,phase:args.phase,moduleId:args['module-id']||null,path:args.path||null,trigger:args.trigger||null,reason:args.reason||null,bytes:number(args.bytes),tokenCount:number(args['token-count']),measurementKind:args['measurement-kind']||'UNMEASURED',sourceHash:args['source-hash']||null,evidenceRef:args['evidence-ref']||null,reusedFromEventId:args['reused-from-event-id']||null,eventId:args['event-id']||null};
   result=appendTraceEvent({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl',event});
- }else if(command==='summarize')result=summarizeTrace({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl'});\n else if(command==='evaluate'){if(!args.plan)fail('LOAD_PLAN_PATH_REQUIRED');const plan=readJson(root,args.plan),tracePath=args['trace-path']||'.tmp/adaptive-load-trace.jsonl',target=path.join(root,tracePath);const events=fs.existsSync(target)?fs.readFileSync(target,'utf8').split(NL).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}}):[];result=evaluatePlanTrace({root,plan,events,runId:args['run-id'],telemetryAvailable:args['telemetry-available']!=='false'});}
+ }else if(command==='summarize')result=summarizeTrace({root,tracePath:args['trace-path']||'.tmp/adaptive-load-trace.jsonl'});\n else if(command==='evaluate'){if(!args.plan)fail('LOAD_PLAN_PATH_REQUIRED');const plan=readJson(root,args.plan),tracePath=args['trace-path']||'.tmp/adaptive-load-trace.jsonl',target=repoPath(root,tracePath,'trace-input');const events=fs.existsSync(target)?fs.readFileSync(target,'utf8').split(NL).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}}):[];result=evaluatePlanTrace({root,plan,events,runId:args['run-id'],telemetryAvailable:args['telemetry-available']!=='false'});}
  else if(command==='budget'){if(!args.input)fail('BUDGET_INPUT_REQUIRED');result=evaluateBudget(readJson(root,args.input));}
  else fail('COMMAND_UNKNOWN',command);
  process.stdout.write(compact(result));
- if(result.ok===false||result.errors?.length)process.exitCode=1;
+ if(result.ok===false||result.errors?.length||result.status==='FAIL')process.exitCode=1;else if(result.status==='UNVERIFIABLE_HOST_TELEMETRY_UNAVAILABLE')process.exitCode=2;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)
  main().catch(error=>{process.stderr.write(error.message+NL);process.exitCode=1;});

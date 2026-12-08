@@ -63,3 +63,26 @@ Use `--root PATH` for a checkout path different from the current working directo
 The resolver engine was exercised in a local isolated harness with 32 positive/negative cases. The repository test file adds checks against the actual checked-in index and fixtures; those repository-level tests still need to be run from a full checkout. Host-specific file-read/token traces and live provider integration are outside AM-02 and remain for AM-04/AM-06.
 
 Do not connect this prototype to `SKILL.md`, the active host loader, release manifests or public runtime before AM-03/AM-06/AM-07 gates are accepted.
+
+
+## AM-04 context tools (experimental)
+
+The AM-04 utilities remain under this experimental directory and are not connected to the installed Skill or host loader.
+
+From the repository root (Node.js 22+, matching the repository engine):
+
+~~~bash
+node experimental/adaptive-module-architecture/scripts/context-tools.mjs validate
+node experimental/adaptive-module-architecture/scripts/context-tools.mjs query --catalog modules --id creative.visual-world
+node experimental/adaptive-module-architecture/scripts/context-tools.mjs registry --registry registries/capabilities.json --id visual_workbench
+node experimental/adaptive-module-architecture/scripts/context-tools.mjs summarize --trace-path .tmp/adaptive-load-trace.jsonl
+node --test experimental/adaptive-module-architecture/tests/context-tools.test.mjs
+~~~
+
+The query command reads the proposal Module Index; registry reads only an explicitly indexed canonical registry and requires an ID or search term. Both return bounded matching records, not the full catalogue by default.
+
+Trace events are JSONL and must not contain prompt/file contents, secrets or private project data. DISCOVERED and PLANNED do not prove a read. READ is rejected unless a host-evidence reference is supplied. ACTUAL_HOST_TOKENS requires a token count; tokenizer and character estimates remain separately labelled. Duplicate unchanged reads are detected only when the same run, module ID and source hash are present.
+
+Budget limits are supplied by the caller per phase; the tool does not invent universal token ceilings. A hard overflow returns actions that preserve required constraints and never silently removes them. Character estimates cannot be used as token measurements.
+
+The utilities are measurement/query helpers, not a host integration. If a host exposes no per-file read telemetry, record that limitation rather than fabricating READ events. Existing canonical schema validators remain authoritative; this tool checks Module Index, dependency, path and contract-reference integrity without creating a parallel schema engine.

@@ -75,7 +75,7 @@ From the repository root (Node.js 22+, matching the repository engine):
 node experimental/adaptive-module-architecture/scripts/context-tools.mjs validate
 node experimental/adaptive-module-architecture/scripts/context-tools.mjs query --catalog modules --id creative.visual-world
 node experimental/adaptive-module-architecture/scripts/context-tools.mjs registry --registry registries/capabilities.json --id visual_workbench
-node experimental/adaptive-module-architecture/scripts/context-tools.mjs summarize --trace-path .tmp/adaptive-load-trace.jsonl
+node experimental/adaptive-module-architecture/scripts/context-tools.mjs summarize --trace-path .tmp/adaptive-load-trace.jsonl\nnode experimental/adaptive-module-architecture/scripts/context-tools.mjs evaluate --plan .tmp/nova-load-plan.json --trace-path .tmp/adaptive-load-trace.jsonl --run-id NOVA-001
 node --test experimental/adaptive-module-architecture/tests/context-tools.test.mjs
 node --test experimental/adaptive-module-architecture/tests/compilers.test.mjs
 ~~~

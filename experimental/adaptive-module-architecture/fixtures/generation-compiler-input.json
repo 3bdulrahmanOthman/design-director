@@ -1,0 +1,303 @@
+{
+  "id": "generation-compiled-example-001",
+  "designProgram": {
+    "schemaVersion": 1,
+    "id": "design-program-001",
+    "task": "Design a professional product experience",
+    "outputClass": "PRODUCT_GUIDE_SITE",
+    "product": "Example Product",
+    "audience": null,
+    "primaryJob": "Complete the primary product task clearly",
+    "surface": "responsive digital experience",
+    "platform": "web",
+    "constraints": [],
+    "knowns": [],
+    "unknowns": [],
+    "successCriteria": [
+      "Clear primary task",
+      "Coherent visual direction",
+      "Usable responsive design"
+    ],
+    "requiredCapabilities": [],
+    "optionalCapabilities": [],
+    "qualityTarget": {
+      "level": "professional",
+      "focus": [],
+      "description": ""
+    },
+    "referenceMode": "EVOLVE",
+    "referenceAnalysisId": "reference-analysis-001",
+    "domainSelectionId": "domain-selection-017",
+    "researchPlanId": "research-plan-017"
+  },
+  "creativeBrief": {
+    "schemaVersion": 1,
+    "id": "cb-example",
+    "designProgramId": "design-program-001",
+    "visualThesis": "Make the product feel like a confident command center rather than a generic enterprise dashboard.",
+    "emotionalTarget": "confident, calm, capable",
+    "productCharacter": "operational clarity with hospitality warmth",
+    "visualMetaphor": "a service command center",
+    "heroIdea": "one dominant operational workspace framed by a restrained hospitality signal",
+    "compositionStrategy": "single dominant workspace with asymmetric supporting context",
+    "hierarchyStrategy": "task-first hierarchy with one unmistakable primary action",
+    "densityStrategy": "high information density with deliberate breathing zones",
+    "typographyVoice": "precise, compact, contemporary sans",
+    "colorStrategy": "neutral operating field with one high-signal accent family",
+    "surfaceLanguage": "quiet matte surfaces with restrained depth",
+    "imageryLanguage": "real product/context imagery only where it improves orientation",
+    "signatureMoment": "the primary workspace becomes the visual anchor rather than a row of equal cards",
+    "antiPatterns": [
+      "generic SaaS card grid",
+      "decorative gradients without a role"
+    ],
+    "evidenceRefs": [
+      "visual-evidence-example"
+    ],
+    "inferences": [
+      "The primary operational job should remain visually dominant."
+    ],
+    "constraints": [
+      "Preserve real product content and task density."
+    ],
+    "interactionCharacter": "fast, confident, feedback-rich",
+    "motionStrategy": "micro and functional unless narrative value is demonstrated",
+    "depthStrategy": "subtle depth before full 3D",
+    "openQuestions": [],
+    "status": "ACTIVE"
+  },
+  "visualConcept": {
+    "schemaVersion": 1,
+    "id": "vc-example-a",
+    "creativeBriefId": "cb-example",
+    "outputClass": "PRODUCT_GUIDE_SITE",
+    "name": "Command Center",
+    "concept": "A single operational workspace acts as the visual command surface, with supporting context orbiting it rather than competing for equal weight.",
+    "visualThesis": "Make the product feel like a confident command center rather than a generic enterprise dashboard.",
+    "visualMetaphor": "service command center",
+    "focalAnchor": "primary operational workspace",
+    "composition": {
+      "balance": "asymmetric",
+      "readingPath": "headline → primary workspace → high-signal status → secondary context",
+      "dominantScale": "workspace occupies the majority of the visual mass",
+      "negativeSpace": "intentional breathing zone around the primary workspace",
+      "zones": [
+        "primary workspace",
+        "status rail",
+        "supporting context"
+      ]
+    },
+    "hierarchy": [
+      "primary task",
+      "critical status",
+      "supporting context"
+    ],
+    "visualLanguage": "quiet operational editorial",
+    "typography": "compact contemporary sans with strong numeric hierarchy",
+    "color": "neutral field with one operational accent family",
+    "shapeSurface": "matte surfaces, restrained corners, selective depth",
+    "imagery": "real contextual imagery used sparingly",
+    "interactionCharacter": "fast, direct, feedback-rich",
+    "motionIntent": "micro feedback and small state transitions only",
+    "spatialIntent": "flat-first with subtle depth separation",
+    "signatureMoment": "the primary workspace visually outweighs secondary panels by design",
+    "antiPatterns": [
+      "five equal cards",
+      "generic glassmorphism",
+      "decorative glow as identity"
+    ],
+    "distinctiveMoves": [
+      {
+        "axis": "composition",
+        "move": "One dominant workspace replaces the equal-weight card grid.",
+        "key": "dominant-workspace"
+      },
+      {
+        "axis": "hierarchy",
+        "move": "Critical operational status becomes a deliberate visual rail.",
+        "key": "status-rail"
+      },
+      {
+        "axis": "density",
+        "move": "High-density content is concentrated where the job happens, with breathing space outside it.",
+        "key": "concentrated-density"
+      }
+    ],
+    "designDials": {
+      "schemaVersion": 1,
+      "id": "design-dials-example",
+      "variance": {
+        "level": "BALANCED",
+        "intent": "Keep repeated patterns recognizable while varying major regions when content priority changes.",
+        "rationale": "Stable scanning grammar matters, but identical page rhythms would feel monotonous."
+      },
+      "motion": {
+        "level": "SUBTLE",
+        "intent": "Use movement for state feedback and orientation rather than continuous decoration.",
+        "rationale": "Frequent operational use rewards quick feedback with low distraction."
+      },
+      "density": {
+        "level": "DENSE",
+        "intent": "Concentrate high-frequency information near the primary task and separate unrelated groups.",
+        "rationale": "The primary job is operational and benefits from high information throughput."
+      },
+      "rationale": "These are concept-specific trade-offs, not a universal visual preset.",
+      "evidenceRefs": [
+        "design-program-example"
+      ]
+    },
+    "rationale": "The concept translates the operational nature of the product into a composition where the work itself is visually dominant, while preserving enough restraint for rapid scanning.",
+    "evidenceRefs": [
+      "visual-evidence-example"
+    ],
+    "openQuestions": [],
+    "status": "SELECTED",
+    "referenceAnalysisId": "reference-analysis-001",
+    "fidelityAssessmentId": "reference-fidelity-001",
+    "creativeSearchId": "creative-search-001"
+  },
+  "cdir": {
+    "schemaVersion": 1,
+    "id": "cdir-001",
+    "designProgramId": "design-program-001",
+    "outputClass": "PRODUCT_GUIDE_SITE",
+    "visualThesis": "A coherent visual expression derived from product purpose and approved direction.",
+    "composition": {
+      "focalAnchor": "",
+      "readingOrder": "",
+      "primaryAxis": "",
+      "balance": "",
+      "depth": "",
+      "density": "",
+      "negativeSpace": "",
+      "majorZones": []
+    },
+    "hierarchy": [
+      "primary message",
+      "primary action",
+      "supporting information"
+    ],
+    "elements": [],
+    "visualGrammar": {
+      "typography": "Distinctive type hierarchy",
+      "color": "Restrained palette",
+      "shape": "Clear geometry",
+      "surface": "Matte surface",
+      "imagery": "Real product imagery",
+      "signature": "Strong focal moment"
+    },
+    "assets": [],
+    "interaction": {
+      "strategy": "",
+      "behaviors": []
+    },
+    "motion": {
+      "level": "L0",
+      "purpose": [],
+      "fallback": "static",
+      "choreography": null
+    },
+    "spatial": {
+      "level": "L0",
+      "purpose": [],
+      "fallback": "static"
+    },
+    "responsive": {
+      "strategy": "",
+      "desktop": null,
+      "tablet": null,
+      "mobile": null
+    },
+    "accessibility": {
+      "contrast": "",
+      "motionAlternative": "",
+      "notes": []
+    },
+    "performance": {
+      "budget": "",
+      "risk": "",
+      "constraints": []
+    },
+    "references": [],
+    "constraints": [],
+    "fallback": {
+      "mode": "specification-only",
+      "description": ""
+    },
+    "creativeBriefId": "cb-example",
+    "visualConceptId": "vc-example-a",
+    "mediumStrategyId": "medium-ready-001"
+  },
+  "mediumStrategy": {
+    "schemaVersion": 1,
+    "id": "medium-ready-001",
+    "designProgramId": "design-program-001",
+    "outputClass": "PRODUCT_GUIDE_SITE",
+    "medium": "WEB_EXPERIENCE",
+    "status": "READY",
+    "rationale": "A product guide needs a coherent multi-surface web experience with explicit narrative and interaction behavior; a web medium preserves those requirements without forcing a provider-specific implementation.",
+    "selectionBasis": [
+      "multi-surface explanatory content",
+      "responsive web behavior",
+      "task-appropriate visual hierarchy"
+    ],
+    "targetFidelity": "PROTOTYPE",
+    "minimumFidelity": "CONCEPT",
+    "requiredCapabilities": [
+      "visual_artifact_generation",
+      "visual_inspection"
+    ],
+    "optionalCapabilities": [
+      "visual_workbench",
+      "browser_recon",
+      "typography_research"
+    ],
+    "fallback": {
+      "mode": "SPECIFICATION_ONLY",
+      "preservedIntent": [
+        "information hierarchy",
+        "visual thesis",
+        "responsive composition"
+      ],
+      "lostCapabilities": [
+        "executable visual artifact",
+        "interactive preview"
+      ],
+      "qualityImpact": "HIGH",
+      "finalDeliverableEligible": false,
+      "authorizationRef": null
+    },
+    "deliverableEligibility": {
+      "finalDeliverableEligible": false,
+      "reason": "Template strategy is a valid contract example but cannot represent a final deliverable until a real artifact and required inspection evidence exist.",
+      "blockingReasons": [
+        "template-only state"
+      ]
+    }
+  },
+  "artifactClass": "STRUCTURED_VISUAL",
+  "operation": "generate-artifact",
+  "qualityGate": "artifact-and-inspection-required",
+  "fallback": {
+    "mode": "specification-only",
+    "description": "Use only if no exact provider operation is available.",
+    "preservedIntent": [
+      "the approved visual thesis",
+      "the approved hierarchy"
+    ],
+    "lostCapabilities": [
+      "executable visual artifact"
+    ],
+    "qualityImpact": "HIGH",
+    "finalDeliverableEligible": false,
+    "authorizationRef": null
+  },
+  "references": [
+    "reference-example-001"
+  ],
+  "assets": [],
+  "contentAnchors": [
+    "primary product task",
+    "product name"
+  ]
+}

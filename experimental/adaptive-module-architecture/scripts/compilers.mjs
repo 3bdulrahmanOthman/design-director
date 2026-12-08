@@ -29,7 +29,7 @@ function validateGenerationInputs(root,input){
  if(!nonEmpty(input.artifactClass)||!['generate-artifact','retrieve-artifact','edit-artifact','generate-variant','compose-artifact'].includes(input.operation))fail('GENERATION_OPERATION_INPUT_INVALID');
  if(!['none','artifact-required','artifact-and-inspection-required'].includes(input.qualityGate))fail('GENERATION_QUALITY_GATE_REQUIRED');
  if(!input.fallback||typeof input.fallback!=='object')fail('GENERATION_FALLBACK_REQUIRED');
- if(!strings(input.references)||!strings(input.assets)||!strings(input.contentAnchors))fail('GENERATION_REFERENCE_OR_ANCHOR_LIST_INVALID');
+ if(!strings(input.references)||!strings(input.assets)||!strings(input.contentAnchors)||input.contentAnchors.length===0)fail('GENERATION_REFERENCE_OR_ANCHOR_LIST_INVALID');\n if(input.acceptanceCriteria!=null&&!strings(input.acceptanceCriteria))fail('GENERATION_ACCEPTANCE_CRITERIA_INVALID');\n if(input.objective!=null&&!nonEmpty(input.objective))fail('GENERATION_OBJECTIVE_INVALID');
  if(input.dimensions!=null&&typeof input.dimensions!=='object')fail('GENERATION_DIMENSIONS_INVALID');
  if(input.constraints!=null&&!strings(input.constraints))fail('GENERATION_CONSTRAINTS_INVALID');
 }

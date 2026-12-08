@@ -7,8 +7,15 @@ import { validateSchema } from '../../../scripts/validate-runtime-artifact.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT=path.resolve(HERE,'../../..');
 const NL=String.fromCharCode(10);
-const readJson=(root,file)=>JSON.parse(fs.readFileSync(path.resolve(root,file),'utf8'));
-const writeJson=(file,value)=>{fs.mkdirSync(path.dirname(path.resolve(file)),{recursive:true});fs.writeFileSync(path.resolve(file),JSON.stringify(value,null,2)+NL);};
+function resolveInsideRoot(root,file,operation){
+ if(typeof file!=='string'||!file||path.isAbsolute(file)||/^[A-Za-z]:/.test(file)||file.split(/[\\\\/]/).includes('..'))
+  fail('PATH_OUTSIDE_ROOT',operation+':'+String(file));
+ const base=path.resolve(root),target=path.resolve(base,file),relative=path.relative(base,target);
+ if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative))fail('PATH_OUTSIDE_ROOT',operation+':'+file);
+ return target;
+}
+const readJson=(root,file)=>JSON.parse(fs.readFileSync(resolveInsideRoot(root,file,'read'),'utf8'));
+const writeJson=(root,file,value)=>{const target=resolveInsideRoot(root,file,'write');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,JSON.stringify(value,null,2)+NL);};
 const fail=(code,detail='')=>{throw new Error(detail?code+':'+detail:code);};
 const nonEmpty=value=>typeof value==='string'&&value.trim().length>0;
 const strings=value=>Array.isArray(value)&&value.every(nonEmpty);
@@ -36,7 +43,8 @@ function validateGenerationInputs(root,input){
  if(!Array.isArray(acceptanceCriteria)||acceptanceCriteria.length===0)fail('GENERATION_BRIEF_INCOMPLETE');
  for(const [name,schema] of Object.entries(schemaByRecord))validate(root,input[name],schema,name);
  const {creativeBrief:brief,visualConcept:concept,cdir,mediumStrategy:medium}=input;
- if(brief.designProgramId!==program.id||concept.creativeBriefId!==brief.id||cdir.designProgramId!==program.id)
+ if(brief.designProgramId!==program.id||concept.creativeBriefId!==brief.id||cdir.designProgramId!==program.id||
+  (cdir.creativeBriefId!=null&&cdir.creativeBriefId!==brief.id)||(cdir.visualConceptId!=null&&cdir.visualConceptId!==concept.id))
   fail('GENERATION_LINEAGE_MISMATCH');
  if(concept.outputClass!==program.outputClass||cdir.outputClass!==program.outputClass||medium.outputClass!==program.outputClass)
   fail('GENERATION_OUTPUT_CLASS_MISMATCH');
@@ -45,12 +53,12 @@ function validateGenerationInputs(root,input){
  if(medium.status!=='READY')fail('MEDIUM_STRATEGY_NOT_READY',medium.status);
  if(!['ACTIVE','APPROVED'].includes(brief.status))fail('CREATIVE_BRIEF_NOT_ACTIVE',brief.status);
  if(!['SELECTED','APPROVED'].includes(concept.status))fail('VISUAL_CONCEPT_NOT_SELECTED',concept.status);
- if(!nonEmpty(input.id)||!nonEmpty(input.artifactClass)||
-  !['generate-artifact','retrieve-artifact','edit-artifact','generate-variant','compose-artifact'].includes(input.operation))
+ if(!nonEmpty(input.id)||!nonEmpty(input.artifactClass)||!nonEmpty(input.operation))
   fail('GENERATION_OPERATION_INPUT_INVALID');
- if(!['none','artifact-required','artifact-and-inspection-required'].includes(input.qualityGate))
-  fail('GENERATION_QUALITY_GATE_REQUIRED');
- if(!input.fallback||typeof input.fallback!=='object')fail('GENERATION_FALLBACK_REQUIRED');
+ const requestSchema=readJson(root,'schemas/generation-request.schema.json');
+ if(!requestSchema.properties.operation.enum.includes(input.operation))fail('GENERATION_OPERATION_INPUT_INVALID',input.operation);
+ if(!requestSchema.properties.qualityGate.enum.includes(input.qualityGate))fail('GENERATION_QUALITY_GATE_REQUIRED',String(input.qualityGate));
+ requireRecord(input.fallback,'fallback');
  if(!strings(input.references)||!strings(input.assets)||!strings(input.contentAnchors)||input.contentAnchors.length===0)
   fail('GENERATION_REFERENCE_OR_ANCHOR_LIST_INVALID');
  if(input.acceptanceCriteria!=null&&!strings(input.acceptanceCriteria))fail('GENERATION_ACCEPTANCE_CRITERIA_INVALID');
@@ -92,6 +100,8 @@ export function compileHandoffRecord(packageValue,{root=DEFAULT_ROOT}={}){
  validate(root,packageValue,'schemas/design-package.schema.json','design-package');
  if(packageValue.status!=='HANDOFF_READY')fail('DESIGN_PACKAGE_NOT_HANDOFF_READY',packageValue.status);
  if(packageValue.integrity?.status!=='PASS')fail('PACKAGE_INTEGRITY_NOT_PASS',packageValue.integrity?.status);
+ if(packageValue.integrity?.packageId!==packageValue.id||packageValue.integrity?.outputClass!==packageValue.outputClass)
+  fail('PACKAGE_INTEGRITY_BINDING_MISMATCH');
  if(packageValue.qa?.decision!=='PASS')fail('PACKAGE_QA_NOT_PASS',packageValue.qa?.decision);
  if(packageValue.approvedDirection?.status!=='APPROVED')fail('PACKAGE_DIRECTION_NOT_APPROVED');
  const handoff=packageValue.handoff,implementation=handoff?.implementation;
@@ -139,7 +149,7 @@ async function main(){
  if(command==='generation')result=compileGenerationRequest(input,{root});
  else if(command==='handoff')result=compileHandoffRecord(input,{root});
  else fail('COMMAND_UNKNOWN',command);
- writeJson(path.resolve(root,args.out),result);
+ writeJson(root,args.out,result);
  process.stdout.write(JSON.stringify({ok:true,command,output:args.out,id:result.id||result.sourceDesignRef,status:result.status},null,2)+NL);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)

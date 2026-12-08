@@ -67,7 +67,7 @@ export function queryRegistry({root=DEFAULT_ROOT,registryPath,id,search,limit=20
  if(e.measurementKind==='UNMEASURED'&&e.tokenCount!=null)fail('UNMEASURED_MUST_NOT_HAVE_TOKEN_COUNT');
  if((e.event==='READ'||e.event==='OUTPUT_INJECTED')&&!e.evidenceRef)fail('CONTENT_INJECTION_REQUIRES_HOST_EVIDENCE_REF');
  if(e.event==='READ'&&!e.path&&!e.moduleId)fail('READ_REQUIRES_PATH_OR_MODULE');
- if(e.recordedAt!=null&&Number.isNaN(Date.parse(e.recordedAt)))fail('TRACE_TIMESTAMP_INVALID');
+ if(!e.recordedAt||Number.isNaN(Date.parse(e.recordedAt)))fail('TRACE_TIMESTAMP_INVALID');
  if(e.event==='REUSED'&&!e.reusedFromEventId)fail('REUSE_REQUIRES_PROVENANCE');
  if(e.path&&!relSafe(e.path))fail('TRACE_PATH_MUST_BE_REPOSITORY_RELATIVE');
  if(e.promptContent||e.fileContent||e.secret)fail('TRACE_MUST_NOT_STORE_CONTENT_OR_SECRETS');
@@ -81,16 +81,16 @@ export function appendTraceEvent({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-loa
  return {ok:true,tracePath,eventId:row.eventId||null,event:row.event,measurementKind:row.measurementKind};
 }
 export function summarizeTrace({root=DEFAULT_ROOT,tracePath='.tmp/adaptive-load-trace.jsonl'}={}){
- const target=path.join(root,tracePath);if(!fs.existsSync(target))return {eventCount:0,byEvent:{},byMeasurementKind:{},duplicateUnchangedReads:[],unmeasuredReads:0};
+ const target=path.join(root,tracePath);if(!fs.existsSync(target))return {eventCount:0,byEvent:{},byMeasurementKind:{},bytesByEvent:{},tokenCountsByMeasurementKind:{},duplicateUnchangedReads:[],unmeasuredReads:0};
  const rows=fs.readFileSync(target,'utf8').split(/\r?
 /).filter(Boolean).map((line,i)=>{try{return JSON.parse(line);}catch{fail('TRACE_JSON_INVALID','line '+(i+1));}});
- const byEvent={},byMeasurementKind={},bytesByEvent={},tokenCountsByMeasurementKind={},seen=new Map(),eventIds=new Set(),duplicates=[];let unmeasuredReads=0;
- for(const row of rows){assertEvent(row);if(row.eventId){if(eventIds.has(row.eventId))fail('TRACE_EVENT_ID_DUPLICATE',row.eventId);eventIds.add(row.eventId);}byEvent[row.event]=(byEvent[row.event]||0)+1;byMeasurementKind[row.measurementKind]=(byMeasurementKind[row.measurementKind]||0)+1;
+ const byEvent={},byMeasurementKind={},bytesByEvent={},tokenCountsByMeasurementKind={},seen=new Map(),eventIds=new Map(),duplicates=[];let unmeasuredReads=0;
+ for(const [rowIndex,row] of rows.entries()){assertEvent(row);if(row.eventId){if(eventIds.has(row.eventId))fail('TRACE_EVENT_ID_DUPLICATE',row.eventId);eventIds.set(row.eventId,rowIndex);}byEvent[row.event]=(byEvent[row.event]||0)+1;byMeasurementKind[row.measurementKind]=(byMeasurementKind[row.measurementKind]||0)+1;
   if(row.bytes!=null)bytesByEvent[row.event]=(bytesByEvent[row.event]||0)+row.bytes;
   if(row.tokenCount!=null)tokenCountsByMeasurementKind[row.measurementKind]=(tokenCountsByMeasurementKind[row.measurementKind]||0)+row.tokenCount;
   if(row.event==='READ'){if(row.measurementKind==='UNMEASURED')unmeasuredReads++;if(row.moduleId&&row.sourceHash){const key=[row.runId,row.moduleId,row.sourceHash].join('|');if(seen.has(key))duplicates.push({moduleId:row.moduleId,sourceHash:row.sourceHash,firstEventId:seen.get(key),duplicateEventId:row.eventId||null,reason:'Same module and source hash read more than once in one run.'});else seen.set(key,row.eventId||null);}}
  }
- for(const row of rows)if(row.event==='REUSED'&&!eventIds.has(row.reusedFromEventId))fail('TRACE_REUSE_SOURCE_NOT_FOUND',row.reusedFromEventId);
+ for(const [rowIndex,row] of rows.entries())if(row.event==='REUSED'&&(!eventIds.has(row.reusedFromEventId)||eventIds.get(row.reusedFromEventId)>=rowIndex))fail('TRACE_REUSE_SOURCE_NOT_FOUND_OR_NOT_PRIOR',row.reusedFromEventId);
  return {eventCount:rows.length,byEvent,byMeasurementKind,bytesByEvent,tokenCountsByMeasurementKind,duplicateUnchangedReads:duplicates,unmeasuredReads};
 }
 export function evaluateBudget(input){

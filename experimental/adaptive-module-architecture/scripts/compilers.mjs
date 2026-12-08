@@ -6,7 +6,8 @@ import { validateSchema } from '../../../scripts/validate-runtime-artifact.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT=path.resolve(HERE,'../../..');
 const readJson=(root,p)=>JSON.parse(fs.readFileSync(path.resolve(root,p),'utf8'));
-const writeJson=(file,value)=>{fs.mkdirSync(path.dirname(path.resolve(file)),{recursive:true});fs.writeFileSync(path.resolve(file),JSON.stringify(value,null,2)+'\n');};
+const writeJson=(file,value)=>{fs.mkdirSync(path.dirname(path.resolve(file)),{recursive:true});fs.writeFileSync(path.resolve(file),JSON.stringify(value,null,2)+'
+');};
 const fail=(code,detail='')=>{throw new Error(detail?code+':'+detail:code);};
 const nonEmpty=s=>typeof s==='string'&&s.trim().length>0;
 const strings=a=>Array.isArray(a)&&a.every(nonEmpty);
@@ -29,7 +30,9 @@ function validateGenerationInputs(root,input){
  if(!nonEmpty(input.artifactClass)||!['generate-artifact','retrieve-artifact','edit-artifact','generate-variant','compose-artifact'].includes(input.operation))fail('GENERATION_OPERATION_INPUT_INVALID');
  if(!['none','artifact-required','artifact-and-inspection-required'].includes(input.qualityGate))fail('GENERATION_QUALITY_GATE_REQUIRED');
  if(!input.fallback||typeof input.fallback!=='object')fail('GENERATION_FALLBACK_REQUIRED');
- if(!strings(input.references)||!strings(input.assets)||!strings(input.contentAnchors)||input.contentAnchors.length===0)fail('GENERATION_REFERENCE_OR_ANCHOR_LIST_INVALID');\n if(input.acceptanceCriteria!=null&&!strings(input.acceptanceCriteria))fail('GENERATION_ACCEPTANCE_CRITERIA_INVALID');\n if(input.objective!=null&&!nonEmpty(input.objective))fail('GENERATION_OBJECTIVE_INVALID');
+ if(!strings(input.references)||!strings(input.assets)||!strings(input.contentAnchors)||input.contentAnchors.length===0)fail('GENERATION_REFERENCE_OR_ANCHOR_LIST_INVALID');
+ if(input.acceptanceCriteria!=null&&!strings(input.acceptanceCriteria))fail('GENERATION_ACCEPTANCE_CRITERIA_INVALID');
+ if(input.objective!=null&&!nonEmpty(input.objective))fail('GENERATION_OBJECTIVE_INVALID');
  if(input.dimensions!=null&&typeof input.dimensions!=='object')fail('GENERATION_DIMENSIONS_INVALID');
  if(input.constraints!=null&&!strings(input.constraints))fail('GENERATION_CONSTRAINTS_INVALID');
 }
@@ -69,6 +72,8 @@ export function compileHandoffRecord(packageValue,{root=DEFAULT_ROOT}={}){
  return record;
 }
 function argsOf(argv){const out={_:[]};for(let i=0;i<argv.length;i++){const a=argv[i];if(!a.startsWith('--'))out._.push(a);else{const k=a.slice(2),v=argv[i+1];if(v==null||v.startsWith('--'))out[k]=true;else{out[k]=v;i++;}}}return out;}
-function help(){return ['AM-04 focused compilers','generation --input INPUT.json --out GENERATION-REQUEST.json','handoff --input DESIGN-PACKAGE.json --out HANDOFF-RECORD.json','Generation input requires canonical designProgram, creativeBrief, visualConcept, cdir, mediumStrategy plus artifactClass, operation, qualityGate, fallback, references, assets and contentAnchors.','Handoff input is an already validated HANDOFF_READY Design Package.',''].join('\n');}
-async function main(){const a=argsOf(process.argv.slice(2)),cmd=a._[0],root=path.resolve(a.root||DEFAULT_ROOT);if(!cmd||cmd==='help'||a.help){process.stdout.write(help());return;}if(!a.input||!a.out)fail('INPUT_AND_OUTPUT_PATHS_REQUIRED');const input=readJson(root,a.input);const result=cmd==='generation'?compileGenerationRequest(input,{root}):cmd==='handoff'?compileHandoffRecord(input,{root}):(fail('COMMAND_UNKNOWN',cmd),null);writeJson(path.resolve(root,a.out),result);process.stdout.write(JSON.stringify({ok:true,command:cmd,output:a.out,id:result.id||result.sourceDesignRef,status:result.status},null,2)+'\n');}
+function help(){return ['AM-04 focused compilers','generation --input INPUT.json --out GENERATION-REQUEST.json','handoff --input DESIGN-PACKAGE.json --out HANDOFF-RECORD.json','Generation input requires canonical designProgram, creativeBrief, visualConcept, cdir, mediumStrategy plus artifactClass, operation, qualityGate, fallback, references, assets and contentAnchors.','Handoff input is an already validated HANDOFF_READY Design Package.',''].join('
+');}
+async function main(){const a=argsOf(process.argv.slice(2)),cmd=a._[0],root=path.resolve(a.root||DEFAULT_ROOT);if(!cmd||cmd==='help'||a.help){process.stdout.write(help());return;}if(!a.input||!a.out)fail('INPUT_AND_OUTPUT_PATHS_REQUIRED');const input=readJson(root,a.input);const result=cmd==='generation'?compileGenerationRequest(input,{root}):cmd==='handoff'?compileHandoffRecord(input,{root}):(fail('COMMAND_UNKNOWN',cmd),null);writeJson(path.resolve(root,a.out),result);process.stdout.write(JSON.stringify({ok:true,command:cmd,output:a.out,id:result.id||result.sourceDesignRef,status:result.status},null,2)+'
+');}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});

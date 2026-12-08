@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "requestId": "ACTIVATION-REQUIREMENT-001",
+  "operationIntent": {
+    "schemaVersion": 1,
+    "id": "intent-activation-requirement",
+    "operation": "CREATE",
+    "source": "USER_EXPLICIT",
+    "confidence": 1,
+    "status": "RESOLVED",
+    "scope": "Premium AI assistant marketing site",
+    "requestedOutcome": "Build a complete responsive NOVA landing page",
+    "rationale": "The brief requests a new marketing experience with product storytelling, pricing and implementation handoff.",
+    "constraints": [],
+    "alternatives": []
+  },
+  "taskClass": "COMPLEX",
+  "outputClass": "MARKETING_SITE",
+  "domainSelection": {
+    "schemaVersion": 1,
+    "id": "domain-activation-requirement",
+    "designProgramId": "program-activation-requirement",
+    "outputClass": "MARKETING_SITE",
+    "status": "READY",
+    "maxActiveDomains": 3,
+    "taskSignals": [
+      "conversion-oriented"
+    ],
+    "activeDomains": [
+      "web-marketing"
+    ],
+    "activationEvidence": [
+      {
+        "domainId": "web-marketing",
+        "reasonCodes": [
+          "OUTPUT_CLASS",
+          "TASK_SIGNAL"
+        ]
+      }
+    ],
+    "omittedDomains": [
+      "product-ui",
+      "brand-identity",
+      "editorial-content"
+    ]
+  },
+  "workflowSteps": [
+    {
+      "id": "intent",
+      "rationale": "Resolve the explicitly requested create operation.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "preflight",
+      "rationale": "Capture the product truth, target audience, constraints and intended static-site deliverable.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "design-program",
+      "rationale": "Define the NOVA product promise, audience and conversion outcome.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "research",
+      "rationale": "Resolve the material product-proof and positioning unknowns.",
+      "basis": "MATERIAL_UNKNOWN",
+      "materialUnknownRefs": [
+        "nova-proof",
+        "market-positioning"
+      ]
+    },
+    {
+      "id": "visual-knowledge",
+      "rationale": "Translate relevant evidence into portable visual principles.",
+      "basis": "APPROVED_PLAN",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "creative-direction",
+      "rationale": "Establish NOVA visual world, creative thesis and page-level direction.",
+      "basis": "APPROVED_PLAN",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "concept-exploration",
+      "rationale": "Compare materially different visual territories before committing.",
+      "basis": "MATERIAL_UNKNOWN",
+      "materialUnknownRefs": [
+        "market-positioning"
+      ]
+    },
+    {
+      "id": "visual-workbench",
+      "rationale": "Create editable visual candidates for the selected direction.",
+      "basis": "USER_REQUEST",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "qa",
+      "rationale": "Review design, UX and production quality for the landing page.",
+      "basis": "OPERATION_REQUIREMENT",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "package",
+      "rationale": "Compile the approved design package and evidence.",
+      "basis": "APPROVED_PLAN",
+      "materialUnknownRefs": []
+    },
+    {
+      "id": "handoff",
+      "rationale": "Prepare implementation handoff and acceptance references.",
+      "basis": "APPROVED_PLAN",
+      "materialUnknownRefs": []
+    }
+  ],
+  "omittedOperationSteps": [],
+  "materialUnknowns": [
+    {
+      "id": "nova-proof",
+      "question": "Which NOVA capabilities can be represented with truthful product evidence?",
+      "decisionImpact": "Controls product UI, screenshots and claim integrity."
+    },
+    {
+      "id": "market-positioning",
+      "question": "Which visual territory differentiates NOVA from generic AI-assistant marketing?",
+      "decisionImpact": "Controls creative exploration and section narrative."
+    }
+  ],
+  "requiredCapabilities": [
+    "visual_workbench"
+  ],
+  "optionalCapabilities": [
+    "asset_research",
+    "visual_artifact_generation"
+  ],
+  "activatedOptionalCapabilities": [
+    {
+      "id": "asset_research",
+      "rationale": "The selected page concept requires sourcing and verifying product-related imagery and reference assets."
+    }
+  ],
+  "moduleSignals": [
+    {
+      "id": "typography",
+      "rationale": "High-visibility product typography is central to the NOVA brand impression."
+    },
+    {
+      "id": "effects",
+      "rationale": "A restrained signature treatment may materially support the product identity."
+    },
+    {
+      "id": "responsive-review",
+      "rationale": "The page requires intentional tablet and mobile composition."
+    },
+    {
+      "id": "accessibility-review",
+      "rationale": "Keyboard, contrast and reduced-motion behavior are explicit requirements."
+    }
+  ],
+  "explicitModules": [],
+  "alreadyLoadedModuleIds": [],
+  "alreadyLoadedProviderIds": [],
+  "providerSelections": []
+}

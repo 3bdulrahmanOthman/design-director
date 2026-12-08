@@ -106,16 +106,17 @@ Handoff accepts an existing HANDOFF_READY Design Package and extracts its implem
 Both compilers remain experimental and outside the installed Skill/release payload.
 
 
-### Integrated verification
+### Verification commands
 
-The top-level test runner now includes the AM-04 context tools, compiler and resolver suites:
+The release/source test runner remains unchanged because `experimental/` is excluded from the release payload. Run both suites separately:
 
 ~~~bash
 npm test
+node experimental/adaptive-module-architecture/tests/run.mjs
 node experimental/adaptive-module-architecture/scripts/resolve-modules.mjs --audit
 ~~~
 
-Compiler CLI input and output paths must remain repository-relative and inside the checkout. The focused suites are still experimental and do not establish host telemetry.
+Compiler CLI input/output and trace file paths must remain repository-relative and inside the checkout. The experimental suites do not establish host telemetry.
 
 
 ### Experimental architecture test runner

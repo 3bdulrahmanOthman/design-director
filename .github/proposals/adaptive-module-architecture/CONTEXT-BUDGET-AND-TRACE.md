@@ -35,7 +35,7 @@ A READ event requires an evidence reference. This is a guard against accidental 
 
 - ACTUAL_HOST_TOKENS: host/model reports actual tokens for the loaded content.
 - TOKENIZER_ESTIMATE: a model-compatible tokenizer estimate with its tokenizer/version documented by the caller.
-- CHAR_ESTIMATE: approximate fallback based on bytes/characters; never token usage.
+- CHAR_ESTIMATE: approximate fallback based on bytes/characters; never token usage and only comparable to a BYTES budget.
 - UNMEASURED: no reliable estimate is available.
 
 Per-file token attribution may not be exposed by all hosts. In that case, record file-read traces separately from total run token usage and leave per-file token count null. Total run tokens must not be allocated to individual files without evidence.

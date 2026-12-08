@@ -27,13 +27,19 @@
       "data-dense"
     ],
     "activeDomains": [
-      "product-ui"
+      "product-ui",
+      "data-visualization"
     ],
     "activationEvidence": [
       {
         "domainId": "product-ui",
         "reasonCodes": [
-          "OUTPUT_CLASS",
+          "OUTPUT_CLASS"
+        ]
+      },
+      {
+        "domainId": "data-visualization",
+        "reasonCodes": [
           "TASK_SIGNAL"
         ]
       }

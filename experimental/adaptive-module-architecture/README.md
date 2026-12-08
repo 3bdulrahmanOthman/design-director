@@ -104,3 +104,15 @@ Generation requires schema-valid Design Program, active Creative Brief, selected
 Handoff accepts an existing HANDOFF_READY Design Package and extracts its implementation record. It does not create a Design Package or synthesize QA, coverage, claims, artifact evidence or package integrity. Run the canonical CP19 package-integrity and runtime-artifact validation gates before treating a package as trusted for downstream handoff. The compiler's structural checks do not independently recompute those gates.
 
 Both compilers remain experimental and outside the installed Skill/release payload.
+
+
+### Integrated verification
+
+The top-level test runner now includes the AM-04 context tools, compiler and resolver suites:
+
+~~~bash
+npm test
+node experimental/adaptive-module-architecture/scripts/resolve-modules.mjs --audit
+~~~
+
+Compiler CLI input and output paths must remain repository-relative and inside the checkout. The focused suites are still experimental and do not establish host telemetry.

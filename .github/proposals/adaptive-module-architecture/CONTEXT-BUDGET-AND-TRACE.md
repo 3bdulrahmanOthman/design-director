@@ -7,6 +7,7 @@
 - Do not remove hard constraints to satisfy an arbitrary line/token budget.
 - Attribute content to the phase and reason that required it.
 - Separate model context from tool-side execution and returned output.
+- Trace metadata only; never persist prompt bodies, file contents, credentials or private project data.
 
 ## 2. Event model
 
@@ -14,83 +15,65 @@
 |---|---|---|
 | DISCOVERED | Path/module metadata was listed or found | No |
 | PLANNED | Resolver selected it for the phase | No |
-| READ | File content was read into the agent/model context, as evidenced by host logs | Yes, if host telemetry confirms it |
+| READ | File content was read into agent/model context, supported by host evidence | Only when host evidence confirms it |
 | EXECUTED | Script/provider operation ran outside model context | No; source code need not be read |
-| OUTPUT_RETURNED | Tool/script returned data to the agent | The returned payload enters context if host confirms |
-| REUSED | A previously measured/cached module result was reused | Only the reused payload is relevant; log provenance |
+| OUTPUT_RETURNED | Tool/script returned data to the agent | Only if the host confirms the payload entered context |
+| OUTPUT_INJECTED | Host confirms returned content was injected into model context | Yes, for the recorded payload |
+| REUSED | A previously read/cached payload was reused | Provenance must point to the original event |
 
-A module index entry is not evidence that a file was read. A shell command that reads file content is a read. A script execution is an execution; only its output is returned to context.
+A module-index entry is not evidence that a file was read. A script execution is not a source read. Tool output size is separate from source-file size.
 
 ## 3. Trace record
 
-Proposed fields:
+The canonical experimental record is defined by [adaptive-load-trace-event.schema.json](../../experimental/adaptive-module-architecture/schemas/adaptive-load-trace-event.schema.json).
 
-```json
-{
-  "runId": "RUN-...",
-  "host": "qoder",
-  "hostVersion": null,
-  "model": "model-id",
-  "modelVersion": null,
-  "phase": "VISUAL_EXPRESSION",
-  "event": "READ",
-  "moduleId": "visual-expression",
-  "path": "creative/visual-expression.md",
-  "trigger": "non-trivial-marketing-page-with-material-section-uncertainty",
-  "reason": "Defines section-level expression required by the active task.",
-  "bytes": 4200,
-  "tokenCount": null,
-  "measurementKind": "CHAR_ESTIMATE",
-  "sourceHash": "sha256:...",
-  "timestamp": "..."
-}
-```
+Fields include run/host/model/version, phase, event, module/path, trigger/reason, bytes, token count and measurement kind, source hash, host evidence reference, reuse provenance and recorded timestamp.
 
-This is an example, not a final schema. Do not commit user secrets, private project data or prompt contents to telemetry.
+A READ event requires an evidence reference. This is a guard against accidental inference from a plan; the reference itself must still be inspected during host evaluation. Do not fabricate host evidence or treat a manually supplied label as telemetry validation.
 
 ## 4. Measurement quality
 
-Use the following explicit categories:
+- ACTUAL_HOST_TOKENS: host/model reports actual tokens for the loaded content.
+- TOKENIZER_ESTIMATE: a model-compatible tokenizer estimate with its tokenizer/version documented by the caller.
+- CHAR_ESTIMATE: approximate fallback based on bytes/characters; never token usage.
+- UNMEASURED: no reliable estimate is available.
 
-- `ACTUAL_HOST_TOKENS`: host/model reports actual tokens for the loaded content.
-- `TOKENIZER_ESTIMATE`: measured by the tokenizer corresponding to the model or a documented compatible tokenizer.
-- `CHAR_ESTIMATE`: approximate fallback based on byte/character count.
-- `UNMEASURED`: no reliable estimate is available.
-
-Never label estimates as actual usage. Per-file token attribution may not be exposed by all hosts; in that case record file-read traces separately from total run token usage.
+Per-file token attribution may not be exposed by all hosts. In that case, record file-read traces separately from total run token usage and leave per-file token count null. Total run tokens must not be allocated to individual files without evidence.
 
 ## 5. Budget model
 
-Budgets are per task and phase, not one global hardcoded number. Proposed fields:
+Budgets are supplied per task and phase; no universal token ceiling is invented by the tool. The input record contains the phase, unit, soft/hard limits and an observed value with its measurement kind.
 
-- baseline context cost;
-- required module cost;
-- optional module cost;
-- tool-output cost;
-- current available budget;
-- soft and hard thresholds;
-- overflow action;
-- measured/estimated quality.
-
-Rules:
 - Soft threshold: prefer a smaller module, targeted retrieval or compact summary.
 - Hard threshold: do not drop a required policy/contract; compact previous phase state, retrieve a precise excerpt, or pause/escalate.
-- Avoid reading a large schema if a validator can report the exact failing path; read the schema when authoring/changing the contract.
+- A character estimate cannot be compared to a token-unit budget.
+- Avoid reading a large schema if a canonical validator can report the exact failing path; read the schema when authoring/changing the contract.
 - Avoid reading full registries when a deterministic query can return matching entries.
 - Avoid carrying raw tool output; preserve IDs and compact findings.
 - Record repeated reads and reasons, distinguishing legitimate re-read after source changes from waste.
 
-## 6. Evaluations
+The evaluator reports WITHIN_BUDGET, SOFT_OVERFLOW or HARD_OVERFLOW. It returns explicit actions and always reports PRESERVED_NO_AUTOMATIC_DROPS for critical constraints. It does not automatically trim or rewrite the plan.
+
+## 6. Deterministic tools and ownership
+
+- Module/dependency/path/contract-reference checks run against the proposal Module Index and Contract Ownership Index.
+- Registry lookup is restricted to paths listed in the Module Index registry resource catalogue and requires a stable ID or search term.
+- Query results are bounded and return stable IDs with only the matching records.
+- Existing canonical schema validators remain authoritative. AM-04 does not add a competing schema-validation engine.
+- Scripts return compact findings, not entire source files or registries.
+
+## 7. Evaluations
 
 For each host/model, compare baseline vs candidate:
-- total input tokens and output tokens where measured;
+- total input/output tokens where measured;
 - file reads and bytes;
 - modules planned vs loaded;
 - irrelevant modules read;
 - tool calls and returned payload size;
+- duplicate unchanged reads;
 - latency and interruptions;
 - critical-instruction retention;
 - task completion and design quality;
 - recovery/compaction success.
 
-A reduction in token usage is not a success if critical adherence, evidence, accessibility, user outcome or handoff quality regresses.
+A reduction in token usage is not a success if critical adherence, evidence, accessibility, user outcome or handoff quality regresses. Host-specific behavior must be evaluated independently; hosts without per-file telemetry cannot be credited with measured per-file token savings.

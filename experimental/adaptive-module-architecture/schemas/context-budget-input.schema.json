@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"context-budget-input.schema.json",
+  "title":"Per-phase Context Budget Input",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["phase","budget","observed"],
+  "properties":{
+    "phase":{"type":"string","minLength":1},
+    "budget":{"type":"object","additionalProperties":false,"required":["unit","softLimit","hardLimit"],"properties":{"unit":{"enum":["TOKENS","BYTES"]},"softLimit":{"type":"number","minimum":0},"hardLimit":{"type":"number","minimum":0}}},
+    "observed":{"type":"object","additionalProperties":false,"required":["value","measurementKind"],"properties":{"value":{"type":"number","minimum":0},"measurementKind":{"enum":["ACTUAL_HOST_TOKENS","TOKENIZER_ESTIMATE","CHAR_ESTIMATE"]}}}
+  }
+}

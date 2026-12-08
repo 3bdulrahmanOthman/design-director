@@ -39,3 +39,8 @@ node --test experimental/adaptive-module-architecture/tests/compilers.test.mjs
 Run canonical validators separately on produced artifacts. The compilers use the shared validateSchema implementation from scripts/validate-runtime-artifact.mjs; they do not implement another JSON Schema engine. A generation request is checked against schemas/generation-request.schema.json; a handoff record is checked against schemas/handoff-record.schema.json. The input Design Package is checked against schemas/design-package.schema.json.
 
 The compiler outputs are not automatically added to the installed Skill or release payload.
+
+
+## Validation boundary
+
+The compilers perform canonical schema validation and cross-record consistency checks. They do not independently attest that upstream runtime artifacts were produced by trusted validators. Before treating a Medium Strategy as runtime-authoritative, run its canonical runtime-artifact validation/attestation flow. Before treating a Design Package as trusted for handoff, run the CP19 package-integrity validator and the runtime-artifact validation chain. A declared PASS field alone is not cryptographic or host evidence.
